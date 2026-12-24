@@ -79,6 +79,16 @@
 - **证据**：`docs/spikes/gaps.md`；运行时 spike `docs/spikes/app/`（`nsh check` 通过、`nsh test` 2/2 通过）。
 - **来源**：P0-1 任务；解决 Pending P-003、P-005 的架构判定。
 
+### D-016 Theme 生成管线与 token 命名（W-03，2026-12-24）
+- **决定**：
+  - `theme/schema/` 迁入 Tone `packages/tokens/src/schema/`（elevation/geometry/glass/motion/palettes/validate 原样，MIT 许可随附 `theme/LICENSE-tone`），另增 `semantic.ts`（Tone `build-tokens.ts` 中非 schema 的语义常量：fonts/leading/tracking/weights/text sizes/spacing/z/icon/shell/glass 数值/ durations、overlay 色、chart 色板、secondary、responsive 参考值）和 `tone-token-names.json`（362 个 `--tone-*` 名称清单，用于覆盖率守卫）。
+  - 生成器 `scripts/build-theme.ts` → `packages/tone/theme/{tone.theme.json,tailwind.json,contrast-report.json,contrast-report.md}`；`--check` 校验产物不过期；`node --test tests/theme.test.ts` 7 项测试；`tests/theme-check/` 验证应用（`nsh check` 无 unknown class、`nsh test` 2/2）。
+  - **命名**：NSH 内置 shadcn token 保留标准名并用 `var(--tone-*)` 引用原始 token（background←bg、foreground←ink、card←bg-card、popover←bg-popover、primary、secondary、muted←bg-muted、accent←secondary、destructive←danger-solid、border、input←border-strong、ring、chart-1..5、sidebar-*、radius）；所有 Tone 原始 token 统一加 `tone-` 前缀 1:1 保留（`--tone-bg`→`tone-bg`、`--tone-radius-md`→`tone-radius-md`）；Tone `--tone-font-*`→NSH `font-*`（NSH 只认 `font-*` 为字体 token）；NSH radius 步进 `radius(-sm/md/lg/xl/pill)` 同步输出。
+  - **表达不了的 token 明确归类**（报告 `excluded`，共 44/362）：阴影/玻璃渐变/复合 shadow → `finishes.ts`（W-04，因 light/dark 不同不能放静态 tailwind 扩展）；`ease-*`/`leading-*`/`tracking-*` → `tailwind.json` 对应 scale；`text-display-*` 与 `clamp()/env()/ch` → `semantic.ts` 参考值 + W-04 helper；`corner-shape` → looks + W-08。其余 318 个 token 进 theme/tailwind。
+  - 对比度：直接复用 `validate.ts`（与原版完全一致：4 个 canvas 校验通过）；生成器另做 52 条默认画布 WCAG/APCA 检查全 PASS（如 light ink/bg 19.90:1、APCA 105.9；dark 18.96:1、APCA 104.4）。
+- **待确认**：`tone-*` 前缀命名如用户倾向其他方案（如短名），只需改生成器映射；记入 STATUS 假设。
+- **证据**：`scripts/build-theme.ts`、`theme/schema/`、`packages/tone/theme/`、`tests/theme.test.ts`、`tests/theme-check/`。
+
 ---
 
 ## Pending（待确认 / 待验证）
