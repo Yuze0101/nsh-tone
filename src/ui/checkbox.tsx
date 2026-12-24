@@ -48,6 +48,8 @@ export interface ToneCheckboxProps {
   required?: boolean;
   accessibilityLabel?: string | null;
   accessibilityHint?: string | null;
+  /** Whether the checkbox is a Tab stop (default true; tables pass `false` so their rows/keys own focus). */
+  focusable?: boolean;
   testID?: string;
   style?: Live<ViewStyle | undefined>;
   class?: string;
@@ -116,6 +118,7 @@ export function ToneCheckbox(props: ToneCheckboxProps) {
       accessibilityHint={props.accessibilityHint ?? undefined}
       accessibilityDescription={props.description ?? undefined}
       hitSlop={resolvedHitSlop()}
+      focusable={props.focusable}
       class={[props.class, look.class].filter(Boolean).join(" ")}
       style={{
         flexDirection: "row",
