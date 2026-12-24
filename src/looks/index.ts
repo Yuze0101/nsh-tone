@@ -31,3 +31,4 @@ export * from "./confirm-dialog";
 export * from "./drawer";
 export * from "./hover-card";
 export * from "./context-menu";
+export * from "./command-dialog";
