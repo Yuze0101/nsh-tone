@@ -65,6 +65,9 @@ test("gallery interactive widgets work", async () => {
   await app.waitFor("id:demo-toaster-toast-demo-saved", { timeout: 3000 });
   await app.press("id:demo-toaster-toast-demo-saved-close");
   await app.waitUntil(() => !app.shows("id:demo-toaster-toast-demo-saved"), { timeout: 3000 });
+  // Card: pressing a pressable card reports.
+  await app.press("id:demo-card-press");
+  await app.waitFor("text:Pressable card presses: 1", { timeout: 3000 });
 });
 
 test("gallery dialog and sheet demos open and close", async () => {

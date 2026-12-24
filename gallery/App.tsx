@@ -22,6 +22,7 @@ import { AccordionDemo } from "./src/demos/accordion";
 import { ToasterDemo } from "./src/demos/toaster";
 import { ProgressDemo } from "./src/demos/progress";
 import { BadgeDemo } from "./src/demos/badge";
+import { CardDemo } from "./src/demos/card";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -228,6 +229,7 @@ function OverlaySection() {
 function SurfaceScopeSection() {
   return (
     <GalleryCard title="Surfaces & Scope 表面与作用域" hint="ToneThemeScope local axis overrides">
+      <CardDemo />
       <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
         <View style={{ ...insetSurfaceStyle(), flex: 1 }}>
           <Text style={fontSans("tone-text-sm", 500)}>Inset surface</Text>

@@ -6,28 +6,36 @@ import type { TextStyle, ViewStyle } from "nsh";
 import { toneGlassStyle, type ToneGlassClarity, type ToneGlassKind } from "../finishes";
 import { focusRing, hitSlopFor, read, toneColor, toneFinishes, toneFocusShadow, transitionStyle, useLookAxis, type Live } from "./common";
 
+export type ToneCardVariant = "raised" | "outline" | "subtle" | "ghost";
+
 export interface CardLookOptions {
   padding?: Live<number | undefined>;
   /** Recessed paper (subtle fill) instead of the raised card surface. */
   subtle?: Live<boolean | undefined>;
   /** No shadow (flat hairline card). */
   flat?: Live<boolean | undefined>;
+  /** Surface recipe: raised (default) / outline (flat hairline) / subtle / ghost. */
+  variant?: Live<ToneCardVariant | undefined>;
   style?: Live<ViewStyle | undefined>;
 }
 
 export function cardStyle(options: CardLookOptions = {}): ViewStyle {
   const axis = useLookAxis();
   const m = axis.metrics();
-  const subtle = !!read(options.subtle);
+  const variant = () =>
+    read(options.variant) ??
+    (read(options.subtle) ? "subtle" : read(options.flat) ? "outline" : "raised");
+  const ghost = variant() === "ghost";
+  const flat = !!read(options.flat) || variant() !== "raised";
   return {
-    backgroundColor: toneColor(subtle ? "tone-bg-subtle" : "tone-bg-card"),
+    backgroundColor: ghost ? "transparent" : toneColor(variant() === "subtle" ? "tone-bg-subtle" : "tone-bg-card"),
     borderColor: toneColor("tone-border"),
-    borderWidth: 1,
+    borderWidth: ghost ? 0 : 1,
     borderRadius: m.radii.lg,
     borderCurve: "continuous",
     padding: read(options.padding) ?? m.cardP,
     gap: m.gapInline + 2,
-    ...(read(options.flat) ? {} : { boxShadow: toneFinishes().elevation.shadowCard }),
+    ...(flat ? {} : { boxShadow: toneFinishes().elevation.shadowCard }),
     ...read(options.style),
   };
 }
@@ -42,6 +50,13 @@ export function cardLook(options: CardLookOptions & { interactive?: Live<boolean
     },
     get hoverStyle(): ViewStyle | undefined {
       if (!interactive()) return undefined;
+      const ghost = read(options.variant) === "ghost";
+      if (ghost) {
+        return {
+          backgroundColor: toneColor("tone-bg-hover"),
+          ...transitionStyle(axis, "transform, background-color", { durationMs: 160 }),
+        };
+      }
       return {
         borderColor: toneColor("tone-border-hover"),
         boxShadow: `${toneFinishes().elevation.shadowSm}`,
@@ -58,6 +73,60 @@ export function cardLook(options: CardLookOptions & { interactive?: Live<boolean
     get disabledStyle(): ViewStyle {
       return { opacity: 0.45 };
     },
+  };
+}
+
+/** Card header title: 15pt, 600, ink. */
+export function cardTitleStyle(): TextStyle {
+  const axis = useLookAxis();
+  return {
+    fontSize: axis.metrics().text.base,
+    fontWeight: 600,
+    color: toneColor("tone-ink"),
+  };
+}
+
+/** Card header description: 13pt, muted, normal leading. */
+export function cardDescriptionStyle(): TextStyle {
+  const axis = useLookAxis();
+  const m = axis.metrics();
+  return {
+    fontSize: m.text.sm,
+    color: toneColor("tone-ink-muted"),
+    lineHeight: m.text.sm * m.leadingNormal,
+  };
+}
+
+/** Card header row: icon tile, title block, trailing actions. */
+export function cardHeaderStyle(): ViewStyle {
+  return {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+  };
+}
+
+/** 36pt leading icon tile inside a card header. */
+export function cardIconTileStyle(): ViewStyle {
+  const axis = useLookAxis();
+  return {
+    width: 36,
+    height: 36,
+    borderRadius: axis.metrics().radii.md,
+    backgroundColor: toneColor("tone-bg-muted"),
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  };
+}
+
+/** Card footer row: actions or meta aligned in a wrap row. */
+export function cardFooterStyle(): ViewStyle {
+  return {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    flexWrap: "wrap",
   };
 }
 

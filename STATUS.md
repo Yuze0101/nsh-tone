@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 19/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 28/222 条目
-- **上一个完成**：`badge`（ToneBadge）—— `View`/`Text` 组合 + `looks/badge.ts`：`soft`/`solid`/`outline` × 七种色系（neutral/accent/success/warning/danger/info/ai）、`sm`/`md`/`lg` 18/22/26pt、`pill`/`rounded`、`dot`/`icon`/`count`（`max` 溢出 99+）/`children`、文字 600 等宽数字；test 3/3、demo、双语文档、760×360 light/dark 截图、audit pass
-- **下一个**：`card`（ToneCard：卡片，待做）
+- **进度**：components 20/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 29/222 条目
+- **上一个完成**：`card`（ToneCard）—— `View`/Button 组合 + `looks/surface.ts` 扩展：`raised`/`outline`/`subtle`/`ghost` 四表面、`padding` 覆盖、36pt 图标块 + `title`/`description`/`actions` 表头、可选分割线 `footer`、`onPress` 整卡 Button（悬停边+shadowSm、按压 0.99、焦点 halo、45% 禁用）；test 3/3、demo、双语文档、760×360 light/dark 截图、audit pass
+- **下一个**：`separator`（ToneSeparator：分割线，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，28/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，29/222 done）
 
 ## 已完成
 
@@ -46,6 +46,7 @@
 | toaster | 2026-12-24 | `packages/tone/src/ui/toaster.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{toaster.test.tsx,entries/toaster.tsx}`、`gallery/src/demos/toaster.tsx`、`gallery/src/shots/toaster.tsx`、`docs-site/src/content/api/toaster.{zh,en}.md`、`docs/screenshots/toaster/{light,dark}.png` | nsh/base ToastManager/ToastStack/Toast 包装：单挂载 ToneToaster + toast/updateToast/dismissToast/dismissAllToasts；纸面卡片 toastLook、六类图标/语义色 toastKindTint（loading 旋转+reduceMotion）、action/close、时长/Infinity/onDismiss、200ms 进出场、桌面右下 340 / 触摸底部全宽、Escape/滑动/展开暂停；实测 action/close/dismiss-all/更新/自动消失/Escape/主题切换；nsh test 3/3；760×300 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | progress | 2026-12-24 | `packages/tone/src/ui/progress.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{progress.test.tsx,entries/progress.tsx}`、`gallery/src/demos/progress.tsx`、`gallery/src/shots/progress.tsx`、`docs-site/src/content/api/progress.{zh,en}.md`、`docs/screenshots/progress/{light,dark}.png` | nsh/base Progress 包装：progressLook 药丸轨道/七色语义填充、sm/md/lg 4/6/10pt + height 覆盖、label/value 表头、max 换算与 0–100 夹取、valueLabel/showValue、indeterminate 呼吸段（look 扩展 motion-reduce）、progressbar 角色；实测尺寸/夹取/自定义值/不确定/响应式 +10/主题切换；nsh test 2/2；760×420 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | badge | 2026-12-24 | `packages/tone/src/ui/badge.tsx`、`packages/tone/src/looks/badge.ts`、`tests/components/{badge.test.tsx,entries/badge.tsx}`、`gallery/src/demos/badge.tsx`、`gallery/src/shots/badge.tsx`、`docs-site/src/content/api/badge.{zh,en}.md`、`docs/screenshots/badge/{light,dark}.png` | View/Text 组合（bucket B）+ looks/badge.ts：soft/solid/outline × 七色（neutral/accent/success/warning/danger/info/ai）、sm/md/lg 18/22/26pt、pill/rounded、dot/icon/count（max 溢出 99+）/children；实测填充/边框/圆角/高度/字号/计数/dot/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
+| card | 2026-12-24 | `packages/tone/src/ui/card.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{card.test.tsx,entries/card.tsx}`、`gallery/src/demos/card.tsx`、`gallery/src/shots/card.tsx`、`docs-site/src/content/api/card.{zh,en}.md`、`docs/screenshots/card/{light,dark}.png` | View/Button 组合（bucket B）+ surface 扩展：raised/outline/subtle/ghost 四表面、padding 覆盖、36pt 图标块/标题/描述/actions 表头、可选分割线 footer、onPress 整卡 Button（悬停边+shadowSm、按压 0.99、focus halo、45% disabled）；实测表面/阴影/表头/页脚/内边距/按压/禁用/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3520；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -64,6 +65,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #20：`card`（ToneCard）
+
+- 实现 `packages/tone/src/ui/card.tsx` + 扩展 `looks/surface.ts`：`ToneCardVariant`（raised/outline/subtle/ghost）加入 `CardLookOptions` 与 `cardStyle`（ghost 透明/无边框/无阴影，outline/subtle flat 无阴影，raised 保留 shadowCard，连续 `radii.lg` 16、`gapInline+2`、`padding` 默认 `cardP` 20）；`cardLook` 交互态保留既有 hover（边 `tone-border-hover` + `shadowSm` + 160ms）并新增 ghost 交互 hover `tone-bg-hover`，active scale 0.99、focus `shadowCard + focusRing`、disabled 0.45；新增 `cardTitleStyle`（15pt/600/ink）、`cardDescriptionStyle`（13pt/muted）、`cardHeaderStyle`（行/顶部对齐/gap 10）、`cardIconTileStyle`（36pt、`tone-bg-muted`、`radii.md`）、`cardFooterStyle`（wrap 行/gap 8）；组件 `View` 或基座 `Button`（有 `onPress` 时）：36pt 图标块（18pt ink 图标）、`title`/`description`/`actions` 表头、正文、可选分割线（`dividerStyle`）+ `footer`（`footerDivider` 默认 true）；`testID` 派生 `-header/-icon/-title/-description/-divider/-footer`；`style`/`class`
+- 测试：`tests/components/card.test.tsx` 3/3（raised `#ffffffff`/边 `#e8e8ebff`/圆角 `[16,16,16,16]`/有阴影、标题 `#09090bff` 15pt 600、描述 `#505056ff` 13pt、图标块 36pt、header/footer/divider；outline 无阴影；subtle `#fafafaff` 无阴影；ghost 无背景无边框；`padding=24` 标题偏移 25pt（1 边框+24）、`footerDivider=false` 隐藏分割线；可按压卡 `id:card-press` 角色 button 名称含内容、两次按压 1/2、ghost 可按压 12；禁用卡 disabled+45%+`ERR_NSH_TEST_DISABLED`；主题切换 raised `#171719ff`/边 `#262629ff`/标题 `#fafafaff`/描述 `#b4b4baff`/subtle `#121213ff`）；组件套件 63/63（20 文件）
+- Demo/截图：新增 `gallery/src/demos/card.tsx`（raised Design tokens + outline Pressable card + 计数）接入 `gallery/App.tsx` SurfaceScopeSection，`gallery/App.test.tsx` 按压 `demo-card-press` 断言 `Pressable card presses: 1`；`gallery/src/shots/card.tsx`（raised/outline/subtle/ghost 四卡）→ `docs/screenshots/card/{light,dark}.png`（760×360，已视觉复查并从 400 收紧）；CardDemo 增高底部行，gallery 截图画布 3400→3520（`Screenshots.test.tsx`/`tests/gallery.test.ts` 同步，页脚完整）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/card.{zh,en}.md`（order 20）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 29/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #19：`badge`（ToneBadge）
 
