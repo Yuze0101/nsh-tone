@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14830 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15220 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14830 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15220 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14830 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15220 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1004,4 +1004,19 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.texts("id:demo-sn-expanded-sub-mobile-label")).toEqual(["移动端"]);
   await app.press("id:demo-sn-locale");
   await app.waitUntil(() => app.accessibility("id:demo-sn-expanded")!.label === "Sidebar navigation", { timeout: 3000 });
+
+  // Table of contents: desktop jump + scrollspy and the mobile sheet share one active section.
+  expect(app.texts("id:demo-toc-status")[0]).toBe("active overview · clicks 0 · last none");
+  await app.press("id:demo-toc-item-auth");
+  await app.waitUntil(() => app.texts("id:demo-toc-status")[0] === "active auth · clicks 1 · last auth", { timeout: 5000 });
+  expect(app.accessibility("id:demo-toc-item-auth")!.current).toBe("location");
+  await app.press("id:demo-toc-item-limits");
+  await app.waitUntil(() => app.texts("id:demo-toc-status")[0] === "active limits · clicks 2 · last limits", { timeout: 5000 });
+  expect(app.accessibility("id:demo-toc-item-limits")!.current).toBe("location");
+  await app.press("id:demo-toc-mobile-trigger");
+  await app.waitFor("id:demo-toc-mobile-sheet-content", { timeout: 3000 });
+  await app.press("id:demo-toc-mobile-item-webhooks");
+  await app.waitUntil(() => app.texts("id:demo-toc-status")[0] === "active webhooks · clicks 3 · last webhooks", { timeout: 5000 });
+  await app.waitUntil(() => !app.shows("id:demo-toc-mobile-sheet-content"), { timeout: 3000 });
+  expect(app.accessibility("id:demo-toc-mobile-trigger")!.name).toBe("On this page Webhooks");
 });

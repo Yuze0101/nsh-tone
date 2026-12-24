@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 14160 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 14550 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 14160 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 14550 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1261,5 +1261,21 @@ test("sidebar-nav dark screenshot", async () => {
   await app.waitFor("text:ToneSidebarNav", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/sidebar-nav/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("toc light screenshot", async () => {
+  const app = await open("../src/shots/toc.tsx", { colorScheme: "light", width: 760, height: 340 });
+  await app.waitFor("text:ToneToc", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/toc/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("toc dark screenshot", async () => {
+  const app = await open("../src/shots/toc.tsx", { colorScheme: "dark", width: 760, height: 340 });
+  await app.waitFor("text:ToneToc", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/toc/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

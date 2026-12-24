@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 80/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 56/92 条目，总完成 91/222
-- **上一个完成**：`sidebar-nav`（ToneSidebarNav）—— 侧边导航：分组标签、14pt/500 行、10pt 圆角 active/hover sharedElement 浮层、图标 + 徽章药丸 + 旋转箭头、Collapsible 子菜单自动展开激活父项、折叠 32pt 图标轨（ToneTooltip 280ms 右侧提示 + 192pt TonePopover 飞出子菜单）、zh/RTL/深色 token；5/5 测试、760×400 双色截图、双语文档、画廊 Sidebar Nav 卡片
-- **下一个**：`toc`（文档目录 ToneToc，P1 原子，bucket B View + Scroll；已置 in_progress）
+- **进度**：components 81/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 57/92 条目，总完成 92/222
+- **上一个完成**：`toc`（ToneToc）—— 文档目录：显式 items、10+depth×12 缩进、13pt/400 行（触摸 14pt/44pt）、active/hover 浮层与 sharedElement 弹簧指示器、徽章药丸、desktop 隐藏滚动条 Scroll + ScrollSpy（offsets + 响应式 scrollY + scrollRef 跳转）、窄屏 sticky 玻璃触发条 + ToneSheet 触摸目录、zh/RTL/深色 token；5/5 测试、760×340 双色截图、双语文档、画廊 Table of Contents 卡片
+- **下一个**：`alert`（提示条 ToneAlert，P1 原子，bucket B View/Text；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，91/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，92/222 done）
 
 ## 已完成
 
@@ -109,10 +109,11 @@
 | breadcrumb | 2026-12-25 | `packages/tone/src/ui/breadcrumb.tsx`、`packages/tone/src/looks/breadcrumb.ts`、`tests/components/{breadcrumb.test.tsx,entries/breadcrumb.tsx,entries/breadcrumb-narrow.tsx}`、`gallery/src/{demos,shots}/breadcrumb.tsx`、`docs-site/src/content/api/breadcrumb.{zh,en}.md`、`docs/screenshots/breadcrumb/{light,dark}.png`、D-077 | ToneBreadcrumb：navigation 地标、安全 href Link / Button / 静态 / 当前页、chevron（RTL 镜像）、图标、maxItems 省略号菜单 + onNavigate、禁用、zh/en、深色；4/4 测试、3/3 画廊、audit 310 文件 0 违规 |
 | stepper | 2026-12-25 | `packages/tone/src/ui/stepper.tsx`、`packages/tone/src/looks/stepper.ts`、`tests/components/{stepper.test.tsx,entries/stepper.tsx,entries/stepper-narrow.tsx}`、`gallery/src/{demos,shots}/stepper.tsx`、`docs-site/src/content/api/stepper.{zh,en}.md`、`docs/screenshots/stepper/{light,dark}.png`、D-078 | ToneStepper：横向 Scroll / 纵向堆叠、四态徽章、连接线填充、点击步骤、状态化读屏名、禁用、zh/en、深色；4/4 测试、3/3 画廊、audit 314 文件 0 违规 |
 | sidebar-nav | 2026-12-25 | `packages/tone/src/ui/sidebar-nav.tsx`、`packages/tone/src/looks/sidebar-nav.ts`、`tests/components/{sidebar-nav.test.tsx,entries/sidebar-nav.tsx,entries/sidebar-nav-narrow.tsx}`、`gallery/src/{demos,shots}/sidebar-nav.tsx`、`docs-site/src/content/api/sidebar-nav.{zh,en}.md`、`docs/screenshots/sidebar-nav/{light,dark}.png`、D-079 | ToneSidebarNav：分组导航、active/hover 共享浮层、徽章与旋转箭头、Collapsible 子菜单自动展开、折叠工具提示/飞出层、zh/RTL/深色；5/5 测试、3/3 画廊、audit 318 文件 0 违规 |
+| toc | 2026-12-25 | `packages/tone/src/ui/toc.tsx`、`packages/tone/src/looks/toc.ts`、`tests/components/{toc.test.tsx,entries/toc.tsx,entries/toc-narrow.tsx}`、`gallery/src/{demos,shots}/toc.tsx`、`docs-site/src/content/api/toc.{zh,en}.md`、`docs/screenshots/toc/{light,dark}.png`、D-080 | ToneToc：显式 items 目录、深度缩进、徽章、sharedElement 指示器、offsets+scrollY 滚动监听、scrollRef 跳转、sticky 移动触发条 + ToneSheet、zh/RTL/深色；5/5 测试、3/3 画廊、audit 322 文件 0 违规 |
 
 ## 进行中
 
-- `toc`（ToneToc，2026-12-25 起）：P1 原子，bucket B View + Scroll；下一步读档上游 Tone TOC 并实现文档目录 + 测试 + demo/截图/双语文档
+- `alert`（ToneAlert，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone Alert 并实现提示条 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -126,6 +127,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #81：`toc`（ToneToc）
+- 实现：新 look `packages/tone/src/looks/toc.ts`（`tocLook`：sticky 移动根/桌面列、标题行、隐藏滚动条列表与 sheet 滚动、30/32pt 桌面行与 44pt 触控行、深度缩进、标签字重色、sharedElement 指示器、徽章药丸、玻璃触发条、分隔符/激活标题/旋转箭头、`TOC_INDICATOR_SPRING`）。新 UI `packages/tone/src/ui/toc.tsx`（`ToneToc` + 类型：显式 items、深度解析 depth 优先否则 level−minLevel、受控/非受控与 `lastReported` 去重、ScrollSpy 基于 `offsets`+`scrollY` 阈值 `scrollY+scrollOffset` 且 `untracked` 读取当前 id 避免外部 activeId 反向覆盖、`scrollRef` 自动跳转、桌面 `role="navigation"`/`role="list"`/`role="link"` + current location、窄屏自动或强制 sticky 触发条 + `ToneSheet` 触摸目录 + 中文文案 + RTL + 完整 testID 派生）。`looks/index.ts`、`ui/index.ts` 导出。
+- 测试：`tests/components/toc.test.tsx` 5/5（入口 `entries/toc.tsx` 900×1200 linux 与 `entries/toc-narrow.tsx` 390×700 linux）：桌面结构/排版/徽章/指示器/悬停、点击跳转与节顶对齐、滚轮 ScrollSpy 切换与标签/current/指示器移动；level 映射与 depth 覆盖、title=null、ariaLabel、受控 activeId、RTL、空 items；强制移动触发条玻璃 token、sheet 触摸列表 44pt/14pt、选择关闭与激活标题、重开 current、Escape、中文移动；中文桌面与深色 token 切回；窄屏自动切换、mobileTrigger=false、sheet 宽度、点击跳转 1192/节顶 80/触发条 sticky y=8、滚轮保持。
+- Demo/截图：`gallery/src/demos/toc.tsx`（内容 Scroll 绑定 `scrollValue` + onScroll→scrollY、offsets 滚动监听、桌面目录 + 强制移动触发条共享 activeId、状态行）、`gallery/src/shots/toc.tsx`（760×340：阅读面板 + 桌面目录激活 Rate Limits badge v2；EN/ZH/Contents 三条移动触发条）、`gallery/App.tsx` 新增 **Table of Contents 文档目录** 卡片（新起一行，画廊高度 headless 14830→15220、web 14160→14550，footer y=15176）；`gallery/App.test.tsx` 3/3（桌面点击 auth/limits、移动 sheet 选 webhooks 共享状态与触发条名）；`docs/screenshots/toc/{light,dark}.png` 已目检；gallery 双色重拍并目检底部新卡片与 footer；更新 `App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处 + 新用例、`tests/gallery.test.ts` 高度、`scripts/screenshot.ts` EXPECTED。
+- 文档：`docs-site/src/content/api/toc.{zh,en}.md`（order 81 group core；类型、API 全表、look 导出、显式 items/深度/滚动监听/跳转/受控/窄屏/触摸/无障碍行为、浅色/触摸/中文/深色/窄屏实测、`scrollValue` 边界与 Tone 差异）。
+- 审计/门禁：`node scripts/tone.mjs audit` 322 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test toc.test.tsx` 5/5；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 通过；`progress.mjs --check --strict` 0 违规（92/222）；TSV `audit=pass`；决策 D-080；下一项 `alert` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #80：`sidebar-nav`（ToneSidebarNav）
 - 实现：新 look `packages/tone/src/looks/sidebar-nav.ts`（`sidebarNavLook`：根方向/分组/组标签、33pt 展开行与 32pt 折叠行、active/hover 浮层、前导/尾部布局、图标与标签、徽章药丸、旋转+RTL 镜像箭头、缩进子菜单面板与 27/30pt 子行、飞出标题与样式、`SIDEBAR_NAV_SPRING`）。新 UI `packages/tone/src/ui/sidebar-nav.tsx`（`ToneSidebarNav` + 类型：隐藏滚动条 `Scroll` 根导航、分组列、base Button 行与 sharedElement active/hover 浮层、expanded 信号自动展开 effect（untracked 读 map）、base Collapsible 子菜单、TonePopover 受控飞出层、ToneTooltip 280ms 折叠提示、子行/父行 current/expanded 无障碍、zh 地标与 RTL direction/镜像、完整 testID 派生）。`looks/index.ts`、`ui/index.ts` 导出。

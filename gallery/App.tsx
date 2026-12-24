@@ -84,6 +84,7 @@ import { FloatingBarDemo } from "./src/demos/floating-bar";
 import { BreadcrumbDemo } from "./src/demos/breadcrumb";
 import { StepperDemo } from "./src/demos/stepper";
 import { SidebarNavDemo } from "./src/demos/sidebar-nav";
+import { TocDemo } from "./src/demos/toc";
 import {
   ToneApp,
   ToneInput,
@@ -567,6 +568,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Sidebar Nav 侧边导航" hint="groups · badges · submenu · collapsed rail">
             <SidebarNavDemo />
+          </GalleryCard>
+          <GalleryCard title="Table of Contents 文档目录" hint="indents · badges · scrollspy · mobile trigger">
+            <TocDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
