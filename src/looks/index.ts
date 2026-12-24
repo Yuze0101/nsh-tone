@@ -15,3 +15,4 @@ export * from "./kbd";
 export * from "./label";
 export * from "./spinner";
 export * from "./skeleton";
+export * from "./toggle";
