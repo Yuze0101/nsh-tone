@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11410 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11430 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11410 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11430 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11410 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11430 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -591,4 +591,22 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-fs-zh-dec");
   await app.waitUntil(() => app.texts("id:demo-fs-status")[0]!.includes("zh 13px"), { timeout: 5000 });
   expect(app.accessibility("id:demo-fs-disabled-item-15")!.disabled).toBe(true);
+  // Input group: frame/addons, typing, flush Copy button, sm/lg sizes, invalid and disabled frames.
+  expect(app.texts("id:demo-ig-status")[0]).toBe("url handbook · copies 0");
+  expect(app.layout("id:demo-ig-url")).toMatchObject({ width: 420, height: 36 });
+  expect(app.value("id:demo-ig-url-input")).toBe("handbook");
+  expect(app.value("id:demo-ig-price-input")).toBe("483.90");
+  expect(app.value("id:demo-ig-copy-input")).toBe("tone-ui");
+  expect(app.layout("id:demo-ig-sm")).toMatchObject({ width: 200, height: 32 });
+  expect(app.layout("id:demo-ig-lg")).toMatchObject({ width: 200, height: 42 });
+  expect(app.viewStyle("id:demo-ig-invalid")!.borderColors?.[0]).toBe("#ce2d32ff");
+  expect(app.viewStyle("id:demo-ig-disabled")!.opacity).toBe(0.5);
+  expect(app.enabled("id:demo-ig-disabled-input")).toBe(false);
+  await app.type("id:demo-ig-url-input", "-docs");
+  await app.waitUntil(() => app.texts("id:demo-ig-status")[0] === "url handbook-docs · copies 0", { timeout: 5000 });
+  const copyStyle = app.viewStyle("id:demo-ig-copy")!;
+  expect(copyStyle.cornerRadii).toEqual([0, 9, 9, 0]);
+  expect(copyStyle.borderWidths).toEqual([0, 0, 0, 1]);
+  await app.press("id:demo-ig-copy");
+  await app.waitUntil(() => app.texts("id:demo-ig-status")[0] === "url handbook-docs · copies 1", { timeout: 5000 });
 });

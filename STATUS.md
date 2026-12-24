@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 65/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 41/92 条目，总完成 76/222
-- **上一个完成**：`font-size-control`（ToneFontSizeControl）—— 基于 `ToneToggleGroup` 的分段 13/14/15/16px 档位 + `ToneButton` ghost 步进器（A-/Npx/A+ 胶囊，`looks/font-size-control.ts`）：受控 size、自定义 steps、controlSize sm/md、禁用、中英读屏名与按钮标签、响应式 locale、越界索引钳制、等宽读数，搭配 `ToneThemeScope fontSize` 现状演示；4/4 测试、760×360 双色截图、双语文档、画廊 Font Size Control 卡片
-- **下一个**：`input-group`（组合输入框 ToneInputGroup，P1 原子，bucket B View + Input；已置 in_progress）
+- **进度**：components 66/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 42/92 条目，总完成 77/222
+- **上一个完成**：`input-group`（ToneInputGroup + Addon/Text/Button）—— 基于 `ToneInputGroupContext` 的组合输入框：微凹框架（sm 32/md 36/lg 42、accent focus-within、danger 无效环、禁用 50%）、齐平附加条与 9pt 外圆角分隔线、muted 500 标签、可显式对齐的齐平侧按钮，`ToneInput` 组内去井无边框填满；4/4 测试、760×310 双色截图、双语文档、画廊 Input Group 卡片
+- **下一个**：`checkbox-group`（复选框组 ToneCheckboxGroup，P1 原子，bucket B Checkbox + View；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，76/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，77/222 done）
 
 ## 已完成
 
@@ -94,10 +94,11 @@
 | motion-root | 2026-12-25 | `packages/tone/src/ui/motion-root.tsx`、`tests/components/{motion-root.test.tsx,entries/motion-root.tsx}`、`gallery/src/{demos,shots}/motion-root.tsx`、`docs-site/src/content/api/motion-root.{zh,en}.md`、`docs/screenshots/motion-root/{light,dark}.png`、D-062 | ToneMotionRoot：ToneThemeScope 三态动效边界、透明布局、嵌套/作用域/系统减弱解析；4/4 测试、3/3 画廊、audit 250 文件 0 违规 |
 | density-toggle | 2026-12-25 | `packages/tone/src/ui/density-toggle.tsx`、`packages/tone/src/ui/toggle-group.tsx`、`tests/components/{density-toggle.test.tsx,entries/density-toggle.tsx}`、`gallery/src/{demos,shots}/density-toggle.tsx`、`docs-site/src/content/api/density-toggle.{zh,en}.md`、`docs/screenshots/density-toggle/{light,dark}.png`、D-063 | ToneDensityToggle：ToggleGroup 受控密度切换、showSpacious、旧版 comfortable 锁存、zh/en、主题联动；4/4 测试、3/3 画廊、audit 253 文件 0 违规 |
 | font-size-control | 2026-12-25 | `packages/tone/src/ui/font-size-control.tsx`、`packages/tone/src/looks/font-size-control.ts`、`tests/components/{font-size-control.test.tsx,entries/font-size-control.tsx}`、`gallery/src/{demos,shots}/font-size-control.tsx`、`docs-site/src/content/api/font-size-control.{zh,en}.md`、`docs/screenshots/font-size-control/{light,dark}.png`、D-064 | ToneFontSizeControl：ToneToggleGroup 分段 + ToneButton 步进器、受控档位/自定义 steps/zh 标签/主题字号联动；4/4 测试、3/3 画廊、audit 257 文件 0 违规 |
+| input-group | 2026-12-25 | `packages/tone/src/ui/input-group.tsx`、`packages/tone/src/ui/input.tsx`、`packages/tone/src/looks/input-group.ts`、`tests/components/{input-group.test.tsx,entries/input-group.tsx}`、`gallery/src/{demos,shots}/input-group.tsx`、`docs-site/src/content/api/input-group.{zh,en}.md`、`docs/screenshots/input-group/{light,dark}.png`、D-065 | ToneInputGroup + Addon/Text/Button：上下文框架、无边框内嵌输入、显式对齐按钮、尺寸/无效/禁用/深色；4/4 测试、3/3 画廊、audit 261 文件 0 违规 |
 
 ## 进行中
 
-- `input-group`（ToneInputGroup，2026-12-25 起）：P1 原子，bucket B View + Input；下一步实现组合输入框（ToneInputGroup）+ 测试 + demo/截图/双语文档
+- `checkbox-group`（ToneCheckboxGroup，2026-12-25 起）：P1 原子，bucket B Checkbox + View；下一步实现复选框组（ToneCheckboxGroup）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -112,6 +113,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #66：`input-group`（ToneInputGroup + Addon/Text/Button）
+
+- 实现：新 look `packages/tone/src/looks/input-group.ts`（`ToneInputGroupSize`/`ToneInputGroupAlign`、`inputGroupLook`：框架 row/stretch/高度 32-36-42/radii.md 10/1pt danger 或 border-control/bg-input/inputTrough/hover/focusWithin（control-accent+danger 环）/disabled opacity 0.5；`inputGroupAddonLook`：gap 6/padding 8-10-12/bg-subtle/userSelect none/9pt 外角与逻辑 borderEnd 或 borderStart；`inputGroupTextLook`：按尺寸 12-13-14/500/ink-muted 单行与 rowStyle；`inputGroupButtonLook`：同边缘规则、hover bg-hover、active bg-active+scale .98、focusRing、disabledStyle .45、labelStyle/iconSize/iconTint；`inputGroupInputLook`：无边框透明 InputStyle 填满、padding 10/12、字号与 ink/placeholder/caret；全 token）。新 UI `packages/tone/src/ui/input-group.tsx`（`ToneInputGroupContext` + `ToneInputGroup` Provider/View role group/accessibilityState、`ToneInputGroupAddon`、`ToneInputGroupText`（字符串/数字 → Text，JSX → row）、`ToneInputGroupButton`（nsh/base Button，label/icon/children/align/disabled/onPress；父组禁用时抑制按钮自身 opacity）、别名/类型/默认）。`input.tsx` 接入组上下文：组内继承 size/invalid/disabled、无边框透明填满、跳过着色 hover/focus 改用框架、省略自身 label/description/error；独立输入不变。`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/input-group.test.tsx` 4/4（入口 `entries/input-group.tsx`，900×800）：860×36 框架与凹槽阴影、起止附加条 79×34/114×34 与 9pt 外角及边框宽、内部输入 665×34 无背景/边框/阴影、标签 13/500/`#505056`、Price 483.90、输入追加 `-docs` 与日志、聚焦边框 `#09090bff` + 两层阴影（第二层 spread 3 `#09090b29`）；sm/lg 高度与字号、无效边框与危险焦点阴影；Copy/Prefill 按钮尺寸/圆角/边框宽/标签样式、按压计数、对齐；禁用组 opacity 0.5/disabled 传播/按钮自身 opacity 1 有效 50%/按压报错/值 10.00 不变；深色框架/附加条/按钮/span token。
+- Demo/截图：`gallery/src/demos/input-group.tsx` + `gallery/src/shots/input-group.tsx` 新 **Input Group 组合输入框 卡片**（Font Size Control 之后，末尾）：URL 组（https:// / .tonenote.dev）、Price 组、Copy 按钮组、sm/lg 组、invalid 与 disabled 组、状态行 `demo-ig-status`；`gallery/App.test.tsx` 3/3（初始值/尺寸/无效/禁用、输入追加 docs 更新状态、Copy 按钮计数与圆角/边框）；headless 11410→11430（footer 底部 11401）、Web 10790→10810（footer 底部 10785）；新增 `docs/screenshots/input-group/{light,dark}.png` 760×310 并重拍 gallery 双色。
+- 文档：`docs-site/src/content/api/input-group.{zh,en}.md`（order 66；四组件 API/别名/look 导出/框架与附加条尺寸实测/输入聚焦/尺寸/invalid/按钮/禁用/深色/与 Tone 差异：上下文无边框输入代替后代选择器且组内省略自身标签/错误、显式 align 代替 first/last、禁用 50%+状态代替 pointer-events-none、无 field/form 上下文、逻辑边与逐角圆角、Text 标签、Live 与别名）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 261 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（77/222）；TSV `audit=pass`；决策 D-065；下一项 `checkbox-group` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #65：`font-size-control`（ToneFontSizeControl）
 
