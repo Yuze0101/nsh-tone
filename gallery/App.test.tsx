@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4460 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4640 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -86,6 +86,16 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await app.waitFor("text:Tickets 3 · Price 20 · Temp 0.5 · Qty 1", { timeout: 2000 });
   expect(app.shows("text:Must be at least 1")).toBe(false);
   expect(app.shows("text:Whole units only")).toBe(true);
+  expect(app.texts("id:demo-otp-status")[0]).toBe("Enter the 6-digit code");
+  await app.type("id:demo-otp-code", "123");
+  await app.waitFor("text:3 of 6 digits", { timeout: 2000 });
+  expect(app.texts("id:demo-otp-code")).toEqual(["123"]);
+  await app.type("id:demo-otp-code", "a456");
+  await app.waitFor("text:Complete: 123456", { timeout: 2000 });
+  expect(app.value("id:demo-otp-code")).toBe("123456");
+  await app.press("id:demo-otp-clear");
+  await app.waitFor("text:Enter the 6-digit code", { timeout: 2000 });
+  expect(app.value("id:demo-otp-code")).toBe("");
   await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 5000 });
   await app.press("id:demo-sound-click");
   await app.waitFor("text:Played: click", { timeout: 2000 });
@@ -121,7 +131,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4460 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4640 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -148,7 +158,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4460 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4640 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });

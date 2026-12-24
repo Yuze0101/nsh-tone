@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 36/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 12/92 条目，总完成 47/222
-- **上一个完成**：`number-field`（ToneNumberField）—— 包装 `nsh/base` `NumberInput` + `looks/number-field.ts`：凹槽输入井（`tone-bg-input`/`tone-border-control`/`radii.md` 10/`inputTrough`）、hover/focus-within 强调边 + 3pt 光环、invalid danger + 光环、disabled 50%；贴边 `−`/`+` 步进按钮（指针 28/32/38pt、触摸 44pt，token 状态类 hover/active/disabled 45%、减动效）、`controlsRight` 右列；`prefix`/`suffix`、`size` sm/md/lg 32/36/42 + `align`、`label`/`required`/`description`/`error`（alert 行，替换 description）/`invalid`；保留基座受控/非受控、`min`/`max`/`step`、全角与小数逗号、Up/Down/PageUp/PageDown、submit/blur 钳制与 spinbutton；实测 3/3（触摸几何/深浅 token/步进钳制/本地化输入/禁用只读、linux 键盘/焦点环/悬停/Tab 钳制）；test 3/3、demo、双语文档、760×290 截图、audit pass
-- **下一个**：`otp-input`（验证码输入 ToneOtpInput，P1 原子，bucket A OtpInput）
+- **进度**：components 37/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 13/92 条目，总完成 48/222
+- **上一个完成**：`otp-input`（ToneOtpInput）—— 包装 `nsh/base` `OtpInput` + `looks/otp.ts`：凹槽数字格（sm 34×40 / md 40×48 / lg 48×56、圆角 10、`inputTrough`、数字 19/21/25pt 600 `tone-ink`）、格距 6/8/10 + 组距 10/12/14、`data-filled` 强化边+subtle 底、`focus` 当前格 accent 边+surface 底+2pt 轮廓光环、invalid 全格危险红边+红轮廓、disabled 根 50%、2pt 光标；`label`/`required`/`description`/`error`（alert 行替换说明）/`invalid`、`masked`、`groups`、`size`；保留基座受控/非受控、numeric/alphanumeric、全角数字归一、Backspace/粘贴替换/自动填充、`onChange`/`onComplete`、单一读屏字段与禁用拒绝；实测 3/3（分组/尺寸/深浅 token 几何、masked、错误切换、禁用、输入过滤/全角/粘贴/补全/字母数字、linux focus/blur/Tab）；test 3/3、demo、双语文档、760×310 截图、audit pass
+- **下一个**：`calendar`（日历 ToneCalendar，P1 原子，bucket A Calendar）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，47/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，48/222 done）
 
 ## 已完成
 
@@ -65,10 +65,11 @@
 | carousel | 2026-12-24 | `packages/tone/src/ui/carousel.tsx`、`packages/tone/src/looks/carousel.ts`、`tests/components/{carousel.test.tsx,entries/carousel.tsx}`、`gallery/src/demos/carousel.tsx`、`gallery/src/shots/carousel.tsx`、`docs-site/src/content/api/carousel.{zh,en}.md`、`docs/screenshots/carousel/{light,dark}.png` | nsh/base Carousel 全家族 + carouselLook：slides 声明式、subtle/surface/plain 框、raised 圆形箭头 28/32pt、分页点 20/28pt 命中区 + 6pt 点 + 12×6pt 药丸指示器；horizontal/vertical、looping、受控 index、onChange+onIndexChange；原生滑动/滚轮/键盘/边界禁用；autoPlay（4000ms、回卷、悬停暂停）；实测 3/3；760×350 截图 + gallery 1100×3970；harness 17/17；audit pass |
 | sound | 2026-12-24 | `packages/tone/src/ui/sound.tsx`、`tests/components/{sound.test.tsx,entries/sound.tsx,entries/sound-lazy.tsx,entries/sound-error.tsx}`、`gallery/src/demos/sound.tsx`、`gallery/src/shots/sound.tsx`、`docs-site/src/content/api/sound.{zh,en}.md`、`docs/screenshots/sound/{light,dark}.png` | 无界面 ToneSoundProvider + toneSound + useToneSound：六种语义音效运行时合成 22.05kHz PCM16 单声道 WAV（零资源）；默认并行 preload / 惰性首次播放排队；主音量 × 单次 volume 钳制 0–1、rate 0.5–2、onPlay 生效值；enabled 关闭停止全部；Sound.available false 降级、单项 decode 失败隔离不重试、其余照常；卸载 dispose 全部并复位；onReady 每代一次；实测 3/3（app.audio 检查 load/play/stop/unload、惰性队列、decode 失败隔离）；760×240 截图 + gallery 卡片与 Carousel 同排（1100×3970）；harness 17/17；audit pass |
 | number-field | 2026-12-24 | `packages/tone/src/ui/number-field.tsx`、`packages/tone/src/looks/number-field.ts`、`tests/components/{number-field.test.tsx,entries/number-field.tsx}`、`gallery/src/demos/number-field.tsx`、`gallery/src/shots/number-field.tsx`、`docs-site/src/content/api/number-field.{zh,en}.md`、`docs/screenshots/number-field/{light,dark}.png` | nsh/base NumberInput + numberFieldLook：凹槽井、hover/focus 环/danger/禁用 50%、贴边 −/+ 步进（指针 28/32/38、触摸 44、状态类 + 减动效）、controlsRight 右列、prefix/suffix、sm/md/lg 32/36/42、align、label/description/error alert/invalid；保留受控/非受控、min/max/step、全角/小数逗号、键盘与 submit/blur 钳制、spinbutton；实测 3/3；760×290 截图；gallery Fields 卡片 + 1100×4160；harness 17/17；audit pass |
+| otp-input | 2026-12-24 | `packages/tone/src/ui/otp-input.tsx`、`packages/tone/src/looks/otp.ts`、`tests/components/{otp-input.test.tsx,entries/otp-input.tsx}`、`gallery/src/demos/otp-input.tsx`、`gallery/src/shots/otp-input.tsx`、`docs-site/src/content/api/otp-input.{zh,en}.md`、`docs/screenshots/otp-input/{light,dark}.png` | nsh/base OtpInput + otpInputLook：凹槽格 sm/md/lg 34×40/40×48/48×56、数字 19/21/25pt 600、gap 6/8/10 组距 +4、data-filled 强化、focus accent 边+surface+2pt 轮廓、invalid 红框红轮廓、disabled 50%、2pt 光标；label/description/error alert/masked/groups；保留受控/非受控、numeric/alphanumeric、全角归一、Backspace/粘贴替换、onChange/onComplete、单一读屏字段；实测 3/3；760×310 截图；gallery Fields 卡片 + 1100×4320；harness 17/17；audit pass |
 
 ## 进行中
 
-- `otp-input`（ToneOtpInput，2026-12-24 起）：P1 原子，bucket A OtpInput；读档后基于 nsh/base OtpInput 能力实现验证码输入（分格输入/粘贴/掩码/分组/校验/受控）+ 测试 + demo/截图/双语文档
+- `calendar`（ToneCalendar，2026-12-24 起）：P1 原子，bucket A Calendar；读档后基于 nsh/base Calendar/DatePicker 能力实现日历（月份网格/选中/上下月/受控/禁用/日期范围）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -83,6 +84,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #37：`otp-input`（ToneOtpInput）
+
+- 实现：新 look `packages/tone/src/looks/otp.ts`（`otpInputLook`，`looks/index.ts` 导出）+ `packages/tone/src/ui/otp-input.tsx`（`ui/index.ts` 导出 `ToneOtpInput`/类型）。包装 `nsh/base` `OtpInput`：格子尺寸 sm 34×40 / md 40×48 / lg 48×56、圆角 10、`inputTrough`、数字 19/21/25pt（`tone-ink`、600、行高=字号、tabular-nums）；格间距 6/8/10、组间距 10/12/14；颜色状态用 token 类：`bg-tone-bg-input border-tone-border-control data-filled:border-tone-border-strong data-filled:bg-tone-bg-subtle focus:border-tone-control-accent focus:bg-tone-bg-surface focus:outline-2 focus:outline-offset-1 focus:outline-tone-control-accent/35`，invalid 改为 `border-tone-danger` / `focus:outline-tone-danger/45`；`transitionStyle` 过渡边框/底色/轮廓（减动效关闭）；光标 2pt 宽、高≈字号×1.05、圆角 1、accent/danger；根 row gap 组距、`opacity: disabled ? 0.5 : 1`。Tone 层：label/required ` *`/description/error（非空显示 `role="alert"` 行 + circle-alert，替换 description；`true` 仅标红）/invalid、`size`、`groups`、`masked`、`disabled` 透传；`accessibilityLabel ?? label ?? "Verification code"`；`testID` 落根并派生 `-label`/`-error`/`-description`。基座保留输入过滤（numeric 数字/全角归一）、alphanumeric 大写、Backspace、粘贴替换、groups 均分、光标、单一读屏字段、禁用拒绝；未添加 ref/自动提交
+- 测试：`tests/components/otp-input.test.tsx` 3/3（触摸 1000×720。结构/几何：md 6 格 groups2 坐标 `[0,48,96,148,196,244]`，单组 `[0,48,96,144,192,240]`，sm 34×40 gap6 `[0,40,80,120]`，lg 48×56 groups2 `[0,58,120,178]`（通过 layoutTree 提取格 frame）；数字 span 21pt/600/行高 21/`#09090bff`、sm19/lg25；masked `••••` 且输入值 2468，切开关显示 2468 再恢复；error alert/描述切换/error=true；读屏名称、disabled 节点与根 opacity 0.5/1、禁用输入 `not editable` 且值 1234；切深色数字色 `#fafafaff`。交互：`1a2`→12（changes basic:1|basic:12、events basic:focus）、全角 `３４`→1234、Backspace→123、补 `45`→12345、补 `6`→123456 触发 completes basic:123456、满位再输 7 忽略；外部 Set 999999 / Clear 无用户回调；聚焦后粘贴 `"Your code is 123-456"`→123456 再触发 onComplete；alnum `ab12cd`→AB12（逐次 alnum:A|AB|AB1|AB12，completes 追加 alnum:AB12）。linux：空输入聚焦 basic:focus，Tab→basic:focus|basic:blur，再输 12 重新聚焦）；`nsh check` 通过；web 截图审查确认 focus/filled/invalid/masked 状态与轮廓可见
+- Demo/截图：`gallery/src/demos/otp-input.tsx` 置于 Fields 卡片（NumberField 与 Select 之间，hint 加 `OTP`；受控 6 位 groups2 + 状态行 + Clear）；`gallery/App.test.tsx` 断言初始 `Enter the 6-digit code`、输 123 得 `3 of 6 digits`、再输 `a456` 得 `Complete: 123456` 且值 123456、Clear 清空回初始；`gallery/src/shots/otp-input.tsx`（760×310：第一行 6 位 3+3 默认 384 且聚焦第 4 格轮廓 + Large 4 位两组 42；第二行 sm 遮码 PIN 2468、字母数字 Backup code A1、Confirm code 红框错误行）；`docs/screenshots/otp-input/{light,dark}.png`；gallery headless 高度 4460→4640、web 截图 4160→4320，重拍 gallery light/dark；gallery 3/3
+- 文档：`docs-site/src/content/api/otp-input.{zh,en}.md`（order 37）
+- 审计/门禁：look-guard 3/3；audit 147 文件 0 违规；harness ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 48/222；TSV `audit=pass`；决策 D-036
 
 ### 2026-12-24 · P1 组件 #36：`number-field`（ToneNumberField）
 
