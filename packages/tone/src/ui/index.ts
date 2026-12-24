@@ -20,3 +20,4 @@ export * from "./progress";
 export * from "./badge";
 export * from "./card";
 export * from "./separator";
+export * from "./kbd";

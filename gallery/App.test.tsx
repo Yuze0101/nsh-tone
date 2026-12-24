@@ -24,6 +24,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   expect(texts).toContain("99+");
   expect(texts).toContain("or continue with 或");
   expect(app.shows("id:demo-sep-default")).toBe(true);
+  expect(app.shows("id:demo-kbd-cmd-cap-0")).toBe(true);
 
   // Canvas cycles neutral -> sand.
   await app.press("id:gallery-canvas");

@@ -24,6 +24,7 @@ import { ProgressDemo } from "./src/demos/progress";
 import { BadgeDemo } from "./src/demos/badge";
 import { CardDemo } from "./src/demos/card";
 import { SeparatorDemo } from "./src/demos/separator";
+import { KbdDemo } from "./src/demos/kbd";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -317,6 +318,7 @@ function App() {
           <GalleryCard title="Status & Icons 图标集" hint="41 Lucide icons · tone-ink reactive">
             <BadgeDemo />
             <SeparatorDemo />
+            <KbdDemo />
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
               <ToneIcon name="search" size={16} tint={ink()} />
               <ToneIcon name="bell" size={16} tint={ink()} />

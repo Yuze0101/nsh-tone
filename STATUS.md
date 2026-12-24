@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 21/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 30/222 条目
-- **上一个完成**：`separator`（ToneSeparator）—— `View` 组合 + `looks/surface.ts` `separatorLook`：`subtle`/`default`/`strong` 三权重（`tone-border-subtle`/`tone-border`/`tone-border-strong`）、`thickness` 可调与 `style` 覆盖、水平独立线/居中标签两侧等宽线（xs 500 muted）/垂直 100% 填充（忽略 label）；test 2/2、demo、双语文档、760×240 light/dark 截图、audit pass
-- **下一个**：`kbd`（ToneKbd：快捷键，待做）
+- **进度**：components 22/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 31/222 条目
+- **上一个完成**：`kbd`（ToneKbd）—— `View`/`Text` 组合 + `looks/kbd.ts` `kbdLook`：`keycap`/`outline`/`flat` 三变体、`sm`/`md`/`lg` 18/22/26pt 键帽（minWidth/内边距/字号）、`font-kbd` 字体类、`keys` 多键帽 + `separator`、`label`/`children`、分组 `accessibilityLabel`；test 2/2、demo、双语文档、760×180 light/dark 截图、audit pass
+- **下一个**：`label`（ToneLabel：标签，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，30/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，31/222 done）
 
 ## 已完成
 
@@ -48,6 +48,7 @@
 | badge | 2026-12-24 | `packages/tone/src/ui/badge.tsx`、`packages/tone/src/looks/badge.ts`、`tests/components/{badge.test.tsx,entries/badge.tsx}`、`gallery/src/demos/badge.tsx`、`gallery/src/shots/badge.tsx`、`docs-site/src/content/api/badge.{zh,en}.md`、`docs/screenshots/badge/{light,dark}.png` | View/Text 组合（bucket B）+ looks/badge.ts：soft/solid/outline × 七色（neutral/accent/success/warning/danger/info/ai）、sm/md/lg 18/22/26pt、pill/rounded、dot/icon/count（max 溢出 99+）/children；实测填充/边框/圆角/高度/字号/计数/dot/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | card | 2026-12-24 | `packages/tone/src/ui/card.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{card.test.tsx,entries/card.tsx}`、`gallery/src/demos/card.tsx`、`gallery/src/shots/card.tsx`、`docs-site/src/content/api/card.{zh,en}.md`、`docs/screenshots/card/{light,dark}.png` | View/Button 组合（bucket B）+ surface 扩展：raised/outline/subtle/ghost 四表面、padding 覆盖、36pt 图标块/标题/描述/actions 表头、可选分割线 footer、onPress 整卡 Button（悬停边+shadowSm、按压 0.99、focus halo、45% disabled）；实测表面/阴影/表头/页脚/内边距/按压/禁用/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | separator | 2026-12-24 | `packages/tone/src/ui/separator.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{separator.test.tsx,entries/separator.tsx}`、`gallery/src/demos/separator.tsx`、`gallery/src/shots/separator.tsx`、`docs-site/src/content/api/separator.{zh,en}.md`、`docs/screenshots/separator/{light,dark}.png` | View 组合（bucket B）+ separatorLook：subtle/default/strong 三权重、thickness 可调+style 覆盖、水平/居中标签两侧等宽线/垂直 100% 填充；实测宽度/高度/厚度/标签居中/垂直拉伸/主题切换；nsh test 2/2；760×240 截图 + gallery 1100×3520；harness 15/15；audit pass |
+| kbd | 2026-12-24 | `packages/tone/src/ui/kbd.tsx`、`packages/tone/src/looks/kbd.ts`、`tests/components/{kbd.test.tsx,entries/kbd.tsx}`、`gallery/src/demos/kbd.tsx`、`gallery/src/shots/kbd.tsx`、`docs-site/src/content/api/kbd.{zh,en}.md`、`docs/screenshots/kbd/{light,dark}.png` | View/Text 组合（bucket B）+ kbdLook：keycap/outline/flat 三变体、sm/md/lg 18/22/26pt、font-kbd 字体、500 等宽数字、keys 多键帽+separator、label/children、分组 accessible 标签；实测键帽色/边框/圆角/阴影/字体/布局/分隔符/读屏标签/变体/尺寸/主题切换；nsh test 2/2；760×180 截图 + gallery 1100×3520；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -66,6 +67,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #22：`kbd`（ToneKbd）
+
+- 实现 `packages/tone/src/ui/kbd.tsx` + 新 look `packages/tone/src/looks/kbd.ts`（`looks/index.ts` 导出）：`View`/`Text` 组合（bucket B，无基座 Kbd）；`kbdLook` 三变体：keycap（`tone-bg-card`、1px `tone-border`、连续 `radii.sm` 6、`shadowXs`、文字 `tone-ink-secondary`）、outline（透明、1px `tone-border-strong`、无阴影）、flat（`tone-bg-muted`、无边框/阴影、文字 `tone-ink-muted`）；`sm`/`md`/`lg` 18/22/26pt（minWidth 18/22/26、内边距 5/6/8、字号 11/12/13、间隙 3/4）；内部 Text 使用 `font-kbd` 类 + 500 + tabular-nums；`KbdCap` 键帽（根行 `flex-start`、gap）；单 `label`/`children`（`-cap-0`）；`keys` 逐键帽（`-cap-${i}`）+ 可选 `separator` 文本（`-sep-${i}`、11pt 500 muted、font-kbd）；`keys` 行自动分组 `accessible`，标签为 keys 空格连接或 `accessibilityLabel` 覆盖；`testID` 根 / caps / sep；`style`/`class`
+- 测试：`tests/components/kbd.test.tsx` 2/2（keycap `#ffffffff`/边 `#e8e8ebff` `[1,1,1,1]`/圆角 `[6,6,6,6]`/阴影/高 22、文字 `#323236ff` 12pt 500、fontFamily 含 `Tone Sans`；组合键双帽顺序布局、根标签 `⌘ K`；CTRL 行 `+` 分隔符 `#505056ff`、根名称 `Command Shift K`；outline 无背景/边 `#d4d4d8ff`/无阴影；flat 背景 `#09090b0b` 无边框、文字 `#505056ff`；尺寸 18/26 与字号 11/13；主题切换 keycap 背景 `#171719ff`、边 `#262629ff`、文字 `#d4d4d8ff`、flat 文字 `#b4b4baff`、outline 边 `#3f3f44ff`）；组件套件 67/67（22 文件）
+- Demo/截图：新增 `gallery/src/demos/kbd.tsx`（⌘K、Ctrl+Shift+P 带分隔符 outline sm、Esc flat、Enter lg）接入 Status & Icons 卡片；`gallery/App.test.tsx` 断言 `demo-kbd-cmd-cap-0`；`gallery/src/shots/kbd.tsx`（组合键行、尺寸行、变体行）→ `docs/screenshots/kbd/{light,dark}.png`（760×180，已视觉复查并从 220 收紧）；gallery 截图重拍（1100×3520，页脚完整）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/kbd.{zh,en}.md`（order 22）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 31/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #21：`separator`（ToneSeparator）
 

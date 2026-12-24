@@ -183,14 +183,14 @@ test("popover dark screenshot", async () => {
 });
 
 test("tooltip light screenshot", async () => {
-  const app = await open("../src/shots/tooltip.tsx", { colorScheme: "light", width: 760, height: 220 });
+  const app = await open("../src/shots/tooltip.tsx", { colorScheme: "light", width: 760, height: 180 });
   await app.waitFor("id:demo-tooltip", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/tooltip/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("tooltip dark screenshot", async () => {
-  const app = await open("../src/shots/tooltip.tsx", { colorScheme: "dark", width: 760, height: 220 });
+  const app = await open("../src/shots/tooltip.tsx", { colorScheme: "dark", width: 760, height: 180 });
   await app.waitFor("id:demo-tooltip", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/tooltip/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -311,5 +311,19 @@ test("separator dark screenshot", async () => {
   const app = await open("../src/shots/separator.tsx", { colorScheme: "dark", width: 760, height: 240 });
   await app.waitFor("text:ToneSeparator", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/separator/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("kbd light screenshot", async () => {
+  const app = await open("../src/shots/kbd.tsx", { colorScheme: "light", width: 760, height: 180 });
+  await app.waitFor("text:ToneKbd", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/kbd/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("kbd dark screenshot", async () => {
+  const app = await open("../src/shots/kbd.tsx", { colorScheme: "dark", width: 760, height: 180 });
+  await app.waitFor("text:ToneKbd", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/kbd/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
