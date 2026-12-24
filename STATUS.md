@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 26/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 35/222 条目，总完成 37/222
-- **上一个完成**：`W-11`（nshm 打包与 init 脚手架）—— `packages/tone/nsh.json` 版本 `0.1.0` + 子路径 exports（`icons` 真实导出；`blocks`/`charts`/`genui` 预留空模块保持子路径稳定）；`node scripts/tone.mjs init [DIR]`：无 `nsh.json` 时 `nsh init --template ts`，写入 `theme`（相对 `packages/tone/theme/tone.theme.json`）、深度合并生成 `tailwind`、添加路径依赖 `nsh-tone`，支持 `--force/--dependency/--no-dependency/--no-scaffold/--dry-run/--json` 且幂等；`tests/package.test.ts` 4/4、`tests/package-check` 1/1、8 个锁文件更新为 0.1.0、文档 `docs/packaging.md`
-- **下一个**：`copy-button`（复制按钮 ToneCopyButton，P1 原子，bucket A Button + Clipboard）
+- **进度**：components 27/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 35/222 条目，总完成 38/222
+- **上一个完成**：`copy-button`（ToneCopyButton）—— `ToneButton` + NSH `Clipboard`（bucket A，无新 look）：`Clipboard.writeText` 三路结果（成功 `"written"/"requested"` / `"failed"` / 拒绝）、空闲 `copy` → 成功 `check`+Copied / 失败 `circle-x`+Copy failed、`duration` 1600ms 可调并重置计时（`cleanup()` 清理）、等待中 `loading` 拒绝重复按压、`label={null}` 纯图标与状态读屏名、`onCopy/onError/onStatusChange` 回调、`writeText` 覆盖用于自定义/失败测试、`variant`/`size` 透传 `ToneButton`；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
+- **下一个**：`stateful-button`（多态按钮 ToneStatefulButton，P1 原子，bucket A Button）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，37/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，38/222 done）
 
 ## 已完成
 
@@ -54,6 +54,7 @@
 | spinner | 2026-12-24 | `packages/tone/src/ui/spinner.tsx`、`packages/tone/src/looks/spinner.ts`、`tests/components/{spinner.test.tsx,entries/spinner.tsx}`、`gallery/src/demos/spinner.tsx`、`gallery/src/shots/spinner.tsx`、`docs-site/src/content/api/spinner.{zh,en}.md`、`docs/screenshots/spinner/{light,dark}.png` | View 组合（bucket B）+ spinnerLook：圆环直径/边框（14/18/24/显式 32；max(2,round(d/8))）、22% 轨道 + borderTopColor 实弧、八色调、animate-spin（reduceMotion 关闭）、label 右侧/下方与字号梯度、progressbar + busy + 默认 Loading；实测尺寸/边框/标签布局/读屏/色调/主题切换；nsh test 2/2；760×230 截图 + gallery 1100×3680；harness 15/15；audit pass |
 | W-10 | 2026-12-24 | `scripts/tone.mjs`、`tests/audit-cli.test.ts`、`docs/tone-cli.md`、D-024 | 零依赖离线 CLI：24 条静态规则 TONE-001..024（16 MUST/8 SHOULD，TSX 类/style/结构，引擎豁免）+ principles/tokens --slice/api/recipe/scaffold/plan/handoff；仓库 audit 0 违规（104 文件）并修复 toaster transition-all；test 7/7；5 scaffold nsh check 通过；harness 15/15 |
 | W-11 | 2026-12-24 | `packages/tone/nsh.json`、`packages/tone/src/{blocks,charts,genui}/index.ts`、`scripts/tone.mjs`、`tests/package.test.ts`、`tests/package-check/`、`docs/packaging.md`、D-025 | nshm 0.1.0 + exports 增 icons/blocks/charts/genui（后三预留 `export {}`）+ fonts；`tone.mjs init`：`nsh init --template ts` → theme/tailwind 深度合并/dependency，`--force/--dependency/--no-dependency/--no-scaffold/--dry-run/--json`，幂等；package test 4/4、package-check 1/1、nsh.lock 更新、harness 17/17 |
+| copy-button | 2026-12-24 | `packages/tone/src/ui/copy-button.tsx`、`tests/components/{copy-button.test.tsx,entries/copy-button.tsx}`、`gallery/src/demos/copy-button.tsx`、`gallery/src/shots/copy-button.tsx`、`docs-site/src/content/api/copy-button.{zh,en}.md`、`docs/screenshots/copy-button/{light,dark}.png` | ToneButton + Clipboard（bucket A）：成功/失败/拒绝三路、Copied+check / Copy failed+circle-x、duration 1600ms 重置与 cleanup、pending loading、纯图标状态读屏名、onCopy/onError/onStatusChange、writeText 覆盖、variant/size 透传；实测剪贴板/标签/回调/禁用/失败/拒绝/Live text/深色 token；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
 
 ## 进行中
@@ -73,6 +74,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #27：`copy-button`（ToneCopyButton）
+
+- 实现 `packages/tone/src/ui/copy-button.tsx`（`ui/index.ts` 导出）：`ToneButton` + NSH `Clipboard`（bucket A，复用现有 look，无颜色字面量）；`text: Live<string>`；`label` 默认 "Copy" 且 `label={null}` 纯图标；`copiedLabel` "Copied" / `errorLabel` "Copy failed"；`icon` 默认 `copy` / `copiedIcon` 默认 `check` / 错误固定 `circle-x`；`variant` 默认 `secondary`、`size` 默认 `md` 透传；`duration` 默认 1600ms（非正/非有限回退），成功/错误状态经 `setTimeout` 自动复位并在重复按压时重置，`cleanup()` 清理；`writeText` 默认 `Clipboard.writeText`（`"written"`/`"requested"`/void 成功，`"failed"` 或拒绝失败），可覆盖用于自定义/测试；等待中 `loading`（转圈、拒绝按压、不变暗）；`onCopy(text)` / `onError(reason)` / `onStatusChange(status)`；`accessibilityLabel` 默认跟随可见标签或纯图标状态名；`accessibilityHint`、`disabled`、`fullWidth`、`style`/`class`、`testID`
+- 测试：`tests/components/copy-button.test.tsx` 2/2（默认按压后 `app.clipboardItem()?.text` 为文本、标签/读屏名 Copied、事件顺序与复位；自定义 ghost 标签；纯图标无文字 + `Copy token` 且仍复制；禁用 `ERR_NSH_TEST_DISABLED` 不改剪贴板；`writeText` 返回 "failed" → `Clipboard blocked` + onError；拒绝 → `Copy failed` + 原因；Live text 复制 `first-value`/`second-value`；主题切换 secondary/ghost/primary 色值且深色可复制）；look-guard 通过
+- Demo/截图：新增 `gallery/src/demos/copy-button.tsx` 接入 Buttons 卡片（利用左栏空白，不增高）与 `gallery/App.test.tsx` 断言；`gallery/src/shots/copy-button.tsx`（截图前按默认按钮展示 Copied 状态 + 变体/尺寸两行）→ `docs/screenshots/copy-button/{light,dark}.png`（760×190，视觉复查）；gallery light/dark 重拍（1100×3680）；gallery 3/3
+- 文档：`docs-site/src/content/api/copy-button.{zh,en}.md`（order 27）；`scripts/tone.mjs` audit 检查
+- 审计/门禁：`node scripts/tone.mjs audit` 110 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 38/222；TSV `audit=pass`；决策 D-026
 
 ### 2026-12-24 · P1 W-11：nshm 打包与 init 脚手架
 

@@ -383,3 +383,21 @@ test("skeleton dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/skeleton/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("copy-button light screenshot", async () => {
+  const app = await open("../src/shots/copy-button.tsx", { colorScheme: "light", width: 760, height: 190 });
+  await app.waitFor("text:ToneCopyButton", { timeout: 10000 });
+  await app.press("id:shot-copy");
+  await app.waitFor("text:Copied", { timeout: 3000 });
+  const png = await app.screenshot("docs/screenshots/copy-button/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("copy-button dark screenshot", async () => {
+  const app = await open("../src/shots/copy-button.tsx", { colorScheme: "dark", width: 760, height: 190 });
+  await app.waitFor("text:ToneCopyButton", { timeout: 10000 });
+  await app.press("id:shot-copy");
+  await app.waitFor("text:Copied", { timeout: 3000 });
+  const png = await app.screenshot("docs/screenshots/copy-button/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

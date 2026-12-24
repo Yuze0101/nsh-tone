@@ -180,6 +180,14 @@
 - **验证**：`node --test tests/package.test.ts` 4/4；`tests/package-check` `nsh check` ✅、`nsh test` 1/1；全新 init 应用（含仓库外 `/tmp` 路径）`nsh check` 通过，换成 `scaffold page` 后亦通过；`node scripts/run-tests.ts` ALL PASS 17/17（node 8 文件 + 8 个 NSH 应用 × check/test）；`tone.mjs audit` 107 文件 0 违规。
 - **证据**：`packages/tone/nsh.json`、`packages/tone/src/{icons.tsx,blocks/index.ts,charts/index.ts,genui/index.ts}`、`scripts/tone.mjs`、`tests/package.test.ts`、`tests/package-check/`、`docs/packaging.md`、`packages/tone/README.md`。
 
+### D-026 Copy Button（P1 `copy-button`，2026-12-24）
+- **决定**：
+  - `ToneCopyButton`（`packages/tone/src/ui/copy-button.tsx`）按 bucket A 组合 `ToneButton` + NSH `Clipboard`，不新增 look/颜色字面量：`variant`（默认 `secondary`）/`size`（默认 `md`）透传；`text` 为 `Live<string>`；`label` 默认 "Copy"、`label={null}` 纯图标；`copiedLabel` "Copied"、`errorLabel` "Copy failed"；`icon` 默认 `copy`、`copiedIcon` 默认 `check`，错误固定 `circle-x`。
+  - 写入语义：`writeText` 默认 `Clipboard.writeText`，`"written"`/`"requested"`/void 视为成功，`"failed"` 或 Promise 拒绝为失败；提供 `writeText` 覆盖用于自定义剪贴板/测试失败分支。反馈状态 `idle → copied | error`，`duration` 默认 1600ms（有限正数；否则 1600），重复成功重置计时；用 `cleanup()` 在卸载时清理 `setTimeout`。
+  - 等待期间 `loading` 透传 ToneButton（转圈、refuse presses、不变暗），`onPress` 亦以 `pending()`/`disabled` 守卫；读屏名跟随可见标签（`accessibilityLabel` 覆盖时恒定），纯图标默认状态名；`onCopy/onError/onStatusChange` 回调。
+- **验证**：`tests/components/copy-button.test.tsx` 2/2（测试剪贴板内容、Copied/Copy failed 状态与复位、回调顺序、禁用、`writeText` 失败/拒绝、Live text、深色 token）；gallery 3/3；look-guard 通过；audit 110 文件 0 违规；harness ALL PASS 17/17；截图 `docs/screenshots/copy-button/{light,dark}.png` 760×190。
+- **证据**：`packages/tone/src/ui/copy-button.tsx`、`tests/components/{copy-button.test.tsx,entries/copy-button.tsx}`、`gallery/src/{demos,shots}/copy-button.tsx`、`docs-site/src/content/api/copy-button.{zh,en}.md`、`docs/screenshots/copy-button/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）
