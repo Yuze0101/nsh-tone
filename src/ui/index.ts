@@ -63,3 +63,4 @@ export * from "./rating";
 export * from "./mark";
 export * from "./motion-root";
 export * from "./density-toggle";
+export * from "./font-size-control";
