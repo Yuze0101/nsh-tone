@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 42/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 18/92 条目，总完成 53/222
-- **上一个完成**：`rich-text-editor`（ToneRichTextEditor）—— 包装 `nsh/base` `RichEditor` + `looks/rich-text-editor.ts` `richTextEditorLook`：凹槽编辑框（焦点 accent 边+3pt 环、invalid 危险边+环、禁用 50%、只读不压暗）、可换行格式工具栏（Text style / Blocks / History，B/I/U/S/</>、H1–H3/•/1./Quote/{}、Undo/Redo，pressed 随选区、can/历史控禁用）、适配 420pt 的 67pt 工具栏测高、StarterKit 默认会话与外部会话同步、标题 24/20/16 字重 600/正文 14/22/引用 muted/代码块 mono 13/20 排版、label/description/error alert/invalid、minHeight 120/maxHeight 220 内部滚动；实测 5/5、gallery App.test 3/3、760×520 截图、双语文档、audit 167 文件 0 违规
-- **下一个**：`confirm-dialog`（确认对话框 ToneConfirmDialog，P1 原子，bucket A Dialog(role=alertdialog)；已置 in_progress）
+- **进度**：components 43/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 19/92 条目，总完成 54/222
+- **上一个完成**：`confirm-dialog`（ToneConfirmDialog）—— 包装 `nsh/base` `Dialog(role="alertdialog")` + `looks/confirm-dialog.ts` `confirmDialogLook` + overlay `dialogCard`：360/440/560pt 纸面卡片、无头部关闭按钮；36×36 危险图标块（danger-soft/border/triangle-alert，destructive 默认显示；icon 可换/隐藏，中性块 subtle/border）；页脚 ghost Cancel + primary/destructive Confirm 右对齐 8pt、桌面 28/触摸 32pt、自动聚焦 Cancel；loading busy+disabled 拒按、disabled 拒按；受控/非受控、Cancel/Confirm/Escape/遮罩/下滑回调与 `onOpenChange` reason、Escape 默认开、遮罩/下滑默认关；浅/深 token 与实时换肤；实测 5/5、gallery App.test 3/3、760×440 截图、双语文档、audit 171 文件 0 违规
+- **下一个**：`drawer`（底部抽屉 ToneDrawer，P1 原子，bucket A Sheet；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，53/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，54/222 done）
 
 ## 已完成
 
@@ -71,6 +71,7 @@
 | time-picker | 2026-12-24 | `packages/tone/src/ui/time-picker.tsx`、`packages/tone/src/looks/time-picker.ts`、`tests/components/{time-picker.test.tsx,entries/time-picker.tsx}`、`gallery/src/demos/time-picker.tsx`、`gallery/src/shots/time-picker.tsx`、`docs-site/src/content/api/time-picker.{zh,en}.md`、`docs/screenshots/time-picker/{light,dark}.png` | nsh/base TimeField + timePickerLook：凹槽时间井（sm/md/lg 32/36/42、tone-bg-input/border-control/10pt/inputTrough、hover、focus 强调边框+环、invalid 危险边框+环、disabled 0.5）、clock 图标（leadingIcon 可换/null）、默认 renderSegment 显式 13/14/15·500 tabular 片段 + focus 主色药丸、label/required/description/error alert/invalid；保留受控/非受控 defaultValue 00:00、min/max、minute/second、h23/h12、数字/上下/退格/a-p、隐藏输入与读屏；实测 5/5；760×350 截图；gallery Fields 卡片 + web 4860；harness 17/17；audit pass |
 | color-picker | 2026-12-24 | `packages/tone/src/ui/color-picker.tsx`、`packages/tone/src/looks/color-picker.ts`、`packages/tone/src/theme.ts`、`tests/components/{color-picker.test.tsx,entries/color-picker.tsx}`、`gallery/src/demos/color-picker.tsx`、`gallery/src/shots/color-picker.tsx`、`docs-site/src/content/api/color-picker.{zh,en}.md`、`docs/screenshots/color-picker/{light,dark}.png` | nsh/base ColorPicker 部件族 + colorPickerLook + pickerLook：色块触发字段 32/36/42、凹槽井/accent/invalid/禁用 50%、Popover 288×334 面板（区域 262×160、H/A 滑条与 46×26 数值框、32 预览+222×32 整色框+可选吸管、24×24 预设选中环+勾）、format 五格式、受控/非受控、受控 open、键盘与指针拖拽；默认色 theme 常量 + gallery token 词表；实测 6/6；760×520 截图；gallery Fields 卡片 + web 4960；harness 17/17；audit pass |
 | rich-text-editor | 2026-12-24 | `packages/tone/src/ui/rich-text-editor.tsx`、`packages/tone/src/looks/rich-text-editor.ts`、`tests/components/{rich-text-editor.test.tsx,entries/rich-text-editor.tsx}`、`gallery/src/demos/rich-text-editor.tsx`、`gallery/src/shots/rich-text-editor.tsx`、`docs-site/src/content/api/rich-text-editor.{zh,en}.md`、`docs/screenshots/rich-text-editor/{light,dark}.png` | V-041：ToneRichTextEditor（RichEditor 包装 + 格式工具栏 + 排版 + 外部会话）5/5 + gallery App.test 3/3 + audit 167 文件 0 违规 |
+| confirm-dialog | 2026-12-24 | `packages/tone/src/ui/confirm-dialog.tsx`、`packages/tone/src/looks/confirm-dialog.ts`、`tests/components/{confirm-dialog.test.tsx,entries/confirm-dialog.tsx}`、`gallery/src/demos/confirm-dialog.tsx`、`gallery/src/shots/confirm-dialog.tsx`、`docs-site/src/content/api/confirm-dialog.{zh,en}.md`、`docs/screenshots/confirm-dialog/{light,dark}.png` | V-042：ToneConfirmDialog（alertdialog 确认框 + 图标块 + Cancel/Confirm + 加载/禁用与安全默认）5/5 + gallery App.test 3/3 + audit 171 文件 0 违规 |
 
 ## 进行中
 
@@ -89,6 +90,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #43：`confirm-dialog`（ToneConfirmDialog）
+
+- 实现：新 look `packages/tone/src/looks/confirm-dialog.ts`（`confirmDialogLook({destructive, icon})` 返回 `headerStyle`/`iconTileStyle`/`iconTint`/`copyStyle`/`footerStyle`/`bodyStyle`，`looks/index.ts` 导出，复用 overlay `dialogCard`/`dialogTitleStyle`/`dialogTextStyle`/`backdropStyle`）+ `packages/tone/src/ui/confirm-dialog.tsx`（`ui/index.ts` 导出 `ToneConfirmDialog`/default、`ToneConfirmDialogProps`、`ToneConfirmDialogSize`、`ToneConfirmDialogReason`）。包装 `nsh/base` `Dialog(role="alertdialog")`：无头部关闭按钮；`title`/`description`/可选详情 `children`；36×36 危险图标块（`tone-danger-soft` 底 + `tone-danger-border` 边 + `triangle-alert` 18pt；`destructive` 默认显示，`icon` 可换/`null` 隐藏，非危险显式 icon 用中性 `tone-bg-subtle`/`tone-border` 块）；页脚 ghost Cancel + primary/destructive Confirm（`size="sm"`、右对齐 gap 8、wrap、自动聚焦 Cancel；`showCancel=false` 仅 Confirm；`confirmVariant`/`cancelVariant`/labels 可配）；`loading` 传 ToneButton loading（busy+disabled 拒按）、`disabled` 仅禁用 Confirm；`size` sm 360/md 440/lg 560；默认 `closeOnEscape` true、`closeOnBackdropPress` false、`closeOnSwipe` false（遮罩/下滑误触不关闭，但基座仍以 `onCancel` 上报尝试）；Cancel 按钮 → `onCancel` + 非受控关闭 + `onOpenChange(cancel)`；Confirm → `onConfirm` + 非受控关闭 + `onOpenChange(confirm)`；Escape/返回/遮罩/下滑由基座触发 `onCancel` 尝试并在允许时转发 `onOpenChange`；受控 `open` / `defaultOpen`。
+- 测试：`tests/components/confirm-dialog.test.tsx` 5/5（入口 `entries/confirm-dialog.tsx`，浅/深 900×900 桌面 Linux，8 fixtures）：非受控危险 alertdialog 的读屏/几何/图标块/排版/页脚对齐/聚焦环/颜色，默认遮罩按压仅记录 `default:cancel` 不关闭、Cancel 关闭；受控中性 Archive（无图标、详情高 16、主按钮 `#09090bff`）Cancel/Confirm 日志；无取消中性图标块与仅 Continue；loading busy+disabled 拒按抛 `ERR_NSH_TEST_DISABLED`、Cancel 关闭；disabled 拒按；`md` 440 遮罩 opt-in 关闭 `backdropPress`、Escape 默认关闭、`closeOnEscape=false` 仅尝试保持打开、`lg` 560 危险带详情 Escape 关闭；深色初始全套 token 与实时换肤；非受控 Confirm 日志 `default:confirm|open:false:confirm`。
+- Demo/截图：`gallery/src/demos/confirm-dialog.tsx` 位于 **Overlays & Menus 卡片**（DialogDemo 与 SheetDemo 之间）：预览卡状态行 `demo-confirm-status` + Archive project（中性带详情）/ Delete workspace（危险）触发按钮；`gallery/App.test.tsx` **3/3** 通过（Archive 取消 → `Archive cancelled`；Delete 确认 → `Workspace deleted`）。`gallery/src/shots/confirm-dialog.tsx`（760×440）打开 Delete workspace? 危险确认（触摸按钮 32pt、卡片 360×198）：scrim 后可见标题区/按钮/状态行，card 含 danger 图标块、两行描述、详情、Cancel 聚焦环与红色 Delete forever；`docs/screenshots/confirm-dialog/{light,dark}.png` 已拍摄并目视复查。gallery headless 高度 5560→**5720**，Web 截图 1100×5260→**1100×5420**，gallery light/dark 重拍并复查页脚完整；`scripts/screenshot.ts`、`tests/gallery.test.ts`、`gallery/.shots/Screenshots.test.tsx` 已登记。
+- 文档：`docs-site/src/content/api/confirm-dialog.{zh,en}.md`（order 43；特性/用法/Props/实测 token 与布局/无障碍与键盘/审计与验证）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 171 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（54/222）；TSV `audit=pass`；决策 D-042；下一项 `drawer` 已置 `in_progress`。
+
 
 ### 2026-12-24 · P1 组件 #42：`rich-text-editor`（ToneRichTextEditor）
 

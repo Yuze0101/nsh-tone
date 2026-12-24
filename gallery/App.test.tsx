@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5560 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5720 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -182,7 +182,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5560 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5720 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -226,7 +226,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5560 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5720 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -266,4 +266,16 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-dropdown-new");
   await app.waitUntil(() => !app.shows("id:demo-dropdown-new"));
   await app.waitFor("text:Created new file", { timeout: 3000 });
+  // Confirm dialog: neutral archive cancels; destructive delete confirms.
+  expect(app.texts("id:demo-confirm-status")[0]).toBe("ConfirmDialog · explicit actions");
+  await app.press("id:demo-confirm-archive-open");
+  await app.waitFor("role:alertdialog[Archive project?]", { timeout: 5000 });
+  await app.press("id:demo-confirm-archive-cancel");
+  await app.waitUntil(() => !app.shows("role:alertdialog[Archive project?]"));
+  await app.waitFor("text:Archive cancelled", { timeout: 3000 });
+  await app.press("id:demo-confirm-delete-open");
+  await app.waitFor("role:alertdialog[Delete workspace?]", { timeout: 5000 });
+  await app.press("id:demo-confirm-delete-confirm");
+  await app.waitUntil(() => !app.shows("role:alertdialog[Delete workspace?]"));
+  await app.waitFor("text:Workspace deleted", { timeout: 3000 });
 });
