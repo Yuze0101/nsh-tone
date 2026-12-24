@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 4/18（W-01..W-04 已完成）
-- **上一个完成**：W-04（P0-3）主题运行时与 ThemeController：`packages/tone` TSX nshm（theme/finishes/motion/runtime），4 画布 × 6 强调 × light/dark、OKLCH 自定义派生、五轴切换、`ToneThemeScope` 局部覆盖；`nsh test` 4/4 + `node --test` 13/13
-- **下一个**：W-05（P0-6）look 基础设施（looks 约定 + 禁止颜色字面量守卫 + 首批 look）
+- **进度**：components 0/116 component、0/88 pattern；workstreams 5/18（W-01..W-05 已完成）
+- **上一个完成**：W-05（P0-4）look 基础设施：`packages/tone/src/looks/` 10 个家族 + `common.ts` + 颜色字面量守卫；`nsh test` 3/3（looks-check）+ 4/4（runtime-check）、node test 16/16
+- **下一个**：W-06（P0-4）图标管线（ToneIcon + Lucide 子集 SVG/路径生成，25 个 ToneIcon*）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -22,6 +22,7 @@
 | W-02（P0-1） | 2026-12-24 | `vendor/nsh`、`docs/spikes/gaps.md`、`docs/spikes/app/`、`docs/decisions.md` D-015 | fork NSH（pin `855df3a`，分支 `nsh-tone`）+ 9 项缺口验证；`nsh check` PASS、`nsh test` 2/2 |
 | W-03（P0-2） | 2026-12-24 | `theme/schema/`、`scripts/build-theme.ts`、`packages/tone/theme/`、`tests/theme.test.ts`、`tests/theme-check/`、D-016 | 362/362 Tone token 归类（149 色/140 数/4 字体/25 tailwind/44 排除）；52/52 WCAG+APCA 通过；node test 7/7、`nsh check` PASS、`nsh test` 2/2 |
 | W-04（P0-3） | 2026-12-24 | `packages/tone/`（nsh.json + src + README）、`tests/runtime-check/`、`tests/color.test.ts`、D-017 | 4 画布 × 6 强调 × light/dark、OKLCH hex AA 派生、density/fontSize/radius/weight/motion 轴、`ToneThemeScope` 嵌套；nsh test 4/4、node test 13/13 |
+| W-05 | 2026-12-24 | `packages/tone/src/looks/`（11 文件）、`tests/look-guard.test.ts`、`tests/looks-check/`、D-018 | 10 look 家族；守卫禁色字面量；`nsh check` ✅、looks `nsh test` 3/3、node test 16/16 |
 
 ## 进行中
 
@@ -40,6 +41,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · W-05 look 基础设施与 10 个 look 家族
+
+- 新增 `packages/tone/src/looks/`：`common.ts`（`useLookAxis`/`read`/`focusRing`/`inputFocusRing`/`hitSlopFor`/`pressTransition`）+ `button/field/listbox/menu/overlay/surface/choice/tabs/meter/disclosure/index`
+- 全部颜色取自 `token("tone-*")`/finishes/motion；响应式 getter；支持 `ToneThemeScope` 五轴与 reduced/instant 动效
+- 守卫：`tests/look-guard.test.ts` 3/3（色字面量/默认调色板/任意色类/拼接/命名色；注释豁免；10 家族存在；扫描含未来 `src/ui`）
+- 验证：`tests/looks-check`（path 依赖 `../../packages/tone`）`nsh check` ✅、`nsh test` 3/3（真实 `nsh/base` 组件 + viewStyle/spanStyle 断言 light/dark + 交互）；`tests/runtime-check` 4/4 仍绿；`node --test` 16/16
+- 注意：NSH `viewStyle` 仅暴露 backgroundColor/opacity/cornerRadii/borderWidths/borderColors；空 View 无尺寸时返回 null（玻璃/backdrop 测试视图需给尺寸）；`spanStyle` 对重复文本用 `text:X >> nth=0`
+- 未覆盖：hover/focus 截图与真机截图待 W-09 截图脚本；`src/ui/` 组件封装归 P0-8
 
 ### 2026-12-24 · W-04（P0-3）主题运行时与 ThemeController
 

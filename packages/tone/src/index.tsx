@@ -4,3 +4,4 @@ export * from "./finishes";
 export * from "./motion";
 export * from "./runtime";
 export * from "./color";
+export * from "./looks";

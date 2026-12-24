@@ -1,0 +1,10 @@
+{
+  "name": "NSH Tone Looks Check",
+  "id": "com.example.nsh-tone-looks-check",
+  "theme": "../../packages/tone/theme/tone.theme.json",
+  "dependencies": {
+    "nsh-tone": {
+      "path": "../../packages/tone"
+    }
+  }
+}

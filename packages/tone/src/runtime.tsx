@@ -24,6 +24,7 @@ import {
   resolveMotion,
   resolveTransition,
   type ToneMotionState,
+  type ToneTimingFunction,
   type ToneTransition,
   type ToneTransitionSpec,
 } from "./motion";
@@ -118,7 +119,7 @@ export interface ToneMotionApi {
   style: (
     property: string,
     spec?: ToneTransitionSpec
-  ) => { transitionProperty: string; transitionDuration: number; transitionTimingFunction: string };
+  ) => { transitionProperty: string; transitionDuration: number; transitionTimingFunction: ToneTimingFunction };
 }
 
 /** Motion mode and transition resolution bound to the nearest scope/global config. */

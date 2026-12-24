@@ -102,6 +102,17 @@
 - **假设**：验收所说「6 强调」取 Tone `TONE_ACCENT_PRESETS` 前六个；其余 61+ 预设与 6 个 palette family 未纳入 P0（P1 可扩展生成器）。记入 STATUS 假设。
 - **证据**：`packages/tone/`（nsh.json、src/*、README.md）、`tests/runtime-check/`、`tests/color.test.ts`、`scripts/build-theme.ts`。
 
+### D-018 look 基础设施与首批 10 个 look 家族（W-05，2026-12-24）
+- **决定**：
+  - `packages/tone/src/looks/` 按 nsh-gallery-ui 模式：look 函数返回可展开到 `nsh/base` 组件的响应式 getter 对象（`style`/`hoverStyle`/`activeStyle`/`focusVisibleStyle`/`disabledStyle`/`selectedStyle`/`class`/`hitSlop`）或部件样式（`trackStyle`/`indicatorStyle`/`indicatorClass`）。
+  - `common.ts` 统一 `useLookAxis()`：读取最近 `ToneThemeScope` 的 `useToneMetrics()` + `useToneMotion()`、`platform` 指针/触摸（`hitSlopFor` 44pt 触摸目标）、`transitionStyle`（尊重 reduced/instant）；提供 `focusRing()`（`toneFocusShadow`）、`inputFocusRing()`、`dangerFocusRing()`、`alphaOf`。
+  - 视觉取自 Tone token/配方：按钮 6 variants × xs–lg/icon（primary 用 `primary` + bevel，accent 用 `accent-solid`，destructive 用 `danger-solid`，secondary 凸起纸面，ghost/link，按压 scale 0.98）；field/input 用 `border-control`/`bg-input`/`input-trough` + accent 聚焦双环（invalid 用 danger）；listbox 选单/弹层/选项；menu 弹层/手机 Sheet/项/分隔/分组标题；overlay（backdrop 用 `scrim`，dialog/popover/sheet/toast/notice 用 popover 纸面 + elevation 阴影）；surface（card/inset/row/divider/文本角色/`glassSurfaceLook`）；choice（checkbox/radio/switch，开态用 `control-accent`、轨道 `switch-track`、thumb `neutral-0`/`switch-thumb-checked` 并平移 travel）；tabs（凹槽轨道 + 凸起 thumb + 下划线指示器）；meter（`Progress` 轨道/填充/状态色）；disclosure（触发行/面板/旋转 chevron）。
+  - `glass` 保持 Tone solid-first：默认纸面不玻璃；`toneGlassStyle`/`glassSurfaceLook` 仅作 opt-in（媒体玻璃/浮层）。
+  - 守卫：`tests/look-guard.test.ts` 扫描 `packages/tone/src/looks`（含未来 `src/ui`）：禁 hex/rgb/hsl/oklch/color-mix 字面量、任意色类、模板拼接、Tailwind 默认调色板类、命名 CSS 色；注释豁免；并断言 10 个 look 家族文件存在。
+- **验证**：`tests/looks-check`（path 依赖）`nsh check` ✅、`nsh test` 3/3 ✅（light/dark 渲染真实 `nsh/base` Button/Input/Select/Checkbox/Switch/Tabs/Progress/Accordion + 卡片/弹层/菜单/玻璃等 `viewStyle` 颜色/圆角/边框断言、交互切换）；`node --test tests/look-guard.test.ts` 3/3；`color/theme` 测试 13/13；`runtime-check` 4/4 仍通过。
+- **未覆盖**：真机截图与 hover/focus 截图待 P0-7/W-09 截图脚本与 macOS 验收；`looks/ui` 组件封装在 P0-8 进行。
+- **证据**：`packages/tone/src/looks/{common,button,field,listbox,menu,overlay,surface,choice,tabs,meter,disclosure,index}.ts`、`tests/look-guard.test.ts`、`tests/looks-check/`。
+
 ---
 
 ## Pending（待确认 / 待验证）
