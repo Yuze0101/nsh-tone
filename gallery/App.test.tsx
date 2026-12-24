@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15220 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15420 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15220 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15420 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15220 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15420 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1019,4 +1019,23 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.texts("id:demo-toc-status")[0] === "active webhooks · clicks 3 · last webhooks", { timeout: 5000 });
   await app.waitUntil(() => !app.shows("id:demo-toc-mobile-sheet-content"), { timeout: 3000 });
   expect(app.accessibility("id:demo-toc-mobile-trigger")!.name).toBe("On this page Webhooks");
+
+  // Alert: controlled dismiss + Restore, and the destructive Undo action swaps its body.
+  expect(app.texts("id:demo-al-status")[0]).toBe("info open · none · archived");
+  expect(app.accessibility("id:demo-al-destructive")!.role).toBe("alert");
+  expect(app.accessibility("id:demo-al-ai")!.role).toBeUndefined();
+  await app.press("id:demo-al-info-dismiss");
+  await app.waitUntil(() => app.texts("id:demo-al-status")[0] === "info closed · info false · archived", { timeout: 5000 });
+  await app.waitUntil(() => !app.shows("id:demo-al-info-title"), { timeout: 3000 });
+  expect(app.enabled("id:demo-al-restore")).toBe(true);
+  await app.press("id:demo-al-restore");
+  await app.waitUntil(() => app.texts("id:demo-al-status")[0] === "info open · restored · archived", { timeout: 5000 });
+  await app.waitFor("id:demo-al-info-title", { timeout: 3000 });
+  await app.press("id:demo-al-undo");
+  await app.waitUntil(() => app.texts("id:demo-al-status")[0] === "info open · restored · undone", { timeout: 5000 });
+  expect(app.texts("id:demo-al-destructive-body")).toEqual(["Archive undone; handbook-v3 is active."]);
+  expect(app.accessibility("id:demo-al-undo")!.name).toBe("Archive");
+  await app.press("id:demo-al-undo");
+  await app.waitUntil(() => app.texts("id:demo-al-status")[0] === "info open · restored · archived", { timeout: 5000 });
+  expect(app.texts("id:demo-al-destructive-body")).toEqual(["handbook-v3 archived; public links paused."]);
 });
