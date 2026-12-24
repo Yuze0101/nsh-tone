@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7100 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -183,7 +183,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7100 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -227,7 +227,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7100 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -355,4 +355,14 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-pagination-compact-next");
   await app.waitFor("text:Compact · page 7 of 12", { timeout: 5000 });
   expect(app.texts("id:demo-pagination-compact-counter")[0]).toBe("7 / 12");
+  // Tree view: selecting a file and collapsing a folder update status; checking Read cascades.
+  expect(app.texts("id:demo-tree-status")[0]).toBe("Selected: button.tsx · 2 open");
+  await app.press("id:demo-tree-row-main.tsx");
+  await app.waitFor("text:Selected: main.tsx · 2 open", { timeout: 5000 });
+  await app.press("id:demo-tree-row-src");
+  await app.waitUntil(() => !app.shows("id:demo-tree-row-main.tsx"), { timeout: 5000 });
+  await app.waitFor("text:Selected: src · 1 open", { timeout: 3000 });
+  expect(app.texts("id:demo-tree-check-status")[0]).toBe("Checked: docs");
+  await app.press("id:demo-tree-check-check-read");
+  await app.waitFor("text:Checked: docs,source,read", { timeout: 3000 });
 });

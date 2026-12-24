@@ -54,6 +54,7 @@ import { CommandDialogDemo } from "./src/demos/command-dialog";
 import { MenubarDemo } from "./src/demos/menubar";
 import { PaginationDemo } from "./src/demos/pagination";
 import { CollapsibleDemo } from "./src/demos/collapsible";
+import { TreeViewDemo } from "./src/demos/tree-view";
 import {
   ToneApp,
   ToneInput,
@@ -296,8 +297,10 @@ function OverlaySection() {
 
 function NavigationSection() {
   return (
-    <GalleryCard title="Navigation 导航" hint="numbered pills · ellipses · compact counter">
+    <GalleryCard title="Navigation 导航" hint="pagination · tree view">
       <PaginationDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <TreeViewDemo />
     </GalleryCard>
   );
 }
