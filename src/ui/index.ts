@@ -17,3 +17,4 @@ export * from "./tabs";
 export * from "./accordion";
 export * from "./toaster";
 export * from "./progress";
+export * from "./badge";
