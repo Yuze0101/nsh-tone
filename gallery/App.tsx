@@ -27,6 +27,7 @@ import { SeparatorDemo } from "./src/demos/separator";
 import { KbdDemo } from "./src/demos/kbd";
 import { LabelDemo } from "./src/demos/label";
 import { FieldDemo } from "./src/demos/field";
+import { SpinnerDemo } from "./src/demos/spinner";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -324,6 +325,7 @@ function App() {
             <SeparatorDemo />
             <KbdDemo />
             <LabelDemo />
+            <SpinnerDemo />
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
               <ToneIcon name="search" size={16} tint={ink()} />
               <ToneIcon name="bell" size={16} tint={ink()} />

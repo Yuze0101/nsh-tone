@@ -27,6 +27,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   expect(app.shows("id:demo-kbd-cmd-cap-0")).toBe(true);
   expect(app.shows("id:demo-label-email")).toBe(true);
   expect(app.shows("id:demo-field-email-input")).toBe(true);
+  expect(app.shows("id:demo-spinner-sm-ring")).toBe(true);
 
   // Canvas cycles neutral -> sand.
   await app.press("id:gallery-canvas");

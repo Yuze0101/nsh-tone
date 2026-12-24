@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 24/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 33/222 条目
-- **上一个完成**：`field`（ToneField）—— `View` + ToneLabel 组合：标签行（required 星号/optional 注释/非法 danger/禁用/尾部 `trailing`）、控件 children、非空 `error` 的 `role=alert` 行（circle-alert 12 + `fieldErrorStyle`）替换描述、`error={true}` 仅标非法、无标签回退；test 2/2、demo、双语文档、760×270 light/dark 截图、gallery 画布 3680、audit pass
-- **下一个**：`spinner`（ToneSpinner：加载指示器，待做）
+- **进度**：components 25/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 34/222 条目
+- **上一个完成**：`spinner`（ToneSpinner）—— `View` 组合 + `looks/spinner.ts` `spinnerLook`：圆环（sm/md/lg 14/18/24pt 或显式直径、边框 `max(2, round(d/8))`、22% 轨道 + `borderTopColor` 实弧、`animate-spin` 受 `reduceMotion` 控制）、八种色调（primary/accent/muted/semantic ink）、`label` 右侧/下方（`labelPlacement`）与 12/13/15pt 梯度、`role="progressbar"` + busy + 默认 "Loading" 名称；test 2/2、demo、双语文档、760×230 light/dark 截图、audit pass
+- **下一个**：`skeleton`（ToneSkeleton：骨架屏，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，33/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，34/222 done）
 
 ## 已完成
 
@@ -51,6 +51,7 @@
 | kbd | 2026-12-24 | `packages/tone/src/ui/kbd.tsx`、`packages/tone/src/looks/kbd.ts`、`tests/components/{kbd.test.tsx,entries/kbd.tsx}`、`gallery/src/demos/kbd.tsx`、`gallery/src/shots/kbd.tsx`、`docs-site/src/content/api/kbd.{zh,en}.md`、`docs/screenshots/kbd/{light,dark}.png` | View/Text 组合（bucket B）+ kbdLook：keycap/outline/flat 三变体、sm/md/lg 18/22/26pt、font-kbd 字体、500 等宽数字、keys 多键帽+separator、label/children、分组 accessible 标签；实测键帽色/边框/圆角/阴影/字体/布局/分隔符/读屏标签/变体/尺寸/主题切换；nsh test 2/2；760×180 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | label | 2026-12-24 | `packages/tone/src/ui/label.tsx`、`packages/tone/src/looks/label.ts`、`tests/components/{label.test.tsx,entries/label.tsx}`、`gallery/src/demos/label.tsx`、`gallery/src/shots/label.tsx`、`docs-site/src/content/api/label.{zh,en}.md`、`docs/screenshots/label/{light,dark}.png` | View/Text 组合（bucket B）+ labelLook：sm/md/lg 12/13/15（500/500/600）、default/muted/invalid/disabled 墨色、必填星号 `tone-danger`、可选注释、required 优先、children、分组 accessible 名称；实测尺寸/颜色/星号/可选/禁用/非法/读屏名称/主题切换；nsh test 2/2；760×190 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | field | 2026-12-24 | `packages/tone/src/ui/field.tsx`、`tests/components/{field.test.tsx,entries/field.tsx}`、`gallery/src/demos/field.tsx`、`gallery/src/shots/field.tsx`、`docs-site/src/content/api/field.{zh,en}.md`、`docs/screenshots/field/{light,dark}.png` | View + ToneLabel 组合（bucket B）：标签行（required/optional/invalid/disabled/trailing）、控件、非空 error 的 alert 行（circle-alert 12 + fieldErrorStyle）替换描述、error=true 仅标非法、无标签回退；实测 y 次序/星号/读屏名称/错误告警与描述隐藏/禁用/尾部/主题切换；nsh test 2/2；760×270 截图 + gallery 1100×3680；harness 15/15；audit pass |
+| spinner | 2026-12-24 | `packages/tone/src/ui/spinner.tsx`、`packages/tone/src/looks/spinner.ts`、`tests/components/{spinner.test.tsx,entries/spinner.tsx}`、`gallery/src/demos/spinner.tsx`、`gallery/src/shots/spinner.tsx`、`docs-site/src/content/api/spinner.{zh,en}.md`、`docs/screenshots/spinner/{light,dark}.png` | View 组合（bucket B）+ spinnerLook：圆环直径/边框（14/18/24/显式 32；max(2,round(d/8))）、22% 轨道 + borderTopColor 实弧、八色调、animate-spin（reduceMotion 关闭）、label 右侧/下方与字号梯度、progressbar + busy + 默认 Loading；实测尺寸/边框/标签布局/读屏/色调/主题切换；nsh test 2/2；760×230 截图 + gallery 1100×3680；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -69,6 +70,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #25：`spinner`（ToneSpinner）
+
+- 实现 `packages/tone/src/ui/spinner.tsx` + 新 look `packages/tone/src/looks/spinner.ts`（`looks/index.ts` 导出）：`View` 组合（bucket B，无基座 Spinner）；`spinnerLook`：直径 sm 14 / md 18（默认）/ lg 24 或显式 `size` 数（有限正数取 `max(8, size)`，否则回退 18）；边框厚 `max(2, round(d/8))`（14/18→2、24→3、32→4）；`ringStyle` 圆形 `borderRadius d/2`、`borderColor alphaOf(tint, 0.22)`、`borderTopColor tint`；色调 primary `tone-ink`、accent `tone-accent-solid`、muted `tone-ink-muted`、语义 `tone-<tone>-ink`；`labelStyle` 12（≤14）/13（≤20）/15pt，500，muted；`labelGap` 6（≤14）/8；圆环类 `reduceMotion() ? "" : "animate-spin"`；根按 label 与 `labelPlacement`（end 行居中 gap / bottom 列居中 gap 6）布局，`alignSelf: flex-start`；无 label 仅圆环；根 `role="progressbar"` + `accessible` + `accessibilityState={{busy:true}}`，名称 `accessibilityLabel ?? label ?? "Loading"`；`testID` 派生 `-ring`/`-label`
+- 测试：`tests/components/spinner.test.tsx` 2/2（md 18×18 边 `[2,2,2,2]`、sm 14、lg 24 边 `[3,3,3,3]`、显式 32 边 `[4,4,4,4]`；标签字号 12/13/15、`#505056ff` 500；end 标签位于环右且垂直居中、bottom 标签在环下且根更高；`id:spin-labeled` 节点 role progressbar、label `Loading…`、busy true；覆盖 `Fetching data`；无标签默认 `Loading`；light 环 borderColors 含 success `#156f57ff`、danger `#bf2328ff`、AI `#524ec2ff`、muted `#505056ff`；主题切换环含 `#fafafaff`、success `#1fd8a4ff`、danger `#ff9592ff`、AI `#b1a9ffff`，标签 `#b4b4baff`）；组件套件 73/73（25 文件）
+- Demo/截图：新增 `gallery/src/demos/spinner.tsx`（sm Loading…、accent Syncing、lg success Saving、danger Retrying、muted 无标签）接入 Status & Icons 卡片（状态卡仍有空间，不增高）；`gallery/App.test.tsx` 断言 `demo-spinner-sm-ring`；`gallery/src/shots/spinner.tsx`（尺寸行、八色调行、bottom/override 行）→ `docs/screenshots/spinner/{light,dark}.png`（760×230，已视觉复查并从 260 收紧）；gallery 截图重拍（1100×3680，页脚完整）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/spinner.{zh,en}.md`（order 25）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 34/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #24：`field`（ToneField）
 

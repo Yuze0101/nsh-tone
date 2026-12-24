@@ -23,3 +23,4 @@ export * from "./separator";
 export * from "./kbd";
 export * from "./label";
 export * from "./field";
+export * from "./spinner";
