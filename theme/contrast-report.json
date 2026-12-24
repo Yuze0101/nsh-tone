@@ -1,0 +1,888 @@
+{
+  "source": {
+    "tone": "realchendahuang/tonenote@95cdb924accd12f6c476fc4a340bee9fd6238240",
+    "toneLicense": "MIT",
+    "nsh": "longbridge/nsh@855df3a51154bd2fd6078a370d21089893879a2f"
+  },
+  "validation": {
+    "ok": true,
+    "checkedCanvases": 4
+  },
+  "tokens": {
+    "lightColors": 181,
+    "darkColors": 181,
+    "themeNumbers": 146,
+    "themeFonts": 4,
+    "tailwindScales": 10,
+    "toneManifest": 362
+  },
+  "coverage": {
+    "total": 362,
+    "byDestination": {
+      "theme-color": 149,
+      "finishes.ts (W-04)": 32,
+      "theme-number": 140,
+      "looks corner-squircle / rounded-full (W-05); fork W-08": 1,
+      "tailwind.json ease + motion.ts (W-04)": 12,
+      "theme-font": 4,
+      "tailwind.json leading": 6,
+      "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)": 8,
+      "semantic.ts TONE_TYPOGRAPHY_SCHEMA.displayText (responsive helper in W-04)": 3,
+      "tailwind.json tracking": 7
+    }
+  },
+  "contrast": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "ink on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#09090b",
+      "bg": "#ffffff",
+      "wcag": 19.9,
+      "apca": 105.9,
+      "minWcag": 10,
+      "minApca": 95,
+      "pass": true
+    },
+    {
+      "name": "ink-secondary on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#323236",
+      "bg": "#ffffff",
+      "wcag": 12.76,
+      "apca": 98.9,
+      "minWcag": 9,
+      "minApca": 90,
+      "pass": true
+    },
+    {
+      "name": "ink-muted on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#505056",
+      "bg": "#ffffff",
+      "wcag": 8.01,
+      "apca": 87.8,
+      "minWcag": 7,
+      "minApca": 82,
+      "pass": true
+    },
+    {
+      "name": "ink-faint on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#64646b",
+      "bg": "#ffffff",
+      "wcag": 5.87,
+      "apca": 79.4,
+      "minWcag": 5,
+      "minApca": 74,
+      "pass": true
+    },
+    {
+      "name": "ink-faint on stage",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#64646b",
+      "bg": "#f4f4f5",
+      "wcag": 5.34,
+      "apca": 72.9,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "on-primary on primary",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#09090b",
+      "wcag": 19.9,
+      "apca": 107.8,
+      "minWcag": 7,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "border-control on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#8c8c91",
+      "bg": "#ffffff",
+      "wcag": 3.35,
+      "apca": 60.9,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "border-control on surface",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#8c8c91",
+      "bg": "#ffffff",
+      "wcag": 3.35,
+      "apca": 60.9,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "switch track on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#89898e",
+      "bg": "#ffffff",
+      "wcag": 3.48,
+      "apca": 62.4,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "switch track vs thumb",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#89898e",
+      "bg": "#ffffff",
+      "wcag": 3.48,
+      "apca": 62.4,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "chart-3 on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#8c8c91",
+      "bg": "#ffffff",
+      "wcag": 3.35,
+      "apca": 60.9,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status success ink on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#156f57",
+      "bg": "#ffffff",
+      "wcag": 6.1,
+      "apca": 80.1,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status success on-solid",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#1a7e64",
+      "wcag": 4.99,
+      "apca": 79.5,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status success base icon on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#1a7e64",
+      "bg": "#ffffff",
+      "wcag": 4.99,
+      "apca": 74.1,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status warning ink on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#8a4f00",
+      "bg": "#ffffff",
+      "wcag": 6.56,
+      "apca": 82.1,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status warning on-solid",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#09090b",
+      "bg": "#ffc53d",
+      "wcag": 12.61,
+      "apca": 77.5,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status warning base icon on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#b87700",
+      "bg": "#ffffff",
+      "wcag": 3.7,
+      "apca": 64.2,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status danger ink on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#bf2328",
+      "bg": "#ffffff",
+      "wcag": 6.02,
+      "apca": 78.4,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status danger on-solid",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#ce2d32",
+      "wcag": 5.19,
+      "apca": 79.5,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status danger base icon on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#ce2d32",
+      "bg": "#ffffff",
+      "wcag": 5.19,
+      "apca": 74.1,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status info ink on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#1d5796",
+      "bg": "#ffffff",
+      "wcag": 7.35,
+      "apca": 85.2,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status info on-solid",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#006fca",
+      "wcag": 5.09,
+      "apca": 79.8,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status info base icon on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#2563a8",
+      "bg": "#ffffff",
+      "wcag": 6.12,
+      "apca": 80.2,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status ai ink on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#524ec2",
+      "bg": "#ffffff",
+      "wcag": 6.51,
+      "apca": 81.8,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status ai on-solid",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#5b5bd6",
+      "wcag": 5.37,
+      "apca": 81.7,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status ai base icon on bg",
+      "polarity": "light",
+      "canvas": "neutral",
+      "fg": "#5b5bd6",
+      "bg": "#ffffff",
+      "wcag": 5.37,
+      "apca": 76.4,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "ink on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#fafafa",
+      "bg": "#0a0a0b",
+      "wcag": 18.96,
+      "apca": 104.4,
+      "minWcag": 10,
+      "minApca": 85,
+      "pass": true
+    },
+    {
+      "name": "ink-secondary on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#d4d4d8",
+      "bg": "#0a0a0b",
+      "wcag": 13.39,
+      "apca": 80.5,
+      "minWcag": 9,
+      "minApca": 72,
+      "pass": true
+    },
+    {
+      "name": "ink-muted on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#b4b4ba",
+      "bg": "#0a0a0b",
+      "wcag": 9.59,
+      "apca": 61.9,
+      "minWcag": 7,
+      "minApca": 57,
+      "pass": true
+    },
+    {
+      "name": "ink-faint on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#94949b",
+      "bg": "#0a0a0b",
+      "wcag": 6.57,
+      "apca": 44.7,
+      "minWcag": 5,
+      "minApca": 40,
+      "pass": true
+    },
+    {
+      "name": "ink-faint on stage",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#94949b",
+      "bg": "#222225",
+      "wcag": 5.27,
+      "apca": 42.4,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "on-primary on primary",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#0a0a0b",
+      "bg": "#fafafa",
+      "wcag": 18.96,
+      "apca": 102.9,
+      "minWcag": 7,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "border-control on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#6d6d73",
+      "bg": "#0a0a0b",
+      "wcag": 3.85,
+      "apca": 26.1,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "border-control on surface",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#6d6d73",
+      "bg": "#171719",
+      "wcag": 3.48,
+      "apca": 25.2,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "switch track on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#707076",
+      "bg": "#0a0a0b",
+      "wcag": 4.02,
+      "apca": 27.5,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "switch track vs thumb",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#707076",
+      "bg": "#fafafa",
+      "wcag": 4.71,
+      "apca": 71.1,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "chart-3 on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#71717a",
+      "bg": "#0a0a0b",
+      "wcag": 4.09,
+      "apca": 28,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status success ink on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#1fd8a4",
+      "bg": "#0a0a0b",
+      "wcag": 10.76,
+      "apca": 68.5,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status success on-solid",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#17785e",
+      "wcag": 5.41,
+      "apca": 81.9,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status success base icon on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#237f66",
+      "bg": "#0a0a0b",
+      "wcag": 4.05,
+      "apca": 28,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status warning ink on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#ffca16",
+      "bg": "#0a0a0b",
+      "wcag": 12.92,
+      "apca": 78.6,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status warning on-solid",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#0a0a0b",
+      "bg": "#ffc53d",
+      "wcag": 12.54,
+      "apca": 77.5,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status warning base icon on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#ffc53d",
+      "bg": "#0a0a0b",
+      "wcag": 12.54,
+      "apca": 76.8,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status danger ink on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#ff9592",
+      "bg": "#0a0a0b",
+      "wcag": 9.39,
+      "apca": 61.2,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status danger on-solid",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#c6292e",
+      "wcag": 5.59,
+      "apca": 81.6,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status danger base icon on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#cb3c41",
+      "bg": "#0a0a0b",
+      "wcag": 4.02,
+      "apca": 28.6,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status info ink on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#70b8ff",
+      "bg": "#0a0a0b",
+      "wcag": 9.41,
+      "apca": 61.1,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status info on-solid",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#0068c0",
+      "wcag": 5.61,
+      "apca": 82.6,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status info base icon on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#1273c4",
+      "bg": "#0a0a0b",
+      "wcag": 4.03,
+      "apca": 28.1,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status ai ink on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#b1a9ff",
+      "bg": "#0a0a0b",
+      "wcag": 9.41,
+      "apca": 61,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status ai on-solid",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#ffffff",
+      "bg": "#5858d2",
+      "wcag": 5.61,
+      "apca": 83,
+      "minWcag": 4.5,
+      "minApca": 0,
+      "pass": true
+    },
+    {
+      "name": "status ai base icon on bg",
+      "polarity": "dark",
+      "canvas": "neutral",
+      "fg": "#6262d5",
+      "bg": "#0a0a0b",
+      "wcag": 3.98,
+      "apca": 27.5,
+      "minWcag": 3,
+      "minApca": 0,
+      "pass": true
+    }
+  ],
+  "excluded": [
+    {
+      "token": "tone-bevel-pressed",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-bevel-primary",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-bevel-sheen",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-bevel-solid",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-control-thumb-shadow",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-corner-shape",
+      "reason": "keyword `superellipse(1.75)`; NSH has continuous corners, not a custom exponent",
+      "destination": "looks corner-squircle / rounded-full (W-05); fork W-08"
+    },
+    {
+      "token": "tone-glass-bar-shadow",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-dialog-shadow",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-fill",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-fill-clear",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-fill-elevated",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-floating-fill",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-floating-shadow",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-media-shadow",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-nested-fill",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-nested-shadow",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-pill-active-shadow",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-pill-fill",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-glass-pill-shadow",
+      "reason": "glass gradient or compound shadow, not a colour/number token",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-input-trough",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-measure-prose",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-page-px",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-safe-bottom",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-safe-left",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-safe-right",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-safe-top",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-section-py",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-section-py-lg",
+      "reason": "responsive clamp(), ch unit or env() value; not read by NSH theme numbers",
+      "destination": "semantic.ts TONE_RESPONSIVE_REFERENCE (safeArea/layout helpers in W-04)"
+    },
+    {
+      "token": "tone-shadow-border",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-card",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-danger-focus",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-focus",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-input-focus",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-lg",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-md",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-popover",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-sm",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-soft",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-shadow-xs",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-specular-top",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-switch-thumb-checked-shadow",
+      "reason": "appearance-dependent box-shadow; NSH theme tokens hold colours, lengths and fonts only",
+      "destination": "finishes.ts (W-04)"
+    },
+    {
+      "token": "tone-text-display-lg",
+      "reason": "responsive clamp()/vw length; NSH theme numbers cannot resolve viewport units",
+      "destination": "semantic.ts TONE_TYPOGRAPHY_SCHEMA.displayText (responsive helper in W-04)"
+    },
+    {
+      "token": "tone-text-display-md",
+      "reason": "responsive clamp()/vw length; NSH theme numbers cannot resolve viewport units",
+      "destination": "semantic.ts TONE_TYPOGRAPHY_SCHEMA.displayText (responsive helper in W-04)"
+    },
+    {
+      "token": "tone-text-display-sm",
+      "reason": "responsive clamp()/vw length; NSH theme numbers cannot resolve viewport units",
+      "destination": "semantic.ts TONE_TYPOGRAPHY_SCHEMA.displayText (responsive helper in W-04)"
+    }
+  ],
+  "failures": []
+}
