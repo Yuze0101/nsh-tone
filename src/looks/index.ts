@@ -19,3 +19,4 @@ export * from "./toggle";
 export * from "./toolbar";
 export * from "./scroll";
 export * from "./split-button";
+export * from "./carousel";

@@ -32,3 +32,4 @@ export * from "./toggle-group";
 export * from "./toolbar";
 export * from "./scroll-area";
 export * from "./split-button";
+export * from "./carousel";
