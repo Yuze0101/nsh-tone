@@ -188,6 +188,14 @@
 - **验证**：`tests/components/copy-button.test.tsx` 2/2（测试剪贴板内容、Copied/Copy failed 状态与复位、回调顺序、禁用、`writeText` 失败/拒绝、Live text、深色 token）；gallery 3/3；look-guard 通过；audit 110 文件 0 违规；harness ALL PASS 17/17；截图 `docs/screenshots/copy-button/{light,dark}.png` 760×190。
 - **证据**：`packages/tone/src/ui/copy-button.tsx`、`tests/components/{copy-button.test.tsx,entries/copy-button.tsx}`、`gallery/src/{demos,shots}/copy-button.tsx`、`docs-site/src/content/api/copy-button.{zh,en}.md`、`docs/screenshots/copy-button/{light,dark}.png`。
 
+### D-027 Stateful Button（P1 `stateful-button`，2026-12-24）
+- **决定**：
+  - `ToneStatefulButton`（`packages/tone/src/ui/stateful-button.tsx`）按 bucket A 包装 `ToneButton`，不新增 look/颜色字面量。状态 `ToneButtonState = "idle" | "loading" | "success" | "error"`：非受控时按压调用 `onPress`，返回 thenable 才进入 `loading`（`loadingLabel` 默认 `"<label>…"`，ToneButton loading 转圈/busy/拒绝按压且不变暗），resolve → `success`（`successLabel` 默认 "Done"，`successIcon` 默认 `check`，`onSuccess(value)`），reject 或同步抛出 → `error`（`errorLabel` 默认 "Try again"，`errorIcon` 默认 `circle-x`，`onError(reason)`）；success/error 经 `duration`（默认 1600ms，有限正数否则默认）自动回 `idle`，新状态/按压清除旧计时器，`cleanup()` 清理并丢弃卸载后的异步续体；返回非 Promise 保持 idle（普通点击），同步抛出仍走 error。
+  - 受控 `state` 传值时直接按该状态渲染，跳过内部转换、计时器与 `onStateChange`；`onPress` 照常透传但 `disabled` 或 `state === "loading"` 时拒绝（统一对非受控/受控）。
+  - 外观：`variant`（默认 primary）用于 idle/loading；`successVariant`/`errorVariant` 可选覆盖成功/错误变体（默认沿用 `variant`）；空闲 `icon`；成功/错误独立图标；`size`/`fullWidth`/`disabled`/`style`/`class`/`testID` 透传；可访问名称跟随当前标签（覆盖 `accessibilityLabel` 时恒定）。
+- **验证**：`tests/components/stateful-button.test.tsx` 2/2（异步 loading→success→idle 事件序列与拒绝重复按压、同步点击保持 idle、同步抛出/异步拒绝 error、自定义标签/图标/变体、受控状态切换与按压透传、禁用、深色 token）；look-guard 通过；audit 113 文件 0 违规；harness ALL PASS 17/17；截图 `docs/screenshots/stateful-button/{light,dark}.png` 760×190；gallery 3/3。
+- **证据**：`packages/tone/src/ui/stateful-button.tsx`、`tests/components/{stateful-button.test.tsx,entries/stateful-button.tsx}`、`gallery/src/{demos,shots}/stateful-button.tsx`、`docs-site/src/content/api/stateful-button.{zh,en}.md`、`docs/screenshots/stateful-button/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

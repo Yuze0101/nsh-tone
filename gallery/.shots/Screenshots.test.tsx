@@ -401,3 +401,17 @@ test("copy-button dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/copy-button/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("stateful-button light screenshot", async () => {
+  const app = await open("../src/shots/stateful-button.tsx", { colorScheme: "light", width: 760, height: 190 });
+  await app.waitFor("text:ToneStatefulButton", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/stateful-button/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("stateful-button dark screenshot", async () => {
+  const app = await open("../src/shots/stateful-button.tsx", { colorScheme: "dark", width: 760, height: 190 });
+  await app.waitFor("text:ToneStatefulButton", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/stateful-button/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

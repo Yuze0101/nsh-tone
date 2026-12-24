@@ -6,6 +6,7 @@ import {
 import "nsh-tone/fonts/misans";
 import { ButtonDemo } from "./src/demos/button";
 import { CopyButtonDemo } from "./src/demos/copy-button";
+import { StatefulButtonDemo } from "./src/demos/stateful-button";
 import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
@@ -129,10 +130,12 @@ function GalleryCard(props: { title: string; hint?: string; children?: any; widt
 
 function ButtonsSection() {
   return (
-    <GalleryCard title="Buttons 按钮" hint="ToneButton · 6 variants × sizes · ToneCopyButton">
+    <GalleryCard title="Buttons 按钮" hint="ToneButton · 6 variants × sizes · ToneCopyButton · ToneStatefulButton">
       <ButtonDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <CopyButtonDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <StatefulButtonDemo />
     </GalleryCard>
   );
 }
