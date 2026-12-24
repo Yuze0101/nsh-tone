@@ -135,22 +135,33 @@ export function radioDotStyle(options: RadioLookOptions = {}): ViewStyle {
   };
 }
 
+export type SwitchSize = "sm" | "md" | "lg";
+export type SwitchTone = "accent" | "primary";
+
 export interface SwitchLookOptions {
   disabled?: Live<boolean | undefined>;
+  size?: Live<SwitchSize | undefined>;
+  /** Track when on: `accent` (default, `tone-control-accent`) or `primary` (`tone-primary`). */
+  tone?: Live<SwitchTone | undefined>;
 }
+
+const SWITCH_SIZES: Record<SwitchSize, { w: number; h: number; pad: number; thumb: number }> = {
+  sm: { w: 34, h: 18, pad: 2, thumb: 14 },
+  md: { w: 40, h: 22, pad: 2, thumb: 18 },
+  lg: { w: 48, h: 26, pad: 2, thumb: 22 },
+};
 
 /** Switch look (`on` is the live checked value): sunk track, traveling knob. */
 export function switchLook(on: Live<boolean>, options: SwitchLookOptions = {}) {
   const axis = useLookAxis();
   const checked = () => !!read(on);
   const disabled = () => !!read(options.disabled);
+  const tone = () => (read(options.tone) ?? "accent") as SwitchTone;
   const dims = () => {
-    const w = 40;
-    const h = 22;
-    const pad = 2;
-    const thumb = 18;
-    return { w, h, pad, thumb, travel: w - 2 * pad - thumb };
+    const d = SWITCH_SIZES[(read(options.size) ?? "md") as SwitchSize] ?? SWITCH_SIZES.md;
+    return { ...d, travel: d.w - 2 * d.pad - d.thumb };
   };
+  const thumbOn = () => toneColor(tone() === "primary" ? "tone-ink-on-primary" : "tone-switch-thumb-checked");
   return {
     get trackStyle(): ViewStyle {
       const d = dims();
@@ -160,7 +171,9 @@ export function switchLook(on: Live<boolean>, options: SwitchLookOptions = {}) {
         padding: d.pad,
         borderRadius: d.h / 2,
         borderWidth: 0,
-        backgroundColor: toneColor(checked() ? "tone-control-accent" : "tone-switch-track"),
+        backgroundColor: toneColor(
+          checked() ? (tone() === "primary" ? "tone-primary" : "tone-control-accent") : "tone-switch-track"
+        ),
         boxShadow: toneFinishes().elevation.inputTrough,
         ...transitionStyle(axis, "background-color, box-shadow", { durationMs: 160 }),
       };
@@ -174,7 +187,7 @@ export function switchLook(on: Live<boolean>, options: SwitchLookOptions = {}) {
         width: d.thumb,
         height: d.thumb,
         borderRadius: d.thumb / 2,
-        backgroundColor: toneColor(checked() ? "tone-switch-thumb-checked" : "tone-neutral-0"),
+        backgroundColor: checked() ? thumbOn() : toneColor("tone-neutral-0"),
         boxShadow: toneFinishes().elevation.shadowXs,
         translate: [checked() ? d.travel : 0, 0],
         ...transitionStyle(axis, "transform, background-color, box-shadow", { durationMs: 230 }),
