@@ -21,3 +21,4 @@ export * from "./scroll";
 export * from "./split-button";
 export * from "./carousel";
 export * from "./number-field";
+export * from "./otp";
