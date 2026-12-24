@@ -29,7 +29,7 @@ density-toggle	component	Density Toggle	密度切换	ToneDensityToggle	core	core
 font-size-control	component	Font Size Control	字号调节	ToneFontSizeControl	core	core	B	Slider/ToggleGroup + theme	P1	todo						todo	
 input	component	Input	输入框	ToneInput	form	form	A	Input	P0	done	packages/tone/src/ui/input.tsx;packages/tone/src/looks/field.ts	tests/components/input.test.tsx;tests/components/entries/input.tsx	gallery/src/demos/input.tsx	docs-site/src/content/api/input.zh.md;docs-site/src/content/api/input.en.md	docs/screenshots/input/light.png;docs/screenshots/input/dark.png	pass	凹槽/ghost、label/desc/error、clear、password toggle、图标/装饰、IME 守卫、sm/md/lg；nsh test 4/4；harness 15/15；截图 760×620
 input-group	component	Input Group	组合输入框	ToneInputGroup	form	form	B	View + Input	P1	todo						todo	
-textarea	component	Textarea	多行文本框	ToneTextarea	form	form	A	Input (multiline)	P0	todo						todo	
+textarea	component	Textarea	多行文本框	ToneTextarea	form	form	A	Input (multiline)	P0	done	packages/tone/src/ui/textarea.tsx;packages/tone/src/looks/field.ts	tests/components/textarea.test.tsx;tests/components/entries/textarea.tsx	gallery/src/demos/textarea.tsx	docs-site/src/content/api/textarea.zh.md;docs-site/src/content/api/textarea.en.md	docs/screenshots/textarea/light.png;docs/screenshots/textarea/dark.png	pass	counter 90%/limit、auto-grow 60→160 clamp、68/84/108、ghost/error/IME；nsh test 4/4；harness 15/15；截图 760×520
 number-field	component	Number Field	数字步进框	ToneNumberField	form	form	A	NumberInput	P1	todo						todo	
 checkbox	component	Checkbox	复选框	ToneCheckbox	form	form	A	Checkbox	P0	todo						todo	
 checkbox-group	component	Checkbox Group	复选框组	ToneCheckboxGroup	form	form	B	Checkbox + View	P1	todo						todo	

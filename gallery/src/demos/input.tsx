@@ -54,9 +54,9 @@ export function InputDemo() {
         <ToneInput testID="demo-input-disabled" label="Locked" disabled value="Read only" wrapperStyle={{ flex: 1 }} />
       </View>
       <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-end" }}>
-        <ToneInput testID="demo-input-sm" label="Small" size="sm" value="32pt" />
-        <ToneInput testID="demo-input-md" label="Medium" size="md" value="36pt" />
-        <ToneInput testID="demo-input-lg" label="Large" size="lg" value="42pt" />
+        <ToneInput testID="demo-input-sm" label="Small" size="sm" value="32pt" wrapperStyle={{ flex: 1 }} />
+        <ToneInput testID="demo-input-md" label="Medium" size="md" value="36pt" wrapperStyle={{ flex: 1 }} />
+        <ToneInput testID="demo-input-lg" label="Large" size="lg" value="42pt" wrapperStyle={{ flex: 1 }} />
       </View>
       <Text style={{ fontSize: 12, color: String(token("tone-ink-muted")) }}>{`Live email: ${email()} · filter: ${filter() || "—"}`}</Text>
     </View>

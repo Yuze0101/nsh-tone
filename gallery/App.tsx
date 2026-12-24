@@ -15,6 +15,7 @@ import {
 import "nsh-tone/fonts/misans";
 import { ButtonDemo } from "./src/demos/button";
 import { InputDemo } from "./src/demos/input";
+import { TextareaDemo } from "./src/demos/textarea";
 import {
   ToneApp,
   ToneInput,
@@ -142,6 +143,14 @@ function FieldsSection() {
   return (
     <GalleryCard title="Fields 表单" hint="ToneInput · well · error · clear · password">
       <InputDemo />
+    </GalleryCard>
+  );
+}
+
+function TextareaSection() {
+  return (
+    <GalleryCard title="Textarea 多行输入" hint="counter · error · ghost · auto-grow">
+      <TextareaDemo />
     </GalleryCard>
   );
 }
@@ -393,12 +402,13 @@ function App() {
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
           <ButtonsSection />
           <FieldsSection />
+          <TextareaSection />
           <SelectionSection />
           <TabsMeterSection />
           <DisclosureSection />
           <OverlaySection />
           <SurfaceScopeSection />
-          <GalleryCard title="Status & Icons 图标集" hint="41 Lucide icons · tone-ink reactive">
+          <GalleryCard title="Status & Icons 图标集" hint="41 Lucide icons · tone-ink reactive" width={1040}>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
               <ToneIcon name="search" size={16} tint={ink()} />
               <ToneIcon name="bell" size={16} tint={ink()} />

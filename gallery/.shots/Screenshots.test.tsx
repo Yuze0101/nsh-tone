@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 1500 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 2100 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 1500 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 2100 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -39,5 +39,19 @@ test("input dark screenshot", async () => {
   const app = await open("../src/shots/input.tsx", { colorScheme: "dark", width: 760, height: 620 });
   await app.waitFor("text:ToneInput", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/input/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("textarea light screenshot", async () => {
+  const app = await open("../src/shots/textarea.tsx", { colorScheme: "light", width: 760, height: 520 });
+  await app.waitFor("text:ToneTextarea", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/textarea/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("textarea dark screenshot", async () => {
+  const app = await open("../src/shots/textarea.tsx", { colorScheme: "dark", width: 760, height: 520 });
+  await app.waitFor("text:ToneTextarea", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/textarea/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
