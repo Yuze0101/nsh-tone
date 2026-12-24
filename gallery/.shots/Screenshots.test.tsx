@@ -113,14 +113,14 @@ test("slider dark screenshot", async () => {
 });
 
 test("select light screenshot", async () => {
-  const app = await open("../src/shots/select.tsx", { colorScheme: "light", width: 760, height: 560 });
+  const app = await open("../src/shots/select.tsx", { colorScheme: "light", width: 760, height: 420 });
   await app.waitFor("text:ToneSelect", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/select/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("select dark screenshot", async () => {
-  const app = await open("../src/shots/select.tsx", { colorScheme: "dark", width: 760, height: 560 });
+  const app = await open("../src/shots/select.tsx", { colorScheme: "dark", width: 760, height: 420 });
   await app.waitFor("text:ToneSelect", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/select/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -141,28 +141,28 @@ test("combobox dark screenshot", async () => {
 });
 
 test("dialog light screenshot", async () => {
-  const app = await open("../src/shots/dialog.tsx", { colorScheme: "light", width: 760, height: 560 });
+  const app = await open("../src/shots/dialog.tsx", { colorScheme: "light", width: 760, height: 420 });
   await app.waitFor("role:dialog[Edit profile]", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/dialog/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("dialog dark screenshot", async () => {
-  const app = await open("../src/shots/dialog.tsx", { colorScheme: "dark", width: 760, height: 560 });
+  const app = await open("../src/shots/dialog.tsx", { colorScheme: "dark", width: 760, height: 420 });
   await app.waitFor("role:dialog[Edit profile]", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/dialog/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("sheet light screenshot", async () => {
-  const app = await open("../src/shots/sheet.tsx", { colorScheme: "light", width: 760, height: 560 });
+  const app = await open("../src/shots/sheet.tsx", { colorScheme: "light", width: 760, height: 420 });
   await app.waitFor("role:dialog[Filters]", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/sheet/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("sheet dark screenshot", async () => {
-  const app = await open("../src/shots/sheet.tsx", { colorScheme: "dark", width: 760, height: 560 });
+  const app = await open("../src/shots/sheet.tsx", { colorScheme: "dark", width: 760, height: 420 });
   await app.waitFor("role:dialog[Filters]", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/sheet/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -255,5 +255,19 @@ test("toaster dark screenshot", async () => {
   await app.hover("id:tone-toaster-toast-saved");
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/toaster/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("progress light screenshot", async () => {
+  const app = await open("../src/shots/progress.tsx", { colorScheme: "light", width: 760, height: 420 });
+  await app.waitFor("text:ToneProgress", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/progress/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("progress dark screenshot", async () => {
+  const app = await open("../src/shots/progress.tsx", { colorScheme: "dark", width: 760, height: 420 });
+  await app.waitFor("text:ToneProgress", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/progress/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

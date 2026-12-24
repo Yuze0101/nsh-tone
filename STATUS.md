@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 17/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 26/222 条目
-- **上一个完成**：`toaster`（ToneToaster）—— `nsh/base` ToastManager/ToastStack/Toast 包装：`<ToneToaster />` 单挂载 + `toast`/`updateToast`/`dismissToast`/`dismissAllToasts`；`toastLook` 纸面卡片、六类图标 `toastKindTint`（loading 旋转 + reduceMotion）、title/text、link 操作与 ghost 关闭、时长/Infinity/onDismiss、200ms 进出场类、桌面右下 340 / 触摸底部全宽、Escape/滑动/展开暂停；test 3/3、demo、双语文档、760×300 light/dark 截图、audit pass
-- **下一个**：`progress`（ToneProgress：进度条，待做）
+- **进度**：components 18/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 27/222 条目
+- **上一个完成**：`progress`（ToneProgress）—— `nsh/base` Progress 包装：`progressLook` 药丸轨道 + 七种语义色填充、`sm`/`md`/`lg` 4/6/10pt 与 `height` 覆盖、`label`/`valueLabel`/`showValue` 表头、`max` 换算与 0–100 夹取、`indeterminate` 三分之一呼吸段（`w-1/3 animate-pulse motion-reduce:animate-none`）、`progressbar` 角色；test 2/2、demo、双语文档、760×420 light/dark 截图、audit pass
+- **下一个**：`badge`（ToneBadge：徽章，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，26/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，27/222 done）
 
 ## 已完成
 
@@ -44,6 +44,7 @@
 | tabs | 2026-12-24 | `packages/tone/src/ui/tabs.tsx`、`packages/tone/src/looks/tabs.ts`、`tests/components/{tabs.test.tsx,entries/tabs.tsx}`、`gallery/src/demos/tabs.tsx`、`gallery/src/shots/tabs.tsx`、`docs-site/src/content/api/tabs.{zh,en}.md`、`docs/screenshots/tabs/{light,dark}.png` | segmented 凹槽轨道+滑块、underline 细线+墨条、声明式 items/图标/禁用/受控/defaultValue、水平/垂直、tabpanel、onChange/onValueChange；实测切换/禁用/受控/垂直/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | accordion | 2026-12-24 | `packages/tone/src/ui/accordion.tsx`、`tests/components/{accordion.test.tsx,entries/accordion.tsx}`、`gallery/src/demos/accordion.tsx`、`gallery/src/shots/accordion.tsx`、`docs-site/src/content/api/accordion.{zh,en}.md`、`docs/screenshots/accordion/{light,dark}.png` | 声明式 items（title/content/hint/icon/disabled）、disclosure looks（36/44pt、悬停/按压/焦点环、45% 禁用、200ms 箭头旋转）、单开/多开、collapsible、reveal/keepMounted、受控/defaultValue、onChange/onValueChange、根禁用；实测单开切换/多开/不可折叠/受控/根禁用/主题切换；nsh test 3/3；760×500 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | toaster | 2026-12-24 | `packages/tone/src/ui/toaster.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{toaster.test.tsx,entries/toaster.tsx}`、`gallery/src/demos/toaster.tsx`、`gallery/src/shots/toaster.tsx`、`docs-site/src/content/api/toaster.{zh,en}.md`、`docs/screenshots/toaster/{light,dark}.png` | nsh/base ToastManager/ToastStack/Toast 包装：单挂载 ToneToaster + toast/updateToast/dismissToast/dismissAllToasts；纸面卡片 toastLook、六类图标/语义色 toastKindTint（loading 旋转+reduceMotion）、action/close、时长/Infinity/onDismiss、200ms 进出场、桌面右下 340 / 触摸底部全宽、Escape/滑动/展开暂停；实测 action/close/dismiss-all/更新/自动消失/Escape/主题切换；nsh test 3/3；760×300 截图 + gallery 1100×3400；harness 15/15；audit pass |
+| progress | 2026-12-24 | `packages/tone/src/ui/progress.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{progress.test.tsx,entries/progress.tsx}`、`gallery/src/demos/progress.tsx`、`gallery/src/shots/progress.tsx`、`docs-site/src/content/api/progress.{zh,en}.md`、`docs/screenshots/progress/{light,dark}.png` | nsh/base Progress 包装：progressLook 药丸轨道/七色语义填充、sm/md/lg 4/6/10pt + height 覆盖、label/value 表头、max 换算与 0–100 夹取、valueLabel/showValue、indeterminate 呼吸段（look 扩展 motion-reduce）、progressbar 角色；实测尺寸/夹取/自定义值/不确定/响应式 +10/主题切换；nsh test 2/2；760×420 截图 + gallery 1100×3400；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -62,6 +63,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #18：`progress`（ToneProgress）
+
+- 实现 `packages/tone/src/ui/progress.tsx` 包装 `nsh/base` `Progress`：复用 `looks/meter.ts` `progressLook`（轨道 `tone-bg-muted`、圆角随高、裁剪；填充按 tone：primary `tone-primary`、accent `tone-accent-solid`、success/warning/danger/info/ai `tone-<tone>-solid`，180ms 背景色过渡）；`size` sm/md/lg → 4/6/10pt，`height` 显式覆盖；`max` 刻度换算与 0–100 夹取（非正/非有限 max 回退 100、非有限 value 归 0）；`label`/`valueLabel`/`showValue` 表头（`meterLabelStyle` 左、`meterValueStyle` 右，默认确定进度且有 label 时显示百分比，indeterminate 只显示 label，强制 `showValue` 显示 `…`）；`indeterminate` 透传基座并在 `progressLook` 将 `indicatorClass` 扩展为 `w-1/3 animate-pulse motion-reduce:animate-none`；`accessibilityLabel` 默认 label；根 `testID` + 基座 `${testID}-bar`；`style`/`class`
+- 测试：`tests/components/progress.test.tsx` 2/2（`role:progressbar[Import budget]` + 68% 表头/标签 `#505056ff`/数值 `#09090bff`；sm/md/lg/显式高 = 4/6/10/14；max=10 value=3 → 30%；150 夹到 100%；`valueLabel` 12 of 16 MB；`showValue=false` 仅 label；indeterminate 仅 label / 自定义 `…`；+10 更新 78% 并移除 68%；主题切换标签 `#505056ff`→`#b4b4baff`、数值 `#09090bff`→`#fafafaff`）；组件套件 57/57（18 文件）
+- Demo/截图：新增 `gallery/src/demos/progress.tsx`（预算 68%、success 42%、indeterminate accent、+10% 触发，保留 `gallery-progress-actions` 与 78% 断言）替换 `gallery/App.tsx` TabsMeterSection 的手写 base Progress（移除 base Progress/progressLook 导入）；`gallery/src/shots/progress.tsx`（demo + 七种色系双列 + sm/md/lg 三尺寸）→ `docs/screenshots/progress/{light,dark}.png`（760×420，已视觉复查并从 560 收紧）；gallery 截图重拍（1100×3400，页脚完整）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/progress.{zh,en}.md`（order 18）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 27/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #17：`toaster`（ToneToaster）
 

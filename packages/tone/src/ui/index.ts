@@ -16,3 +16,4 @@ export * from "./dropdown-menu";
 export * from "./tabs";
 export * from "./accordion";
 export * from "./toaster";
+export * from "./progress";

@@ -2,7 +2,6 @@ import { mount, signal, Text, View, token, colorScheme, setColorScheme, type Tex
 import { Window } from "nsh/desktop";
 import {
   Button,
-  Progress,
 } from "nsh/base";
 import "nsh-tone/fonts/misans";
 import { ButtonDemo } from "./src/demos/button";
@@ -21,6 +20,7 @@ import { TooltipDemo } from "./src/demos/tooltip";
 import { TabsDemo } from "./src/demos/tabs";
 import { AccordionDemo } from "./src/demos/accordion";
 import { ToasterDemo } from "./src/demos/toaster";
+import { ProgressDemo } from "./src/demos/progress";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -36,7 +36,6 @@ import {
   TONE_MOTION_MODES,
   buttonLook,
   buttonLabel,
-  progressLook,
   cardStyle,
   insetSurfaceStyle,
   rowLook,
@@ -166,25 +165,10 @@ function RadioSection() {
 }
 
 function TabsMeterSection() {
-  const amount = signal(68);
   return (
     <GalleryCard title="Tabs · Progress · Slider 标签、进度与滑块" hint="sunk track · thumb · drag">
       <TabsDemo />
-      <View style={{ gap: 10 }}>
-        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <Text style={fontSans("tone-text-xs")}>Import budget 导入预算</Text>
-          <Text style={{ ...fontSans("tone-text-xs", 500), color: ink() }}>{`${amount()}%`}</Text>
-        </View>
-        <Progress value={amount()} {...progressLook({ tone: "primary", height: 6 })} />
-        <Progress value={42} {...progressLook({ tone: "success", height: 6 })} />
-        <Progress indeterminate value={30} {...progressLook({ tone: "accent", height: 6, indeterminate: true })} />
-      </View>
-      <View style={{ flexDirection: "row", gap: 8 }}>
-        <View testID="gallery-progress-actions" onPress={() => amount.update((n) => (n + 10 > 100 ? 20 : n + 10))}>
-          <Text style={fontSans("tone-text-xs")}>+10%</Text>
-        </View>
-        <Text style={mutedTextStyle()}>Tap +10% to test meter</Text>
-      </View>
+      <ProgressDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <SliderDemo />
     </GalleryCard>
