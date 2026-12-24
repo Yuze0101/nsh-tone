@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12370 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12800 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12370 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12800 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12370 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12800 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -680,4 +680,50 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.texts("id:demo-ti-status")[0] === "stack tokens,motion,brand · limit alpha,beta,gamma · 5 updates", { timeout: 5000 });
   expect(app.texts("id:demo-ti-limit-count")[0]).toBe("3/3");
   expect(app.texts("id:demo-ti-limit-live")[0]).toBe("Added gamma. Reached maximum of 3 tags");
+  // File dropzone: queue states, retry/remove, picker adds, validation rejections.
+  expect(app.texts("id:demo-fd-status")[0]).toBe("main 4 · limit 0 · retries 0 · rejects none");
+  expect(app.viewStyle("id:demo-fd-main-zone")!.borderColors?.[0]).toBe("#d4d4d8ff");
+  expect(app.viewStyle("id:demo-fd-main-zone")!.cornerRadii).toEqual([22, 22, 22, 22]);
+  expect(app.layout("id:demo-fd-main-zone")!.width).toBe(478);
+  expect(app.layout("id:demo-fd-main-list")!.height).toBe(235);
+  expect(app.layout("id:demo-fd-main-item-sketch-preview")).toMatchObject({ width: 32, height: 32 });
+  expect(app.texts("id:demo-fd-main-item-broken-meta")[0]).toBe("Failed");
+  expect(app.accessibility("id:demo-fd-main-item-broken-retry")!.label).toBe("Retry broken.csv");
+  expect(app.enabled("id:demo-fd-disabled-zone")).toBe(false);
+  expect(app.viewStyle("id:demo-fd-disabled-zone")!.opacity).toBeCloseTo(0.45, 2);
+  await app.press("id:demo-fd-main-item-broken-retry");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 0 · retries 1 · rejects none", { timeout: 5000 });
+  expect(app.texts("id:demo-fd-main-item-broken-meta")[0]).toBe("40%");
+  expect(app.shows("id:demo-fd-main-item-broken-error-text")).toBe(false);
+  await app.press("id:demo-fd-main-item-tokens-remove");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 3 · limit 0 · retries 1 · rejects none", { timeout: 5000 });
+  app.onPick(() => [{ name: "notes.md", type: "text/markdown", data: new Uint8Array(2048) }]);
+  await app.press("id:demo-fd-main-zone");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 0 · retries 1 · rejects none", { timeout: 5000 });
+  expect(app.shows("id:demo-fd-main-item-g0-0")).toBe(true);
+  expect(app.texts("id:demo-fd-main-item-g0-0-meta")[0]).toBe("2 KB");
+  app.onPick(() => [{ name: "bad.txt", type: "text/plain", data: new Uint8Array(100) }]);
+  await app.press("id:demo-fd-limit-zone");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 0 · retries 1 · rejects accept:bad.txt", { timeout: 5000 });
+  expect(app.accessibility("id:demo-fd-limit-error")!.name).toBe("Unsupported file type: bad.txt");
+  expect(app.viewStyle("id:demo-fd-limit-zone")!.borderColors?.[0]).toBe("#ce2d32ff");
+  app.onPick(() => [
+    { name: "hero.png", type: "image/png", data: new Uint8Array(2048) },
+    { name: "draft.pdf", type: "application/pdf", data: new Uint8Array(4096) },
+  ]);
+  await app.press("id:demo-fd-limit-zone");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 2 · retries 1 · rejects accept:bad.txt", { timeout: 5000 });
+  expect(app.shows("id:demo-fd-limit-error")).toBe(false);
+  expect(app.texts("id:demo-fd-limit-item-l0-0-meta")[0]).toBe("2 KB");
+  expect(app.texts("id:demo-fd-limit-item-l0-1-meta")[0]).toBe("4 KB");
+  app.onPick(() => [{ name: "third.png", type: "image/png", data: new Uint8Array(512) }]);
+  await app.press("id:demo-fd-limit-zone");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 2 · retries 1 · rejects accept:bad.txt,maxFiles:third.png", { timeout: 5000 });
+  expect(app.accessibility("id:demo-fd-limit-error")!.name).toBe("Maximum 2 files allowed");
+  app.onPick(() => [{ name: "huge.png", type: "image/png", data: new Uint8Array(2 * 1024 * 1024 + 1) }]);
+  await app.press("id:demo-fd-limit-zone");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 2 · retries 1 · rejects accept:bad.txt,maxFiles:third.png,maxSize:huge.png", { timeout: 5000 });
+  expect(app.accessibility("id:demo-fd-limit-error")!.name).toBe("huge.png exceeds 2 MB");
+  await app.press("id:demo-fd-limit-item-l0-0-remove");
+  await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 1 · retries 1 · rejects accept:bad.txt,maxFiles:third.png,maxSize:huge.png", { timeout: 5000 });
 });

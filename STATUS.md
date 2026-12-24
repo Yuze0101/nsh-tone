@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 69/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 45/92 条目，总完成 80/222
-- **上一个完成**：`tag-input`（ToneTagInput）—— 芯片式标签输入框：微凹输入井 sm32/md36/lg42、accent focus-within 光晕、danger invalid 环与错误行、禁用填充、10pt 同心圆角芯片与 13pt/500 文本、Backspace 警戒态、16pt 移除按钮、Enter/逗号/粘贴拆分提交、去重与空白跳过、maxTags 上限与 n/max 计数、stripHash、英文/中文实时读屏公告与占位、16pt 触控输入、深色；5/5 测试、760×380 双色截图、双语文档、画廊 Tag Input 卡片
-- **下一个**：`file-dropzone`（文件拖拽上传 ToneFileDropzone，P1 原子，bucket B DragAndDrop；已置 in_progress）
+- **进度**：components 70/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 46/92 条目，总完成 81/222
+- **上一个完成**：`file-dropzone`（ToneFileDropzone）—— 虚线拖拽上传区与可控上传队列：22pt 圆角拖拽面、拖入 accent-soft 填充 + accent 边 + 1.01 缩放、无效 danger 边、禁用 45%、auto hint、Picker.pickFiles 选择与 onFileDrop 原生拖放（fs stat 补大小）、accept/maxSize/maxFiles 校验与中英文拒收消息、排队/上传中/完成/失败行与预览/类型/状态徽标、进度条、错误行、重试/移除、键盘 Enter/Space 与三层焦点环、深色；5/5 测试、760×810 双色截图、双语文档、画廊 File Dropzone 卡片
+- **下一个**：`form`（表单 ToneForm，P1 原子，bucket B signals + Field；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，80/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，81/222 done）
 
 ## 已完成
 
@@ -98,10 +98,11 @@
 | checkbox-group | 2026-12-25 | `packages/tone/src/ui/checkbox-group.tsx`、`packages/tone/src/looks/checkbox-group.ts`、`tests/components/{checkbox-group.test.tsx,entries/checkbox-group.tsx}`、`gallery/src/{demos,shots}/checkbox-group.tsx`、`docs-site/src/content/api/checkbox-group.{zh,en}.md`、`docs/screenshots/checkbox-group/{light,dark}.png`、D-066 | ToneCheckboxGroup：list/cards 多选组、图标/描述/meta、受控与非受控、组/项禁用、必填、内联错误行、zh/en 与 aria 别名、深色；4/4 测试、3/3 画廊、audit 265 文件 0 违规 |
 | preset-tile | 2026-12-25 | `packages/tone/src/ui/preset-tile.tsx`、`packages/tone/src/looks/preset-tile.ts`、`tests/components/{preset-tile.test.tsx,entries/preset-tile.tsx}`、`gallery/src/{demos,shots}/preset-tile.tsx`、`docs-site/src/content/api/preset-tile.{zh,en}.md`、`docs/screenshots/preset-tile/{light,dark}.png`、D-067 | TonePresetTile + Group：72pt 卡片、选中表面叠加层 shadowXs、tone 图标、悬停、2–4 列等宽网格、RadioGroup roving 方向键、禁用、zh/en 与深色；4/4 测试、3/3 画廊、audit 269 文件 0 违规 |
 | tag-input | 2026-12-25 | `packages/tone/src/ui/tag-input.tsx`、`packages/tone/src/looks/tag-input.ts`、`tests/components/{tag-input.test.tsx,entries/tag-input.tsx}`、`gallery/src/{demos,shots}/tag-input.tsx`、`docs-site/src/content/api/tag-input.{zh,en}.md`、`docs/screenshots/tag-input/{light,dark}.png`、D-068 | ToneTagInput：微凹输入井 sm/md/lg、10pt 同心芯片、Backspace 警戒移除、Enter/逗号/粘贴拆分、maxTags 计数、stripHash、实时读屏公告、错误行、zh/en、触控 16pt 与深色；5/5 测试、3/3 画廊、audit 273 文件 0 违规 |
+| file-dropzone | 2026-12-25 | `packages/tone/src/ui/file-dropzone.tsx`、`packages/tone/src/looks/file-dropzone.ts`、`tests/components/{file-dropzone.test.tsx,entries/file-dropzone.tsx}`、`gallery/src/{demos,shots}/file-dropzone.tsx`、`docs-site/src/content/api/file-dropzone.{zh,en}.md`、`docs/screenshots/file-dropzone/{light,dark}.png`、D-069 | ToneFileDropzone：虚线拖拽面、拖入态、Picker + onFileDrop 校验拒收、可控上传队列与预览/进度/错误行/重试移除、zh/en、触控与深色；5/5 测试、3/3 画廊、audit 277 文件 0 违规 |
 
 ## 进行中
 
-- `file-dropzone`（ToneFileDropzone，2026-12-25 起）：P1 原子，bucket B DragAndDrop；下一步实现文件拖拽上传（ToneFileDropzone）+ 测试 + demo/截图/双语文档
+- `form`（ToneForm，2026-12-25 起）：P1 原子，bucket B signals + Field；下一步实现表单容器（ToneForm）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -116,6 +117,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #70：`file-dropzone`（ToneFileDropzone）
+
+- 实现：新 look `packages/tone/src/looks/file-dropzone.ts`（`FileDropzoneLookOptions`、`fileDropzoneLook`：满宽列 gap10、虚线拖拽面居中列 gap6/padding 16-20/1.5pt 虚线/22 圆角/边 dragging `tone-control-accent` 或 invalid `tone-danger` 否则 `tone-border-strong`/底 dragging `tone-accent-soft` 否则 `tone-bg-card`/scale 1.01 非 reduced/160ms 过渡/`focusVisibleStyle` `focusRing()`/`disabledStyle` 0.45/36×36 上传徽标 10 圆角 surface 底/标题 14-500 行高 22.68 居中/hint 13-400 21.06 muted 居中/error row 行 gap6 + 13-500 21.06 danger-ink/队列列 gap6、条目行 gap10 16 圆角 1pt 边 surface 底 padding 12-8、错误边 `tone-danger-border`/预览 32×32 6 圆角 cover、徽标 28×28 6 圆角 subtle 底/正文 grow-shrink-basis0 gap4、顶行 gap8、名称 13-500 21.06 ink 单行、meta 13 21.06 muted 等宽、文件错误 13-400 21.06 danger-ink/动作行 gap4、按钮 padding 4-10 6 圆角 hover `tone-bg-hover` 禁用 0.45 focusRing/`fileKindTint`；纯函数 `fileKindOf`/`fileMatchesAccept`/`formatFileSize`/`formatAcceptLabel`/`resolveDropzoneHint`/`pickFiltersForAccept`）。新 UI `packages/tone/src/ui/file-dropzone.tsx`（`ToneFileDropzone`：可控 `files` 队列、`onFilesSelected`/`onAddFiles`/`onFiles`/`onReject`/`onRemoveFile`/`onRetryFile`；拖拽面 `role="button"` `onPress` → `Picker.pickFiles({ multiple, filters, maxSize })`，`onFileDragEnter/Leave` 维护拖入态，`onFileDrop` 优先 Web `files` 否则 `uris` 经名称解码 + `mimeTypes` + `fs/promises.stat` 补 size；`dispatchFiles` 校验 accept/maxSize/maxFiles/multiple 并生成中英文拒收消息；`displayedError = externalError ?? rejectMessage`；`hasError` 含 `aria-invalid`；`FileRow` 状态推断与徽标/预览/进度条/错误行/`ActionButton` 重试移除；zh/en 文案；`FileDropzone`/`FileDropzoneProps`/默认导出与类型别名）。`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/file-dropzone.test.tsx` 5/5（入口 `entries/file-dropzone.tsx`，900×2800，linux 指针）：浅色拖拽面 420×134 bg `#ffffffff`/边 `#d4d4d8ff`/圆角 22，队列 420×225 条目 46/47/50/64（y350/402/455/511）bg `#ffffffff`/边 `#e8e8ebff`/圆角 16，失败边 `#f4d1d2ff`，徽标 28×28 x33 y359、预览 32×32 x33 y464；名称 13/500/21.06/`#09090bff`、提示 13/400/21.06/`#505056ff`、错误行 13/500/21.06/`#bf2328ff`、行内错误 13/400/21.06/`#bf2328ff`；progressbar 高 4；重试/移除 21×21 x381/406 y533 名称 Retry broken.csv/Remove broken.csv；错误行 420×21 role alert 且 description 为文案、全页 1 alert、危险边 `#ce2d32ff`；aria-invalid 无 alert + label/description 映射；禁用 opacity 0.45/enabled false/按压抛错；拖入 look `#f4f4f5ff`/`#09090bff`（优先于 invalid）；Tab 焦点三层阴影 `#ffffffff`/`#09090bff`/`#09090b2e`。回调/中文/键盘：重试 broken→uploading 40% + 2 progressbar、移除 tokens；zh 重试/移除名称与状态 25%；Enter 与 Space 各 1 次 picker（picks 1→2）且 focus-0 行高 46。选择器：filters 12 后缀 + maxSize 2097152；`notes.txt` accept 拒收；`cover.png` 2048→selected/added/files、清错、行 2 KB；`huge.png` 2MB+1→`huge.png exceeds 2 MB`；`a.png`+`b.png`→a 加入 1 KB、b `maxFiles` 拒收 `Maximum 2 files allowed`；取消无变化。原生拖放：`shot%201.png` 0 B + `workstreams.tsv` 6143 B（stat）/types image/png 与 text/tab-separated-values；`notes.pdf` accept 拒收；`extra.png` 清错满 3；`last.png` maxFiles 3；maxSize 5000 拒收 `workstreams.tsv exceeds 5 KB`；`small.tsv` 清错；multiple=false 仅 one.txt；http 链接忽略；禁用区非拖放目标。深色：zone `#171719ff`/`#3f3f44ff`、错误/无效 `#cb3c41ff`、条目 `#171719ff`/`#262629ff`、失败边 `#e5484d57`、预览/徽标 `#121213ff`/`#262629ff`、拖入 `#fafafa1a`/`#fafafaff`、错误 `#ff9592ff`、提示 `#b4b4baff`、名称 `#fafafaff`、焦点阴影 `#0a0a0bff`/`#fafafaff`/`#fafafa38`。
+- Demo/截图：`gallery/src/demos/file-dropzone.tsx` + `gallery/src/shots/file-dropzone.tsx` 新 **File Dropzone 文件拖拽上传 卡片**（Tag Input 之后，末尾）：主队列 `demo-fd-main`（done/uploading/带 `file-thumb.png` 预览/失败重试 + 5 MB/6 项校验）、空校验区 `demo-fd-limit`（image+PDF/2 MB/2 项）、禁用区 `demo-fd-disabled` 与状态行 `demo-fd-status`；`gallery/App.test.tsx` 3/3（队列/预览/禁用、重试移除、选择器加入、accept/maxFiles/maxSize 拒收与错误行）；新增 `docs/screenshots/file-dropzone/{light,dark}.png` 760×810 并重拍 gallery 双色；headless 画廊高度 12370→12800，Web 11700→12130（footer 底部 12778/12104），shot 760×810（status 底部 781）；`tests/gallery.test.ts` dims 与 gallery 高度更新。
+- 文档：`docs-site/src/content/api/file-dropzone.{zh,en}.md`（order 70；类型、API 全表、look/工具导出、实测几何与交互、深色、与 Tone 差异：Picker 代替隐藏 input、onFileDrop + fs stat、无 ToneFieldContext、无弹簧缩放与队列进出动画、错误行无折叠动画、ARIA 映射、NSH 原生键盘激活、file-text 着色代替专用字形、`ToneSelectedFile[]` 参数、1.5pt 边报告 1pt、NSH 扩展）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 277 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（81/222）；TSV `audit=pass`；决策 D-069；下一项 `form` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #69：`tag-input`（ToneTagInput）
 

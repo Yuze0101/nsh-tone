@@ -51,3 +51,4 @@ export * from "./input-group";
 export * from "./checkbox-group";
 export * from "./preset-tile";
 export * from "./tag-input";
+export * from "./file-dropzone";
