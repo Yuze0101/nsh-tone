@@ -93,4 +93,11 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-tooltip-toggle");
   await app.waitUntil(() => !app.shows("text:Copy link"));
   await app.waitFor("text:Tooltip unpinned", { timeout: 3000 });
+  await app.press("id:demo-dropdown-trigger");
+  await app.waitFor("id:demo-dropdown-sidebar", { timeout: 5000 });
+  await app.press("id:demo-dropdown-sidebar");
+  await app.waitFor("text:Sidebar hidden", { timeout: 3000 });
+  await app.press("id:demo-dropdown-new");
+  await app.waitUntil(() => !app.shows("id:demo-dropdown-new"));
+  await app.waitFor("text:Created new file", { timeout: 3000 });
 });

@@ -24,6 +24,7 @@ import { DialogDemo } from "./src/demos/dialog";
 import { SheetDemo } from "./src/demos/sheet";
 import { PopoverDemo } from "./src/demos/popover";
 import { TooltipDemo } from "./src/demos/tooltip";
+import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
   ToneInput,
@@ -301,6 +302,7 @@ function OverlaySection() {
       <DialogDemo />
       <SheetDemo />
       <PopoverDemo />
+      <DropdownDemo />
     </GalleryCard>
   );
 }

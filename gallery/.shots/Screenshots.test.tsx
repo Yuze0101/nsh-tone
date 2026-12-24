@@ -195,3 +195,17 @@ test("tooltip dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/tooltip/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("dropdown-menu light screenshot", async () => {
+  const app = await open("../src/shots/dropdown-menu.tsx", { colorScheme: "light", width: 760, height: 420 });
+  await app.waitFor("id:demo-dropdown-new", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/dropdown-menu/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("dropdown-menu dark screenshot", async () => {
+  const app = await open("../src/shots/dropdown-menu.tsx", { colorScheme: "dark", width: 760, height: 420 });
+  await app.waitFor("id:demo-dropdown-new", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/dropdown-menu/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

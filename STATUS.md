@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 13/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 22/222 条目
-- **上一个完成**：`tooltip`（ToneTooltip）—— `nsh/base` Tooltip 包装：收缩包装触发器（`alignSelf:flex-start`）并在其 `tooltip` 属性挂基座 Tooltip；`tooltipLook` 纸面气泡（6pt 圆角/1px 边/shadowMd/横 8 纵 4）、`label`+`shortcut` 或富 `content`、`placement/align/offset/margin/delay/disabled/rich`、受控/`defaultOpen`、键盘聚焦立即显示、`onOpenChange`、120ms opacity；test 3/3、demo、双语文档、760×220 light/dark 截图、audit pass
-- **下一个**：`dropdown-menu`（ToneDropdownMenu：下拉菜单，待做）
+- **进度**：components 14/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 23/222 条目
+- **上一个完成**：`dropdown-menu`（ToneDropdownMenu）—— `nsh/base` Menu 包装：声明式 `items`（item/checkbox/radio/separator/label）、图标/快捷键/危险/禁用、`menuPopupLook` 弹层（1px 边/10pt 圆角/4 padding/minWidth 180）+160ms `opacity`+`scale(0.96)`、`menuItemLook` 行（30/44pt）、勾选/圆点指示器 150ms 过渡、`keepOpen` 响应式实时刷新与单选关闭、Escape/外部点击、`onSelect`；test 3/3、demo、双语文档、760×420 light/dark 截图、audit pass
+- **下一个**：`tabs`（ToneTabs：选项卡，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，22/222 done）
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，23/222 done）
 
 ## 已完成
 
@@ -40,6 +40,7 @@
 | sheet | 2026-12-24 | `packages/tone/src/ui/sheet.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{sheet.test.tsx,entries/sheet.tsx}`、`gallery/src/demos/sheet.tsx`、`gallery/src/shots/sheet.tsx`、`docs-site/src/content/api/sheet.{zh,en}.md`、`docs/screenshots/sheet/{light,dark}.png` | 底/顶/左/右边缘面板、纸面内圆角+scrim、grabber 药丸 adjustable、title/description/footer 固定底、ghost 关闭钮、受控/defaultOpen、Escape/遮罩/下滑、detents、侧宽 360/自定义；实测取消/右面板 320/禁用 Escape/detents large/主题切换；nsh test 3/3；760×560 截图；harness 15/15；audit pass |
 | popover | 2026-12-24 | `packages/tone/src/ui/popover.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{popover.test.tsx,entries/popover.tsx}`、`gallery/src/demos/popover.tsx`、`gallery/src/shots/popover.tsx`、`docs-site/src/content/api/popover.{zh,en}.md`、`docs/screenshots/popover/{light,dark}.png` | 锚定纸面卡片、title/description/showClose/footer、placement/align/offset/margin/width/compact、受控/defaultOpen、Escape/外部点击/关闭钮、onPosition、fade+scale；实测展开/定位 200pt/右侧 12pt/外部点击/主题切换；nsh test 3/3；760×420 截图 + gallery 1100×3300；harness 15/15；audit pass |
 | tooltip | 2026-12-24 | `packages/tone/src/ui/tooltip.tsx`、`tests/components/{tooltip.test.tsx,entries/tooltip.tsx}`、`gallery/src/demos/tooltip.tsx`、`gallery/src/shots/tooltip.tsx`、`docs-site/src/content/api/tooltip.{zh,en}.md`、`docs/screenshots/tooltip/{light,dark}.png` | 触发器收缩包装 + 基座 Tooltip、纸面气泡、label+shortcut/富内容、placement/offset/delay/disabled/rich、受控/非受控、悬停与键盘焦点即显、120ms opacity；实测悬停定位/富内容/禁用/焦点切换/受控/主题切换；nsh test 3/3；760×220 截图；harness 15/15；audit pass |
+| dropdown-menu | 2026-12-24 | `packages/tone/src/ui/dropdown-menu.tsx`、`tests/components/{dropdown-menu.test.tsx,entries/dropdown-menu.tsx}`、`gallery/src/demos/dropdown-menu.tsx`、`gallery/src/shots/dropdown-menu.tsx`、`docs-site/src/content/api/dropdown-menu.{zh,en}.md`、`docs/screenshots/dropdown-menu/{light,dark}.png` | 声明式 items 菜单、图标/快捷键/危险/禁用、纸面弹层 fade+scale、勾选/圆点指示器、keepOpen 实时刷新、单选关闭、Escape/外部点击；实测选择/危险/复选/单选/外部点击/主题切换；nsh test 3/3；760×420 截图；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -58,6 +59,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #14：`dropdown-menu`（ToneDropdownMenu）
+
+- 实现 `packages/tone/src/ui/dropdown-menu.tsx` 包装 `nsh/base` `Menu`/`MenuItem`/`MenuSeparator`：声明式 `ToneMenuItem`（`type`: item/checkbox/radio/separator/label，`id/label/icon/shortcut/disabled/destructive/checked/keepOpen/onSelect`）；弹层 `menuPopupLook({style})` + 160ms `opacity`+`scale(0.96)`；行 `menuItemLook` + `menuItemGlyph` + `menuItemLabel` + `menuItemNote` + `menuSeparator`/`menuLabelStyle`；勾选/单选 `MenuMark`（`indicatorClass="group"`，`group-checked:opacity-100 group-checked:scale-100` 150ms，check 图标 / 6pt 圆点 accent）；`keepOpen` 走 `closeOnSelect={!keepOpen}`；`onSelect` 菜单级 + 行级回调；`presentation/placement/align/offset/margin/closeOnPressOutside`、`open/defaultOpen`、`onOpenChange/onOpen/onClose/onCancel/onPosition`；`backdropStyle` 补 `tone-scrim`；`${testID}-${item.id}` 行标识与 `-separator-N`。修复声明式子节点在 `keepOpen` 勾选后不刷新：Menu children 改为响应式闭包 `{() => props.items.map(renderItem)}`，实测勾选状态实时更新
+- 测试：`tests/components/dropdown-menu.test.tsx` 3/3（light File 菜单：文本/分隔线/触发器 expanded/角色与禁用/危险；行圆角 [6,6,6,6]/高度 30/标签色 `#09090bff`/`#bf2328ff`/`#a1a1aaff`；选 New 关闭并回报 `Picked: new`/`file false select`；选 Delete；Escape 不改已选。View 菜单：sidebar `menuitemcheckbox` checked true→false 保持展开且实时更新、minimap→true、分组标题、radio 选 Date 关闭并回报、重开 checked 切换、Escape；外部点击关闭 File 并回报 `file false pressOutside` + 外部按钮 1 次。主题切换：dark `#fafafaff`/`#ff9592ff`/`#52525bff`）；组件套件 46/46（14 文件）
+- Demo/截图：`gallery/src/demos/dropdown-menu.tsx`（Overlays & Menus 区段追加 Actions 触发器、11 行菜单与状态）；`gallery/src/shots/dropdown-menu.tsx` → `docs/screenshots/dropdown-menu/{light,dark}.png`（760×420，已视觉复查）；gallery 1100×3300 页脚仍完整；`gallery/App.test.tsx` 追加 dropdown 勾选/选择交互 3/3
+- 文档：`docs-site/src/content/api/dropdown-menu.{zh,en}.md`（order 14）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check` 0 违规 23/222
 
 ### 2026-12-24 · P0-8 组件 #13：`tooltip`（ToneTooltip）
 
