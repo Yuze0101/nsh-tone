@@ -13,6 +13,7 @@ import { focusRing, hitSlopFor, pressTransition, read, toneColor, toneFinishes, 
 
 export type ToneToggleVariant = "ghost" | "outline";
 export type ToneToggleSize = "sm" | "md" | "lg";
+export type ToneToggleGroupOrientation = "horizontal" | "vertical";
 
 export interface ToggleLookOptions {
   size?: Live<ToneToggleSize | undefined>;
@@ -147,6 +148,47 @@ export function toggleGlyph(pressed: Live<boolean | undefined>, options: ToggleL
     },
     get tint() {
       return toneColor(!!read(pressed) ? "tone-ink" : "tone-ink-muted");
+    },
+  };
+}
+
+
+export interface ToggleGroupLookOptions {
+  variant?: Live<ToneToggleVariant | undefined>;
+  orientation?: Live<ToneToggleGroupOrientation | undefined>;
+  /** More style (margin, width), over the look's. */
+  style?: Live<ViewStyle | undefined>;
+}
+
+/**
+ * A toggle group's track: `ghost` (default) arranges the toggles in a recessed
+ * `tone-bg-muted` pill with the `tone-border` edge, 3pt padding and 2pt gap;
+ * `outline` drops the track and spaces the raised toggles 4pt apart.
+ */
+export function toggleGroupLook(options: ToggleGroupLookOptions = {}) {
+  const axis = useLookAxis();
+  return {
+    get style(): ViewStyle {
+      const outline = (read(options.variant) ?? "ghost") === "outline";
+      const vertical = read(options.orientation) === "vertical";
+      const m = axis.metrics();
+      return {
+        flexDirection: vertical ? "column" : "row",
+        alignItems: vertical ? "stretch" : "center",
+        alignSelf: "flex-start",
+        gap: outline ? 4 : 2,
+        ...(outline
+          ? {}
+          : {
+              padding: 3,
+              borderRadius: m.radii.md,
+              borderCurve: "continuous" as const,
+              borderWidth: 1,
+              borderColor: toneColor("tone-border"),
+              backgroundColor: toneColor("tone-bg-muted"),
+            }),
+        ...read(options.style),
+      } as ViewStyle;
     },
   };
 }
