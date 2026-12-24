@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 2600 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 2900 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -42,15 +42,15 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 2600 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 2900 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
   await app.waitFor("text:4 springs: snappy 520/38/0.9 · tactile 500/30/0.8 · fluid 420/34/0.85 · gentle 320/34/1.0.", { timeout: 8000 });
   expect(app.texts().join("|")).toContain("4 springs:");
   // Switch toggles.
-  await app.press("id:gallery-switch");
-  expect(app.texts().join("|")).toContain("Off · 关");
+  await app.press("id:demo-switch-notifications");
+  expect(app.texts().join("|")).toContain("Notifications off");
   // Tabs switch.
   await app.press("text:Tokens");
   expect(app.texts().join("|")).toContain("Tokens");

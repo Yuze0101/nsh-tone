@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 5/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 14/222 条目
-- **上一个完成**：`radio-group`（ToneRadio/ToneRadioGroup）—— `nsh/base` RadioGroup/Radio + radioLook/radioDotStyle（accent 环/点、invalid danger、sm/md/lg 14/16/20）；list/cards、horizontal/vertical、受控/非受控、label/description/meta/icon、error、触摸 44pt；test 3/3、demo、双语文档、760×620 light/dark 截图、audit pass
-- **下一个**：`switch`（ToneSwitch：`nsh/base` Switch + `switchLook`，checked/onChange、label/description、disabled、尺寸/触摸）
+- **进度**：components 6/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 15/222 条目
+- **上一个完成**：`switch`（ToneSwitch）—— `nsh/base` Switch + switchLook（sm/md/lg 34×18/40×22/48×26、accent/primary 色调、弹簧行程、label start/end、受控/非受控、disabled/invalid、触摸 44pt hitSlop）；test 3/3、demo、双语文档、760×480 light/dark 截图、audit pass
+- **下一个**：`slider`（ToneSlider：`nsh/base` Slider + meter 轨道/填充/thumb 样式）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -32,6 +32,7 @@
 | textarea | 2026-12-24 | `packages/tone/src/ui/textarea.tsx`、`packages/tone/src/looks/field.ts`、`tests/components/{textarea.test.tsx,entries/textarea.tsx}`、`gallery/src/demos/textarea.tsx`、`gallery/src/shots/textarea.tsx`、`docs-site/src/content/api/textarea.{zh,en}.md`、`docs/screenshots/textarea/{light,dark}.png` | showCount 红/黄/灰、auto-grow 60→160 clamp、68/84/108、error/ghost、IME；nsh test 4/4；760×520 截图；harness 15/15；audit pass |
 | checkbox | 2026-12-24 | `packages/tone/src/ui/checkbox.tsx`、`packages/tone/src/looks/choice.ts`、`tests/components/{checkbox.test.tsx,entries/checkbox.tsx}`、`gallery/src/demos/checkbox.tsx`、`gallery/src/shots/checkbox.tsx`、`docs-site/src/content/api/checkbox.{zh,en}.md`、`docs/screenshots/checkbox/{light,dark}.png` | controlled/uncontrolled/indeterminate、accent-solid/bevel、invalid danger、check 图标/dash、14/16/20、44pt 行、a11y；nsh test 3/3；760×420 截图；harness 15/15；audit pass |
 | radio-group | 2026-12-24 | `packages/tone/src/ui/radio-group.tsx`、`tests/components/{radio-group.test.tsx,entries/radio-group.tsx}`、`gallery/src/demos/radio-group.tsx`、`gallery/src/shots/radio-group.tsx`、`docs-site/src/content/api/radio-group.{zh,en}.md`、`docs/screenshots/radio-group/{light,dark}.png` | ToneRadio + ToneRadioGroup；accent 环/点、invalid、list/cards/horizontal、受控/非受控、meta/icon、44pt、a11y；nsh test 3/3；760×620 截图；harness 15/15；audit pass |
+| switch | 2026-12-24 | `packages/tone/src/ui/switch.tsx`、`packages/tone/src/looks/choice.ts`、`tests/components/{switch.test.tsx,entries/switch.tsx}`、`gallery/src/demos/switch.tsx`、`gallery/src/shots/switch.tsx`、`docs-site/src/content/api/switch.{zh,en}.md`、`docs/screenshots/switch/{light,dark}.png` | 34×18/40×22/48×26、accent/primary 色调、translation 16/18/22、label start/end、受控/非受控、44pt hitSlop、a11y；nsh test 3/3；760×480 截图；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -50,6 +51,16 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #6：`switch`（ToneSwitch）
+
+- look 扩展：`looks/choice.ts` `switchLook` 支持 `size`（sm 34×18/thumb14/travel16、md 40×22/18/18、lg 48×26/22/22）与 `tone`（accent 用 `tone-control-accent` + `tone-switch-thumb-checked`；primary 用 `tone-primary` + `tone-ink-on-primary`）；轨道/拨钮平移与过渡 token 化
+- 实现 `packages/tone/src/ui/switch.tsx` 包装 `nsh/base` `Switch`：`checked/defaultChecked` 受控/非受控、`onChange({checked})` + `onCheckedChange`；label/description/children（整行可按压，触摸标签行 minHeight 44，独立开关 hitSlop 补 44）；`labelPosition="start"` 用 `row-reverse`；`tone`、`size`、`disabled`、`invalid`、`required`；a11y label 默认 label、description→accessibilityDescription
+- 测试：`tests/components/switch.test.tsx` 3/3（light 尺寸/圆角/轨道与拨钮 token/label 颜色、cobalt 强调色切换区分 accent vs primary；受控+非受控切换与禁用拒绝；dark 切换）；`tests/components` 共 21/21
+- Demo/截图：`gallery/src/demos/switch.tsx` 接入 Selection 区段（替换原 base Switch 行）；`gallery/src/shots/switch.tsx` → `docs/screenshots/switch/{light,dark}.png`（760×480）；gallery 截图 1100×2550 完整显示，App.test 改按 `demo-switch-notifications` 并 2/2
+- 文档：`docs-site/src/content/api/switch.{zh,en}.md`
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；gallery.test 校验 14 张 PNG（含 switch）
+- 未做（backlog）：Tone Web 的拨钮按压水滴放大与拖拽切换交互（当前基座按压 + 弹簧行程）
 
 ### 2026-12-24 · P0-8 组件 #5：`radio-group`（ToneRadio / ToneRadioGroup）
 

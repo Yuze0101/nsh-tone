@@ -2,7 +2,6 @@ import { mount, signal, Text, View, token, colorScheme, setColorScheme, type Tex
 import { Window } from "nsh/desktop";
 import {
   Button,
-  Switch,
   Tabs,
   Tab,
   Progress,
@@ -17,6 +16,7 @@ import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
 import { RadioGroupDemo } from "./src/demos/radio-group";
+import { SwitchDemo } from "./src/demos/switch";
 import {
   ToneApp,
   ToneInput,
@@ -31,7 +31,6 @@ import {
   TONE_MOTION_MODES,
   buttonLook,
   buttonLabel,
-  switchLook,
   tabsListStyle,
   tabsIndicatorStyle,
   tabLook,
@@ -154,17 +153,11 @@ function TextareaSection() {
 }
 
 function SelectionSection() {
-  const on = signal(true);
   return (
     <GalleryCard title="Selection 选择" hint="checkbox · switch">
       <CheckboxDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
-      <View style={{ flexDirection: "row", gap: 24, alignItems: "center" }}>
-        <Switch testID="gallery-switch" checked={on()} onChange={(e) => on.set(e.checked)} {...switchLook(() => on())} />
-        <Switch checked={false} onChange={() => {}} {...switchLook(() => false)} />
-        <Switch checked disabled onChange={() => {}} {...switchLook(() => true, { disabled: () => true })} />
-        <Text style={fontSans("tone-text-xs")}>{on() ? "On · 开" : "Off · 关"}</Text>
-      </View>
+      <SwitchDemo />
     </GalleryCard>
   );
 }
