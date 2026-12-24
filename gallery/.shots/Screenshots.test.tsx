@@ -299,3 +299,17 @@ test("card dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/card/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("separator light screenshot", async () => {
+  const app = await open("../src/shots/separator.tsx", { colorScheme: "light", width: 760, height: 240 });
+  await app.waitFor("text:ToneSeparator", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/separator/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("separator dark screenshot", async () => {
+  const app = await open("../src/shots/separator.tsx", { colorScheme: "dark", width: 760, height: 240 });
+  await app.waitFor("text:ToneSeparator", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/separator/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

@@ -22,6 +22,8 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   expect(app.spanStyle("text:Password").fontFamily).toContain("MiSans VF");
   expect(app.shows("id:demo-badge-active")).toBe(true);
   expect(texts).toContain("99+");
+  expect(texts).toContain("or continue with 或");
+  expect(app.shows("id:demo-sep-default")).toBe(true);
 
   // Canvas cycles neutral -> sand.
   await app.press("id:gallery-canvas");

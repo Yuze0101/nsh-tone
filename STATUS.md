@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 20/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 29/222 条目
-- **上一个完成**：`card`（ToneCard）—— `View`/Button 组合 + `looks/surface.ts` 扩展：`raised`/`outline`/`subtle`/`ghost` 四表面、`padding` 覆盖、36pt 图标块 + `title`/`description`/`actions` 表头、可选分割线 `footer`、`onPress` 整卡 Button（悬停边+shadowSm、按压 0.99、焦点 halo、45% 禁用）；test 3/3、demo、双语文档、760×360 light/dark 截图、audit pass
-- **下一个**：`separator`（ToneSeparator：分割线，待做）
+- **进度**：components 21/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 30/222 条目
+- **上一个完成**：`separator`（ToneSeparator）—— `View` 组合 + `looks/surface.ts` `separatorLook`：`subtle`/`default`/`strong` 三权重（`tone-border-subtle`/`tone-border`/`tone-border-strong`）、`thickness` 可调与 `style` 覆盖、水平独立线/居中标签两侧等宽线（xs 500 muted）/垂直 100% 填充（忽略 label）；test 2/2、demo、双语文档、760×240 light/dark 截图、audit pass
+- **下一个**：`kbd`（ToneKbd：快捷键，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，29/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，30/222 done）
 
 ## 已完成
 
@@ -47,6 +47,7 @@
 | progress | 2026-12-24 | `packages/tone/src/ui/progress.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{progress.test.tsx,entries/progress.tsx}`、`gallery/src/demos/progress.tsx`、`gallery/src/shots/progress.tsx`、`docs-site/src/content/api/progress.{zh,en}.md`、`docs/screenshots/progress/{light,dark}.png` | nsh/base Progress 包装：progressLook 药丸轨道/七色语义填充、sm/md/lg 4/6/10pt + height 覆盖、label/value 表头、max 换算与 0–100 夹取、valueLabel/showValue、indeterminate 呼吸段（look 扩展 motion-reduce）、progressbar 角色；实测尺寸/夹取/自定义值/不确定/响应式 +10/主题切换；nsh test 2/2；760×420 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | badge | 2026-12-24 | `packages/tone/src/ui/badge.tsx`、`packages/tone/src/looks/badge.ts`、`tests/components/{badge.test.tsx,entries/badge.tsx}`、`gallery/src/demos/badge.tsx`、`gallery/src/shots/badge.tsx`、`docs-site/src/content/api/badge.{zh,en}.md`、`docs/screenshots/badge/{light,dark}.png` | View/Text 组合（bucket B）+ looks/badge.ts：soft/solid/outline × 七色（neutral/accent/success/warning/danger/info/ai）、sm/md/lg 18/22/26pt、pill/rounded、dot/icon/count（max 溢出 99+）/children；实测填充/边框/圆角/高度/字号/计数/dot/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | card | 2026-12-24 | `packages/tone/src/ui/card.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{card.test.tsx,entries/card.tsx}`、`gallery/src/demos/card.tsx`、`gallery/src/shots/card.tsx`、`docs-site/src/content/api/card.{zh,en}.md`、`docs/screenshots/card/{light,dark}.png` | View/Button 组合（bucket B）+ surface 扩展：raised/outline/subtle/ghost 四表面、padding 覆盖、36pt 图标块/标题/描述/actions 表头、可选分割线 footer、onPress 整卡 Button（悬停边+shadowSm、按压 0.99、focus halo、45% disabled）；实测表面/阴影/表头/页脚/内边距/按压/禁用/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3520；harness 15/15；audit pass |
+| separator | 2026-12-24 | `packages/tone/src/ui/separator.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{separator.test.tsx,entries/separator.tsx}`、`gallery/src/demos/separator.tsx`、`gallery/src/shots/separator.tsx`、`docs-site/src/content/api/separator.{zh,en}.md`、`docs/screenshots/separator/{light,dark}.png` | View 组合（bucket B）+ separatorLook：subtle/default/strong 三权重、thickness 可调+style 覆盖、水平/居中标签两侧等宽线/垂直 100% 填充；实测宽度/高度/厚度/标签居中/垂直拉伸/主题切换；nsh test 2/2；760×240 截图 + gallery 1100×3520；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -65,6 +66,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #21：`separator`（ToneSeparator）
+
+- 实现 `packages/tone/src/ui/separator.tsx` + `looks/surface.ts` 新增 `ToneSeparatorOrientation`/`ToneSeparatorTone`/`SeparatorLookOptions`/`separatorLook`（`standaloneStyle`：水平 `alignSelf: stretch` 高 thickness、垂直宽 thickness + `height: "100%"` + `alignSelf: stretch`；`lineStyle`：带标签行两侧 `flexGrow:1/flexShrink:1` 细线；`labelStyle`：xs 12pt 500 muted；颜色 subtle/default/strong → `tone-border-subtle`/`tone-border`/`tone-border-strong`，圆角 thickness/2，非正/非有限 thickness 回退 1）；组件 `View` 组合（无基座 Separator，NSH 无 separator 角色）：水平独立线、带 `label` 时根为居中行 gap 10 + 两侧线 + 中央标签、垂直忽略 label；`accessibilityLabel` 时 `accessible` 分组；`style` 在 look 后合并可覆盖高度；`testID` 派生 `-line-start`/`-label`/`-line-end`
+- 测试：`tests/components/separator.test.tsx` 2/2（default `#e8e8ebff` 300×1、subtle `#09090b0e`、strong `#d4d4d8ff`、thickness 2 高 2、style height 7 覆盖；带标签：前线在标签前结束、标签在后线前结束、两线宽差 ≤1、标签 `#505056ff` 12pt 500、线色/粗；垂直 64 高×1 宽、加粗 3 宽×64、色 `#d4d4d8ff`、24pt 容器 24 高、垂直 label 不渲染；主题切换 default → `#262629ff`、strong → `#3f3f44ff`、标签 → `#b4b4baff`、垂直 → `#262629ff`）；组件套件 65/65（21 文件）
+- Demo/截图：新增 `gallery/src/demos/separator.tsx`（Default/Strong/Vertical 行 + 带标签行）接入 Status & Icons 卡片（不增高底部行）；`gallery/App.test.tsx` 断言 `or continue with 或` 与 `demo-sep-default`；`gallery/src/shots/separator.tsx`（三权重三列 + 标签行 + 垂直分隔行）→ `docs/screenshots/separator/{light,dark}.png`（760×240，已视觉复查并从 260 收紧）；gallery 截图重拍（1100×3520，页脚完整）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/separator.{zh,en}.md`（order 21）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 30/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #20：`card`（ToneCard）
 
