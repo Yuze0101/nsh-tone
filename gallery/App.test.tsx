@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 2900 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3000 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -10,7 +10,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Textarea 多行输入",
     "Radio 单选组",
     "Selection 选择",
-    "Tabs & Progress 标签与进度",
+    "Tabs · Progress · Slider 标签、进度与滑块",
     "Disclosure 披露",
     "Overlays & Menus 浮层与菜单",
     "Surfaces & Scope 表面与作用域",
@@ -42,7 +42,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 2900 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3000 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");

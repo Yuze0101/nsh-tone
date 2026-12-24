@@ -4,7 +4,7 @@
  * the components phase.
  */
 import type { TextStyle, ViewStyle } from "nsh";
-import { read, toneColor, transitionStyle, useLookAxis, type Live } from "./common";
+import { focusRing, read, toneColor, toneFinishes, transitionStyle, useLookAxis, type Live } from "./common";
 
 export type ToneMeterTone = "primary" | "accent" | "success" | "warning" | "danger" | "info" | "ai";
 
@@ -78,5 +78,79 @@ export function meterValueStyle(): TextStyle {
     fontWeight: 500,
     color: toneColor("tone-ink"),
     fontVariant: ["tabular-nums"],
+  };
+}
+
+export type SliderTone = "accent" | "primary";
+
+export interface SliderLookOptions {
+  tone?: Live<SliderTone | undefined>;
+  invalid?: Live<boolean | undefined>;
+  disabled?: Live<boolean | undefined>;
+  orientation?: Live<"horizontal" | "vertical" | undefined>;
+}
+
+/**
+ * Slider look for `nsh/base` `Slider`: 6pt pill rail (switch-track), accent /
+ * primary / danger range fill, 18pt matte thumb with token border classes and
+ * dragging scale, 28pt pointer / 44pt touch track hit area.
+ */
+export function sliderLook(options: SliderLookOptions = {}) {
+  const axis = useLookAxis();
+  const tone = () => (read(options.tone) ?? "accent") as SliderTone;
+  const invalid = () => !!read(options.invalid);
+  const vertical = () => read(options.orientation) === "vertical";
+  const fillColor = () =>
+    invalid() ? toneColor("tone-danger-solid") : toneColor(tone() === "primary" ? "tone-primary" : "tone-accent");
+  return {
+    get trackStyle(): ViewStyle {
+      return {
+        height: vertical() ? undefined : axis.pointer ? 28 : 44,
+        width: vertical() ? (axis.pointer ? 28 : 44) : undefined,
+        justifyContent: "center",
+        alignItems: "center",
+      };
+    },
+    get indicatorStyle(): ViewStyle {
+      return {
+        height: vertical() ? "100%" : 6,
+        width: vertical() ? 6 : "100%",
+        borderRadius: 3,
+        backgroundColor: toneColor("tone-switch-track"),
+        boxShadow: toneFinishes().elevation.inputTrough,
+      };
+    },
+    get rangeStyle(): ViewStyle {
+      return {
+        borderRadius: 3,
+        backgroundColor: fillColor(),
+        ...transitionStyle(axis, "background-color", { durationMs: 110 }),
+      };
+    },
+    get thumbStyle(): ViewStyle {
+      return {
+        width: 18,
+        height: 18,
+        borderRadius: 9,
+        borderWidth: 1,
+        backgroundColor: toneColor("tone-neutral-0"),
+        boxShadow: toneFinishes().elevation.shadowXs,
+        ...transitionStyle(axis, "transform, box-shadow", { durationMs: 230 }),
+      };
+    },
+    get thumbClass(): string {
+      return "border-tone-border-control hover:border-tone-border-hover focus-visible:border-tone-control-accent data-dragging:scale-[1.15]";
+    },
+    get focusVisibleStyle(): ViewStyle {
+      return { boxShadow: focusRing() };
+    },
+    get disabledStyle(): ViewStyle {
+      return { opacity: 0.45 };
+    },
+    get state(): ViewStyle {
+      return {
+        opacity: read(options.disabled) ? 0.45 : 1,
+      };
+    },
   };
 }

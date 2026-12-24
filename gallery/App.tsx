@@ -17,6 +17,7 @@ import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
 import { RadioGroupDemo } from "./src/demos/radio-group";
 import { SwitchDemo } from "./src/demos/switch";
+import { SliderDemo } from "./src/demos/slider";
 import {
   ToneApp,
   ToneInput,
@@ -174,7 +175,7 @@ function TabsMeterSection() {
   const tab = signal("overview");
   const amount = signal(68);
   return (
-    <GalleryCard title="Tabs & Progress 标签与进度" hint="sunk track · traveling thumb">
+    <GalleryCard title="Tabs · Progress · Slider 标签、进度与滑块" hint="sunk track · thumb · drag">
       <Tabs testID="gallery-tabs" style={tabsListStyle()} indicatorStyle={tabsIndicatorStyle()}>
         <Tab selected={tab() === "overview"} onPress={() => tab.set("overview")} {...tabLook({ selected: () => tab() === "overview" })}>
           <Text style={tabLabelStyle({ selected: () => tab() === "overview" })}>Overview 概览</Text>
@@ -201,6 +202,8 @@ function TabsMeterSection() {
         </View>
         <Text style={mutedTextStyle()}>Tap +10% to test meter</Text>
       </View>
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <SliderDemo />
     </GalleryCard>
   );
 }
