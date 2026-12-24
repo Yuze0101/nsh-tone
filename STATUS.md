@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 59/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 35/92 条目，总完成 70/222
-- **上一个完成**：`aspect-ratio`（ToneAspectRatio）—— View 原生 aspectRatio 包装 + `looks/aspect-ratio.ts` `aspectRatioLook`：全宽 minWidth 0 相对定位 overflow hidden、ratio 默认 16/9 且非法值回退、rounded 圆角梯度（none/sm/md/lg/xl 读 ToneMetrics.radii）、style 最后合并覆盖比例/圆角/边框背景/内边距、`aspectRatioFitStyle(cover/contain)` 媒体填充辅助、动态 ratio/rounded 响应；2/2 测试、760×440 双色截图、双语文档、画廊 Aspect Ratio 卡片
-- **下一个**：`inline-edit`（行内编辑 ToneInlineEdit，P1 原子，bucket B Input；已置 in_progress）
+- **进度**：components 60/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 36/92 条目，总完成 71/222
+- **上一个完成**：`inline-edit`（ToneInlineEdit）—— `Button` + `Input` + signal/effect/keymap 包装 + `looks/inline-edit.ts` `inlineEditLook`：静止触发/悬停/焦点环/禁用/成功闪色、单行透明镜像定宽 + 绝对输入、多行 rows 最小高与 `onContentSizeChange` 自动增高、Tone 输入井 + danger 焦点态、sm/md/lg/display 字阶、校验/trim/allowEmpty、同步/异步 `onSave`（spinner 锁 + 错误胶囊）、Escape/取消、Enter/Cmd+Ctrl+Enter/失焦提交规则、IME 组合保护、中英 locale 与无障碍、底部控制胶囊（指针 24pt / 触控 44pt）；5/5 测试、760×320 双色截图、双语文档、画廊 Inline Edit 卡片
+- **下一个**：`rating`（评分 ToneRating，P1 原子，bucket B View/Button；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，70/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，71/222 done）
 
 ## 已完成
 
@@ -88,10 +88,11 @@
 | mobile-nav-stack | 2026-12-25 | `packages/tone/src/ui/mobile-nav-stack.tsx`、`packages/tone/src/looks/mobile-nav-stack.ts`、`tests/components/{mobile-nav-stack.test.tsx,entries/mobile-nav-stack*.tsx}`、`gallery/src/{demos,shots}/mobile-nav-stack.tsx`、`docs-site/src/content/api/mobile-nav-stack.{zh,en}.md`、`docs/screenshots/mobile-nav-stack/{light,dark}.png`、D-056 | ToneMobileNavStack：NavStack/NavPage 包装、受控 stack 同步/保活、onPop、原生返回/slide、阴影抬升、contained、locale 标签；2/2 测试（4 入口）、3/3 画廊、audit 227 文件 0 违规 |
 | button-group | 2026-12-25 | `packages/tone/src/ui/button-group.tsx`、`packages/tone/src/ui/button.tsx`、`packages/tone/src/looks/button-group.ts`、`packages/tone/src/looks/button.ts`、`tests/components/{button-group.test.tsx,entries/button-group.tsx}`、`gallery/src/{demos,shots}/button-group.tsx`、`docs-site/src/content/api/button-group.{zh,en}.md`、`docs/screenshots/button-group/{light,dark}.png`、D-057 | ToneButtonGroup：View + context 包装、buttonGroupLook + attached 变体/尺寸、纸质宿主、hairline 分隔线激活淡出、水平/垂直、非附着 gap 6、size/disabled 传播；3/3 测试、3/3 画廊、audit 231 文件 0 违规 |
 | aspect-ratio | 2026-12-25 | `packages/tone/src/ui/aspect-ratio.tsx`、`packages/tone/src/looks/aspect-ratio.ts`、`tests/components/{aspect-ratio.test.tsx,entries/aspect-ratio.tsx}`、`gallery/src/{demos,shots}/aspect-ratio.tsx`、`docs-site/src/content/api/aspect-ratio.{zh,en}.md`、`docs/screenshots/aspect-ratio/{light,dark}.png`、D-058 | ToneAspectRatio：NSH 原生 aspectRatio 画框、ratio 默认/回退 16/9、rounded 半径梯度、style 覆盖、裁剪与绝对子项、aspectRatioFitStyle 辅助、动态响应；2/2 测试、3/3 画廊、audit 235 文件 0 违规 |
+| inline-edit | 2026-12-25 | `packages/tone/src/ui/inline-edit.tsx`、`packages/tone/src/looks/inline-edit.ts`、`tests/components/{inline-edit.test.tsx,entries/inline-edit.tsx}`、`gallery/src/{demos,shots}/inline-edit.tsx`、`docs-site/src/content/api/inline-edit.{zh,en}.md`、`docs/screenshots/inline-edit/{light,dark}.png`、D-059 | ToneInlineEdit：Button + Input + signal/keymap、inlineEditLook 字阶/输入井/控制胶囊、单行镜像/多行自动增高、校验/trim/allowEmpty、同步异步保存、Escape/Enter/mod+Enter/失焦、IME、locale/a11y、成功闪色；5/5 测试、3/3 画廊、audit 239 文件 0 违规 |
 
 ## 进行中
 
-- `inline-edit`（ToneInlineEdit，2026-12-25 起）：P1 原子，bucket B Input；下一步实现行内编辑（ToneInlineEdit）+ 测试 + demo/截图/双语文档
+- `rating`（ToneRating，2026-12-25 起）：P1 原子，bucket B View/Button；下一步实现评分（ToneRating）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -106,6 +107,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #60：`inline-edit`（ToneInlineEdit）
+
+- 实现：新 look `packages/tone/src/looks/inline-edit.ts`（`ToneInlineEditSize`、`inlineEditDimensions`：sm 13/17.94/400 pad 6/2 icon12、md 14/23.1/400 pad 8/4 icon13、lg 17/23.46/600/-0.255 pad 8/4 icon15、display 25/30.5/600/-0.6 pad 10/4 icon16；`inlineEditLook`：静止触发透明/radii.md 10/悬停 bg-hover/focusRing/禁用 0.45/成功 `tone-success-soft` 220ms 过渡/光标、显示文本色与提示图标、单行透明镜像 min 4ch、编辑盒、`inputStyle`（`tone-bg-input`、control-accent + inputFocusRing 或 danger + dangerFocusRing、单行 absolute 铺满、多行 minH 与按 contentHeight 的 height）、控制行/错误胶囊（danger 25% alpha 边/surface/shadowSm/danger-ink 13/500）/控制胶囊（surface/border/shadowSm/pad4/gap4）/提示文字、取消（bg-subtle/border/ink-secondary，hover bg-hover，按 bg-active+scale.95）与保存（primary/bevelPrimary/ink-on-primary，hover primary-hover，按 primary-active+bevelPressed+scale.98）、focus ring、控制 24/44 尺寸、12pt spinner；全 token）。新 UI `packages/tone/src/ui/inline-edit.tsx`（`ToneInlineEdit`/`InlineEdit`：受控/非受控 draft、onChange/onSave(Promise)/onCancel/onEditingChange/validate/multiline/rows/submitOnEnter/submitOnBlur/showControls/showEditIcon/trim/allowEmpty/selectAllOnFocus/size/placeholder/emptyText/maxLength/disabled/readOnly/id/name/aria/accessibility/locale/class/displayClassName/inputClassName/style/testID；触发 Button + 悬停/焦点信号驱动提示（触控常显、指针悬停/聚焦；pencil 缺失用 file-text）；单行 Text 镜像 + Input absolute；多行 onContentSizeChange 增高；Input 原生 onSubmit + submitBehavior（submit/newline），effect 内 keymap.bind escape 与 mod+enter（when always, overFocused true；组合中忽略）+ cleanup；控制按钮 onPressDown/Up 跳过失焦提交；取消/提交后定时恢复触发焦点并清理旧定时器；成功闪色 300ms（reduceMotion 跳过）；错误胶囊 role alert/nativeID `${id}-err`）。`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/inline-edit.test.tsx` 5/5（入口 `entries/inline-edit.tsx`，1100×1500）：字阶/高度/圆角/透明边/空值填充色/禁用 45% 与按压错误/只读/提示图标/中英 aria 标签；受控标题全选替换 + 校验错误 alert 与 danger 边 + 清错 + 保存标签更新；非受控追加/onChange/保存；Enter 提交 + trim；trim=false 保留空格；Escape/Cancel；外部受控同步；maxLength 5；IME `ni` 组合中 Enter 不提交、结束后保存 `nihao`；多行 rows=2 初高 57、hint 文案、两行后增高 >95（103）、mod+enter 提交；submitOnEnter 下 Enter 提交 + Shift+Enter 换行（>45）；showControls=false 错误行重试；失焦提交与 submitOnBlur=false 保持编辑；空值英文/中文错误与中文按钮；异步 spinner/禁用/resolve/reject `Network down`/danger 边/恢复/重试；深色 token 与指针平台 24×24 控件、提示图标聚焦后显示。
+- Demo/截图：`gallery/src/demos/inline-edit.tsx` + `gallery/src/shots/inline-edit.tsx` 新 **Inline Edit 行内编辑 卡片**（Aspect Ratio 之后，末尾）：文档标题（校验+全选）+ 多行摘要面板、sm/display 样本与状态行 `demo-ie-status`；`gallery/App.test.tsx` 3/3（标题保存/校验错误/修正、摘要追加、Display 文本）；headless 保持 10280（footer 底部 10252）、Web 保持 9740（footer 底部 9717，新卡片与 Aspect Ratio 同排不增行高）；新增 760×320 light/dark 截图并重拍 gallery 双色。
+- 文档：`docs-site/src/content/api/inline-edit.{zh,en}.md`（order 60；API 全表/导出与 look/尺寸与颜色实测/行为/与 Tone 差异：内联控制条代替 Portal+motion 与毛玻璃、file-text 提示代替 pencil、keymap 代替 DOM keydown、无 16px 移动下限与隐藏表单/触感声效、透明 Text 镜像代替 CSS grid、失焦跳过标志代替 relatedTarget、本地 spinner 代替 ToneSpinner）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 239 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（71/222）；TSV `audit=pass`；决策 D-059；下一项 `rating` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #59：`aspect-ratio`（ToneAspectRatio）
 

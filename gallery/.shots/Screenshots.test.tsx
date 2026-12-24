@@ -907,3 +907,19 @@ test("aspect-ratio dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/aspect-ratio/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("inline-edit light screenshot", async () => {
+  const app = await open("../src/shots/inline-edit.tsx", { colorScheme: "light", width: 760, height: 320 });
+  await app.waitFor("text:ToneInlineEdit", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/inline-edit/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("inline-edit dark screenshot", async () => {
+  const app = await open("../src/shots/inline-edit.tsx", { colorScheme: "dark", width: 760, height: 320 });
+  await app.waitFor("text:ToneInlineEdit", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/inline-edit/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

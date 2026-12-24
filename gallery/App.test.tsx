@@ -477,4 +477,25 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-ar-ratio-21x9");
   await app.waitFor("text:21:9 · radius none", { timeout: 5000 });
   await app.waitUntil(() => app.layout("id:demo-ar-frame")!.height === 180, { timeout: 5000 });
+  // Inline edit: title validation, save count and multiline summary edit update the status line.
+  expect(app.texts("id:demo-ie-status")[0]).toBe("0 saves · title 25 chars · summary 54 chars · resting");
+  await app.press("id:demo-ie-title");
+  await app.waitUntil(() => app.texts("id:demo-ie-status")[0]!.includes("editing title"), { timeout: 5000 });
+  await app.type("id:demo-ie-title", "Q3 Plan");
+  await app.press("id:demo-ie-title-save");
+  await app.waitUntil(() => app.texts("id:demo-ie-status")[0]!.includes("1 saves · title 7 chars"), { timeout: 5000 });
+  await app.press("id:demo-ie-title");
+  await app.waitFor("id:demo-ie-title-save", { timeout: 5000 });
+  await app.type("id:demo-ie-title", "x");
+  await app.press("id:demo-ie-title-save");
+  await app.waitFor("text:Title needs at least 3 chars", { timeout: 5000 });
+  await app.type("id:demo-ie-title", "yz");
+  await app.press("id:demo-ie-title-save");
+  await app.waitUntil(() => app.texts("id:demo-ie-status")[0]!.includes("2 saves · title 3 chars"), { timeout: 5000 });
+  await app.press("id:demo-ie-summary");
+  await app.waitUntil(() => app.texts("id:demo-ie-status")[0]!.includes("editing summary"), { timeout: 5000 });
+  await app.type("id:demo-ie-summary", " Extra.");
+  await app.press("id:demo-ie-summary-save");
+  await app.waitUntil(() => app.texts("id:demo-ie-status")[0]!.includes("3 saves · title 3 chars · summary 61 chars"), { timeout: 5000 });
+  expect(app.texts().join("|")).toContain("Display");
 });

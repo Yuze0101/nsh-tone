@@ -63,6 +63,7 @@ import { ProseDemo } from "./src/demos/prose";
 import { MobileNavStackDemo } from "./src/demos/mobile-nav-stack";
 import { ButtonGroupDemo } from "./src/demos/button-group";
 import { AspectRatioDemo } from "./src/demos/aspect-ratio";
+import { InlineEditDemo } from "./src/demos/inline-edit";
 import {
   ToneApp,
   ToneInput,
@@ -483,6 +484,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Aspect Ratio 宽高比容器" hint="native aspectRatio · ratio picker · radius ladder · relative clipping">
             <AspectRatioDemo />
+          </GalleryCard>
+          <GalleryCard title="Inline Edit 行内编辑" hint="click-to-edit · validation · controls · multiline auto-grow · sizes">
+            <InlineEditDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
