@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 52/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 28/92 条目，总完成 63/222
-- **上一个完成**：`meter`（ToneMeter）—— NSH View/Text 自建标量仪表 + `looks/meter.ts` `meterGaugeLook`/`meterGaugeFill`：13pt/500 标签与 13pt/600 读数、6/10/14pt 药丸轨道与语义填充、usage/completion 阈值映射、2–24 分段透明缺口、阈值刻度与图例、format/formatValue、min/max 夹取、progressbar 无障碍值；3/3 测试、760×440 双色截图、双语文档、画廊 Meter 卡片
-- **下一个**：`table`（表格 ToneTable，P1 原子，bucket A Table；已置 in_progress）
+- **进度**：components 53/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 29/92 条目，总完成 64/222
+- **上一个完成**：`table`（ToneTable）—— nsh/base Table* 包装 + `looks/table.ts` `tableLook`：纸卡/surface、横向 Scroll + maxHeight 内层纵向 Scroll、stickyHeader、context 下发 compact/default/spacious 密度、等宽弹性列与字符串包 Text、选中行与 hover/active、↑/⇅ 可排序表头按钮与 desc 旋转、24pt 渐变边缘渐隐、rowgroup/row/columnheader/cell 语义；4/4 测试、760×500 双色截图、双语文档、画廊 Table 卡片
+- **下一个**：`data-table`（数据表格 ToneDataTable，P1 原子，bucket A DataTable；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，63/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，64/222 done）
 
 ## 已完成
 
@@ -81,10 +81,11 @@
 | collapsible | 2026-12-24 | `packages/tone/src/ui/collapsible.tsx`、`packages/tone/src/looks/collapsible.ts`、`tests/components/{collapsible.test.tsx,entries/collapsible.tsx}`、`gallery/src/{demos,shots}/collapsible.tsx`、`docs-site/src/content/api/collapsible.{zh,en}.md`、`docs/screenshots/collapsible/{light,dark}.png`、D-049 | ToneCollapsible：单段折叠（触发行 + 旋转箭头 + 弹簧面板）、受控/非受控/禁用、plain 与 bordered；3/3 测试、3/3 画廊、audit 199 文件 0 违规 |
 | tree-view | 2026-12-24 | `packages/tone/src/ui/tree-view.tsx`、`packages/tone/src/looks/tree-view.ts`、`tests/components/{tree-view.test.tsx,entries/tree-view.tsx}`、`gallery/src/{demos,shots}/tree-view.tsx`、`docs-site/src/content/api/tree-view.{zh,en}.md`、`docs/screenshots/tree-view/{light,dark}.png`、D-050 | ToneTreeView：层级行/旋转箭头/缩进引导线、files 等宽变体与图标/徽标、受控选择/展开、checkable 级联 mixed、键盘与 typeahead、360pt Scroll；5/5 测试、3/3 画廊、audit 203 文件 0 违规 |
 | meter | 2026-12-24 | `packages/tone/src/ui/meter.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{meter.test.tsx,entries/meter.tsx}`、`gallery/src/{demos,shots}/meter.tsx`、`docs-site/src/content/api/meter.{zh,en}.md`、`docs/screenshots/meter/{light,dark}.png`、D-051 | ToneMeter：标量仪表（usage/completion 语义色、sm/md/lg、分段缺口、阈值刻度与图例、format/formatValue、progressbar 值）；3/3 测试、3/3 画廊、audit 206 文件 0 违规 |
+| table | 2026-12-24 | `packages/tone/src/ui/table.tsx`、`packages/tone/src/looks/table.ts`、`tests/components/{table.test.tsx,entries/table.tsx}`、`gallery/src/{demos,shots}/table.tsx`、`docs-site/src/content/api/table.{zh,en}.md`、`docs/screenshots/table/{light,dark}.png`、D-052 | ToneTable：纸卡/表面、横向 + maxHeight 纵向滚动、stickyHeader、三档密度、等宽弹性列、选中行/悬停、↑/⇅ 可排序表头、24pt 渐变边缘渐隐、rowgroup/row/columnheader/cell 语义；4/4 测试、3/3 画廊、audit 210 文件 0 违规 |
 
 ## 进行中
 
-- `table`（ToneTable，2026-12-24 起）：P1 原子，bucket A Table；下一步实现表格（声明式列/行、表头、对齐/排序、选中、空态与无障碍）+ 测试 + demo/截图/双语文档
+- `data-table`（ToneDataTable，2026-12-24 起）：P1 原子，bucket A DataTable；下一步实现数据表格（ToneDataTable）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -99,6 +100,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #53：`table`（ToneTable）
+
+- 实现：新 look `packages/tone/src/looks/table.ts`（`tableLook`：纸卡 `tone-bg-card`/1px `tone-border`/16pt continuous/`shadowCard` 或 `tone-bg-surface`；`headerStyle` subtle + 1pt 底边、sticky top0 zIndex2；`footerStyle` subtle + 1pt 顶边；`rowStyle` 选中 `tone-bg-selected`、表体行 `tone-border-subtle` 底边、背景过渡；`rowHoverStyle` 仅表体非选中、`rowActiveStyle`；`headCellStyle`/`cellStyle` 密度内边距 compact 12/8·14/10·16/12 与 12/6·14/10·16/14、等宽弹性列；head 13pt/500 ink-secondary、cell 13pt/400 ink-secondary、footer 13pt/500 ink、caption 13pt muted 居中；sortButtonStyle/sortGlyphStyle/sortGlyphBoxStyle 110ms 旋转；fadeStyle 24pt 线性渐变）；新 UI `packages/tone/src/ui/table.tsx`（`ToneTable` 复合家族 + `Table*` 别名 + 默认导出，`context<TableContextValue>` 下发密度/sticky/section，基于 `nsh/base` Table*；外层横向 Scroll + `maxHeight` 内层纵向 Scroll（宽度 max(tableWidth, viewportWidth)）；`ToneTableRow` 自定义 View role=row、selected/onPress/hover/active；可排序 Button + 12×12 箭头盒 `↑`/`⇅` desc 旋转 180° + accessibilityHint；字符串/数字子节点包 `Text`；按 tableWidth/viewportWidth/offset 显示 `-fade-start`/`-fade-end`；`stickyHeader` 仅在 `maxHeight` 纵向滚动器存在时生效）。
+- 测试：`tests/components/table.test.tsx` 4/4（入口 `entries/table.tsx`，浅/深 900×1100 桌面 Linux）：语义 table/label/rowgroup/row/columnheader/cell、720×241 纸卡 16pt 圆角/1px `#e8e8ebff`/`#ffffffff`、选中 `#09090b0f`、各部件字号/字重/token、表尾 `#fafafaff` 顶边框、badge、按行选中清除旧选中并记录 `pick:docs`；排序循环 `⇅`→`↑` asc→desc→none 并重排行、compact/default/spacious 高度 31/36/39 与 28/38/44、compact 无边框/spacious 有边框；`maxHeight: 120` 滚轮后吸顶表头 y=408 不动、第 0 行 445→355，宽表格 `fade-end`→滚后 `fade-start`；深色切换 card/边框/表头/表尾/选中/文字 token 并恢复。
+- Demo/截图：`gallery/src/demos/table.tsx` 新增 **Table 数据表格卡片**（Meter 之后）：API 延迟表格（可排序 Endpoint 表头、选行、状态徽章、右对齐 P95、汇总表尾、说明、Compact/Default/Spacious 密度按钮、状态行 `demo-table-status`）；`gallery/App.test.tsx` 3/3（排序 asc、选中 models、密度 compact 行高 <38）；`shots/table.tsx`；新增卡片改变 flex-wrap：headless 7160→8020、Web 1100×6840→1100×7530；`docs/screenshots/table/{light,dark}.png` 760×500 目检与 gallery 重拍（`↕`→`⇅` 后重拍）。
+- 文档：`docs-site/src/content/api/table.{zh,en}.md`（order 53；特性/用法/各组件 Props/实测 token 与布局/无障碍与键盘/审计与验证，记录与 Tone 差异：等宽弹性列而非自动表格布局、自定义 View row + onPress/selected、↑/⇅ 字符而非 Lucide 图标、无 aria-sort/scope、sticky 需 maxHeight、嵌套滚动与渐变覆盖层、末行也有底边、HTML className 映射、字符串包 Text）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 210 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（64/222）；TSV `audit=pass`；决策 D-052；下一项 `data-table` 已置 in_progress。
+
 
 ### 2026-12-24 · P1 组件 #52：`meter`（ToneMeter）
 

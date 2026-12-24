@@ -56,6 +56,7 @@ import { PaginationDemo } from "./src/demos/pagination";
 import { CollapsibleDemo } from "./src/demos/collapsible";
 import { TreeViewDemo } from "./src/demos/tree-view";
 import { MeterDemo } from "./src/demos/meter";
+import { TableDemo } from "./src/demos/table";
 import {
   ToneApp,
   ToneInput,
@@ -247,6 +248,14 @@ function MeterSection() {
   );
 }
 
+function TableSection() {
+  return (
+    <GalleryCard title="Table 数据表格" hint="density · sorting · sticky header · footer">
+      <TableDemo />
+    </GalleryCard>
+  );
+}
+
 function DisclosureSection() {
   return (
     <GalleryCard title="Disclosure 披露" hint="accordion * collapsible">
@@ -399,6 +408,7 @@ function App() {
           <SelectionSection />
           <TabsMeterSection />
           <MeterSection />
+          <TableSection />
           <DisclosureSection />
           <NavigationSection />
           <OverlaySection />

@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7160 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8020 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -12,6 +12,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Selection 选择",
     "Tabs · Progress · Slider 标签、进度与滑块",
     "Meter 用量仪表条",
+    "Table 数据表格",
     "Disclosure 披露",
     "Navigation 导航",
     "Overlays & Menus 浮层与菜单",
@@ -184,7 +185,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7160 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8020 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -228,7 +229,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7160 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8020 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -375,4 +376,15 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitFor("text:usage 72% · completion 87%", { timeout: 5000 });
   expect(app.texts("id:demo-meter-completion-value")[0]).toBe("87%");
   expect(app.viewStyle("id:demo-meter-completion-indicator")!.backgroundColor).toBe("#1a7e64ff");
+  // Table: sorting cycles asc, row selection updates, density switches to compact.
+  expect(app.texts("id:demo-table-status")[0]).toBe("sort none · search · default");
+  await app.press("id:demo-table-endpoint-sort");
+  await app.waitFor("text:sort asc · search · default", { timeout: 5000 });
+  expect(app.texts("id:demo-table-endpoint-arrow")[0]).toBe("↑");
+  await app.press("id:demo-table-row-models");
+  await app.waitFor("text:sort asc · models · default", { timeout: 5000 });
+  expect(app.accessibility("id:demo-table-row-models")!.selected).toBe(true);
+  await app.press("id:demo-table-density-compact");
+  await app.waitFor("text:sort asc · models · compact", { timeout: 5000 });
+  expect(app.layout("id:demo-table-row-models")!.height).toBeLessThan(38);
 });
