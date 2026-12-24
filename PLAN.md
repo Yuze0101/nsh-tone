@@ -3,7 +3,7 @@
 > 目标：把 ToneNote / Tone UI v1.3（116 原子 + 88 模式/块 + GenUI + 工具链）**完整重建**为 NSH 原生组件库（NSH 生态命名，具体库名待定，MIT）。
 > 范围与决策依据：`docs/decisions.md`。进度快照：`STATUS.md`。条目级状态：`docs/registry/components.tsv`（204 行）、`docs/registry/workstreams.tsv`（18 行）。
 
-**当前状态：P0 未开始 —— 等用户明确说"开始 P0"再动工。**
+**当前状态：P0 进行中（2026-12-24 起，分支 `work/p0`）。**
 
 ---
 

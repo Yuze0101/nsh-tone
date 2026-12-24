@@ -1,6 +1,6 @@
 id	name	phase	status	impl	test	demo	doc	shot	audit	notes
 W-01	协议与驾驶舱（PLAN/STATUS/decisions/矩阵/progress 门禁/CLAUDE.md）	P0	done	CLAUDE.md;PLAN.md;STATUS.md;docs/decisions.md;docs/tonenote-to-nsh-analysis.md;docs/registry/components.tsv;docs/registry/workstreams.tsv;scripts/progress.mjs			docs/decisions.md			done 仅要求 impl+doc；P0 尚未启动
-W-02	fork NSH 到 vendor/nsh + 缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）	P0	todo						todo	spike 结论写入 docs/spikes/gaps.md 并记入 decisions.md
+W-02	fork NSH 到 vendor/nsh + 缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）	P0	done	vendor/nsh;docs/spikes/app			docs/spikes/gaps.md		todo	D-015：IME/渐变文字/渐进模糊已覆盖；主题作用域/Presence/环形进度库内；fork 固定 855df3a（分支 nsh-tone），W-08 补 superellipse 指数
 W-03	theme 生成管线（schema → tone.theme.json / tailwind.json / 对比度校验）	P0	todo						todo	
 W-04	主题运行时与 ThemeController（token 包装 / setTheme 组合 / OKLCH 派生 / 画布×强调预设 / 多轴 / ToneThemeScope 局部覆盖）	P0	todo						todo	局部覆盖范围：密度/字号/圆角/动效模式（深浅色默认全局，Pending P-002）
 W-05	look 基础设施（looks 约定 + 禁止颜色字面量守卫 + 首批 look）	P0	todo						todo	

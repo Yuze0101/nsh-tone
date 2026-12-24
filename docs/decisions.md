@@ -70,6 +70,15 @@
 - **当前**：用户明确"P0 先不要开始"；启动以用户明确指令为准。
 - **来源**：用户选择"P0 地基 + 首批核心原子"，随后要求"先把这些协议建好 p0 先不要开始"。
 
+### D-015 P0-1 缺口验证结论（W-02 spike，2026-12-24）
+- **决定**：
+  - `vendor/nsh` 固定上游 `longbridge/nsh@855df3a`（本地分支 `nsh-tone`）；P0 阶段不立即改 fork。
+  - **已覆盖，直接用**：IME `onCompositionChange({composing,text})`（Input 已暴露，iOS/Android/macOS/Linux/Windows/Web 实现；Windows/Linux `onChange` 只报已提交文本）；渐变文字 `backgroundClip:"text"`/`bg-clip-text`（iOS/macOS/Android/Linux/Windows/Web 渲染，GPUI 首色、Windows 顶层、TUI 逐字符降级）；渐进模糊 = 多层 `backdropFilter` + `maskImage` 官方配方（Linux/GPUI 无 backdropFilter、GPUI 无 maskImage → 实色/渐变降级）；`setTheme` 全局换肤 + 响应式 `token()`（实测可用）。
+  - **库内实现，不改 fork**：`ToneThemeScope` 用 TSX `context()` 覆盖密度/字号/圆角/动效（颜色仍走 token/全局 setTheme；深浅色局部见 P-002）；`Presence` 小工具基于 `createMotion().play/stop + reduceMotion`（参考 `nsh-gallery-ui/popup.tsx` `createPresence`）；`ProgressRing` 用 `<Canvas>`（P1）；自定义通用列表优先 `Select`/`Combobox`（内部 `listbox.rs` 状态机）/`Command`，需要时再 fork 导出；模态用 `Dialog`/现有浮层自带焦点作用域与归还，不手写 FocusScope。
+  - **P0 后 fork 补丁候选（W-08）**：精确 `superellipse` 指数参数（Tone 默认 1.75、胶囊 1.06、预设 1.5/1.9/2；NSH native 固定 0.6 平滑与 Tone JS squircle 同算法、web 固定 1.7，仅胶囊/预设指数表达不了）；公开 `Listbox` 原语（若多处需要）。
+- **证据**：`docs/spikes/gaps.md`；运行时 spike `docs/spikes/app/`（`nsh check` 通过、`nsh test` 2/2 通过）。
+- **来源**：P0-1 任务；解决 Pending P-003、P-005 的架构判定。
+
 ---
 
 ## Pending（待确认 / 待验证）
@@ -78,6 +87,6 @@
 |---|---|---|---|
 | P-001 | 精确库名 / 包名 / 仓库名（NSH 生态命名下） | 清单 `name`、exports、文档标题、`nsh-tone init` 命令名 | P0-1 之前 |
 | P-002 | `ToneThemeScope` 是否也覆盖深浅色（局部切暗色） | look 层取色方式；文档站预览框 | P0-3（W-04） |
-| P-003 | fork 补效果的具体实现层面（样式引擎 vs 平台渲染） | fork 改动面、回馈上游难度 | P0-1 spike |
+| P-003 | fork 补效果的具体实现层面（样式引擎 vs 平台渲染） | fork 改动面、回馈上游难度 | **已判定（D-015）**：P0 不改 fork；W-08 候选为 superellipse 指数参数（样式层 + native 形状参数化） |
 | P-004 | 四套 CJK 字体的 feature 组织与打包 | 应用体积、构建配置 | P0-5（W-07） |
-| P-005 | 缺口实测结论（IME `isComposing` 最优先）→ 哪些进 fork、哪些库内绕过 | 组件实现方案与排期 | P0-1（W-02） |
+| P-005 | 缺口实测结论（IME `isComposing` 最优先）→ 哪些进 fork、哪些库内绕过 | 组件实现方案与排期 | **已解决（D-015）**：IME/渐变文字/渐进模糊/主题作用域/环形进度/Presence 均有结论 |

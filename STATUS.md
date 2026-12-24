@@ -4,13 +4,13 @@
 
 ## 快照（更新于 2026-12-24）
 
-- **当前阶段**：P0 地基 —— **未开始**（等待用户明确指令「开始 P0」）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 1/18（W-01 已完成）
-- **上一个完成**：W-01 协议与驾驶舱（PLAN / STATUS / decisions / 组件矩阵 / workstreams / progress 门禁 / CLAUDE.md / 分析报告）
-- **下一个**：P0-1 / W-02 —— fork NSH 到 `vendor/nsh` + 缺口验证 spike
+- **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
+- **进度**：components 0/116 component、0/88 pattern；workstreams 2/18（W-01、W-02 已完成）
+- **上一个完成**：W-02（P0-1）fork NSH 到 `vendor/nsh`（固定 `855df3a`，本地分支 `nsh-tone`）+ 缺口验证 spike → `docs/spikes/gaps.md`、D-015
+- **下一个**：W-03（P0-2）theme 生成管线：`theme/schema/` → `tone.theme.json` + `tailwind.json` + 对比度校验
 - **阻塞**：无
-- **NEEDS INPUT**：无
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规）
+- **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
 
 ## 已完成
 
@@ -19,6 +19,7 @@
 | 仓库分析 | 2026-12-24 | `docs/tonenote-to-nsh-analysis.md` | Tone UI 全量清点 + NSH 能力矩阵 + 116 原子分类（49 A / 51 B / 16 C）+ 依赖替换表 |
 | 决策记录 | 2026-12-24 | `docs/decisions.md` | D-001..D-014（14 项决策）+ 遗留待确认项 |
 | 驾驶舱协议 | 2026-12-24 | `CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/registry/components.tsv`、`docs/registry/workstreams.tsv`、`scripts/progress.mjs` | 204 条目矩阵 + 18 工作流 + DoD 门禁 |
+| W-02（P0-1） | 2026-12-24 | `vendor/nsh`、`docs/spikes/gaps.md`、`docs/spikes/app/`、`docs/decisions.md` D-015 | fork NSH（pin `855df3a`，分支 `nsh-tone`）+ 9 项缺口验证；`nsh check` PASS、`nsh test` 2/2 |
 
 ## 进行中
 
@@ -38,6 +39,15 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-24 · W-02（P0-1）fork NSH + 缺口验证 spike
+
+- fork：`vendor/nsh` = `longbridge/nsh@855df3a`（浅克隆，本地分支 `nsh-tone`）；`.gitmodules` 记录来源；父仓以 gitlink 固定
+- 结论（D-015，详见 `docs/spikes/gaps.md`）：
+  - 已覆盖：IME `onCompositionChange({composing,text})`；渐变文字 `bg-clip-text`；渐进模糊多层 `backdropFilter`+`maskImage`；`setTheme`+`token()` 实测响应式（`docs/spikes/app` `nsh check` ✅、`nsh test` 2/2 ✅）
+  - 库内：`ToneThemeScope` 用 TSX `context()`；`Presence` 用 `createMotion`；`ProgressRing` 用 `<Canvas>`；模态走 `Dialog`/现有浮层焦点作用域
+  - fork 候选（W-08）：精确 superellipse 指数（1.75/1.06/预设）、按需公开 `Listbox`
+- 未实测：真实 IME 事件流、真机渲染截图（已写入 gaps.md 风险区）
+
 ### 2026-12-24 · 建立协议与驾驶舱（未开始 P0）
 
 - 产出：`CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/decisions.md`、`docs/registry/components.tsv`（204 行）、`docs/registry/workstreams.tsv`（18 行）、`scripts/progress.mjs`、`docs/tonenote-to-nsh-analysis.md`
@@ -47,7 +57,7 @@
 
 ## NEEDS INPUT
 
-- （无）
+- **P-001 精确库名 / 包名 / 仓库名**：P0-1 前原计划确认；当前不阻塞（用占位 `nsh-tone` / `packages/tone/` 推进，改名时统一替换）。请随时拍板。
 
 ## 假设记录（Assumptions）
 
