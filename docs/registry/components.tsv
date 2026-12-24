@@ -81,7 +81,7 @@ floating-bar	component	Floating Bar	悬浮操作条	ToneFloatingBar	navigation	n
 menubar	component	Menubar	应用菜单栏	ToneMenubar	navigation	navigation	A	MenuBar	P1	todo						todo	
 breadcrumb	component	Breadcrumb	面包屑	ToneBreadcrumb	navigation	navigation	B	View + Link	P1	todo						todo	
 pagination	component	Pagination	分页	TonePagination	navigation	navigation	A	Pagination	P1	todo						todo	
-accordion	component	Accordion	手风琴	ToneAccordion	navigation	navigation	A	Accordion	P0	todo						todo	
+accordion	component	Accordion	手风琴	ToneAccordion	navigation	navigation	A	Accordion	P0	done	packages/tone/src/ui/accordion.tsx	tests/components/accordion.test.tsx;tests/components/entries/accordion.tsx	gallery/src/demos/accordion.tsx	docs-site/src/content/api/accordion.zh.md;docs-site/src/content/api/accordion.en.md	docs/screenshots/accordion/light.png;docs/screenshots/accordion/dark.png	pass	nsh/base Accordion/AccordionItem/AccordionHeader/AccordionTrigger/AccordionPanel 包装：声明式 items（title/content/hint/icon/disabled）、disclosure looks（36/44pt 行、悬停/按压/焦点环/45% 禁用、200ms 箭头旋转、面板内边距）、单开/多开、collapsible、reveal/keepMounted、受控/defaultValue、onChange/onValueChange、根禁用；实测单开切换/多开/不可折叠/受控/根禁用/主题切换；nsh test 3/3；截图 760×500
 collapsible	component	Collapsible	折叠容器	ToneCollapsible	navigation	navigation	A	Collapsible	P1	todo						todo	
 stepper	component	Stepper	步骤条	ToneStepper	navigation	navigation	B	View/Text	P1	todo						todo	
 tree-view	component	Tree View	树形目录	ToneTreeView	navigation	navigation	A	Tree	P1	todo						todo	

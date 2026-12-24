@@ -223,3 +223,17 @@ test("tabs dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/tabs/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("accordion light screenshot", async () => {
+  const app = await open("../src/shots/accordion.tsx", { colorScheme: "light", width: 760, height: 500 });
+  await app.waitFor("text:Design tokens · 设计令牌", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/accordion/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("accordion dark screenshot", async () => {
+  const app = await open("../src/shots/accordion.tsx", { colorScheme: "dark", width: 760, height: 500 });
+  await app.waitFor("text:Design tokens · 设计令牌", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/accordion/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 15/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 24/222 条目
-- **上一个完成**：`tabs`（ToneTabs）—— `nsh/base` Tabs/Tab 包装：声明式 `items`（id/label/icon/disabled/content）、`segmented` 凹槽轨道+凸起滑块、`underline` 细线轨道+2pt 墨条（`bottom-0 h-0.5 rounded-full bg-foreground`，选中无滑块底）、受控/`defaultValue`、`onChange`/`onValueChange`、水平/垂直、`tabpanel` 内容；test 3/3、demo、双语文档、760×360 light/dark 截图、audit pass
-- **下一个**：`accordion`（ToneAccordion：手风琴，待做）
+- **进度**：components 16/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 25/222 条目
+- **上一个完成**：`accordion`（ToneAccordion）—— `nsh/base` Accordion/Item/Header/Trigger/Panel 包装：声明式 `items`（title/content/hint/icon/disabled）、disclosure looks（36/44pt 行、悬停/按压/焦点环、45% 禁用、200ms 箭头旋转、面板内边距）、单开/多开、`collapsible`、`reveal`/`keepMounted`、受控/`defaultValue`、`onChange`/`onValueChange`、根禁用；test 3/3、demo、双语文档、760×500 light/dark 截图、audit pass
+- **下一个**：`toaster`（ToneToaster：轻提示通知，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，24/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，25/222 done）
 
 ## 已完成
 
@@ -42,6 +42,7 @@
 | tooltip | 2026-12-24 | `packages/tone/src/ui/tooltip.tsx`、`tests/components/{tooltip.test.tsx,entries/tooltip.tsx}`、`gallery/src/demos/tooltip.tsx`、`gallery/src/shots/tooltip.tsx`、`docs-site/src/content/api/tooltip.{zh,en}.md`、`docs/screenshots/tooltip/{light,dark}.png` | 触发器收缩包装 + 基座 Tooltip、纸面气泡、label+shortcut/富内容、placement/offset/delay/disabled/rich、受控/非受控、悬停与键盘焦点即显、120ms opacity；实测悬停定位/富内容/禁用/焦点切换/受控/主题切换；nsh test 3/3；760×220 截图；harness 15/15；audit pass |
 | dropdown-menu | 2026-12-24 | `packages/tone/src/ui/dropdown-menu.tsx`、`tests/components/{dropdown-menu.test.tsx,entries/dropdown-menu.tsx}`、`gallery/src/demos/dropdown-menu.tsx`、`gallery/src/shots/dropdown-menu.tsx`、`docs-site/src/content/api/dropdown-menu.{zh,en}.md`、`docs/screenshots/dropdown-menu/{light,dark}.png` | 声明式 items 菜单、图标/快捷键/危险/禁用、纸面弹层 fade+scale、勾选/圆点指示器、keepOpen 实时刷新、单选关闭、Escape/外部点击；实测选择/危险/复选/单选/外部点击/主题切换；nsh test 3/3；760×420 截图；harness 15/15；audit pass |
 | tabs | 2026-12-24 | `packages/tone/src/ui/tabs.tsx`、`packages/tone/src/looks/tabs.ts`、`tests/components/{tabs.test.tsx,entries/tabs.tsx}`、`gallery/src/demos/tabs.tsx`、`gallery/src/shots/tabs.tsx`、`docs-site/src/content/api/tabs.{zh,en}.md`、`docs/screenshots/tabs/{light,dark}.png` | segmented 凹槽轨道+滑块、underline 细线+墨条、声明式 items/图标/禁用/受控/defaultValue、水平/垂直、tabpanel、onChange/onValueChange；实测切换/禁用/受控/垂直/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
+| accordion | 2026-12-24 | `packages/tone/src/ui/accordion.tsx`、`tests/components/{accordion.test.tsx,entries/accordion.tsx}`、`gallery/src/demos/accordion.tsx`、`gallery/src/shots/accordion.tsx`、`docs-site/src/content/api/accordion.{zh,en}.md`、`docs/screenshots/accordion/{light,dark}.png` | 声明式 items（title/content/hint/icon/disabled）、disclosure looks（36/44pt、悬停/按压/焦点环、45% 禁用、200ms 箭头旋转）、单开/多开、collapsible、reveal/keepMounted、受控/defaultValue、onChange/onValueChange、根禁用；实测单开切换/多开/不可折叠/受控/根禁用/主题切换；nsh test 3/3；760×500 截图 + gallery 1100×3400；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -60,6 +61,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #16：`accordion`（ToneAccordion）
+
+- 实现 `packages/tone/src/ui/accordion.tsx` 包装 `nsh/base` `Accordion`/`AccordionItem`/`AccordionHeader`/`AccordionTrigger`/`AccordionPanel`：声明式 `ToneAccordionItem`（id/title/content/hint?/icon?/disabled?）；复用 `looks/disclosure.ts` 的 `disclosureTriggerLook`（36pt 指针/44pt 触摸、8pt 内边距、圆角 6、悬停/按压/焦点环、45% 禁用）、`disclosureLabelStyle`、`disclosureChevronStyle`（展开 180°、200ms 过渡）、`disclosurePanelStyle`；单开/`multiple` 多开、`collapsible`（单开时允许再按收起，默认 true）、`reveal`（默认 true）/`keepMounted`、受控 `value`/`defaultValue`、`onChange`/`onValueChange`、根 `disabled`、`itemStyle`；条目/触发器/箭头/面板标识 `${testID}-{item,trigger,chevron,panel}-${id}`；`AccordionTrigger` 不接收 `hitSlop`（基座自有语义），chevron 旋转通过闭包内 `value().includes(id)` 实时计算
+- 测试：`tests/components/accordion.test.tsx` 3/3（单开：tokens 默认开、圆角 `[6,6,6,6]`、高度 ≥36、标题 `#09090bff` 500、点 motion 切换面板与 `expanded`+回调、再按压收起记录空、禁用行 `ERR_NSH_TEST_DISABLED`；多开/不可折叠：两项同时展开、`collapsible=false` 按压保持展开；受控/根禁用/主题：点 Controlled B 更新面板与日志、根禁用 disabled+45%+拒绝按压、标题 `#09090bff`→`#fafafaff`）；组件套件 52/52（16 文件）
+- Demo/截图：新增 `gallery/src/demos/accordion.tsx` 替换 `gallery/App.tsx` DisclosureSection 的手写 Accordion（移除 base Accordion 与 disclosure helpers 导入）；`gallery/src/shots/accordion.tsx` → `docs/screenshots/accordion/{light,dark}.png`（760×500，单开+多开，已视觉复查并收紧高度）；gallery 截图重拍（1100×3400，Disclosure 卡片显示新组件、页脚完整），gallery 测试 3/3
+- 文档：`docs-site/src/content/api/accordion.{zh,en}.md`（order 16）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 25/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #15：`tabs`（ToneTabs）
 

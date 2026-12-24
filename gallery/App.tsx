@@ -3,10 +3,6 @@ import { Window } from "nsh/desktop";
 import {
   Button,
   Progress,
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionPanel,
 } from "nsh/base";
 import "nsh-tone/fonts/misans";
 import { ButtonDemo } from "./src/demos/button";
@@ -23,6 +19,7 @@ import { SheetDemo } from "./src/demos/sheet";
 import { PopoverDemo } from "./src/demos/popover";
 import { TooltipDemo } from "./src/demos/tooltip";
 import { TabsDemo } from "./src/demos/tabs";
+import { AccordionDemo } from "./src/demos/accordion";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -39,10 +36,6 @@ import {
   buttonLook,
   buttonLabel,
   progressLook,
-  disclosureTriggerLook,
-  disclosureLabelStyle,
-  disclosurePanelStyle,
-  disclosureChevronStyle,
   cardStyle,
   insetSurfaceStyle,
   rowLook,
@@ -199,47 +192,9 @@ function TabsMeterSection() {
 }
 
 function DisclosureSection() {
-  const open = signal<string[]>(["tokens"]);
   return (
     <GalleryCard title="Disclosure 披露" hint="accordion * collapsible">
-      <Accordion value={open()} onChange={({ value }) => open.set(value)}>
-        <AccordionItem value="tokens">
-          <AccordionTrigger testID="gallery-accordion-trigger" {...disclosureTriggerLook()}>
-            <Text style={disclosureLabelStyle()}>Design tokens · 设计令牌</Text>
-            <View style={disclosureChevronStyle(() => open().includes("tokens"))}>
-              <ToneIcon name="chevron-down" size={16} tint={inkMuted()} />
-            </View>
-          </AccordionTrigger>
-          <AccordionPanel>
-            <View style={disclosurePanelStyle()}>
-              <Text style={bodyTextStyle()}>4 canvases × 6 accents × light/dark, WCAG/APCA 52/52 passed.</Text>
-              <Text style={mutedTextStyle()}>362 Tone tokens classified in theme/schema → package theme.</Text>
-            </View>
-          </AccordionPanel>
-        </AccordionItem>
-        <AccordionItem value="motion">
-          <AccordionTrigger {...disclosureTriggerLook()}>
-            <Text style={disclosureLabelStyle()}>Motion physics · 动效物理</Text>
-            <View style={disclosureChevronStyle(() => open().includes("motion"))}>
-              <ToneIcon name="chevron-down" size={16} tint={inkMuted()} />
-            </View>
-          </AccordionTrigger>
-          <AccordionPanel>
-            <View style={disclosurePanelStyle()}>
-              <Text style={bodyTextStyle()}>4 springs: snappy 520/38/0.9 · tactile 500/30/0.8 · fluid 420/34/0.85 · gentle 320/34/1.0.</Text>
-            </View>
-          </AccordionPanel>
-        </AccordionItem>
-        <AccordionItem value="off" disabled>
-          <AccordionTrigger {...disclosureTriggerLook({ disabled: () => true })}>
-            <Text style={disclosureLabelStyle()}>Disabled section</Text>
-            <View style={disclosureChevronStyle(() => false)}>
-              <ToneIcon name="chevron-down" size={16} tint={inkFaint()} />
-            </View>
-          </AccordionTrigger>
-          <AccordionPanel><Text style={bodyTextStyle()}>hidden</Text></AccordionPanel>
-        </AccordionItem>
-      </Accordion>
+      <AccordionDemo />
     </GalleryCard>
   );
 }
