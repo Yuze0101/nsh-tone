@@ -86,6 +86,7 @@ import { StepperDemo } from "./src/demos/stepper";
 import { SidebarNavDemo } from "./src/demos/sidebar-nav";
 import { TocDemo } from "./src/demos/toc";
 import { AlertDemo } from "./src/demos/alert";
+import { BannerDemo } from "./src/demos/banner";
 import {
   ToneApp,
   ToneInput,
@@ -575,6 +576,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Alert 提示条" hint="6 tones · default / outline / soft · dismissible · action">
             <AlertDemo />
+          </GalleryCard>
+          <GalleryCard title="Banner 通栏公告" hint="6 tones · default / accent / solid · dismissible · action">
+            <BannerDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

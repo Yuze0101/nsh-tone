@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 82/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 58/92 条目，总完成 93/222
-- **上一个完成**：`alert`（ToneAlert）—— 提示条：6 语义色调（danger 别名）+ default/outline/soft 三变体、15pt 图标 + 14pt/600 标题 + 14pt/400 正文、action 与 28×28 ghost 关闭钮（Collapsible 弹簧收起）、受控/非受控 open、role alert/status（静态省略 role）、中文关闭文案、深色 token；4/4 测试、760×570 双色截图、双语文档、画廊 Alert 卡片
-- **下一个**：`banner`（通栏公告 ToneBanner，P1 原子，bucket B View/Text；已置 in_progress）
+- **进度**：components 83/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 59/92 条目，总完成 94/222
+- **上一个完成**：`banner`（ToneBanner）—— 通栏公告：6 语义色调（danger 别名）+ default/accent/solid 三变体、sm/md、仅上下 1pt 边无圆角、15pt 图标 + 可换行基线行 14pt/600 标题与 14pt/400 正文、action 与 28×28 ghost 关闭钮（Collapsible 弹簧收起，solid 用 on 色自定义 x）、受控/非受控 open、sticky 吸顶、role alert/region（无标题省略）、中文关闭文案、深色 token；4/4 测试、760×510 双色截图、双语文档、画廊 Banner 卡片
+- **下一个**：`status-view`（状态页 ToneStatusView，P1 原子，bucket B View/Text + Button；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，93/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，94/222 done）
 
 ## 已完成
 
@@ -111,10 +111,11 @@
 | sidebar-nav | 2026-12-25 | `packages/tone/src/ui/sidebar-nav.tsx`、`packages/tone/src/looks/sidebar-nav.ts`、`tests/components/{sidebar-nav.test.tsx,entries/sidebar-nav.tsx,entries/sidebar-nav-narrow.tsx}`、`gallery/src/{demos,shots}/sidebar-nav.tsx`、`docs-site/src/content/api/sidebar-nav.{zh,en}.md`、`docs/screenshots/sidebar-nav/{light,dark}.png`、D-079 | ToneSidebarNav：分组导航、active/hover 共享浮层、徽章与旋转箭头、Collapsible 子菜单自动展开、折叠工具提示/飞出层、zh/RTL/深色；5/5 测试、3/3 画廊、audit 318 文件 0 违规 |
 | toc | 2026-12-25 | `packages/tone/src/ui/toc.tsx`、`packages/tone/src/looks/toc.ts`、`tests/components/{toc.test.tsx,entries/toc.tsx,entries/toc-narrow.tsx}`、`gallery/src/{demos,shots}/toc.tsx`、`docs-site/src/content/api/toc.{zh,en}.md`、`docs/screenshots/toc/{light,dark}.png`、D-080 | ToneToc：显式 items 目录、深度缩进、徽章、sharedElement 指示器、offsets+scrollY 滚动监听、scrollRef 跳转、sticky 移动触发条 + ToneSheet、zh/RTL/深色；5/5 测试、3/3 画廊、audit 322 文件 0 违规 |
 | alert | 2026-12-25 | `packages/tone/src/ui/alert.tsx`、`packages/tone/src/looks/alert.ts`、`tests/components/{alert.test.tsx,entries/alert.tsx,entries/alert-narrow.tsx}`、`gallery/src/{demos,shots}/alert.tsx`、`docs-site/src/content/api/alert.{zh,en}.md`、`docs/screenshots/alert/{light,dark}.png`、D-081 | ToneAlert：6 色调 + danger 别名、default/outline/soft、15pt 图标、14/600 标题 + 14/400 正文、action + dismiss（Collapsible reveal）、受控 open、role alert/status、zh dismiss、深色；4/4 测试、3/3 画廊、audit 326 文件 0 违规 |
+| banner | 2026-12-25 | `packages/tone/src/ui/banner.tsx`、`packages/tone/src/looks/banner.ts`、`tests/components/{banner.test.tsx,entries/banner.tsx,entries/banner-narrow.tsx}`、`gallery/src/{demos,shots}/banner.tsx`、`docs-site/src/content/api/banner.{zh,en}.md`、`docs/screenshots/banner/{light,dark}.png`、D-082 | ToneBanner：6 色调 + danger 别名、default/accent/solid、sm/md、通栏 1pt 上下边、15pt 图标 + 可换行基线行、action + dismiss（Collapsible reveal，solid on 色）、受控 open、sticky、role alert/region、zh dismiss、深色；4/4 测试、3/3 画廊、audit 330 文件 0 违规 |
 
 ## 进行中
 
-- `banner`（ToneBanner，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone Banner 并实现通栏公告 + 测试 + demo/截图/双语文档
+- `status-view`（ToneStatusView，2026-12-25 起）：P1 原子，bucket B View/Text + Button；下一步读档上游 Tone StatusView 并实现状态页 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -128,6 +129,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #83：`banner`（ToneBanner）
+- 实现：新 look `packages/tone/src/looks/banner.ts`（`bannerLook`：通栏表面上下 1pt 边/无圆角/16pt 水平与 6 或 10pt 垂直内边距、可换行 space-between、default/accent/solid 边底与 on 色映射、leading `flexBasis: 0` + 10pt gap、15pt 图标盒 solid 90%、可换行基线文字组与 14/600 行高 20.3 / 14/400 行高 19.25、尾部 gap 8、sticky root/surface 与 `tone-z-sticky`）。新 UI `packages/tone/src/ui/banner.tsx`（`ToneBanner` + 类型：6 色调 + danger 别名、默认 Lucide 图标、字符串/JSX 标题正文图标 action、受控/非受控 open 与 `defaultOpen`、base `Collapsible` reveal 收起 + 通栏 `-wrap`、dismiss ghost 关闭钮与 `Dismiss banner`/`关闭横幅`（solid 自定义 on 色 x）、角色 destructive alert / 有标题 region / 无标题省略（NSH 无 note）/ role 覆盖、字符串标题命名与 JSX 标题本地化回退名、`accessibilityLabel`、`sticky`、完整 testID 派生）。
+- 测试：`tests/components/banner.test.tsx` 4/4（入口 `entries/banner.tsx` 900×2400 linux 与 `entries/banner-narrow.tsx` 390×700 linux）：默认条/几何/排版/尺寸/角色/自定义 JSX 与 action 日志；accent 与 solid 全色调；dismiss 收起与受控 open/close、中文关闭、solid 关闭；深色全 token 与切回、窄屏 358 宽折行与尾部布局、sticky 吸顶。
+- Demo/截图：`gallery/src/demos/banner.tsx`（6 色调、受控 info dismiss + Restore、success accent、destructive Undo 切换正文、ai solid、状态行）、`gallery/src/shots/banner.tsx`（760×510，初版 560 底部空白 81px，实测后改 510 重拍）、`gallery/App.tsx` 新增 **Banner 通栏公告** 卡片（Alert 下方，画廊高度 headless 15420→15980、web 14750→15310，footer y=15934）；`gallery/App.test.tsx` 3/3（受控关闭/还原、Undo 切换正文与名、role 检查）；`docs/screenshots/banner/{light,dark}.png` 已目检；gallery 双色重拍并目检；更新 `App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处 + 新用例、`tests/gallery.test.ts` 高度、`scripts/screenshot.ts` EXPECTED。
+- 文档：`docs-site/src/content/api/banner.{zh,en}.md`（order 83 group core；类型、API 全表、look 导出、色调/变体表、行内换行/关闭/受控/角色/无障碍/sticky/窄屏行为、浅色/变体/关闭/深色/窄屏实测、与 Tone 差异）。
+- 审计/门禁：`node scripts/tone.mjs audit` 330 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test banner.test.tsx` 4/4；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 通过；`progress.mjs --check --strict` 0 违规（94/222）；TSV `audit=pass`；决策 D-082；下一项 `status-view` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #82：`alert`（ToneAlert）
 - 实现：新 look `packages/tone/src/looks/alert.ts`（`alertLook`：语义边/底三变体映射、14/10pt 纸面与 16pt continuous 圆角、内容行/15pt 图标盒及多块偏移、标题 14/600 行高 21 字距 −0.21、正文 14/400 行高 22.68、尾部 gap 6）。新 UI `packages/tone/src/ui/alert.tsx`（`ToneAlert` + 类型：6 色调 + danger 别名、默认 Lucide 图标映射、字符串/JSX 标题正文图标 action、受控/非受控 open 与 `defaultOpen`、base `Collapsible` reveal 收起、`onOpenChange(false)` → `onDismiss()`、dismiss ghost 关闭钮与 `Dismiss`/`关闭提示`、角色 destructive alert / live status / 静态省略（NSH 无 note）/ role 覆盖、`accessibilityLabel`、完整 testID 派生）。`looks/index.ts`、`ui/index.ts` 导出。
