@@ -369,3 +369,17 @@ test("spinner dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/spinner/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("skeleton light screenshot", async () => {
+  const app = await open("../src/shots/skeleton.tsx", { colorScheme: "light", width: 760, height: 290 });
+  await app.waitFor("text:ToneSkeleton", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/skeleton/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("skeleton dark screenshot", async () => {
+  const app = await open("../src/shots/skeleton.tsx", { colorScheme: "dark", width: 760, height: 290 });
+  await app.waitFor("text:ToneSkeleton", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/skeleton/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

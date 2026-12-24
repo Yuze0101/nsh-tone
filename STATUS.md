@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 25/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 34/222 条目
-- **上一个完成**：`spinner`（ToneSpinner）—— `View` 组合 + `looks/spinner.ts` `spinnerLook`：圆环（sm/md/lg 14/18/24pt 或显式直径、边框 `max(2, round(d/8))`、22% 轨道 + `borderTopColor` 实弧、`animate-spin` 受 `reduceMotion` 控制）、八种色调（primary/accent/muted/semantic ink）、`label` 右侧/下方（`labelPlacement`）与 12/13/15pt 梯度、`role="progressbar"` + busy + 默认 "Loading" 名称；test 2/2、demo、双语文档、760×230 light/dark 截图、audit pass
-- **下一个**：`skeleton`（ToneSkeleton：骨架屏，待做）
+- **进度**：components 26/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 35/222 条目
+- **上一个完成**：`skeleton`（ToneSkeleton）—— `View` 组合 + `looks/skeleton.ts` `skeletonLook`：`tone-bg-muted` 块 + 105° `tone-skeleton-shimmer` 微光渐层、text（1–12 行，末行 60%）/ rect / rounded / circle 四形状、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、`animate-pulse`（`reduceMotion` 移除）与 `animation="none"`、装饰性默认或 `accessibilityLabel` 暴露 busy progressbar；test 2/2、demo、双语文档、760×290 light/dark 截图、audit pass
+- **下一个**：`W-10`（审计 CLI：NSH 版 tone.mjs 24 条静态规则 + 内容查询 + scaffold + handoff，P1 工作流）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，34/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，35/222 done）
 
 ## 已完成
 
@@ -52,6 +52,7 @@
 | label | 2026-12-24 | `packages/tone/src/ui/label.tsx`、`packages/tone/src/looks/label.ts`、`tests/components/{label.test.tsx,entries/label.tsx}`、`gallery/src/demos/label.tsx`、`gallery/src/shots/label.tsx`、`docs-site/src/content/api/label.{zh,en}.md`、`docs/screenshots/label/{light,dark}.png` | View/Text 组合（bucket B）+ labelLook：sm/md/lg 12/13/15（500/500/600）、default/muted/invalid/disabled 墨色、必填星号 `tone-danger`、可选注释、required 优先、children、分组 accessible 名称；实测尺寸/颜色/星号/可选/禁用/非法/读屏名称/主题切换；nsh test 2/2；760×190 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | field | 2026-12-24 | `packages/tone/src/ui/field.tsx`、`tests/components/{field.test.tsx,entries/field.tsx}`、`gallery/src/demos/field.tsx`、`gallery/src/shots/field.tsx`、`docs-site/src/content/api/field.{zh,en}.md`、`docs/screenshots/field/{light,dark}.png` | View + ToneLabel 组合（bucket B）：标签行（required/optional/invalid/disabled/trailing）、控件、非空 error 的 alert 行（circle-alert 12 + fieldErrorStyle）替换描述、error=true 仅标非法、无标签回退；实测 y 次序/星号/读屏名称/错误告警与描述隐藏/禁用/尾部/主题切换；nsh test 2/2；760×270 截图 + gallery 1100×3680；harness 15/15；audit pass |
 | spinner | 2026-12-24 | `packages/tone/src/ui/spinner.tsx`、`packages/tone/src/looks/spinner.ts`、`tests/components/{spinner.test.tsx,entries/spinner.tsx}`、`gallery/src/demos/spinner.tsx`、`gallery/src/shots/spinner.tsx`、`docs-site/src/content/api/spinner.{zh,en}.md`、`docs/screenshots/spinner/{light,dark}.png` | View 组合（bucket B）+ spinnerLook：圆环直径/边框（14/18/24/显式 32；max(2,round(d/8))）、22% 轨道 + borderTopColor 实弧、八色调、animate-spin（reduceMotion 关闭）、label 右侧/下方与字号梯度、progressbar + busy + 默认 Loading；实测尺寸/边框/标签布局/读屏/色调/主题切换；nsh test 2/2；760×230 截图 + gallery 1100×3680；harness 15/15；audit pass |
+| skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -70,6 +71,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #26：`skeleton`（ToneSkeleton）
+
+- 实现 `packages/tone/src/ui/skeleton.tsx` + 新 look `packages/tone/src/looks/skeleton.ts`（`looks/index.ts` 导出）：`View` 组合（bucket B，无基座 Skeleton）；`skeletonLook`：每块 `tone-bg-muted` 填充 + `105deg` 线性渐变微光（`tone-skeleton-shimmer` 50% 峰值）、`flexShrink: 0`；四形状 `text`（默认，`height`/`lineHeight` 默认 12pt）/`rect`（默认高 48）/`rounded`（48，圆角 `radii.md` 10）/`circle`（`size` 默认 40，圆角 `size/2`）；`lines` 1–12 夹取（非有限/0→1、>12→12），多行根为列布局 gap 默认 8，末行 60%（数值 width ×0.6 或 "60%"），子项 testID `-line-0…n`；单行及非文本根即块体；`width` 默认 "100%"（`number | "${number}%" | "auto"`）；`radius` 点数或 sm/md/lg/pill(9999) 覆盖；`animation` pulse（默认，`reduceMotion()` 开启时省略 `animate-pulse`）/none；a11y 默认 `accessible={false}` 装饰，传 `accessibilityLabel` 时根为 `role="progressbar"` + busy + 名称
+- 测试：`tests/components/skeleton.test.tsx` 2/2（默认文本 `#09090b0b` 圆角 `[6,6,6,6]` 高 12；三行高 52 末行 180/300；自定义行高 10 gap 6 高 58 末行 144/240；lines=0 夹到 1；rect 180×48 圆角 6、rounded 120×32 圆角 10、circle 40×40 圆角 20、circle size 24 圆角 12、pill 9999；lines=99 夹到 12 高 140；装饰根无角色 busy false；带标签根 progressbar 名称 "Loading inbox" busy true；主题切换文本/圆形/行块为 `#ffffff13`）；look-guard 通过
+- Demo/截图：新增 `gallery/src/demos/skeleton.tsx`（多行文本、rounded 卡片块、circle 44、rect 28 覆盖 md 圆角）接入 Status & Icons 卡片（剩余空间足够，gallery 保持 1100×3680）；`gallery/App.test.tsx` 断言 `demo-skeleton-lines-line-0`；`gallery/src/shots/skeleton.tsx`（文本/头像行、rect/rounded/pill 与圆形梯度）→ `docs/screenshots/skeleton/{light,dark}.png`（760×290，已视觉复查）；gallery light/dark 截图重拍并复查；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/skeleton.{zh,en}.md`（order 26）
+- 审计/门禁：`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 35/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #25：`spinner`（ToneSpinner）
 
