@@ -184,6 +184,37 @@ export function toastLook(): ViewStyle {
   };
 }
 
+export type ToneToastKind = "neutral" | "success" | "warning" | "danger" | "info" | "loading";
+
+/** Leading icon slot of a toast: a fixed square that keeps the row aligned. */
+export function toastIconBoxStyle(): ViewStyle {
+  return {
+    width: 18,
+    height: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  };
+}
+
+/** Icon tint per toast kind (semantic ink tokens; neutral uses muted ink). */
+export function toastKindTint(kind: ToneToastKind = "neutral"): string {
+  switch (kind) {
+    case "success":
+      return toneColor("tone-success-ink");
+    case "warning":
+      return toneColor("tone-warning");
+    case "danger":
+      return toneColor("tone-danger");
+    case "info":
+      return toneColor("tone-info-ink");
+    case "loading":
+    case "neutral":
+    default:
+      return toneColor("tone-ink-muted");
+  }
+}
+
 export function toastTitle(): TextStyle {
   const axis = useLookAxis();
   return { fontSize: axis.metrics().text.sm, fontWeight: 600, color: toneColor("tone-ink") };

@@ -237,3 +237,23 @@ test("accordion dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/accordion/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("toaster light screenshot", async () => {
+  const app = await open("../src/shots/toaster.tsx", { colorScheme: "light", width: 760, height: 300 });
+  await app.waitFor("text:Saved", { timeout: 10000 });
+  await app.wait(500);
+  await app.hover("id:tone-toaster-toast-saved");
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/toaster/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("toaster dark screenshot", async () => {
+  const app = await open("../src/shots/toaster.tsx", { colorScheme: "dark", width: 760, height: 300 });
+  await app.waitFor("text:Saved", { timeout: 10000 });
+  await app.wait(500);
+  await app.hover("id:tone-toaster-toast-saved");
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/toaster/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

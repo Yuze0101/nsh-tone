@@ -93,7 +93,7 @@ settings-section	pattern	Settings Section	设置区块	ToneSettingsSection	navig
 toc	component	Table of Contents	文档目录	ToneToc	navigation	navigation	B	Scroll + scrollValue	P1	todo						todo	
 alert	component	Alert	提示条	ToneAlert	data	feedback	B	View/Text	P1	todo						todo	
 banner	component	Banner	通栏公告	ToneBanner	data	feedback	B	View/Text	P1	todo						todo	
-toaster	component	Toaster	轻提示通知	ToneToaster	data	feedback	A	ToastStack	P0	todo						todo	
+toaster	component	Toaster	轻提示通知	ToneToaster	data	feedback	A	ToastStack	P0	done	packages/tone/src/ui/toaster.tsx	tests/components/toaster.test.tsx;tests/components/entries/toaster.tsx	gallery/src/demos/toaster.tsx	docs-site/src/content/api/toaster.zh.md;docs-site/src/content/api/toaster.en.md	docs/screenshots/toaster/light.png;docs/screenshots/toaster/dark.png	pass	nsh/base ToastManager/ToastStack/Toast 包装：ToneToaster 单挂载 + toast/updateToast/dismissToast/dismissAllToasts；toastLook 纸面卡片、toastKindTint 六类图标（loading 旋转+reduceMotion）、toastTitle/toastText、link 操作与 ghost 关闭钮、时长/Infinity、onDismiss、进/退场 200ms 类、桌面右下 340/触摸底部全宽、Escape/滑动/展开暂停；实测 action/close/dismiss-all/更新/自动消失/Escape/主题切换；nsh test 3/3；截图 760×300
 progress	component	Progress	进度条	ToneProgress	data	feedback	A	Progress	P0	todo						todo	
 meter	component	Meter	用量仪表条	ToneMeter	data	feedback	A	Progress	P1	todo						todo	
 spinner	component	Spinner	加载指示器	ToneSpinner	data	feedback	B	View (animate-spin)	P0	todo						todo	

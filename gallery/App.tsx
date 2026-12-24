@@ -20,6 +20,7 @@ import { PopoverDemo } from "./src/demos/popover";
 import { TooltipDemo } from "./src/demos/tooltip";
 import { TabsDemo } from "./src/demos/tabs";
 import { AccordionDemo } from "./src/demos/accordion";
+import { ToasterDemo } from "./src/demos/toaster";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -45,7 +46,6 @@ import {
   mutedTextStyle,
   popoverLook,
   toastLook,
-  toastTitle,
   toastText,
   menuItemLook,
   menuItemLabel,
@@ -217,13 +217,7 @@ function OverlaySection() {
         </View>
         <View style={{ flex: 1, gap: 8, minWidth: 220 }}>
           <TooltipDemo />
-          <View style={toastLook()}>
-            <ToneIconCheck size={16} tint={String(token("tone-success-ink"))} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={toastTitle()}>Saved 已保存</Text>
-              <Text style={toastText()}>Theme changes applied live</Text>
-            </View>
-          </View>
+          <ToasterDemo />
           <View style={listboxPopupLook()}>
             <Text style={{ ...menuLabelStyle(), paddingHorizontal: 8 }}>Canvas</Text>
             <View {...listboxOptionLook({ selected: true })}>

@@ -58,6 +58,11 @@ test("gallery interactive widgets work", async () => {
   // Progress +10%.
   await app.press("id:gallery-progress-actions");
   expect(app.texts().join("|")).toContain("78%");
+  // Toaster: a toast shows from the demo button and closes with its X.
+  await app.press("id:demo-toast-success");
+  await app.waitFor("id:demo-toaster-toast-demo-saved", { timeout: 3000 });
+  await app.press("id:demo-toaster-toast-demo-saved-close");
+  await app.waitUntil(() => !app.shows("id:demo-toaster-toast-demo-saved"), { timeout: 3000 });
 });
 
 test("gallery dialog and sheet demos open and close", async () => {

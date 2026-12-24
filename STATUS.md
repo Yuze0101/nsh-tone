@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 16/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 25/222 条目
-- **上一个完成**：`accordion`（ToneAccordion）—— `nsh/base` Accordion/Item/Header/Trigger/Panel 包装：声明式 `items`（title/content/hint/icon/disabled）、disclosure looks（36/44pt 行、悬停/按压/焦点环、45% 禁用、200ms 箭头旋转、面板内边距）、单开/多开、`collapsible`、`reveal`/`keepMounted`、受控/`defaultValue`、`onChange`/`onValueChange`、根禁用；test 3/3、demo、双语文档、760×500 light/dark 截图、audit pass
-- **下一个**：`toaster`（ToneToaster：轻提示通知，待做）
+- **进度**：components 17/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 26/222 条目
+- **上一个完成**：`toaster`（ToneToaster）—— `nsh/base` ToastManager/ToastStack/Toast 包装：`<ToneToaster />` 单挂载 + `toast`/`updateToast`/`dismissToast`/`dismissAllToasts`；`toastLook` 纸面卡片、六类图标 `toastKindTint`（loading 旋转 + reduceMotion）、title/text、link 操作与 ghost 关闭、时长/Infinity/onDismiss、200ms 进出场类、桌面右下 340 / 触摸底部全宽、Escape/滑动/展开暂停；test 3/3、demo、双语文档、760×300 light/dark 截图、audit pass
+- **下一个**：`progress`（ToneProgress：进度条，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，25/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，26/222 done）
 
 ## 已完成
 
@@ -43,6 +43,7 @@
 | dropdown-menu | 2026-12-24 | `packages/tone/src/ui/dropdown-menu.tsx`、`tests/components/{dropdown-menu.test.tsx,entries/dropdown-menu.tsx}`、`gallery/src/demos/dropdown-menu.tsx`、`gallery/src/shots/dropdown-menu.tsx`、`docs-site/src/content/api/dropdown-menu.{zh,en}.md`、`docs/screenshots/dropdown-menu/{light,dark}.png` | 声明式 items 菜单、图标/快捷键/危险/禁用、纸面弹层 fade+scale、勾选/圆点指示器、keepOpen 实时刷新、单选关闭、Escape/外部点击；实测选择/危险/复选/单选/外部点击/主题切换；nsh test 3/3；760×420 截图；harness 15/15；audit pass |
 | tabs | 2026-12-24 | `packages/tone/src/ui/tabs.tsx`、`packages/tone/src/looks/tabs.ts`、`tests/components/{tabs.test.tsx,entries/tabs.tsx}`、`gallery/src/demos/tabs.tsx`、`gallery/src/shots/tabs.tsx`、`docs-site/src/content/api/tabs.{zh,en}.md`、`docs/screenshots/tabs/{light,dark}.png` | segmented 凹槽轨道+滑块、underline 细线+墨条、声明式 items/图标/禁用/受控/defaultValue、水平/垂直、tabpanel、onChange/onValueChange；实测切换/禁用/受控/垂直/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | accordion | 2026-12-24 | `packages/tone/src/ui/accordion.tsx`、`tests/components/{accordion.test.tsx,entries/accordion.tsx}`、`gallery/src/demos/accordion.tsx`、`gallery/src/shots/accordion.tsx`、`docs-site/src/content/api/accordion.{zh,en}.md`、`docs/screenshots/accordion/{light,dark}.png` | 声明式 items（title/content/hint/icon/disabled）、disclosure looks（36/44pt、悬停/按压/焦点环、45% 禁用、200ms 箭头旋转）、单开/多开、collapsible、reveal/keepMounted、受控/defaultValue、onChange/onValueChange、根禁用；实测单开切换/多开/不可折叠/受控/根禁用/主题切换；nsh test 3/3；760×500 截图 + gallery 1100×3400；harness 15/15；audit pass |
+| toaster | 2026-12-24 | `packages/tone/src/ui/toaster.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{toaster.test.tsx,entries/toaster.tsx}`、`gallery/src/demos/toaster.tsx`、`gallery/src/shots/toaster.tsx`、`docs-site/src/content/api/toaster.{zh,en}.md`、`docs/screenshots/toaster/{light,dark}.png` | nsh/base ToastManager/ToastStack/Toast 包装：单挂载 ToneToaster + toast/updateToast/dismissToast/dismissAllToasts；纸面卡片 toastLook、六类图标/语义色 toastKindTint（loading 旋转+reduceMotion）、action/close、时长/Infinity/onDismiss、200ms 进出场、桌面右下 340 / 触摸底部全宽、Escape/滑动/展开暂停；实测 action/close/dismiss-all/更新/自动消失/Escape/主题切换；nsh test 3/3；760×300 截图 + gallery 1100×3400；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -61,6 +62,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #17：`toaster`（ToneToaster）
+
+- 实现 `packages/tone/src/ui/toaster.tsx`（`looks/overlay.ts` 新增 `ToneToastKind`/`toastIconBoxStyle`/`toastKindTint`）：基于 `nsh/base` `ToastManager`/`ToastStack`/`Toast`，模块级 manager/contents/shown/expanded + 50ms tick（展开暂停、removed 回调 onDismiss、空队列停表）；导出 `toast(options)`（id/title/description/kind/icon/duration/action/dismissible/dismissLabel/role/onDismiss）、`updateToast`（原地更新，duration 推入时固定）、`dismissToast(id?)`、`dismissAllToasts`；`ToneToaster` 挂 `Overlay`（`pointerEvents:"box-none"`，安全区 + offset 16，桌面右下 340 / 触摸底部全宽 max 480，支持 8 个 placement）与 `ToastStack`（`Each` 按 id 保留行、Escape 关最新、`onExpandedChange` 暂停、`onCancel`），`ToastItem` 用 `toastLook` 卡片、`toastKindTint` 六类图标（check/circle-x/triangle-alert/info/bell/refresh-cw，loading `animate-spin` 受 `reduceMotion` 保护）、`toastTitle`/`toastText`、`ToneButton` link 操作与 ghost `icon-sm` 关闭、Tailwind 进出场类与指针/触摸滑动方向
+- 测试：`tests/components/toaster.test.tsx` 3/3（success 卡片 `#ffffffff`/边 `#e8e8ebff`/圆角 `[16,16,16,16]`/宽 340/图标槽 18、标题 `#09090bff` 600、描述 `#505056ff`、`role:status[...]`；Undo 回调+离开日志；danger `role:alert[...]` + 关闭钮；loading 无关闭钮 + dismiss-all；updateToast 替换标题/描述；主题切换 card `#1d1d20ff`/border `#262629ff`/title `#fafafaff`/text `#b4b4baff`；300ms 自动消失+onDismiss；Escape 关闭常驻 info）；组件套件 55/55（17 文件）
+- Demo/截图：新增 `gallery/src/demos/toaster.tsx`（Saved/Undo/Error 按钮 + 挂载 `ToneToaster`）替换 `gallery/App.tsx` OverlaySection 的静态 toast 卡；`gallery/src/shots/toaster.tsx`（模块级 push danger+带 Undo 的 success，再挂 `ToneToaster`）→ `docs/screenshots/toaster/{light,dark}.png`（760×300，截图前悬停展开，已视觉复查）；gallery 截图重拍（1100×3400，页脚完整）；`gallery/App.test.tsx` 增加显示并关闭 toast（用 toast 节点 id 断言，避免与按钮文案冲突）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/toaster.{zh,en}.md`（order 17）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 26/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #16：`accordion`（ToneAccordion）
 
