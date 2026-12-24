@@ -83,6 +83,7 @@ import { LocaleSwitcherDemo } from "./src/demos/locale-switcher";
 import { FloatingBarDemo } from "./src/demos/floating-bar";
 import { BreadcrumbDemo } from "./src/demos/breadcrumb";
 import { StepperDemo } from "./src/demos/stepper";
+import { SidebarNavDemo } from "./src/demos/sidebar-nav";
 import {
   ToneApp,
   ToneInput,
@@ -563,6 +564,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Stepper 步骤条" hint="done / active / pending / error · horizontal / vertical · clickable">
             <StepperDemo />
+          </GalleryCard>
+          <GalleryCard title="Sidebar Nav 侧边导航" hint="groups · badges · submenu · collapsed rail">
+            <SidebarNavDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

@@ -1247,3 +1247,19 @@ test("stepper dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/stepper/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("sidebar-nav light screenshot", async () => {
+  const app = await open("../src/shots/sidebar-nav.tsx", { colorScheme: "light", width: 760, height: 400 });
+  await app.waitFor("text:ToneSidebarNav", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/sidebar-nav/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("sidebar-nav dark screenshot", async () => {
+  const app = await open("../src/shots/sidebar-nav.tsx", { colorScheme: "dark", width: 760, height: 400 });
+  await app.waitFor("text:ToneSidebarNav", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/sidebar-nav/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

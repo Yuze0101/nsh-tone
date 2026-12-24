@@ -982,4 +982,26 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.accessibility("id:demo-st-v")!.role).toBe("list");
   expect(app.accessibility("id:demo-st-v-step-deploy")!.label).toBe("Error Deploy Workers Retry the upload");
   expect(app.accessibility("id:demo-st-zh")!.label).toBe("步骤进度");
+
+  // Sidebar nav: expanded + collapsed rails share one active id; flyout, submenu and locale toggle.
+  expect(app.texts("id:demo-sn-status")[0]).toBe("active inbox · last none");
+  expect(app.accessibility("id:demo-sn-expanded")!.label).toBe("Sidebar navigation");
+  expect(app.accessibility("id:demo-sn-expanded-item-inbox")!.current).toBe("page");
+  await app.press("id:demo-sn-expanded-item-projects");
+  await app.waitFor("id:demo-sn-expanded-sub-projects", { timeout: 2000 });
+  await app.press("id:demo-sn-expanded-sub-website");
+  await app.waitUntil(() => app.texts("id:demo-sn-status")[0] === "active website · last expanded:website", { timeout: 5000 });
+  expect(app.accessibility("id:demo-sn-expanded-item-projects")!.expanded).toBe(true);
+  expect(app.accessibility("id:demo-sn-collapsed-item-projects")!.expanded).toBe(false);
+  await app.press("id:demo-sn-collapsed-item-projects");
+  await app.waitFor("id:demo-sn-collapsed-flyout-projects", { timeout: 2000 });
+  await app.press("id:demo-sn-collapsed-sub-mobile");
+  await app.waitUntil(() => app.texts("id:demo-sn-status")[0] === "active mobile · last collapsed:mobile", { timeout: 5000 });
+  expect(app.texts("id:demo-sn-expanded-sub-mobile-label")).toEqual(["Mobile"]);
+  await app.press("id:demo-sn-locale");
+  await app.waitUntil(() => app.accessibility("id:demo-sn-expanded")!.label === "侧边导航", { timeout: 3000 });
+  expect(app.texts("id:demo-sn-expanded-item-projects-label")).toEqual(["项目"]);
+  expect(app.texts("id:demo-sn-expanded-sub-mobile-label")).toEqual(["移动端"]);
+  await app.press("id:demo-sn-locale");
+  await app.waitUntil(() => app.accessibility("id:demo-sn-expanded")!.label === "Sidebar navigation", { timeout: 3000 });
 });
