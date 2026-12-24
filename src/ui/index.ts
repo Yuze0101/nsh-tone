@@ -81,3 +81,4 @@ export * from "./floating-bar";
 export * from "./breadcrumb";
 
 export * from "./stepper";
+export * from "./sidebar-nav";
