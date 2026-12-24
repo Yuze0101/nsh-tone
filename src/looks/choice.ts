@@ -5,34 +5,53 @@
 import type { TextStyle, ViewStyle } from "nsh";
 import { focusRing, read, toneColor, toneFinishes, transitionStyle, useLookAxis, type Live } from "./common";
 
+export type ChoiceSize = "sm" | "md" | "lg";
+
+function choiceBoxSize(size: ChoiceSize): number {
+  return size === "sm" ? 14 : size === "lg" ? 20 : 16;
+}
+
 export interface CheckboxLookOptions {
   checked?: Live<boolean | undefined>;
   indeterminate?: Live<boolean | undefined>;
   disabled?: Live<boolean | undefined>;
   invalid?: Live<boolean | undefined>;
+  size?: Live<ChoiceSize | undefined>;
 }
 
 export function checkboxLook(options: CheckboxLookOptions = {}) {
   const axis = useLookAxis();
   const on = () => !!read(options.checked) || !!read(options.indeterminate);
   const disabled = () => !!read(options.disabled);
+  const invalid = () => !!read(options.invalid);
+  const sizeOf = () => choiceBoxSize((read(options.size) ?? "md") as ChoiceSize);
   const box = () => {
     const m = axis.metrics();
-    const size = Math.max(16, axis.pointer ? 16 : 22);
+    const size = sizeOf();
     return {
       width: size,
       height: size,
-      borderRadius: Math.min(m.radii.sm, size / 3),
+      borderRadius: Math.min(m.radii.sm, Math.max(4, size / 3)),
       borderWidth: 1,
       borderCurve: "continuous",
       alignItems: "center",
       justifyContent: "center",
       borderColor: toneColor(
-        read(options.invalid) ? "tone-danger" : on() ? "tone-primary" : "tone-border-control"
+        invalid() && on()
+          ? "tone-danger-solid"
+          : invalid()
+            ? "tone-danger-solid"
+            : on()
+              ? "tone-accent-solid"
+              : "tone-border-control"
       ),
-      backgroundColor: toneColor(on() ? "tone-primary" : "tone-bg-input"),
-      boxShadow: toneFinishes().elevation.inputTrough,
-      ...transitionStyle(axis, "background-color, border-color, box-shadow"),
+      backgroundColor: toneColor(
+        invalid() && on() ? "tone-danger-solid" : on() ? "tone-accent-solid" : "tone-bg-surface"
+      ),
+      boxShadow: on()
+        ? toneFinishes().elevation.bevelSolid
+        : toneFinishes().elevation.inputTrough,
+      ...transitionStyle(axis, "background-color, border-color, box-shadow, transform"),
     } as ViewStyle;
   };
   return {
@@ -42,12 +61,12 @@ export function checkboxLook(options: CheckboxLookOptions = {}) {
     get class(): string {
       return disabled() ? "" : "group";
     },
-    get hoverStyle(): ViewStyle | undefined {
-      if (disabled() || on()) return undefined;
-      return { borderColor: toneColor("tone-border-hover") };
-    },
     get focusVisibleStyle(): ViewStyle {
       return { boxShadow: focusRing() };
+    },
+    get activeStyle(): ViewStyle | undefined {
+      if (disabled()) return undefined;
+      return { scale: 0.97 };
     },
     get disabledStyle(): ViewStyle {
       return { opacity: 0.45 };
@@ -55,14 +74,14 @@ export function checkboxLook(options: CheckboxLookOptions = {}) {
   };
 }
 
-/** The mark inside a checked checkbox / indeterminate dash (`bg` on the primary fill). */
+/** The dash of an indeterminate checkbox (checked uses `ToneIcon name="check"`). */
 export function checkboxMarkStyle(options: CheckboxLookOptions = {}): ViewStyle {
-  const indeterminate = !!read(options.indeterminate);
+  const size = choiceBoxSize((read(options.size) ?? "md") as ChoiceSize);
   return {
-    width: indeterminate ? 8 : 8,
+    width: size <= 14 ? 6 : size >= 20 ? 10 : 8,
     height: 2,
     borderRadius: 1,
-    backgroundColor: toneColor("tone-ink-on-primary"),
+    backgroundColor: toneColor(read(options.invalid) ? "tone-ink-on-danger" : "tone-ink-on-accent"),
   };
 }
 
@@ -70,15 +89,18 @@ export interface RadioLookOptions {
   checked?: Live<boolean | undefined>;
   disabled?: Live<boolean | undefined>;
   invalid?: Live<boolean | undefined>;
+  size?: Live<ChoiceSize | undefined>;
 }
 
 export function radioLook(options: RadioLookOptions = {}) {
   const axis = useLookAxis();
   const on = () => !!read(options.checked);
   const disabled = () => !!read(options.disabled);
+  const invalid = () => !!read(options.invalid);
+  const sizeOf = () => choiceBoxSize((read(options.size) ?? "md") as ChoiceSize);
   return {
     get indicatorStyle(): ViewStyle {
-      const size = axis.pointer ? 16 : 22;
+      const size = sizeOf();
       return {
         width: size,
         height: size,
@@ -86,17 +108,11 @@ export function radioLook(options: RadioLookOptions = {}) {
         borderWidth: 1,
         alignItems: "center",
         justifyContent: "center",
-        borderColor: toneColor(
-          read(options.invalid) ? "tone-danger" : on() ? "tone-primary" : "tone-border-control"
-        ),
-        backgroundColor: toneColor("tone-bg-input"),
+        borderColor: toneColor(invalid() ? "tone-danger-solid" : on() ? "tone-accent-solid" : "tone-border-control"),
+        backgroundColor: toneColor("tone-bg-surface"),
         boxShadow: toneFinishes().elevation.inputTrough,
         ...transitionStyle(axis, "background-color, border-color, box-shadow"),
       };
-    },
-    get hoverStyle(): ViewStyle | undefined {
-      if (disabled() || on()) return undefined;
-      return { borderColor: toneColor("tone-border-hover") };
     },
     get focusVisibleStyle(): ViewStyle {
       return { boxShadow: focusRing() };
@@ -108,11 +124,13 @@ export function radioLook(options: RadioLookOptions = {}) {
 }
 
 export function radioDotStyle(options: RadioLookOptions = {}): ViewStyle {
+  const size = choiceBoxSize((read(options.size) ?? "md") as ChoiceSize);
+  const dot = size <= 14 ? 5 : size >= 20 ? 8 : 6;
   return {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: toneColor(read(options.checked) ? "tone-primary" : "transparent"),
+    width: dot,
+    height: dot,
+    borderRadius: dot / 2,
+    backgroundColor: toneColor(read(options.checked) ? (read(options.invalid) ? "tone-danger-solid" : "tone-accent-solid") : "transparent"),
     opacity: read(options.checked) ? 1 : 0,
   };
 }
