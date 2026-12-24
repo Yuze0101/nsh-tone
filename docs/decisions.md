@@ -153,6 +153,16 @@
 - **验证**：`node scripts/run-tests.ts` → ALL PASS 13/13 步骤（node tests 6 文件 + 6 个 NSH 应用 × check/test）；`node scripts/screenshot.ts --target web` → 2 tests pass + 2 PNG（1100×1500）；`gallery` `nsh check` 无类型错误；`gallery` `nsh test` 2/2。
 - **证据**：`gallery/`（App.tsx、App.test.tsx、nsh.json、nsh.lock、README.md、.shots/Screenshots.test.tsx）、`scripts/run-tests.ts`、`scripts/screenshot.ts`、`tests/README.md`、`tests/gallery.test.ts`、`docs/screenshots/gallery/{light,dark}.png`。
 
+### D-023 首批组件模式（P0-8，2026-12-24；以 `button` 为样板）
+- **决定**：后续 25 个 P0 组件按 `button` 的同一模式落地：
+  - **实现** `packages/tone/src/ui/<id>.tsx`：包装 `nsh/base` 行为底座 + W-05 look 层；从 `../looks` 取色/尺寸/状态，禁止颜色字面量（look-guard 扫描 `src/ui`）；子组件再导出入口 `src/ui/index.ts`。支持 `testID`、`accessibilityLabel`、`style/class` 透传；实时 prop 用 `Live<T>` + `read(...)`。
+  - **测试** `tests/components/<id>.test.tsx` + 夹具 `tests/components/entries/<id>.tsx`（`mount(Window)` 展示各变体/尺寸/状态/交互）；统一 `tests/components` NSH 应用（`nsh check` + `nsh test`，由 `scripts/run-tests.ts` 自动纳入）。断言覆盖 light/dark 色值、尺寸（触摸/桌面）+ 状态（disabled/loading/selected）、交互与 accessibility 树。
+  - **Demo** `gallery/src/demos/<id>.tsx`（`<id>Demo`）接入 `gallery/App.tsx` 对应区段；**截图夹具** `gallery/src/shots/<id>.tsx`（固定尺寸舞台 + `Window`），并在 `gallery/.shots/Screenshots.test.tsx` 增加 light/dark 用例；`scripts/screenshot.ts` 的 EXPECTED 列表登记 `docs/screenshots/<id>/{light,dark}.png`。
+  - **文档** `docs-site/src/content/api/<id>.zh.md` 与 `<id>.en.md`（props 表、变体/tokens、状态、无障碍、审计与验证证据）。
+  - **证据**：`node scripts/run-tests.ts` 全绿；look-guard 通过即 `audit=pass`（无硬编码颜色、语义来自 base、focus/disabled/loading 齐全）。
+- **样板 `button`（ToneButton）**：默认 `variant="primary"`、`size="md"`；6 变体（primary/accent/secondary/ghost/destructive/link）、8 尺寸（xs/sm/md/lg + icon*）；`loading`/`busy` 同义（旋转指示器 + `aria-busy` + 拒绝按压但不变暗）；`disabled` 45% 不透明度；`selected`；前后图标 + `accessibilityLabel`；桌面高度控制高 −4、触摸取全高，触摸 44pt hitSlop；`fullWidth`。验证：`tests/components` `nsh check` 通过、`nsh test` 4/4；look-guard 等 node 测试 6 文件全过；`tests/gallery.test.ts` 校验 760×480 PNG light/dark 存在且不同；harness `ALL PASS 15/15`。
+- **证据**：`packages/tone/src/ui/button.tsx`、`tests/components/{button.test.tsx,entries/button.tsx}`、`gallery/src/demos/button.tsx`、`gallery/src/shots/button.tsx`、`docs-site/src/content/api/button.{zh,en}.md`、`docs/screenshots/button/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

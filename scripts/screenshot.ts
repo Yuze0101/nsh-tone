@@ -20,22 +20,27 @@ if (!target) {
   process.exit(2);
 }
 
-const outDir = join(ROOT, "docs/screenshots/gallery");
-mkdirSync(outDir, { recursive: true });
-console.log(`capturing gallery screenshots (target ${target}) -> docs/screenshots/gallery/{light,dark}.png`);
+const EXPECTED: Array<[string, string]> = [
+  ["gallery", "light"],
+  ["gallery", "dark"],
+  ["button", "light"],
+  ["button", "dark"],
+];
+for (const [dir] of EXPECTED) mkdirSync(join(ROOT, "docs/screenshots", dir), { recursive: true });
+console.log(`capturing screenshots (target ${target}): ${EXPECTED.map(([d, n]) => `${d}/${n}.png`).join(", ")}`);
 const res = spawnSync("nsh", ["test", "--target", target, "gallery/.shots/Screenshots.test.tsx"], {
   cwd: ROOT,
   stdio: "inherit",
 });
 if (res.status !== 0) process.exit(res.status ?? 1);
 let ok = true;
-for (const name of ["light", "dark"]) {
-  const file = join(outDir, `${name}.png`);
+for (const [dir, name] of EXPECTED) {
+  const file = join(ROOT, "docs/screenshots", dir, `${name}.png`);
   if (!existsSync(file) || statSync(file).size < 1000) {
     console.error(`missing or empty screenshot: ${file}`);
     ok = false;
   } else {
-    console.log(`${name}.png ${statSync(file).size} bytes`);
+    console.log(`${dir}/${name}.png ${statSync(file).size} bytes`);
   }
 }
 process.exit(ok ? 0 : 1);

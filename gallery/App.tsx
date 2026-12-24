@@ -14,6 +14,7 @@ import {
   AccordionPanel,
 } from "nsh/base";
 import "nsh-tone/fonts/misans";
+import { ButtonDemo } from "./src/demos/button";
 import {
   ToneApp,
   ToneThemeController,
@@ -134,26 +135,8 @@ function GalleryCard(props: { title: string; hint?: string; children?: any; widt
 
 function ButtonsSection() {
   return (
-    <GalleryCard title="Buttons 按钮" hint="Tone G² · 6 variants × sizes">
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-        <Button {...buttonLook("primary")}><Text style={buttonLabel("primary")}>Primary</Text></Button>
-        <Button {...buttonLook("accent")}><Text style={buttonLabel("accent")}>Accent</Text></Button>
-        <Button {...buttonLook("secondary")}><Text style={buttonLabel("secondary")}>Secondary</Text></Button>
-        <Button {...buttonLook("ghost")}><Text style={buttonLabel("ghost")}>Ghost</Text></Button>
-        <Button {...buttonLook("destructive")}><Text style={buttonLabel("destructive")}>Delete</Text></Button>
-        <Button {...buttonLook("secondary", { selected: true })}><Text style={buttonLabel("secondary", { selected: true })}>Selected</Text></Button>
-        <Button {...buttonLook("primary", { disabled: true })}><Text style={buttonLabel("primary", { disabled: true })}>Disabled</Text></Button>
-      </View>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-        <Button {...buttonLook("primary", { size: "sm" })}><Text style={buttonLabel("primary", { size: "sm" })}>Small</Text></Button>
-        <Button {...buttonLook("secondary", { size: "lg" })}><Text style={buttonLabel("secondary", { size: "lg" })}>Large</Text></Button>
-        <Button {...buttonLook("secondary", { size: "icon" })}><ToneIconSearch size={15} tint={String(token("tone-ink"))} /></Button>
-        <Button {...buttonLook("ghost", { size: "icon" })}><ToneIconSunMoon size={16} tint={String(token("tone-ink-secondary"))} /></Button>
-        <View style={{ ...insetSurfaceStyle(), flexDirection: "row", gap: 6, padding: 6, paddingHorizontal: 10 }}>
-          <ToneIconBell size={14} tint={String(token("tone-ink-muted"))} />
-          <Text style={fontSans("tone-text-xs")}>icon + label</Text>
-        </View>
-      </View>
+    <GalleryCard title="Buttons 按钮" hint="ToneButton · 6 variants × sizes">
+      <ButtonDemo />
     </GalleryCard>
   );
 }

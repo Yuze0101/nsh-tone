@@ -1,5 +1,5 @@
 id	kind	name	name_zh	export	category	chunk	bucket	nsh	phase	status	impl	test	demo	doc	shot	audit	notes
-button	component	Button	按钮	ToneButton	core	core	A	Button	P0	todo						todo	
+button	component	Button	按钮	ToneButton	core	core	A	Button	P0	done	packages/tone/src/ui/button.tsx	tests/components/button.test.tsx;tests/components/entries/button.tsx	gallery/src/demos/button.tsx	docs-site/src/content/api/button.zh.md;docs-site/src/content/api/button.en.md	docs/screenshots/button/light.png;docs/screenshots/button/dark.png	pass	D-023 样板：6 变体×8 尺寸，loading/selected/disabled/icon/a11y；nsh test 4/4；harness 15/15；截图 web 760×480（macOS 待节点）
 button-group	component	Button Group	按钮组	ToneButtonGroup	core	core	B	Button + View	P1	todo						todo	
 badge	component	Badge	徽章	ToneBadge	core	core	B	View/Text	P0	todo						todo	
 card	component	Card	卡片	ToneCard	core	core	B	View	P0	todo						todo	

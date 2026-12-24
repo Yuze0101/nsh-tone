@@ -8,7 +8,7 @@
  *   node scripts/run-tests.ts --only fonts    # filter apps / node tests by substring
  */
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,7 +30,11 @@ const nodeTests = readdirSync(join(ROOT, "tests"))
   .map((f) => `tests/${f}`)
   .filter((f) => !only || f.includes(only));
 
-const appDirs = ["gallery", ...readdirSync(join(ROOT, "tests")).filter((f) => f.endsWith("-check")).map((f) => `tests/${f}`)].filter(
+const appDirs = [
+  "gallery",
+  ...(existsSync(join(ROOT, "tests/components")) ? ["tests/components"] : []),
+  ...readdirSync(join(ROOT, "tests")).filter((f) => f.endsWith("-check")).map((f) => `tests/${f}`),
+].filter(
   (d) => !only || d.includes(only)
 );
 

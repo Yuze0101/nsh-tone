@@ -1,0 +1,10 @@
+{
+  "name": "NSH Tone Components Check",
+  "id": "com.example.nsh-tone-components-check",
+  "theme": "../../packages/tone/theme/tone.theme.json",
+  "dependencies": {
+    "nsh-tone": {
+      "path": "../../packages/tone"
+    }
+  }
+}

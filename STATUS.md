@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）
-- **上一个完成**：W-09（P0-7）gallery 应用（两栏 8 区段 + 实时主题工具条）+ `scripts/run-tests.ts` harness（ALL PASS 13/13 步骤）+ `scripts/screenshot.ts`（web 目标 light/dark 1100×1500 PNG）；gallery `nsh test` 2/2
-- **下一个**：P0-8 首批组件 `button`（ToneButton：包装 `nsh/base` Button + buttonLook，impl/test/demo/doc/shot/audit 齐备）
+- **进度**：components 1/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 10/222 条目
+- **上一个完成**：`button`（ToneButton）—— `ui/button.tsx` 包装 `nsh/base` Button + look；6 变体/8 尺寸/loading/selected/disabled/图标/a11y；test 4/4、demo、双语文档、light/dark 760×480 截图、audit pass
+- **下一个**：`input`（ToneInput：包装 `nsh/base` Input + `inputLook`，含 label/description/error、invalid/disabled 态）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -27,6 +27,7 @@
 | W-07 | 2026-12-24 | `packages/tone/src/fonts/`、`packages/tone/fonts/{manifest.json,licenses,README.md}`、`packages/tone/src/generated/fonts/`、`scripts/build-fonts.ts`、`tests/fonts-check/`、`tests/fonts.test.ts`、D-020 | Latin 3 默认；CJK 4 套 feature 子路径可增减；13 字体嵌入 WOFF2+registerFont；授权附齐；nsh test 2/2、node test 4/4 |
 | W-08 | 2026-12-24 | `vendor/nsh@5b5c995`（`crates/nsh-core/src/style.rs`、`element/style.rs`、`crates/nsh-platform-web/src/encode.rs`、`web/nsh.js`）、`docs/spikes/fork-effects.md`、D-021 | `cornerExponent` 0.5–4 + web `superellipse(K)` 精确渲染；native 0.6 近似；backlog 列明；cargo test 94/94、web check、JS check |
 | W-09 | 2026-12-24 | `gallery/`（App.tsx + tests + README + .shots）、`scripts/run-tests.ts`、`scripts/screenshot.ts`、`tests/README.md`、`tests/gallery.test.ts`、`docs/screenshots/gallery/{light,dark}.png`、D-022 | gallery 8 区段 + 实时主题工具条；harness ALL PASS 13/13；web 截图 light/dark 1100×1500 实测；gallery test 2/2 |
+| button | 2026-12-24 | `packages/tone/src/ui/button.tsx`、`tests/components/{button.test.tsx,entries/button.tsx}`、`gallery/src/demos/button.tsx`、`gallery/src/shots/button.tsx`、`docs-site/src/content/api/button.{zh,en}.md`、`docs/screenshots/button/{light,dark}.png`、D-023 | 6 变体 × 8 尺寸，loading/selected/disabled/icon/a11y；nsh test 4/4；截图 760×480 light/dark；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -45,6 +46,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #1：`button`（ToneButton）
+
+- `packages/tone/src/ui/button.tsx`：`ToneButton` 包装 `nsh/base` `Button` + `buttonLook/buttonLabel/buttonGlyph`；默认 primary/md；`loading`/`busy` 同义（旋转指示器、`aria-busy`、拒绝按压、不变暗）、`disabled` 45%、`selected`、`icon/trailingIcon`（ToneIcon）、`fullWidth`、`accessibilityLabel` 默认 `label`；实时 prop 用 `Live` + `read()`，样式表达式放在 JSX 保持主题响应
+- 测试：`tests/components` NSH 应用（`entries/button.tsx` 夹具 + `button.test.tsx` 4/4）：light 全部变体色值、触摸 32/36/42 与桌面 28/32/38 尺寸、图标按钮正方形、按压计数、disabled/loading/busy 拒绝按压、a11y（button 角色/label/busy/disabled/selected）、明暗切换 token 跟随
+- Demo/截图：`gallery/src/demos/button.tsx` 接入 gallery Buttons 区段；`gallery/src/shots/button.tsx` → `docs/screenshots/button/{light,dark}.png`（760×480，web 目标，28KB/28KB，已视觉复查）；`scripts/screenshot.ts` 4 张截图全出
+- 文档：`docs-site/src/content/api/button.zh.md` + `button.en.md`
+- 审计：look-guard 扫描 `src/ui/button.tsx` 无颜色字面量（audit=pass）；`node scripts/run-tests.ts` → ALL PASS 15/15（新增 tests/components）；node tests 6 文件（gallery.test 含 button PNG 校验）
+- 模式沉淀：D-023（后续 25 个组件按同构流程：ui + tests/components 夹具 + demo + shot fixture + zh/en 文档）
 
 ### 2026-12-24 · W-09（P0-7）gallery + NSH 测试 harness + 截图脚本
 
