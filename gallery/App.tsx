@@ -10,6 +10,7 @@ import { StatefulButtonDemo } from "./src/demos/stateful-button";
 import { ToggleDemo } from "./src/demos/toggle";
 import { ToggleGroupDemo } from "./src/demos/toggle-group";
 import { ToolbarDemo } from "./src/demos/toolbar";
+import { ScrollAreaDemo } from "./src/demos/scroll-area";
 import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
@@ -133,7 +134,7 @@ function GalleryCard(props: { title: string; hint?: string; children?: any; widt
 
 function ButtonsSection() {
   return (
-    <GalleryCard title="Buttons 按钮" hint="Button · Copy · Stateful · Toggle · Group · Toolbar">
+    <GalleryCard title="Buttons 按钮" hint="Copy · Stateful · Toggle · Toolbar · Scroll">
       <ButtonDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <CopyButtonDemo />
@@ -145,6 +146,8 @@ function ButtonsSection() {
       <ToggleGroupDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <ToolbarDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <ScrollAreaDemo />
     </GalleryCard>
   );
 }

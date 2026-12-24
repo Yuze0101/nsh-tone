@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3860 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3680 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3860 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -455,5 +455,19 @@ test("toolbar dark screenshot", async () => {
   const app = await open("../src/shots/toolbar.tsx", { colorScheme: "dark", width: 760, height: 200 });
   await app.waitFor("text:ToneToolbar", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/toolbar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("scroll-area light screenshot", async () => {
+  const app = await open("../src/shots/scroll-area.tsx", { colorScheme: "light", width: 760, height: 260 });
+  await app.waitFor("text:ToneScrollArea", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/scroll-area/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("scroll-area dark screenshot", async () => {
+  const app = await open("../src/shots/scroll-area.tsx", { colorScheme: "dark", width: 760, height: 260 });
+  await app.waitFor("text:ToneScrollArea", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/scroll-area/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

@@ -221,6 +221,13 @@
 - **验证**：`tests/components/toolbar.test.tsx` 2/2（浅色/触摸：栏/组/规则/状态、按键与禁用、垂直与换行、fullWidth；桌面 linux/深色：指针尺寸、深色 token、Tab/方向键跳过禁用/Home/End/Space 与垂直栏 Down 漫游、点击切换）；look-guard 通过；audit 124 文件 0 违规；harness ALL PASS 17/17；截图 760×200（`docs/screenshots/toolbar/{light,dark}.png`）；gallery 3/3（1100×3680）。
 - **证据**：`packages/tone/src/{ui/toolbar.tsx,looks/toolbar.ts}`、`tests/components/{toolbar.test.tsx,entries/toolbar.tsx}`、`gallery/src/{demos,shots}/toolbar.tsx`、`docs-site/src/content/api/toolbar.{zh,en}.md`、`docs/screenshots/toolbar/{light,dark}.png`。
 
+### D-031 Scroll Area（P1 `scroll-area`，2026-12-24）
+- **决定**：
+  - 新 look `packages/tone/src/looks/scroll.ts` 的 `scrollAreaLook`：根表面 `plain`（透明）/ `outline`（`tone-bg-surface` + 1px `tone-border`，`radii.md` 10pt 圆角）/ `raised`（+`shadowXs`）/ `subtle`（`tone-bg-subtle` + `tone-border`）；非 plain 带 `overflow: hidden` 裁剪；内容 `padding` 随内容滚动；覆盖滚动条轨道（绝对定位，竖 12pt 宽 / 横 12pt 高，内缩 4pt，padding 3，圆角 6，`tone-rail`）与 6pt 圆角滑块（`tone-ink-muted` 55% alpha）。
+  - `packages/tone/src/ui/scroll-area.tsx` 的 `ToneScrollArea` 包装 `nsh` `Scroll`（`scrollbar={false}`，原生滚动/回弹/吸附/缩放/滚动事件透传）与 `nsh/base` `Scrollbar`（`axis` 随 `horizontal`、`mode` 默认 `scrolling`、`motion` 默认 `TONE_SCROLLBAR_MOTION={enter:160,exit:220,idle:1200}` 并在 `reduceMotion()` 时 enter/exit 归零、`minThumbLength` 36）；`scrollbar={false}` 隐藏覆盖条；`testID` 派生 `-viewport` / `-bar`；`accessibilityLabel` 命名滚动条；容器尺寸由 `style`/`flex` 约束。
+- **验证**：`tests/components/scroll-area.test.tsx` 2/2（表面/轨道几何与 token、8pt/12pt padding、纵向滚轮 120 与横向 150 偏移及事件、`scrollbar=false`、深色 token 与实时亮暗切换）；look-guard 通过；audit 128 文件 0 违规（修复 gallery 11pt 字号与原始字体栈）；harness ALL PASS 17/17；截图 760×260（`docs/screenshots/scroll-area/{light,dark}.png`）；gallery 3/3（1100×3860）。
+- **证据**：`packages/tone/src/{ui/scroll-area.tsx,looks/scroll.ts}`、`tests/components/{scroll-area.test.tsx,entries/scroll-area.tsx}`、`gallery/src/{demos,shots}/scroll-area.tsx`、`docs-site/src/content/api/scroll-area.{zh,en}.md`、`docs/screenshots/scroll-area/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

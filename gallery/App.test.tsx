@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3860 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -40,6 +40,14 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await app.waitFor("text:Marks bold,italic · Align left · Tool bookmark", { timeout: 2000 });
   await app.press("id:demo-toolbar-lock");
   await app.waitFor("text:Marks bold,italic · Align left · Tool lock", { timeout: 2000 });
+  expect(app.shows("id:demo-scroll-inbox")).toBe(true);
+  expect(app.accessibility("id:demo-scroll-inbox-bar")!.label).toBe("Inbox");
+  expect(app.texts("id:demo-scroll-status")[0]).toBe("Inbox 0 · Recent 0");
+  await app.wheel("id:demo-scroll-inbox-viewport", { y: 96 });
+  await app.waitUntil(() => app.texts("id:demo-scroll-status")[0] !== "Inbox 0 · Recent 0", { timeout: 2000 });
+  expect(app.texts("id:demo-scroll-status")[0]).toContain("Inbox ");
+  await app.wheel("id:demo-scroll-recent-viewport", { x: 120 });
+  await app.waitUntil(() => !app.texts("id:demo-scroll-status")[0]!.endsWith("Recent 0"), { timeout: 2000 });
   await app.press("id:demo-tg-align-item-right");
   await app.waitFor("text:Align right · Format bold+italic · Emphasis bold · Pinned none", { timeout: 2000 });
   await app.press("id:demo-tg-bookmark");
@@ -66,7 +74,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3860 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -93,7 +101,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3860 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });

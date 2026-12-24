@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 31/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 37/222 条目，总完成 42/222
-- **上一个完成**：`toolbar`（ToneToolbar / ToneToolbarGroup / ToneToolbarSeparator）—— `nsh/base` `Toolbar`/`ToolbarGroup`/`ToolbarSeparator` + `looks/toolbar.ts`：raised（`tone-bg-surface`+`tone-border`+`shadowXs`）/ outline（surface+`tone-border-strong` 无阴影）/ ghost（透明），圆角 10；sm/md/lg 内边距 3/4/6、间距 2/4/6、竖线 16/20/24pt；水平/垂直、`fullWidth`/`wrap`、命名分组、细线分隔、整栏/分组禁用自动 45% 拒绝按压、toolbar 角色 + 单 Tab 停留点方向键/Home/End/Space 漫游（linux 实测）；test 2/2、demo、双语文档、760×200 light/dark 截图、audit pass
-- **下一个**：`scroll-area`（滚动容器 ToneScrollArea，P1 原子，bucket A Scroll + Scrollbar）
+- **进度**：components 32/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 38/222 条目，总完成 43/222
+- **上一个完成**：`scroll-area`（ToneScrollArea）—— `nsh` `Scroll` + `nsh/base` `Scrollbar` + `looks/scroll.ts`：plain/outline/raised/subtle 表面与圆角裁剪、内容 padding；Tone 覆盖滚动条 12pt `tone-rail` 轨道（内缩 4pt、padding 3、圆角 6）+ 6pt muted 55% 滑块，垂直/水平；`mode` scrolling/hover/always、`motion` 默认 `TONE_SCROLLBAR_MOTION`（reduceMotion 即时）、`minThumbLength` 36；`scrollbar=false` 隐藏；原生滚轮/拖动/吸附/滚动事件透传；实测纵向与横向滚轮偏移、轨道几何、浅深色及实时主题切换；test 2/2、demo、双语文档、760×260 light/dark 截图、audit pass
+- **下一个**：`split-button`（分段下拉按钮 ToneSplitButton，P1 原子，bucket A Button + Menu）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，42/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，43/222 done）
 
 ## 已完成
 
@@ -60,10 +60,11 @@
 | skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
 | toggle-group | 2026-12-24 | `packages/tone/src/ui/toggle-group.tsx`、`packages/tone/src/looks/toggle.ts`、`tests/components/{toggle-group.test.tsx,entries/toggle-group.tsx}`、`gallery/src/demos/toggle-group.tsx`、`gallery/src/shots/toggle-group.tsx`、`docs-site/src/content/api/toggle-group.{zh,en}.md`、`docs/screenshots/toggle-group/{light,dark}.png` | nsh/base ToggleGroup + toggleGroupLook/ToneToggle：items 声明式、single（默认，collapsible 清空 ""）/multiple、受控 value/非受控 defaultValue、onChange({value})+onValueChange、ghost 凹槽轨（tone-bg-muted+tone-border、圆角 10、padding 3、gap 2）/outline（无轨 gap 4）、variant/size 透传、orientation 水平/垂直、整组/单项禁用 45%、toolbar 角色与方向键、项 testID；实测单选/清空/多选/受控/固定受控/禁用/图标/尺寸/垂直/深色/指针；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | toolbar | 2026-12-24 | `packages/tone/src/ui/toolbar.tsx`、`packages/tone/src/looks/toolbar.ts`、`tests/components/{toolbar.test.tsx,entries/toolbar.tsx}`、`gallery/src/demos/toolbar.tsx`、`gallery/src/shots/toolbar.tsx`、`docs-site/src/content/api/toolbar.{zh,en}.md`、`docs/screenshots/toolbar/{light,dark}.png` | nsh/base Toolbar/ToolbarGroup/ToolbarSeparator + toolbarLook/toolbarGroupLook/toolbarSeparatorLook：raised/outline/ghost、圆角 10、sm/md/lg 内边距 3/4/6 与间距 2/4/6、竖线 16/20/24、水平/垂直、fullWidth/wrap、命名分组、整栏/分组禁用 45%、toolbar 角色与键盘漫游；实测点击/禁用/垂直/换行/桌面键盘/深色；nsh test 2/2；760×200 截图 + gallery 1100×3680；harness 17/17；audit pass |
+| scroll-area | 2026-12-24 | `packages/tone/src/ui/scroll-area.tsx`、`packages/tone/src/looks/scroll.ts`、`tests/components/{scroll-area.test.tsx,entries/scroll-area.tsx}`、`gallery/src/demos/scroll-area.tsx`、`gallery/src/shots/scroll-area.tsx`、`docs-site/src/content/api/scroll-area.{zh,en}.md`、`docs/screenshots/scroll-area/{light,dark}.png` | nsh Scroll + nsh/base Scrollbar + scrollAreaLook：plain/outline/raised/subtle、内容 padding；覆盖滚动条 12pt tone-rail 轨道（内缩 4/padding 3/圆角 6）+ 6pt muted 55% 滑块、垂直/水平；mode scrolling/hover/always、motion 默认（reduceMotion 即时）、minThumbLength 36、scrollbar=false；原生滚轮/吸附/事件透传；实测纵向 120/横向 150 偏移、轨道几何、浅深色与实时切换；nsh test 2/2；760×260 截图 + gallery 1100×3860；harness 17/17；audit pass |
 
 ## 进行中
 
-- `scroll-area`（ToneScrollArea，2026-12-24 起）：P1 原子，bucket A Scroll + Scrollbar；读档后基于 nsh/base Scroll/Scrollbar 实现滚动容器与滚动条外观 + 测试 + demo/截图/双语文档
+- `split-button`（ToneSplitButton，2026-12-24 起）：P1 原子，bucket A Button + Menu；读档后基于 nsh/base Menu 实现主按钮 + 下拉分区按钮 + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -78,6 +79,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #32：`scroll-area`（ToneScrollArea）
+
+- 实现：新 look `packages/tone/src/looks/scroll.ts`（`scrollAreaLook`，`looks/index.ts` 导出，全部 token）+ `packages/tone/src/ui/scroll-area.tsx`（`ui/index.ts` 导出，`TONE_SCROLLBAR_MOTION` 常量 + `ToneScrollArea`）。包装 `nsh` `Scroll` 与 `nsh/base` `Scrollbar`：4 种表面（plain 透明 / outline `tone-bg-surface`+`tone-border` 10pt 圆角 / raised + `shadowXs` / subtle `tone-bg-subtle`+`tone-border`），非 plain 圆角裁剪；`padding` 作用于随内容滚动的 content；覆盖滚动条竖向宽 12/横向高 12、内缩 4、`tone-rail` 轨道、padding 3、圆角 6、6pt `tone-ink-muted` 55% 滑块；`mode` scrolling/hover/always、`motion` 默认 `{enter:160,exit:220,idle:1200}`（`reduceMotion()` 时 enter/exit 0）、`minThumbLength` 36；`scrollbar=false` 隐藏；`fadingEdgeLength`/`bounces`/`smoothWheel`/`pagingEnabled`/`snapTo*`/`contentInset`/`contentOffset` 与 6 个滚动事件透传；`accessibilityLabel` 命名滚动条；`testID` 生成 `-viewport` 与 `-bar`
+- 测试：`tests/components/scroll-area.test.tsx` 2/2（浅色/触摸：220×180 plain 透明无边框阴影、视口同尺寸、8pt padding 首行 (根+8,根+8) 宽 204 行距 28；覆盖条 12×172、右边/上边内缩 4、`#09090b11`、圆角 6、读屏名 "Rows"；outline `#ffffffff`/边 `#e8e8ebff`/圆角 10/无阴影/首行 x=根+13 宽 174/条内缩边框+4；raised 有 `shadowXs`；subtle `#fafafaff` 且 `scrollbar=false` 无 `-bar`；滚轮 y=120 → 状态 `y:120`、事件 `scroll:120`、首行上移 120 且 clipped；水平轨道高 12/宽 350/贴底内缩、滚轮 x=150 → `x:150`、首列左移 150；深色/linux：outline/raised `#171719ff`、边 `#262629ff`、subtle `#121213ff`、条 `#ffffff14`；滚轮 y=90 与悬停条；实时切亮色回 `#ffffffff`/`#fafafaff`/`#09090b11`/边 `#e8e8ebff` 再切回深色）；look-guard 通过
+- Demo/截图：`gallery/src/demos/scroll-area.tsx`（outline 收件箱、subtle 构建日志、outline 水平最近文件 + 偏移状态）接入 Buttons 卡片与 `gallery/App.test.tsx` 断言（滚动条名 "Inbox"、初始 `Inbox 0 · Recent 0`、滚轮 y=96 与 x=120 后状态变化）；`gallery/src/shots/scroll-area.tsx`（outline 收件箱 / subtle 日志 / raised 水平卡片）→ `docs/screenshots/scroll-area/{light,dark}.png`（760×260，视觉复查并裁高）；gallery light/dark 重拍并因内容增高调为 **1100×3860**（同步 `gallery/App.test.tsx`、`gallery/.shots/Screenshots.test.tsx`、`tests/gallery.test.ts`）；修复 audit 报告的 fontSize 11 与原始 fontFamily → 12pt 与 `toneFontFamily("system","mono")`；gallery 3/3
+- 文档：`docs-site/src/content/api/scroll-area.{zh,en}.md`（order 32）
+- 审计/门禁：`node scripts/tone.mjs audit` 128 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 43/222；TSV `audit=pass`；决策 D-031
 
 ### 2026-12-24 · P1 组件 #31：`toolbar`（ToneToolbar / ToneToolbarGroup / ToneToolbarSeparator）
 
