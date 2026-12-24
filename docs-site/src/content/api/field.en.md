@@ -63,6 +63,9 @@ import { ToneField, ToneInput } from "nsh-tone";
 | `invalid` | `boolean` | `false` | Marks the label invalid without error text |
 | `disabled` | `boolean` | `false` | Disabled label ink (controls handle their own disabled state) |
 | `trailing` | `JSX.Element` | — | Trailing element on the label row |
+| `name` | `string` | — | Field name: reads `ToneForm` `errors[name]` (explicit `error` wins, `error={false}` suppresses), registers field validity and provides the field context to child controls |
+| `controlId` / `htmlFor` | `string` | auto `tone-field-N` | Written to the field context as the child `ToneInput`/`ToneTextarea` `nativeID` (no DOM for association) |
+| `hint` | `string` | — | 13pt `tone-ink-muted` hint on the right of the label row; test ID `${testID}-hint` |
 | `children` | `JSX.Element` | — | The control(s) |
 | `testID` | `string` | — | Root id; label row `-label-row`, ToneLabel `-label` (inner `-text`/`-required`/`-optional`), error `-error`, description `-description` |
 | `style` / `class` | style / class | — | Extra root style / classes |
@@ -72,7 +75,7 @@ import { ToneField, ToneInput } from "nsh-tone";
 | Part | Tokens / styles |
 |---|---|
 | Root column | `alignSelf: stretch`, `gap: 6` |
-| Label row | row, centered, `justifyContent: space-between`, `gap: 8`; trailing `flexShrink: 0` |
+| Label row | row, centered, `justifyContent: space-between`, `gap: 8`; trailing `flexShrink: 0`; `hint` is 13pt `tone-ink-muted` line-height 18 |
 | Label | ToneLabel md: `tone-ink` 13/500; invalid `tone-danger-ink`; disabled `tone-ink-disabled`; star `tone-danger` (disabled `tone-ink-disabled`); optional `tone-ink-muted` 400 |
 | Error row | `role="alert"`, row centered, `gap: 6`; `circle-alert` 12pt `tone-danger-ink`; text `fieldErrorStyle` xs `tone-danger-ink` (`#bf2328ff` light, `#ff9592ff` dark) |
 | Description | `fieldDescriptionStyle` xs `tone-ink-muted` (`#505056ff` light, `#b4b4baff` dark) |
@@ -84,6 +87,12 @@ import { ToneField, ToneInput } from "nsh-tone";
 
 - The error row has `role="alert"`, so a shown error is announced; the icon is
   decorative.
+- Inside `ToneForm` / `ToneFieldset`: `name` resolves the form error (when no
+  explicit `error` is given), `invalid` participates in form validity and the
+  child control's invalid state, and `disabled` merges the fieldset disabled
+  state and flows into the field context; the field context (controlId, name,
+  error/description, invalid/disabled/required) is read by `ToneInput`,
+  `ToneTextarea` and `ToneCheckboxGroup`. See [Form](/api/form).
 - Label required/optional grouping comes from ToneLabel: a required label is
   named "… required", an optional one "… Optional" (or the custom
   `optionalLabel`).

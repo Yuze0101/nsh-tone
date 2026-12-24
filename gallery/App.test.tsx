@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12800 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13210 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12800 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13210 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12800 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13210 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -726,4 +726,32 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.accessibility("id:demo-fd-limit-error")!.name).toBe("huge.png exceeds 2 MB");
   await app.press("id:demo-fd-limit-item-l0-0-remove");
   await app.waitUntil(() => app.texts("id:demo-fd-status")[0] === "main 4 · limit 1 · retries 1 · rejects accept:bad.txt,maxFiles:third.png,maxSize:huge.png", { timeout: 5000 });
+  // Form: errors map blocks submit, fixing clears, handler errors, Enter submits.
+  expect(app.texts("id:demo-form-status")[0]).toBe("submits 0 · raw 0 · saved none");
+  expect(app.accessibility("id:demo-form")!.role).toBe("group");
+  expect(app.accessibility("id:demo-form")!.label).toBe("Project form");
+  expect(app.viewStyle("id:demo-form-project")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:demo-form-project")!.cornerRadii).toEqual([16, 16, 16, 16]);
+  expect(app.accessibility("role:alert[At least 3 characters]")).not.toBeNull();
+  expect(app.viewStyle("id:demo-form-name")!.borderColors?.[0]).toBe("#ce2d32ff");
+  expect(app.viewStyle("id:demo-form-email")!.borderColors?.[0]).toBe("#8c8c91ff");
+  await app.press("id:demo-form-submit");
+  await app.waitUntil(() => app.texts("id:demo-form-status")[0] === "submits 0 · raw 1 · saved none", { timeout: 5000 });
+  expect(app.accessibility("role:alert[At least 3 characters]")).not.toBeNull();
+  await app.clear("id:demo-form-name");
+  await app.type("id:demo-form-name", "alpha");
+  await app.waitUntil(() => app.shows("role:alert[At least 3 characters]") === false, { timeout: 5000 });
+  await app.press("id:demo-form-submit");
+  await app.waitUntil(() => app.texts("id:demo-form-status")[0] === "submits 1 · raw 2 · saved alpha · ops@acme.dev", { timeout: 5000 });
+  await app.clear("id:demo-form-email");
+  await app.type("id:demo-form-email", "bad");
+  await app.waitUntil(() => app.value("id:demo-form-email") === "bad", { timeout: 5000 });
+  await app.press("id:demo-form-submit");
+  await app.waitUntil(() => app.accessibility("role:alert[Enter a valid email]") !== null, { timeout: 5000 });
+  expect(app.texts("id:demo-form-status")[0]).toBe("submits 1 · raw 3 · saved alpha · ops@acme.dev");
+  await app.clear("id:demo-form-email");
+  await app.type("id:demo-form-email", "ops@tone.dev");
+  await app.waitUntil(() => app.shows("text:Enter a valid email") === false, { timeout: 5000 });
+  await app.submit("id:demo-form-email");
+  await app.waitUntil(() => app.texts("id:demo-form-status")[0] === "submits 2 · raw 4 · saved alpha · ops@tone.dev", { timeout: 5000 });
 });

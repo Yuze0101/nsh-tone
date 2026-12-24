@@ -77,7 +77,7 @@ the default export):
 | `required` | `Live<boolean \| undefined>` | `false` | Appends `*` to the visible label (Tone's group label draws no star; NSH shows the required mark) |
 | `sound` | `boolean` | `true` | Accepted for Tone API parity; NSH has no built-in Tone sound engine, no effect |
 | `id` | `string` | — | `nativeID` on the group view |
-| `name` | `string` | — | Accepted for Tone API parity; NSH has no form submission, no effect |
+| `name` | `string` | — | Nearest field or group name; when present, registers the selected value array with `ToneForm` through `useToneFormValue` (no effect without a form) |
 | `error` | `Live<string \| boolean \| null \| undefined>` | — | A truthy boolean or `aria-invalid` puts group/items in the danger state; a non-empty string also renders the inline `role="alert"` error row |
 | `locale` | `Live<string \| undefined>` | `"en"` | Language of the default reader name (`zh*` selects "复选框组", otherwise "Checkbox group") |
 | `accessibilityLabel` / `ariaLabel` / `aria-label` | `string \| null` | — | Explicit reader name, preferred over `label` and the default |
@@ -179,7 +179,8 @@ the default export):
   `<label htmlFor>`; NSH renders a `View` (`role="group"`, invalid/disabled
   in `accessibilityState`) containing `ToneCheckbox` rows (lists) or custom
   pressable `View`s (cards, `role="checkbox"`). No hidden form field exists;
-  `name` is accepted only for API parity.
+  when `name` is present it registers the selected value array with the nearest
+  `ToneForm` through `useToneFormValue`.
 - **Card layout and grid**: Tone uses responsive Tailwind grid columns (1,
   `sm` 2, `lg` 3) and `space-y-2`; NSH has no breakpoint classes and uses
   flex-wrap with equal growth (`flexGrow 1`, `flexBasis 240`, `minWidth
@@ -191,11 +192,16 @@ the default export):
   current message (no collapse motion and no last-message latch) and omits
   it when the error is empty, `false`, `null` or `true`. `error={true}` and
   `aria-invalid="true"` still enter the danger visual state.
-- **No Tone field context or sound**: Tone inherits
+- **Form context and sound**: Tone inherits
   name/disabled/required/label/invalid/error from `ToneFieldContext` and
-  triggers selection haptics plus a tick sound; NSH has no
-  `ToneFieldContext` / `useToneFormError`, so all states are explicit
-  props, and `sound` is accepted only for API parity (no audio or haptic).
+  triggers selection haptics plus a tick sound; NSH now ships
+  `ToneFieldContext` / `ToneFieldsetContext` / `ToneFormContext` (see
+  [Form](/api/form)): `ToneCheckboxGroup` inherits field and fieldset disabled
+  state and registers its selected value array with `ToneForm` when `name` (or
+  the nearest `ToneField.name`) exists, but still does not consume the form
+  `errors` map — label/invalid/error/required remain explicit props (use a
+  `ToneField` with `name` to align). `sound` is accepted only for API parity
+  (no audio or haptic).
 - **ARIA mapping**: Tone writes `aria-label` / `aria-labelledby` /
   `aria-describedby` / `aria-invalid` to the DOM; NSH has no DOM
   attributes, so `aria-label`, `ariaLabel` and `accessibilityLabel` map to

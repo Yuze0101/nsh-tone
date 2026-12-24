@@ -23,6 +23,7 @@ import {
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
 import { ToneInputGroupContext } from "./input-group";
+import { ToneFieldContext, ToneFieldsetContext, ToneFormContext, useToneFormValue } from "./form-context";
 
 export type ToneInputSize = "sm" | "md" | "lg";
 export type ToneInputSurface = "default" | "ghost";
@@ -76,6 +77,10 @@ export interface ToneInputProps {
   submitBehavior?: HostSubmitBehavior;
   autoCapitalize?: HostCapitalize;
   autoCorrect?: boolean;
+  /** Form field name (registers the value with the nearest ToneForm, and matches its errors map). */
+  name?: string;
+  /** `nativeID` on the input (defaults to the nearest ToneField control id). */
+  id?: string;
   accessibilityLabel?: string | null;
   accessibilityHint?: string | null;
   testID?: string;
@@ -99,19 +104,33 @@ export function ToneInput(props: ToneInputProps) {
   const composing = signal(false);
   const shown = signal(false);
   const group = ToneInputGroupContext();
+  const field = ToneFieldContext();
+  const fieldset = ToneFieldsetContext();
+  const form = ToneFormContext();
   const grouped = !!group;
   const groupedLook = group ? inputGroupInputLook({ size: () => group.size() }) : null;
+  const resolvedName = props.name ?? group?.name ?? field?.name;
   const size = () => (group ? group.size() : props.size ?? "md");
   const surface = () => props.surface ?? "default";
-  const disabled = () => !!props.disabled || !!group?.disabled();
+  const current = () => (props.value !== undefined ? props.value : uncontrolled());
+  useToneFormValue(resolvedName, () => current());
+  const disabled = () => !!props.disabled || !!group?.disabled() || !!field?.disabled() || !!fieldset?.disabled();
+  const required = () => (props.required !== undefined ? props.required : !!field?.required());
+  const formError = () => (resolvedName ? form?.errorFor(resolvedName) ?? null : null);
+  const inheritedError = () => (field ? null : formError());
+  const errorMessage = (): string | undefined => {
+    if (typeof props.error === "string" && props.error.length > 0) return props.error;
+    if (props.error === false) return undefined;
+    return inheritedError() ?? undefined;
+  };
   const invalid = () => {
     if (group?.invalid()) return true;
     if (props.invalid) return true;
     if (props.error === true) return true;
-    return typeof props.error === "string" && props.error.length > 0;
+    if (errorMessage() !== undefined) return true;
+    if (field?.invalid()) return true;
+    return false;
   };
-  const errorMessage = () => (typeof props.error === "string" && props.error.length > 0 ? props.error : undefined);
-  const current = () => (props.value !== undefined ? props.value : uncontrolled());
 
   const hasLeading = () => !!(props.leadingIcon || props.startAdornment);
   const trailingSlots = () => {
@@ -153,6 +172,8 @@ export function ToneInput(props: ToneInputProps) {
     // Guard: Enter during an IME composition never submits.
     if (composing()) return;
     props.onSubmit?.(e);
+    // Inside a ToneForm, Enter submits the form (after the input's own handler).
+    form?.submit();
   };
 
   const iconColor = () => toneColor(invalid() ? "tone-danger" : "tone-ink-faint");
@@ -170,7 +191,7 @@ export function ToneInput(props: ToneInputProps) {
   return (
     <View style={rootStyle()}>
       {!grouped && props.label !== undefined ? (
-        <Text style={fieldLabelStyle()}>{props.required ? `${props.label} *` : props.label}</Text>
+        <Text style={fieldLabelStyle()}>{required() ? `${props.label} *` : props.label}</Text>
       ) : null}
       <View testID={props.testID ? `${props.testID}-field` : undefined} style={fieldStyle()}>
         {props.leadingIcon ? (
@@ -185,6 +206,7 @@ export function ToneInput(props: ToneInputProps) {
 
         <Input
           testID={props.testID}
+          nativeID={props.id ?? field?.controlId}
           class={props.class}
           style={{ ...(grouped && groupedLook ? groupedLook.style : look.style), ...(read(props.style) ?? {}) }}
           hoverStyle={grouped ? undefined : look.hoverStyle}
@@ -209,7 +231,7 @@ export function ToneInput(props: ToneInputProps) {
           autoCorrect={props.autoCorrect}
           accessibilityLabel={props.accessibilityLabel ?? props.label ?? props.placeholder ?? undefined}
           accessibilityHint={props.accessibilityHint ?? props.description ?? undefined}
-          accessibilityDescription={errorMessage() ?? props.description ?? undefined}
+          accessibilityDescription={errorMessage() ?? field?.errorMessage() ?? props.description ?? field?.description() ?? undefined}
           accessibilityState={{ invalid: invalid() }}
         />
 
@@ -245,12 +267,12 @@ export function ToneInput(props: ToneInputProps) {
           </View>
         ) : null}
       </View>
-      {!grouped && errorMessage() ? (
+      {!grouped && errorMessage() && !field?.errorMessage() ? (
         <View role="alert" style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <ToneIcon name="circle-alert" size={12} tint={toneColor("tone-danger-ink")} />
           <Text style={fieldErrorStyle()}>{errorMessage()}</Text>
         </View>
-      ) : !grouped && props.description ? (
+      ) : !grouped && !field && props.description ? (
         <Text style={fieldDescriptionStyle()}>{props.description}</Text>
       ) : null}
     </View>

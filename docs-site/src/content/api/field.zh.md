@@ -57,6 +57,9 @@ import { ToneField, ToneInput } from "nsh-tone";
 | `invalid` | `boolean` | `false` | 无错误文本时也把标签标为非法 |
 | `disabled` | `boolean` | `false` | 禁用标签墨色（控件自行处理禁用状态） |
 | `trailing` | `JSX.Element` | — | 标签行尾元素 |
+| `name` | `string` | — | 字段名：读取 `ToneForm` 的 `errors[name]`（显式 `error` 优先，`error={false}` 抑制）、注册字段有效性并向子控件提供字段上下文 |
+| `controlId` / `htmlFor` | `string` | 自动 `tone-field-N` | 写入字段上下文作为子 `ToneInput`/`ToneTextarea` 的 `nativeID`（无 DOM for 关联） |
+| `hint` | `string` | — | 标签行右侧 13pt `tone-ink-muted` 提示；testID `${testID}-hint` |
 | `children` | `JSX.Element` | — | 控件 |
 | `testID` | `string` | — | 根标识；标签行 `-label-row`、ToneLabel `-label`（内部 `-text`/`-required`/`-optional`）、错误 `-error`、描述 `-description` |
 | `style` / `class` | 样式 / 类名 | — | 根追加样式 / 类名 |
@@ -66,7 +69,7 @@ import { ToneField, ToneInput } from "nsh-tone";
 | 部分 | Token / 样式 |
 |---|---|
 | 根列 | `alignSelf: stretch`、`gap: 6` |
-| 标签行 | 行、居中、`justifyContent: space-between`、`gap: 8`；尾部 `flexShrink: 0` |
+| 标签行 | 行、居中、`justifyContent: space-between`、`gap: 8`；尾部 `flexShrink: 0`；`hint` 为 13pt `tone-ink-muted` 行高 18 |
 | 标签 | ToneLabel md：`tone-ink` 13/500；非法 `tone-danger-ink`；禁用 `tone-ink-disabled`；星号 `tone-danger`（禁用变 `tone-ink-disabled`）；可选 `tone-ink-muted` 400 |
 | 错误行 | `role="alert"`、居中行、`gap: 6`；`circle-alert` 12pt `tone-danger-ink`；文字 `fieldErrorStyle` xs `tone-danger-ink`（light `#bf2328ff`、dark `#ff9592ff`） |
 | 描述 | `fieldDescriptionStyle` xs `tone-ink-muted`（light `#505056ff`、dark `#b4b4baff`） |
@@ -76,6 +79,7 @@ import { ToneField, ToneInput } from "nsh-tone";
 ## 无障碍
 
 - 错误行使用 `role="alert"`，错误出现即播报；图标为装饰。
+- 在 `ToneForm` / `ToneFieldset` 内：`name` 解析表单错误（无显式 `error` 时），`invalid` 参与表单有效性与子控件无效态，`disabled` 合并 fieldset 禁用态并传入字段上下文；字段上下文（controlId、name、错误/描述、invalid/disabled/required）由 `ToneInput`、`ToneTextarea` 与 `ToneCheckboxGroup` 读取。详见 [Form](/api/form)。
 - 必填/可选分组来自 ToneLabel：必填标签名称为 "… required"，可选为 "… Optional"（或自定义
   `optionalLabel`）。
 - NSH 无 label/for 关联：控件保留自己的可访问名称（如 `ToneInput` 的 `label`/

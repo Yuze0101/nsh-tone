@@ -74,7 +74,7 @@ function SyncScope() {
 | `required` | `Live<boolean \| undefined>` | `false` | 在可见标签后追加 `*`（Tone 源组标签不绘星号；NSH 显示必填标记） |
 | `sound` | `boolean` | `true` | 接受以对齐 Tone API；NSH 无内置 Tone 音效引擎，无效果 |
 | `id` | `string` | — | 组视图 `nativeID` |
-| `name` | `string` | — | 接受以对齐 Tone API；NSH 无表单提交，无效果 |
+| `name` | `string` | — | 最近字段或组名；存在时通过 `useToneFormValue` 向 `ToneForm` 注册选中值数组（无表单时无效果） |
 | `error` | `Live<string \| boolean \| null \| undefined>` | — | 布尔真值或 `aria-invalid` 使组/项进入危险态；非空字符串同时渲染内联 `role="alert"` 错误行 |
 | `locale` | `Live<string \| undefined>` | `"en"` | 默认读屏名称语言（`zh*` 使用"复选框组"，否则 `"Checkbox group"`） |
 | `accessibilityLabel` / `ariaLabel` / `aria-label` | `string \| null` | — | 显式读屏名称，优先于 `label` 与默认名称 |
@@ -167,7 +167,7 @@ function SyncScope() {
   选项值）与原生 `<input type="checkbox">` + `<label htmlFor>`；NSH 以
   `View`（`role="group"`，`accessibilityState` 暴露 disabled/invalid）
   搭配 `ToneCheckbox`（列表行）和自定义可按压 `View`（卡片，`role=
-  "checkbox"`）实现，不生成隐藏表单字段，`name` 仅为 API 对齐接受。
+  "checkbox"`）实现，不生成隐藏表单字段；`name` 存在时通过 `useToneFormValue` 向最近的 `ToneForm` 注册选中值数组。
 - **卡片布局与网格**：Tone 使用 Tailwind 响应式网格（默认 1 列、`sm` 2
   列、`lg` 3 列）与 `space-y-2`；NSH 无断点类，改为 flex-wrap + 等宽增长
   （`flexGrow 1`、`flexBasis 240`、`minWidth 200`），在 860pt 宽下自然
@@ -177,10 +177,14 @@ function SyncScope() {
   `role="alert"` 行（无折叠动画与最后文案锁存），文案为空/`false`/
   `null`/`true` 时不渲染行。`error={true}` 与 `aria-invalid="true"` 仍
   触发危险视觉状态。
-- **无 Tone 表单上下文与音效**：Tone 从 `ToneFieldContext` 继承
+- **表单上下文与音效**：Tone 从 `ToneFieldContext` 继承
   name/disabled/required/label/invalid/error 并触发选择触感与 tick 音效；
-  NSH 尚无 `ToneFieldContext` / `useToneFormError`，所有状态由显式属性
-  提供；`sound` 仅为 API 对齐接受，不发声也不触发触感。
+  NSH 已有 `ToneFieldContext` / `ToneFieldsetContext` / `ToneFormContext`
+  （见 [Form](/api/form)）：`ToneCheckboxGroup` 继承字段与 fieldset 的禁用态，
+  并在存在 `name`（或最近 `ToneField.name`）时向 `ToneForm` 注册选中值数组，
+  但仍不消费表单 `errors` 映射，标签/非法/错误/必填状态由显式属性提供
+  （可在 `ToneField` 内用 `name` 对齐）；`sound` 仅为 API 对齐接受，不发声
+  也不触发触感。
 - **aria 属性映射**：Tone 把 `aria-label` / `aria-labelledby` /
   `aria-describedby` / `aria-invalid` 直接写到 DOM；NSH 无 DOM 属性，
   `aria-label`、`ariaLabel` 与 `accessibilityLabel` 映射为组读屏名称，

@@ -26,6 +26,7 @@ import {
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
 import { ToneCheckbox } from "./checkbox";
+import { ToneFieldContext, ToneFieldsetContext, ToneFormContext, useToneFormValue } from "./form-context";
 
 export interface ToneCheckboxGroupOption {
   value: string;
@@ -92,9 +93,12 @@ function safeId(value: string): string {
  */
 export function ToneCheckboxGroup(props: ToneCheckboxGroupProps) {
   const internal = signal<string[]>([...(props.defaultValue ?? [])]);
+  const field = ToneFieldContext();
+  const fieldset = ToneFieldsetContext();
+  const form = ToneFormContext();
 
   const isZh = () => (read(props.locale) ?? "en").toLowerCase().startsWith("zh");
-  const disabled = () => !!read(props.disabled);
+  const disabled = () => !!read(props.disabled) || !!field?.disabled() || !!fieldset?.disabled();
   const required = () => !!read(props.required);
   const hasError = () => {
     const e = read(props.error);
@@ -117,6 +121,8 @@ export function ToneCheckboxGroup(props: ToneCheckboxGroupProps) {
     return isZh() ? "复选框组" : "Checkbox group";
   };
   const current = (): ReadonlyArray<string> => read(props.value) ?? internal();
+  const resolvedName = props.name ?? field?.name;
+  useToneFormValue(resolvedName, () => current());
   const isChecked = (value: string) => current().includes(value);
   const itemDisabled = (opt: ToneCheckboxGroupOption) => disabled() || !!opt.disabled;
   const itemTestID = (opt: ToneCheckboxGroupOption) =>

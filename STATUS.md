@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 70/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 46/92 条目，总完成 81/222
-- **上一个完成**：`file-dropzone`（ToneFileDropzone）—— 虚线拖拽上传区与可控上传队列：22pt 圆角拖拽面、拖入 accent-soft 填充 + accent 边 + 1.01 缩放、无效 danger 边、禁用 45%、auto hint、Picker.pickFiles 选择与 onFileDrop 原生拖放（fs stat 补大小）、accept/maxSize/maxFiles 校验与中英文拒收消息、排队/上传中/完成/失败行与预览/类型/状态徽标、进度条、错误行、重试/移除、键盘 Enter/Space 与三层焦点环、深色；5/5 测试、760×810 双色截图、双语文档、画廊 File Dropzone 卡片
-- **下一个**：`form`（表单 ToneForm，P1 原子，bucket B signals + Field；已置 in_progress）
+- **进度**：components 71/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 47/92 条目，总完成 82/222
+- **上一个完成**：`form`（ToneForm + ToneFieldset + ToneFormField）—— signals + 上下文的表单体系：16pt 间距满宽列与 group 读屏语义、errors 映射按 name 流入 ToneField/ToneInput/ToneTextarea、具名控件值注册 + values 合并、Enter / type="submit" 提交、onSubmit(preventDefault) 与有效时 onFormSubmit(values)、plain/card fieldset（15pt/600 legend、13pt 弱化说明、12pt 内部栈、16pt 圆角卡片、45% 禁用透传）、ToneFormField 适配 TanStack 形状 field 与 extractToneFieldError、深色；4/4 测试、760×430 双色截图、双语文档、画廊 Form 卡片
+- **下一个**：`tree-select`（树形选择器 ToneTreeSelect，P1 原子，bucket B Tree + Combobox；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，81/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，82/222 done）
 
 ## 已完成
 
@@ -99,10 +99,11 @@
 | preset-tile | 2026-12-25 | `packages/tone/src/ui/preset-tile.tsx`、`packages/tone/src/looks/preset-tile.ts`、`tests/components/{preset-tile.test.tsx,entries/preset-tile.tsx}`、`gallery/src/{demos,shots}/preset-tile.tsx`、`docs-site/src/content/api/preset-tile.{zh,en}.md`、`docs/screenshots/preset-tile/{light,dark}.png`、D-067 | TonePresetTile + Group：72pt 卡片、选中表面叠加层 shadowXs、tone 图标、悬停、2–4 列等宽网格、RadioGroup roving 方向键、禁用、zh/en 与深色；4/4 测试、3/3 画廊、audit 269 文件 0 违规 |
 | tag-input | 2026-12-25 | `packages/tone/src/ui/tag-input.tsx`、`packages/tone/src/looks/tag-input.ts`、`tests/components/{tag-input.test.tsx,entries/tag-input.tsx}`、`gallery/src/{demos,shots}/tag-input.tsx`、`docs-site/src/content/api/tag-input.{zh,en}.md`、`docs/screenshots/tag-input/{light,dark}.png`、D-068 | ToneTagInput：微凹输入井 sm/md/lg、10pt 同心芯片、Backspace 警戒移除、Enter/逗号/粘贴拆分、maxTags 计数、stripHash、实时读屏公告、错误行、zh/en、触控 16pt 与深色；5/5 测试、3/3 画廊、audit 273 文件 0 违规 |
 | file-dropzone | 2026-12-25 | `packages/tone/src/ui/file-dropzone.tsx`、`packages/tone/src/looks/file-dropzone.ts`、`tests/components/{file-dropzone.test.tsx,entries/file-dropzone.tsx}`、`gallery/src/{demos,shots}/file-dropzone.tsx`、`docs-site/src/content/api/file-dropzone.{zh,en}.md`、`docs/screenshots/file-dropzone/{light,dark}.png`、D-069 | ToneFileDropzone：虚线拖拽面、拖入态、Picker + onFileDrop 校验拒收、可控上传队列与预览/进度/错误行/重试移除、zh/en、触控与深色；5/5 测试、3/3 画廊、audit 277 文件 0 违规 |
+| form | 2026-12-25 | `packages/tone/src/ui/{form.tsx,form-context.ts,field.tsx,input.tsx,textarea.tsx,button.tsx,checkbox-group.tsx}`、`packages/tone/src/looks/form.ts`、`tests/components/{form.test.tsx,entries/form.tsx}`、`gallery/src/{demos,shots}/form.tsx`、`docs-site/src/content/api/form.{zh,en}.md`、`docs/screenshots/form/{light,dark}.png`、D-070 | ToneForm + ToneFieldset + ToneFormField：errors 映射、具名控件值注册与 values 合并、onSubmit/preventDefault/onFormSubmit、Enter 与 type=submit、card/plain fieldset 与禁用透传、字段上下文继承、ToneFormField 适配、深色；4/4 测试、3/3 画廊、audit 282 文件 0 违规 |
 
 ## 进行中
 
-- `form`（ToneForm，2026-12-25 起）：P1 原子，bucket B signals + Field；下一步实现表单容器（ToneForm）+ 测试 + demo/截图/双语文档
+- `tree-select`（ToneTreeSelect，2026-12-25 起）：P1 原子，bucket B Tree + Combobox；下一步实现树形选择器 + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -117,6 +118,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #71：`form`（ToneForm + ToneFieldset + ToneFormField）
+
+- 实现：新 look `packages/tone/src/looks/form.ts`（`ToneFormValidationMode`、`ToneFieldsetVariant`、`FormLookOptions`、`FieldsetLookOptions`、`formLook`、`fieldsetLook`：表单列 gap 16 满宽；fieldset 列 gap 12/minWidth 0，`card` 叠加 16 圆角 + continuous、1pt `tone-border`、`tone-bg-surface`、16pt 内边距，禁用 opacity 0.45；legend 15pt/600/行高 24.3/字距 −0.225/`tone-ink`/marginBottom 2；description 13pt/行高 21.13/`tone-ink-muted`/underLegend marginTop −8；inner gap 12）。新上下文 `packages/tone/src/ui/form-context.ts`（`ToneFormErrorsMap`、`ToneFormSubmitEvent`、`ToneFormContextValue`、`ToneFieldContextValue`、`ToneFieldsetContextValue`、`ToneFormContext`/`ToneFormErrorsContext`/`ToneFieldContext`/`ToneFieldsetContext`、`resolveToneFormError`/`normalizeToneFormErrors`/`toneFormErrorsHaveAny`、`useToneFormContext`/`useToneFieldContext`/`useToneFormError`/`useToneFormValue`）。新 UI `packages/tone/src/ui/form.tsx`（`ToneForm`/`Form`：errors、validationMode、values、onSubmit 事件含 values/errors/preventDefault/defaultPrevented、有效且未阻止时 onFormSubmit(values)、值注册 Map + 显式 values 覆盖、有效性 = 错误映射无非空消息且各 ToneField 有效、根 role=group；`ToneFieldset`/`Fieldset`：legend/description/plain|card/disabled 透传上下文/role=group；`extractToneFieldError`、`ToneTanStackFieldLike`、`ToneFormField` 未 touched 隐藏错误；默认导出）。既有组件集成：`field.tsx` 增 `name`/`controlId`/`htmlFor`/`hint`、解析表单错误（显式 error 优先、`error={false}` 抑制）、注册有效性并提供字段上下文；`input.tsx`/`textarea.tsx` 增 `name`/`id`、值注册、field/fieldset 上下文继承、`nativeID`/读屏描述、字段内不重复错误行，`ToneInput` Enter 调 `form.submit()`；`button.tsx` 增 `type`（默认 button、submit 调 submit、reset 普通按钮）与 fieldset 禁用；`checkbox-group.tsx` 继承禁用并以 name 注册选中数组；`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/form.test.tsx` 4/4（入口 `entries/form.tsx`，900×1500，linux）：浅色 `form-basic` 420×289、`role=group` 名 `Project form`；纯文本 fieldset 无底/边、legend 15/600/24.3/−0.225/`#09090bff`、说明 y50 h21 13/400/21.13/`#505056ff`、字段 y83 h86（标签行 h18、hint x382 13pt）、输入 y107 420×36 `#ffffffff`/危险边 `#ce2d32ff`/圆角 10/1pt/凹槽 `{0,1,2,0,#09090b06}`、错误行 y149 h20 alert 12/400/19.8/`#bf2328ff` 且标签变红、按钮 y281 69×28、首屏 4 alert；卡片 fieldset 420×181 `#ffffffff`/`#e8e8ebff`/圆角 16、legend (x+17,y+17) 386×24、说明 y+41 h21、body y+80 h84 宽 386；禁用 fieldset 0.45/组名 Locked disabled、输入与按钮 enabled=false 且按压抛 disabled。错误映射：bare `ToneInput` 直接显示 form 错误与描述、`bio` 数组首条 `Too short` 仅 1 次、显式 `error` 覆盖 `Slug taken`（不出现）、`error={false}` 抑制并保持 `#8c8c91ff`。提交：无效仅 raw 1 不 onFormSubmit、Cancel 不改计数；修正后 `name=alpha;email=ops@acme.dev`（raw2/submits1）；bad 邮箱业务错误 `Enter a valid email`（raw3/submits1/alert 4）；修正后输入内 Enter 提交（submits2/raw4/saved `alpha|ops@tone.dev`）；`values` 合并 `{"note":"hello","extra":"extra-value"}`、Prevent 后 `prevented:true` 阻止且 submits 保持、关闭改 note `{"note":"hi","extra":"extra-value"}`；Clear errors 后收集 `apiKey=sk_test;bio=hi;slug=taken;ignored=ok;ws=tone-ui`；`ToneFormField` touched 前隐藏、Touch 显示 `Too short` 并隐藏描述、对象错误 `Object issue` 一次。深色：卡片 `#171719ff`/`#262629ff`、禁用 0.45、legend `#fafafaff`、说明/hint `#b4b4baff`、错误与无效标签 `#ff9592ff`、无效输入 `#121213ff`/`#cb3c41ff`/凹槽 `{0,1,1.5,0,#0000003d,inset}`。受影响既有测试 18/18 通过。
+- Demo/截图：`gallery/src/demos/form.tsx` + `gallery/src/shots/form.tsx` 新 **Form 表单 卡片**（File Dropzone 之后，末尾）：卡片 fieldset Project 内 Project name（必填、hint 3+ chars、初始错误）与 Alert email 两字段，底部状态 `submits · raw · saved` 与 Submit；`gallery/App.test.tsx` 3/3（初始结构/卡样式/alert/边色、无效提交、修正后提交、坏邮箱再修正与 Enter 提交）；新增 `docs/screenshots/form/{light,dark}.png` 760×430 并重拍 gallery 双色；headless 画廊高度 12800→13210，Web 12130→12530（footer 底部 13185/12507），shot 760×430（demo 底部 403）；`tests/gallery.test.ts` dims 与 gallery 高度更新。
+- 文档：`docs-site/src/content/api/form.{zh,en}.md`（order 71；类型、ToneForm/ToneFieldset/ToneFormField/extractToneFieldError API 全表、上下文与工具/look 导出、值收集与有效性、实测几何/错误/提交/深色、与 Tone 差异：无 DOM form/FormData/TanStack、不重导出 TanStack hooks、提交事件形状、Enter 与 type=submit、ToneField/ToneFieldset 上下文集成、无折叠错误动画、NSH 扩展）；同步更新 `checkbox-group.{zh,en}.md` 与 `field.{zh,en}.md` 的表单上下文说明。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 282 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（82/222）；TSV `audit=pass`；决策 D-070；下一项 `tree-select` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #70：`file-dropzone`（ToneFileDropzone）
 
