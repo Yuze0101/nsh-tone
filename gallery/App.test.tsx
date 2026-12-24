@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11010 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11090 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11010 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11090 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11010 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11090 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -546,4 +546,29 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.texts("id:demo-motion-toggle")[0]).toBe("Show sample");
   await app.press("id:demo-motion-toggle");
   await app.waitUntil(() => app.texts("id:demo-motion-status")[0]!.includes("sample shown"), { timeout: 5000 });
+  // Density toggle: controlled tier changes local theme metrics/card layout; legacy and zh samples work.
+  expect(app.texts("id:demo-density-status")[0]).toBe("default · 0 updates · legacy comfortable · zh spacious");
+  expect(app.texts("id:demo-density-metrics")[0]).toBe("card p 20 · gap 12 · row py 10 · control 36");
+  const initialH = app.layout("id:demo-density-card")!.height;
+  expect(initialH).toBeGreaterThan(100);
+  await app.press("id:demo-density-toggle-item-compact");
+  await app.waitUntil(() => app.texts("id:demo-density-status")[0]!.startsWith("compact · 1 updates"), { timeout: 5000 });
+  expect(app.texts("id:demo-density-metrics")[0]).toBe("card p 14 · gap 8 · row py 6 · control 30");
+  const compactH = app.layout("id:demo-density-card")!.height;
+  expect(compactH).toBeLessThan(initialH);
+  await app.press("id:demo-density-toggle-item-spacious");
+  await app.waitUntil(() => app.texts("id:demo-density-status")[0]!.startsWith("spacious · 2 updates"), { timeout: 5000 });
+  expect(app.texts("id:demo-density-metrics")[0]).toBe("card p 24 · gap 16 · row py 14 · control 44");
+  expect(app.layout("id:demo-density-card")!.height).toBeGreaterThan(initialH);
+  expect(app.accessibility("id:demo-density-legacy")!.children.map((c) => c.label)).toEqual(["Default", "Compact"]);
+  await app.press("id:demo-density-legacy-item-compact");
+  await app.waitUntil(() => app.texts("id:demo-density-status")[0]!.includes("legacy compact"), { timeout: 5000 });
+  await app.press("id:demo-density-legacy-item-default");
+  await app.waitUntil(() => app.texts("id:demo-density-status")[0]!.includes("legacy comfortable"), { timeout: 5000 });
+  expect(app.accessibility("id:demo-density-zh")!.label).toBe("界面密度");
+  expect(app.accessibility("id:demo-density-zh")!.children.map((c) => c.label)).toEqual(["紧凑", "标准", "舒展"]);
+  await app.press("id:demo-density-zh-item-compact");
+  await app.waitUntil(() => app.texts("id:demo-density-status")[0]!.includes("zh compact"), { timeout: 5000 });
+  expect(app.accessibility("id:demo-density-zh-item-compact")!.pressed).toBe("true");
+  expect(app.texts("id:demo-density-action").length).toBe(1);
 });

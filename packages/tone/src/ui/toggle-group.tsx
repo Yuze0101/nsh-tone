@@ -65,7 +65,7 @@ export interface ToneToggleGroupProps {
   /** Disables every toggle in the group. */
   disabled?: Live<boolean | undefined>;
   /** Group reader name (e.g. "Text alignment"). */
-  accessibilityLabel?: string | null;
+  accessibilityLabel?: Live<string | null | undefined>;
   /** Root id; items default `${testID}-item-${value}`. */
   testID?: string;
   /** Extra track style. */
@@ -147,7 +147,7 @@ export function ToneToggleGroup(props: ToneToggleGroupProps) {
       testID={props.testID}
       axis={orientation()}
       disabled={disabled()}
-      accessibilityLabel={props.accessibilityLabel ?? undefined}
+      accessibilityLabel={read(props.accessibilityLabel) ?? undefined}
       class={props.class}
       style={groupLook.style}
     >

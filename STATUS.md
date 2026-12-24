@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 63/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 39/92 条目，总完成 74/222
-- **上一个完成**：`motion-root`（ToneMotionRoot）—— 基于 `ToneThemeScope` 上下文的三态动效边界：`motion` Live 属性 / 继承最近作用域或全局配置，`resolveMotion` 合并系统 `reduceMotion()`（full + 系统减弱 → reduced 120ms，instant 始终 0ms linear），不渲染任何视图（布局透明），嵌套覆盖与作用域继承；4/4 测试、760×280 双色截图、双语文档、画廊 Motion Root 卡片
-- **下一个**：`density-toggle`（密度切换 ToneDensityToggle，P1 原子，bucket B ToggleGroup + theme；已置 in_progress）
+- **进度**：components 64/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 40/92 条目，总完成 75/222
+- **上一个完成**：`density-toggle`（ToneDensityToggle）—— 基于 `ToneToggleGroup`（toolbar + pressed 按钮 ghost 轨道）的受控密度切换：compact/default/spacious、`showSpacious` 默认、旧版 `comfortable` 锁存（显示 default、回调 comfortable）、sm/md、禁用、中英标签与组名、响应式选项/语言，搭配 `ToneThemeScope density` 现状演示；4/4 测试、760×380 双色截图、双语文档、画廊 Density Toggle 卡片
+- **下一个**：`font-size-control`（字号调节 ToneFontSizeControl，P1 原子，bucket B Slider/ToggleGroup + theme；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，74/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，75/222 done）
 
 ## 已完成
 
@@ -92,10 +92,11 @@
 | rating | 2026-12-25 | `packages/tone/src/ui/rating.tsx`、`packages/tone/src/looks/rating.ts`、`tests/components/{rating.test.tsx,entries/rating.tsx}`、`gallery/src/{demos,shots}/rating.tsx`、`docs-site/src/content/api/rating.{zh,en}.md`、`docs/screenshots/rating/{light,dark}.png`、D-060 | ToneRating：View + Canvas 路径星/圆字形、半星/可清除/悬停预览、radiogroup 键盘、只读/禁用/错误、zh/en/a11y；4/4 测试、3/3 画廊、audit 243 文件 0 违规 |
 | mark | 2026-12-25 | `packages/tone/src/ui/mark.tsx`、`packages/tone/src/looks/mark.ts`、`tests/components/{mark.test.tsx,entries/mark.tsx}`、`gallery/src/{demos,shots}/mark.tsx`、`docs-site/src/content/api/mark.{zh,en}.md`、`docs/screenshots/mark/{light,dark}.png`、D-061 | ToneMark + ToneSealDot：Canvas Path2D surface/mono 徽标、七种状态色/三尺寸/脉冲/镂空环/status 标签；4/4 测试、3/3 画廊、audit 247 文件 0 违规 |
 | motion-root | 2026-12-25 | `packages/tone/src/ui/motion-root.tsx`、`tests/components/{motion-root.test.tsx,entries/motion-root.tsx}`、`gallery/src/{demos,shots}/motion-root.tsx`、`docs-site/src/content/api/motion-root.{zh,en}.md`、`docs/screenshots/motion-root/{light,dark}.png`、D-062 | ToneMotionRoot：ToneThemeScope 三态动效边界、透明布局、嵌套/作用域/系统减弱解析；4/4 测试、3/3 画廊、audit 250 文件 0 违规 |
+| density-toggle | 2026-12-25 | `packages/tone/src/ui/density-toggle.tsx`、`packages/tone/src/ui/toggle-group.tsx`、`tests/components/{density-toggle.test.tsx,entries/density-toggle.tsx}`、`gallery/src/{demos,shots}/density-toggle.tsx`、`docs-site/src/content/api/density-toggle.{zh,en}.md`、`docs/screenshots/density-toggle/{light,dark}.png`、D-063 | ToneDensityToggle：ToggleGroup 受控密度切换、showSpacious、旧版 comfortable 锁存、zh/en、主题联动；4/4 测试、3/3 画廊、audit 253 文件 0 违规 |
 
 ## 进行中
 
-- `density-toggle`（ToneDensityToggle，2026-12-25 起）：P1 原子，bucket B ToggleGroup + theme；下一步实现密度切换（ToneDensityToggle）+ 测试 + demo/截图/双语文档
+- `font-size-control`（ToneFontSizeControl，2026-12-25 起）：P1 原子，bucket B Slider/ToggleGroup + theme；下一步实现字号调节（ToneFontSizeControl）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -110,6 +111,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #64：`density-toggle`（ToneDensityToggle）
+
+- 实现：`packages/tone/src/ui/density-toggle.tsx`（复用既有 toggle/toggle-group look）：`ToneDensityValue = ToneDensity | "comfortable"`、泛型 props（`density: Live<T>`、`onChange`、`showSpacious?`、`size?: "sm"|"md"`、`disabled?`、`ariaLabel`/`accessibilityLabel`、`locale?`、`class`/`className`、`testID`）；`ToneDensityToggle<T>` 基于 `ToneToggleGroup` single 非 collapsible：3 项顺序 [compact, default, spacious]，无 spacious 时 [default, compact]；`zh*` 用 紧凑/标准/舒展 与 界面密度；`showSpacious` 默认 `!legacy`；legacy `comfortable` 用 signal + `effect` 锁存（Tone ref 语义），normalized 显示 `default`、旧版模式选择 default 回调 `comfortable`；别名 `DensityToggle`/`DensityToggleProps`/默认。`toggle-group.tsx` 将 `accessibilityLabel` 提升为 Live 并用 `read()` 传入，保证本地化组名响应式。`ui/index.ts` 导出。
+- 测试：`tests/components/density-toggle.test.tsx` 4/4（入口 `entries/density-toggle.tsx`，1000×900）：浅色轨道 238×40 `#09090b0b`/圆角 10/边 `#e8e8ebff`，选项 73×32/圆角 6/选中 `#09090b0f`，toolbar + 3 button pressed；受控按压/重复无操作/外部同步；showSpacious=false 轨道 156×40 两选项；md 260×44 与 80×36、ariaLabel；zh/zh-tw 标签与组名；响应式 showSpacious/locale 实时切换；disabled `ERR_NSH_TEST_DISABLED`；comfortable 初始/showSpacious/中途锁存序列；深色轨道 `#ffffff13`/边 `#262629ff`/选中 `#ffffff1a`。
+- Demo/截图：`gallery/src/demos/density-toggle.tsx` + `gallery/src/shots/density-toggle.tsx` 新 **Density Toggle 密度切换 卡片**（Motion Root 之后，末尾）：主切换器 + 本地 `ToneThemeScope density` 预览卡（metrics 文本与 card padding/gap/rowPy 变化）、legacy comfortable 与 zh 样本、状态行 `demo-density-status`；`gallery/App.test.tsx` 3/3（状态/指标/卡高相对变化、legacy compact→comfortable、zh 标签与选中）；headless 11010→11090（footer 底部 11070）、Web 10390→10480（footer 底部 10454）；新增 `docs/screenshots/density-toggle/{light,dark}.png` 760×380 并重拍 gallery 双色。
+- 文档：`docs-site/src/content/api/density-toggle.{zh,en}.md`（order 64；API/类型/轨道与尺寸/语义/受控与禁用/旧版 comfortable/响应式/主题联动实测/与 Tone 差异：ToneToggleGroup 代替 SegmentedControl 且 toolbar/button 代替 radiogroup/radio、无液态胶囊滑块与触感音效、locale Live 代替上下文、signal+effect 锁存、Live 属性与别名、ToggleGroup 组名响应式）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 253 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（75/222）；TSV `audit=pass`；决策 D-063；下一项 `font-size-control` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #63：`motion-root`（ToneMotionRoot）
 
