@@ -55,6 +55,7 @@ import { MenubarDemo } from "./src/demos/menubar";
 import { PaginationDemo } from "./src/demos/pagination";
 import { CollapsibleDemo } from "./src/demos/collapsible";
 import { TreeViewDemo } from "./src/demos/tree-view";
+import { MeterDemo } from "./src/demos/meter";
 import {
   ToneApp,
   ToneInput,
@@ -238,6 +239,14 @@ function TabsMeterSection() {
   );
 }
 
+function MeterSection() {
+  return (
+    <GalleryCard title="Meter 用量仪表条" hint="usage · completion · segments · thresholds">
+      <MeterDemo />
+    </GalleryCard>
+  );
+}
+
 function DisclosureSection() {
   return (
     <GalleryCard title="Disclosure 披露" hint="accordion * collapsible">
@@ -389,6 +398,7 @@ function App() {
           <RadioSection />
           <SelectionSection />
           <TabsMeterSection />
+          <MeterSection />
           <DisclosureSection />
           <NavigationSection />
           <OverlaySection />

@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -11,6 +11,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Radio 单选组",
     "Selection 选择",
     "Tabs · Progress · Slider 标签、进度与滑块",
+    "Meter 用量仪表条",
     "Disclosure 披露",
     "Navigation 导航",
     "Overlays & Menus 浮层与菜单",
@@ -183,7 +184,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -227,7 +228,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -365,4 +366,13 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.texts("id:demo-tree-check-status")[0]).toBe("Checked: docs");
   await app.press("id:demo-tree-check-check-read");
   await app.waitFor("text:Checked: docs,source,read", { timeout: 3000 });
+  // Meter: presets change the usage gauge; Advance moves completion past the 75% success threshold.
+  expect(app.texts("id:demo-meter-status")[0]).toBe("usage 68% · completion 72%");
+  await app.press("id:demo-meter-preset-72");
+  await app.waitFor("text:usage 72% · completion 72%", { timeout: 5000 });
+  expect(app.texts("id:demo-meter-usage-value")[0]).toBe("72%");
+  await app.press("id:demo-meter-advance");
+  await app.waitFor("text:usage 72% · completion 87%", { timeout: 5000 });
+  expect(app.texts("id:demo-meter-completion-value")[0]).toBe("87%");
+  expect(app.viewStyle("id:demo-meter-completion-indicator")!.backgroundColor).toBe("#1a7e64ff");
 });

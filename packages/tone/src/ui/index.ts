@@ -50,3 +50,4 @@ export * from "./menubar";
 export * from "./pagination";
 export * from "./collapsible";
 export * from "./tree-view";
+export * from "./meter";
