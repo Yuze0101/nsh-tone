@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 9/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 18/222 条目
-- **上一个完成**：`combobox`（ToneCombobox）—— `nsh/base` Combobox 包装：可编辑输入过滤（含 keywords）、单选/多选 chips（`maxVisibleTags` 折叠 `+N`）、clearable、远程搜索（`shouldFilter={false}` + `onSearch/loading`）、分组/描述/图标/选中 check、label/description/error、invalid/disabled、sm/md/lg 32/36/42；修复空字符串值误判为已选；test 3/3、demo、双语文档、760×400 light/dark 截图、audit pass
-- **下一个**：`dialog`（ToneDialog：对话框，待做）
+- **进度**：components 10/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 19/222 条目
+- **上一个完成**：`dialog`（ToneDialog）—— `nsh/base` Dialog 包装：`dialogCard` 居中纸面（margin auto + scrim）、title/description/children/footer 插槽、ToneButton ghost 关闭钮、size sm/md/lg 360/440/560、受控/`defaultOpen`、Escape/返回/遮罩/下滑取消、`role="alertdialog"`、`onCancel`/`onOpenChange`；修复卡片样式脱离响应式（改为 JSX 内求值，主题切换即时重着色）；test 4/4、demo、双语文档、760×560 light/dark 截图、audit pass
+- **下一个**：`sheet`（ToneSheet：抽屉面板，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，18/222 done）
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，19/222 done）
 
 ## 已完成
 
@@ -36,6 +36,7 @@
 | slider | 2026-12-24 | `packages/tone/src/ui/slider.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{slider.test.tsx,entries/slider.tsx}`、`gallery/src/demos/slider.tsx`、`gallery/src/shots/slider.tsx`、`docs-site/src/content/api/slider.{zh,en}.md`、`docs/screenshots/slider/{light,dark}.png` | 6pt rail、28/44pt 触控区、accent/primary/danger 填充、18pt thumb、单值/区间、label/marks/error/disabled；实测拖拽 40→60、区间 70→80；nsh test 3/3；760×620 截图；harness 15/15；audit pass |
 | select | 2026-12-24 | `packages/tone/src/ui/select.tsx`、`tests/components/{select.test.tsx,entries/select.tsx}`、`gallery/src/demos/select.tsx`、`gallery/src/shots/select.tsx`、`docs-site/src/content/api/select.{zh,en}.md`、`docs/screenshots/select/{light,dark}.png` | 凹槽触发器+chevron+清除、searchable/分组/描述/图标、label/error、受控/非受控、invalid/disabled；实测打开/搜索过滤/选择/清空；nsh test 3/3；760×560 截图；harness 15/15；audit pass |
 | combobox | 2026-12-24 | `packages/tone/src/ui/combobox.tsx`、`tests/components/{combobox.test.tsx,entries/combobox.tsx}`、`gallery/src/demos/combobox.tsx`、`gallery/src/shots/combobox.tsx`、`docs-site/src/content/api/combobox.{zh,en}.md`、`docs/screenshots/combobox/{light,dark}.png` | 可编辑过滤/keywords、单选+多选 chips `+N`、clearable、远程搜索 `shouldFilter=false`、分组/描述/图标/check、label/error、受控/非受控、invalid/disabled；实测过滤选 Vue/清除/多选保持展开/远程 query/sheet back 后清除；nsh test 3/3；760×400 + gallery 1100×3200；harness 15/15；audit pass |
+| dialog | 2026-12-24 | `packages/tone/src/ui/dialog.tsx`、`tests/components/{dialog.test.tsx,entries/dialog.tsx}`、`gallery/src/demos/dialog.tsx`、`gallery/src/shots/dialog.tsx`、`docs-site/src/content/api/dialog.{zh,en}.md`、`docs/screenshots/dialog/{light,dark}.png` | 居中纸面卡片+scrim、title/description/body/footer、ghost 关闭钮、360/440/560、受控/defaultOpen、Escape/遮罩/下滑/alertdialog；修复主题切换卡片不重着色；实测关闭/取消/遮罩/禁用 Escape/主题切换；nsh test 4/4；760×560 截图；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -54,6 +55,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #10：`dialog`（ToneDialog）
+
+- 实现 `packages/tone/src/ui/dialog.tsx` 包装 `nsh/base` `Dialog`：`dialogCard` 卡片（`tone-bg-popover`/`tone-border`/`radius-lg` 16/`tone-card-p`/`gapField`/`shadowLg`，宽 sm/md/lg 360/440/560，`maxWidth: 100%`）、弹出层 `margin: auto` 居中 + `maxWidth: 90%`、`tone-scrim` 遮罩、标题/描述（`dialogTitleStyle`/`dialogTextStyle`）+ `ToneButton` ghost `icon-sm` 关闭按钮（`x`，`Close`）、`children`/`footer`（右对齐 gap 8）、受控 `open` 与 `defaultOpen` 内部状态、`onOpen`/`onClose`/`onCancel`/`onOpenChange` 透传、`role` dialog/alertdialog、`closeOnEscape/BackdropPress/Swipe`、`autoFocus`、`animation`（默认 fade）、`presentation`、`${testID}-card/-title/-description/-close/-footer`。修复卡片样式在函数体提前求值导致主题切换/首帧后不重着色：改为 JSX 内 `card()` 求值（web 暗色截图验证 #1d1d20）
+- 测试：`tests/components/dialog.test.tsx` 4/4（light defaultOpen 卡片 token/宽 440/关闭回报；受控 Cancel、Escape onCancel+reason cancel、alertdialog 描述/无关闭钮/宽 360/遮罩边缘 backdropPress、Delete、wide 560 + closeOnEscape=false 拒绝 Escape 仍计 onCancel、Close 关闭；dark token；light→toggle dark→重新打开验证卡片重着色）；组件套件 34/34（10 文件）
+- Demo/截图：`gallery/src/demos/dialog.tsx`（预览卡 + Edit profile/Delete note 触发，受控编辑对话框含 ToneInput 与页脚、alertdialog 确认框）替换 Overlays & Menus 静态预览；`gallery/src/shots/dialog.tsx` → `docs/screenshots/dialog/{light,dark}.png`（760×560，已视觉复查）；gallery 复跑 light/dark 1100×3200；`gallery/App.test.tsx` 新增对话框打开/取消/删除交互 3/3
+- 文档：`docs-site/src/content/api/dialog.{zh,en}.md`（order 10）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check` 0 违规 19/222
 
 ### 2026-12-24 · P0-8 组件 #9：`combobox`（ToneCombobox）
 

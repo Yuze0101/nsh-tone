@@ -139,3 +139,17 @@ test("combobox dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/combobox/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("dialog light screenshot", async () => {
+  const app = await open("../src/shots/dialog.tsx", { colorScheme: "light", width: 760, height: 560 });
+  await app.waitFor("role:dialog[Edit profile]", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/dialog/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("dialog dark screenshot", async () => {
+  const app = await open("../src/shots/dialog.tsx", { colorScheme: "dark", width: 760, height: 560 });
+  await app.waitFor("role:dialog[Edit profile]", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/dialog/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

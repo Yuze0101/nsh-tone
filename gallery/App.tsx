@@ -20,6 +20,7 @@ import { SwitchDemo } from "./src/demos/switch";
 import { SliderDemo } from "./src/demos/slider";
 import { SelectDemo } from "./src/demos/select";
 import { ComboboxDemo } from "./src/demos/combobox";
+import { DialogDemo } from "./src/demos/dialog";
 import {
   ToneApp,
   ToneInput,
@@ -53,9 +54,6 @@ import {
   popoverLook,
   tooltipLook,
   tooltipText,
-  dialogCard,
-  dialogTitleStyle,
-  dialogTextStyle,
   toastLook,
   toastTitle,
   toastText,
@@ -297,21 +295,11 @@ function OverlaySection() {
               <Text style={listboxOptionLabel()}>Sand · 暖沙</Text>
             </View>
             <View style={menuSeparator()} />
-            <Text style={{ ...bodyTextStyle(), fontSize: 12, color: inkMuted() }}>Dialog preview ↓</Text>
+            <Text style={{ ...bodyTextStyle(), fontSize: 12, color: inkMuted() }}>ToneDialog demo ↓</Text>
           </View>
         </View>
       </View>
-      <View style={{ ...dialogCard({ width: undefined }), padding: 14, gap: 8 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <Text style={dialogTitleStyle()}>Dialog 对话框</Text>
-          <Text style={fontSans("tone-text-xs")}>sheetPanel · toast · alert</Text>
-        </View>
-        <Text style={dialogTextStyle()}>Card paper, 16pt corners, matte popover shadow; actions aligned to the trailing edge.</Text>
-        <View style={{ flexDirection: "row", gap: 8, justifyContent: "flex-end" }}>
-          <Button {...buttonLook("ghost", { size: "sm" })}><Text style={buttonLabel("ghost", { size: "sm" })}>Cancel</Text></Button>
-          <Button {...buttonLook("primary", { size: "sm" })}><Text style={buttonLabel("primary", { size: "sm" })}>OK</Text></Button>
-        </View>
-      </View>
+      <DialogDemo />
     </GalleryCard>
   );
 }

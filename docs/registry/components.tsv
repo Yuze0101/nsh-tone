@@ -59,7 +59,7 @@ color-picker	component	Color Picker	颜色选择器	ToneColorPicker	form	form	A	
 rich-text-editor	component	Rich Text Editor	富文本编辑器	ToneRichTextEditor	form	form	A	RichEditor	P1	todo						todo	
 signature-pad	component	Signature Pad	手写签名板	ToneSignaturePad	form	form	C	Canvas + pan	P1	todo						todo	
 transfer	component	Transfer	双栏穿梭框	ToneTransfer	form	form	B	Tree/List + Checkbox	P1	todo						todo	
-dialog	component	Dialog	对话框	ToneDialog	overlay	overlay	A	Dialog	P0	todo						todo	
+dialog	component	Dialog	对话框	ToneDialog	overlay	overlay	A	Dialog	P0	done	packages/tone/src/ui/dialog.tsx	tests/components/dialog.test.tsx;tests/components/entries/dialog.tsx	gallery/src/demos/dialog.tsx	docs-site/src/content/api/dialog.zh.md;docs-site/src/content/api/dialog.en.md	docs/screenshots/dialog/light.png;docs/screenshots/dialog/dark.png	pass	nsh/base Dialog 包装：dialogCard 居中纸面+scrim、title/description/body/footer、ghost 关闭钮、sizes sm/md/lg 360/440/560、受控/defaultOpen、Escape/遮罩/下滑取消、role alertdialog；修复卡片样式未随主题响应（JSX 内求值）；实测关闭/取消/遮罩/alertdialog/禁用 Escape/主题切换；nsh test 4/4；harness 15/15；截图 760×560
 confirm-dialog	component	Confirm Dialog	确认对话框	ToneConfirmDialog	overlay	overlay	A	Dialog(role=alertdialog)	P1	todo						todo	
 sheet	component	Sheet	抽屉面板	ToneSheet	overlay	overlay	A	Sheet	P0	todo						todo	
 drawer	component	Drawer	底部抽屉	ToneDrawer	overlay	overlay	A	Sheet	P1	todo						todo	

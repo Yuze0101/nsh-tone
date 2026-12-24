@@ -8,3 +8,4 @@ export * from "./switch";
 export * from "./slider";
 export * from "./select";
 export * from "./combobox";
+export * from "./dialog";

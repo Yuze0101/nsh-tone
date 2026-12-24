@@ -58,3 +58,18 @@ test("gallery interactive widgets work", async () => {
   await app.press("id:gallery-progress-actions");
   expect(app.texts().join("|")).toContain("78%");
 });
+
+test("gallery dialog demo opens, cancels and confirms", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3300 });
+  await app.waitFor("text:gallery-ready", { timeout: 15000 });
+  await app.press("id:demo-dialog-edit-open");
+  await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
+  await app.press("id:demo-dialog-cancel");
+  await app.waitUntil(() => !app.shows("role:dialog[Edit profile]"));
+  await app.waitFor("text:Cancelled", { timeout: 3000 });
+  await app.press("id:demo-dialog-confirm-open");
+  await app.waitFor("role:alertdialog[Delete note?]", { timeout: 5000 });
+  await app.press("id:demo-dialog-confirm-delete");
+  await app.waitUntil(() => !app.shows("role:alertdialog[Delete note?]"));
+  await app.waitFor("text:Note deleted", { timeout: 3000 });
+});
