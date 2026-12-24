@@ -19,6 +19,7 @@ import {
   type Live,
 } from "../looks";
 import { ToneIcon } from "../icons";
+import { ToneFieldContext, ToneFieldsetContext, ToneFormContext, useToneFormValue } from "./form-context";
 
 export type ToneTextareaSize = "sm" | "md" | "lg";
 export type ToneTextareaSurface = "default" | "ghost";
@@ -64,6 +65,10 @@ export interface ToneTextareaProps {
   submitBehavior?: HostSubmitBehavior;
   autoCapitalize?: HostCapitalize;
   autoCorrect?: HostAutoCorrect;
+  /** Form field name (registers the value with the nearest ToneForm, and matches its errors map). */
+  name?: string;
+  /** `nativeID` on the textarea (defaults to the nearest ToneField control id). */
+  id?: string;
   accessibilityLabel?: string | null;
   accessibilityHint?: string | null;
   testID?: string;
@@ -87,16 +92,30 @@ export function ToneTextarea(props: ToneTextareaProps) {
   const uncontrolled = signal(props.defaultValue ?? "");
   const composing = signal(false);
   const contentHeight = signal(0);
+  const field = ToneFieldContext();
+  const fieldset = ToneFieldsetContext();
+  const form = ToneFormContext();
+  const resolvedName = props.name ?? field?.name;
   const size = (): ToneTextareaSize => props.size ?? "md";
   const surface = () => props.surface ?? "default";
-  const disabled = () => !!props.disabled;
+  const current = () => (props.value !== undefined ? props.value : uncontrolled());
+  useToneFormValue(resolvedName, () => current());
+  const disabled = () => !!props.disabled || !!field?.disabled() || !!fieldset?.disabled();
+  const required = () => (props.required !== undefined ? props.required : !!field?.required());
+  const formError = () => (resolvedName ? form?.errorFor(resolvedName) ?? null : null);
+  const inheritedError = () => (field ? null : formError());
+  const errorMessage = (): string | undefined => {
+    if (typeof props.error === "string" && props.error.length > 0) return props.error;
+    if (props.error === false) return undefined;
+    return inheritedError() ?? undefined;
+  };
   const invalid = () => {
     if (props.invalid) return true;
     if (props.error === true) return true;
-    return typeof props.error === "string" && props.error.length > 0;
+    if (errorMessage() !== undefined) return true;
+    if (field?.invalid()) return true;
+    return false;
   };
-  const errorMessage = () => (typeof props.error === "string" && props.error.length > 0 ? props.error : undefined);
-  const current = () => (props.value !== undefined ? props.value : uncontrolled());
   const length = () => current().length;
   const minHeight = () => props.minHeight ?? TONE_TEXTAREA_MIN_HEIGHTS[size()];
   const maxHeight = () => props.maxHeight;
@@ -160,10 +179,11 @@ export function ToneTextarea(props: ToneTextareaProps) {
   return (
     <View style={{ gap: 6, ...(read(props.wrapperStyle) ?? {}) }}>
       {props.label !== undefined ? (
-        <Text style={fieldLabelStyle()}>{props.required ? `${props.label} *` : props.label}</Text>
+        <Text style={fieldLabelStyle()}>{required() ? `${props.label} *` : props.label}</Text>
       ) : null}
       <Input
         testID={props.testID}
+        nativeID={props.id ?? field?.controlId}
         class={props.class}
         style={styleNow()}
         hoverStyle={look.hoverStyle}
@@ -189,17 +209,17 @@ export function ToneTextarea(props: ToneTextareaProps) {
         autoCorrect={props.autoCorrect}
         accessibilityLabel={props.accessibilityLabel ?? props.label ?? props.placeholder ?? undefined}
         accessibilityHint={props.accessibilityHint ?? props.description ?? undefined}
-        accessibilityDescription={errorMessage() ?? props.description ?? undefined}
+        accessibilityDescription={errorMessage() ?? field?.errorMessage() ?? props.description ?? field?.description() ?? undefined}
         accessibilityState={{ invalid: invalid() }}
       />
-      {props.showCount || errorMessage() ? (
+      {props.showCount || (errorMessage() && !field?.errorMessage()) ? (
         <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
-          {errorMessage() ? (
+          {errorMessage() && !field?.errorMessage() ? (
             <View role="alert" style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
               <ToneIcon name="circle-alert" size={12} tint={toneColor("tone-danger-ink")} />
               <Text style={fieldErrorStyle()}>{errorMessage()}</Text>
             </View>
-          ) : props.description ? (
+          ) : !field && props.description ? (
             <Text style={{ ...fieldDescriptionStyle(), flex: 1 }}>{props.description}</Text>
           ) : (
             <View style={{ flex: 1 }} />
@@ -218,7 +238,7 @@ export function ToneTextarea(props: ToneTextareaProps) {
             </Text>
           ) : null}
         </View>
-      ) : props.description ? (
+      ) : !field && props.description ? (
         <Text style={fieldDescriptionStyle()}>{props.description}</Text>
       ) : null}
     </View>

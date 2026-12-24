@@ -21,6 +21,7 @@ import {
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
 import { ToneButtonGroupContext } from "./button-group";
+import { ToneFieldsetContext, ToneFormContext } from "./form-context";
 
 export interface ToneButtonProps {
   /** Visible label. Icons contrast with no label use `accessibilityLabel`. */
@@ -44,6 +45,8 @@ export interface ToneButtonProps {
   disabled?: Live<boolean | undefined>;
   /** Toggled/current state (screen readers hear a selected button; look uses the selected fill). */
   selected?: Live<boolean | undefined>;
+  /** `"button"` (default) or `"submit"`: inside a ToneForm, `"submit"` presses submit the nearest form. `"reset"` is accepted for parity. */
+  type?: Live<"button" | "submit" | "reset" | undefined>;
   /** Stretch to the width of the row. */
   fullWidth?: boolean;
   /** What screen readers say when `label` is absent or shorter (defaults to `label`). */
@@ -83,10 +86,17 @@ function ButtonSpinner(props: { size: number; tint: string }) {
  */
 export function ToneButton(props: ToneButtonProps) {
   const group = ToneButtonGroupContext();
+  const form = ToneFormContext();
+  const fieldset = ToneFieldsetContext();
   const variant = () => read(props.variant, "primary") as ToneButtonVariant;
   const size = () => (read(props.size) ?? group.size() ?? "md") as ToneButtonSize;
   const loading = () => !!read(props.loading, false) || !!read(props.busy, false);
-  const disabled = () => !!read(props.disabled, false) || group.disabled();
+  const disabled = () => !!read(props.disabled, false) || group.disabled() || !!fieldset?.disabled();
+  const buttonType = () => read(props.type, "button") ?? "button";
+  const handlePress = () => {
+    props.onPress?.();
+    if (buttonType() === "submit") form?.submit();
+  };
   const selected = () => !!read(props.selected, false);
   const attached = () => group.attached();
   group.register({
@@ -118,7 +128,7 @@ export function ToneButton(props: ToneButtonProps) {
       busy={loading()}
       accessibilityLabel={props.accessibilityLabel ?? props.label ?? null}
       accessibilityHint={props.accessibilityHint ?? null}
-      onPress={props.onPress}
+      onPress={buttonType() === "submit" ? handlePress : props.onPress}
       onPressDown={props.onPressDown}
       onPressUp={props.onPressUp}
       class={[props.class, look.class].filter(Boolean).join(" ")}
