@@ -327,3 +327,17 @@ test("kbd dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/kbd/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("label light screenshot", async () => {
+  const app = await open("../src/shots/label.tsx", { colorScheme: "light", width: 760, height: 190 });
+  await app.waitFor("text:ToneLabel", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/label/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("label dark screenshot", async () => {
+  const app = await open("../src/shots/label.tsx", { colorScheme: "dark", width: 760, height: 190 });
+  await app.waitFor("text:ToneLabel", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/label/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

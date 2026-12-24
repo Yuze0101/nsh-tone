@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 22/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 31/222 条目
-- **上一个完成**：`kbd`（ToneKbd）—— `View`/`Text` 组合 + `looks/kbd.ts` `kbdLook`：`keycap`/`outline`/`flat` 三变体、`sm`/`md`/`lg` 18/22/26pt 键帽（minWidth/内边距/字号）、`font-kbd` 字体类、`keys` 多键帽 + `separator`、`label`/`children`、分组 `accessibilityLabel`；test 2/2、demo、双语文档、760×180 light/dark 截图、audit pass
-- **下一个**：`label`（ToneLabel：标签，待做）
+- **进度**：components 23/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 32/222 条目
+- **上一个完成**：`label`（ToneLabel）—— `View`/`Text` 组合 + `looks/label.ts` `labelLook`：`sm`/`md`/`lg` 12/13/15pt（500/500/600）、default/muted/invalid/disabled 墨色、必填 `tone-danger` 星号（禁用变暗）、可本地化可选注释、required 优先、`children` 自定义、分组读屏名称（"Label required"/"Label Optional"/覆盖）；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
+- **下一个**：`field`（ToneField：表单项，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，31/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，32/222 done）
 
 ## 已完成
 
@@ -49,6 +49,7 @@
 | card | 2026-12-24 | `packages/tone/src/ui/card.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{card.test.tsx,entries/card.tsx}`、`gallery/src/demos/card.tsx`、`gallery/src/shots/card.tsx`、`docs-site/src/content/api/card.{zh,en}.md`、`docs/screenshots/card/{light,dark}.png` | View/Button 组合（bucket B）+ surface 扩展：raised/outline/subtle/ghost 四表面、padding 覆盖、36pt 图标块/标题/描述/actions 表头、可选分割线 footer、onPress 整卡 Button（悬停边+shadowSm、按压 0.99、focus halo、45% disabled）；实测表面/阴影/表头/页脚/内边距/按压/禁用/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | separator | 2026-12-24 | `packages/tone/src/ui/separator.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{separator.test.tsx,entries/separator.tsx}`、`gallery/src/demos/separator.tsx`、`gallery/src/shots/separator.tsx`、`docs-site/src/content/api/separator.{zh,en}.md`、`docs/screenshots/separator/{light,dark}.png` | View 组合（bucket B）+ separatorLook：subtle/default/strong 三权重、thickness 可调+style 覆盖、水平/居中标签两侧等宽线/垂直 100% 填充；实测宽度/高度/厚度/标签居中/垂直拉伸/主题切换；nsh test 2/2；760×240 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | kbd | 2026-12-24 | `packages/tone/src/ui/kbd.tsx`、`packages/tone/src/looks/kbd.ts`、`tests/components/{kbd.test.tsx,entries/kbd.tsx}`、`gallery/src/demos/kbd.tsx`、`gallery/src/shots/kbd.tsx`、`docs-site/src/content/api/kbd.{zh,en}.md`、`docs/screenshots/kbd/{light,dark}.png` | View/Text 组合（bucket B）+ kbdLook：keycap/outline/flat 三变体、sm/md/lg 18/22/26pt、font-kbd 字体、500 等宽数字、keys 多键帽+separator、label/children、分组 accessible 标签；实测键帽色/边框/圆角/阴影/字体/布局/分隔符/读屏标签/变体/尺寸/主题切换；nsh test 2/2；760×180 截图 + gallery 1100×3520；harness 15/15；audit pass |
+| label | 2026-12-24 | `packages/tone/src/ui/label.tsx`、`packages/tone/src/looks/label.ts`、`tests/components/{label.test.tsx,entries/label.tsx}`、`gallery/src/demos/label.tsx`、`gallery/src/shots/label.tsx`、`docs-site/src/content/api/label.{zh,en}.md`、`docs/screenshots/label/{light,dark}.png` | View/Text 组合（bucket B）+ labelLook：sm/md/lg 12/13/15（500/500/600）、default/muted/invalid/disabled 墨色、必填星号 `tone-danger`、可选注释、required 优先、children、分组 accessible 名称；实测尺寸/颜色/星号/可选/禁用/非法/读屏名称/主题切换；nsh test 2/2；760×190 截图 + gallery 1100×3520；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -67,6 +68,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #23：`label`（ToneLabel）
+
+- 实现 `packages/tone/src/ui/label.tsx` + 新 look `packages/tone/src/looks/label.ts`（`looks/index.ts` 导出）：`View`/`Text` 组合（bucket B，无基座 Label）；`labelLook` 尺寸 sm 12/500、md 13/500（默认）、lg 15/600；墨色优先级 disabled `tone-ink-disabled` > invalid `tone-danger-ink` > muted `tone-ink-muted` > default `tone-ink`；根行基线对齐、`alignSelf: flex-start`、`maxWidth: 100%`、gap 2；`required` 追加 `*`（`tone-danger`，禁用转 `tone-ink-disabled`，500）；`optional` 追加可选注释（默认 "Optional"，400 muted，禁用转 disabled；`required` 优先）；`children` 自定义内容替换 label；`label`+required/optional 自动分组 `accessible` 名称 `"Label required"` / `"Label <optionalLabel>"`，`accessibilityLabel` 覆盖；`testID` 派生 `-text`/`-required`/`-optional`；`style`/`class`
+- 测试：`tests/components/label.test.tsx` 2/2（light：default `#09090bff` 13/500；星号 `#ce2d32ff`；`label:Email required`；Optional `#505056ff` 400 + `label:Website Optional`；可选自定义 `可选` + `label:备注 可选`；required+optional 仅渲染星号；muted `#505056ff`；invalid API key `#bf2328ff`；disabled Locked / Locked hint `#a1a1aaff`、禁用星号 `#a1a1aaff`；Small 12/500、Large 15/600；`accessibilityLabel` 覆盖 `Password (required)`；自定义子内容 18pt；style marginLeft 12 偏移；主题切换 default `#fafafaff`、muted `#b4b4baff`、invalid `#ff9592ff`、disabled `#52525bff`、星号 `#cb3c41ff`、可选注 `#b4b4baff`）；组件套件 69/69（23 文件）
+- Demo/截图：新增 `gallery/src/demos/label.tsx`（Email required、Website optional、API key invalid required、Locked disabled、Muted lg）接入 Status & Icons 卡片（状态卡仍有空余，不增高）；`gallery/App.test.tsx` 断言 `demo-label-email`；`gallery/src/shots/label.tsx`（三尺寸、状态行、自定义可选）→ `docs/screenshots/label/{light,dark}.png`（760×190，已视觉复查并从 220 收紧）；gallery 截图重拍（1100×3520，页脚完整）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/label.{zh,en}.md`（order 23）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 32/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #22：`kbd`（ToneKbd）
 
