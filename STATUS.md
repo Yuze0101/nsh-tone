@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 47/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 23/92 条目，总完成 58/222
-- **上一个完成**：`command-dialog`（ToneCommandDialog）—— `nsh/base` `Command` + 模态 `Dialog` + `looks/command-dialog.ts` `commandDialogLook`：512pt 宽纸面卡片（22pt 圆角、hairline 边、`shadowPopover`、桌面距顶 96pt）、搜索头（搜索图标/撑满输入/清除/ESC 关闭）、288pt 上限分组列表（36pt 行、图标/快捷键/hint/勾选/禁用）、空态 `No matching commands` 与 `↑↓ Move`/`↵ Run` + 实时计数页脚；原生过滤、方向键/Return/Escape 先清后关、受控/非受控、关闭清空查询；实测 4/4、760×520 截图、gallery Overlays 卡片 + web 1100×6050；audit 187 文件 0 违规
-- **下一个**：`menubar`（应用菜单栏 ToneMenubar，P1 原子，bucket A MenuBar；已置 in_progress）
+- **进度**：components 48/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 24/92 条目，总完成 59/222
+- **上一个完成**：`menubar`（ToneMenubar）—— `nsh/base` `Menu` + `looks/menubar.ts` `menubarLook` + 共享菜单纸面：横向 `role="toolbar"` 标题条（标题桌面 32pt/触屏 44pt、10pt 圆角、13/500 ink-secondary 标签，悬停/按下/打开 bg-selected+ink，禁用 45%）、`menus` 声明式菜单与共享 `ToneMenuItem` 行、单开协调 + 悬停切换、底部左对齐弹出（192pt 最小宽/16pt 圆角/padding 6/360pt 上限）、选择自关 `select`、Escape/外部按压、自管 roving 焦点（Left/Right/Home/End 循环跳过禁用）避开了 base Toolbar+Menu 触发器的 hover panic；实测 4/4、760×420 截图、gallery Overlays 卡片 + web 1100×6200；audit 191 文件 0 违规
+- **下一个**：`pagination`（分页 TonePagination，P1 原子，bucket A Pagination；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，58/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，59/222 done）
 
 ## 已完成
 
@@ -76,10 +76,11 @@
 | hover-card | 2026-12-24 | `packages/tone/src/ui/hover-card.tsx`、`packages/tone/src/looks/hover-card.ts`、`tests/components/{hover-card.test.tsx,entries/hover-card.tsx}`、`gallery/src/demos/hover-card.tsx`、`gallery/src/shots/hover-card.tsx`、`docs-site/src/content/api/hover-card.{zh,en}.md`、`docs/screenshots/hover-card/{light,dark}.png` | V-044：ToneHoverCard（悬浮预览卡，256pt 纸面/延迟/滚动上限/受控；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 179 文件 0 违规） |
 | context-menu | 2026-12-24 | `packages/tone/src/ui/context-menu.tsx`、`packages/tone/src/looks/context-menu.ts`、`tests/components/{context-menu.test.tsx,entries/context-menu.tsx}`、`gallery/src/demos/context-menu.tsx`、`gallery/src/shots/context-menu.tsx`、`docs-site/src/content/api/context-menu.{zh,en}.md`、`docs/screenshots/context-menu/{light,dark}.png` | V-045：ToneContextMenu（右键/长按菜单，声明式 items/滚动上限/sheet；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 183 文件 0 违规） |
 | command-dialog | 2026-12-24 | `packages/tone/src/ui/command-dialog.tsx`、`packages/tone/src/looks/command-dialog.ts`、`tests/components/{command-dialog.test.tsx,entries/command-dialog.tsx}`、`gallery/src/demos/command-dialog.tsx`、`gallery/src/shots/command-dialog.tsx`、`docs-site/src/content/api/command-dialog.{zh,en}.md`、`docs/screenshots/command-dialog/{light,dark}.png` | V-046：ToneCommandDialog（搜索优先命令面板，分组/键盘/计数页脚；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 187 文件 0 违规） |
+| menubar | 2026-12-24 | `packages/tone/src/ui/menubar.tsx`、`packages/tone/src/looks/menubar.ts`、`tests/components/{menubar.test.tsx,entries/menubar.tsx}`、`gallery/src/demos/menubar.tsx`、`gallery/src/shots/menubar.tsx`、`docs-site/src/content/api/menubar.{zh,en}.md`、`docs/screenshots/menubar/{light,dark}.png` | V-047：ToneMenubar（应用菜单栏，标题条/下拉菜单/悬停与方向键；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 191 文件 0 违规） |
 
 ## 进行中
 
-- `menubar`（ToneMenubar，2026-12-24 起）：P1 原子，bucket A MenuBar；下一步基于基座 MenuBar/Menu 实现桌面应用菜单栏（菜单标题行、每菜单下拉项、声明式 items/快捷键/勾选/禁用/危险/分组 + 键盘左右切换与受控开合）+ 测试 + demo/截图/双语文档
+- `pagination`（TonePagination，2026-12-24 起）：P1 原子，bucket A Pagination；下一步基于基座 Pagination 实现分页控件（上一页/页码/省略号/下一页、受控页码、无障碍标签与尺寸变体）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -94,6 +95,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #48：`menubar`（ToneMenubar）
+
+- 实现：新 look `packages/tone/src/looks/menubar.ts`（`menubarLook()` 返回 `barStyle`/`triggerStyle`/`triggerHoverStyle`/`triggerActiveStyle`/`triggerSelectedStyle`/`triggerFocusVisibleStyle`/`triggerDisabledStyle`/`triggerClass`/`labelClass`/`labelStyle`，`looks/index.ts` 导出；桌面 32pt/触屏 44pt 标题、10pt 圆角、13/500 标签）+ `packages/tone/src/ui/menubar.tsx`（`ui/index.ts` 导出 `ToneMenubar`/default、`ToneMenubarProps`、`ToneMenubarMenu`；`nsh/base` `Menu` + 复用菜单 look/行模型：单开协调、悬停切换、`defaultOpenMenuId`、`onOpenChange({menuId,open,reason})`/`onSelect(menu,item)`、选择自关 `select`；避坑：`Toolbar` 包 `Menu` 触发器在 0.11 下关闭后悬停会 panic，改为 `View role="toolbar"` 自管 Left/Right/Home/End roving 焦点；触屏基座 sheet）。
+- 测试：`tests/components/menubar.test.tsx` 4/4（入口 `entries/menubar.tsx`，浅/深 900×600 桌面 Linux）：默认打开 File 的几何/token/角色/复选 keep-open/Delete 选择；Edit 按压打开/Undo 禁用/radio 选中与重开/Escape/外部按压/禁用标题与禁用栏；悬停 File→Edit→Help 切换、无菜单悬停不打开、Tab+Enter 打开 File 与 Escape 后 Tab+Right+Enter 打开 Edit；深色与切回浅色 token。
+- Demo/截图：`gallery/src/demos/menubar.tsx` 位于 **Overlays & Menus 卡片**（CommandDialogDemo 之后）：预览卡状态行 `demo-menubar-status` + File/Edit/Help 菜单栏（New document/Open…/Show sidebar 复选/Export 禁用、Find/Duplicate、Documentation）；`gallery/App.test.tsx` **3/3** 通过（触屏按压 File 标题 → `File menu open` → 选 New document → `New document created`）。`gallery/src/shots/menubar.tsx`（760×420）初始打开 File；`docs/screenshots/menubar/{light,dark}.png` 与 `docs/screenshots/gallery/{light,dark}.png`（1100×6200，headless 高度 6300→6450）已重拍并目视复查。
+- 文档：`docs-site/src/content/api/menubar.{zh,en}.md`（order 48；特性/用法/Props/实测 token 与布局/无障碍与键盘/审计与验证，并记录与 Tone 的差异：未用 base Toolbar、独立可聚焦标题、无弹簧悬停药丸/loopFocus）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 191 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（59/222）；TSV `audit=pass`；决策 D-047；下一项 `pagination` 已置 `in_progress`。
+
 
 ### 2026-12-24 · P1 组件 #47：`command-dialog`（ToneCommandDialog）
 

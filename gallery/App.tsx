@@ -51,6 +51,7 @@ import { SkeletonDemo } from "./src/demos/skeleton";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import { ContextMenuDemo } from "./src/demos/context-menu";
 import { CommandDialogDemo } from "./src/demos/command-dialog";
+import { MenubarDemo } from "./src/demos/menubar";
 import {
   ToneApp,
   ToneInput,
@@ -284,6 +285,7 @@ function OverlaySection() {
       <DropdownDemo />
       <ContextMenuDemo />
       <CommandDialogDemo />
+      <MenubarDemo />
     </GalleryCard>
   );
 }

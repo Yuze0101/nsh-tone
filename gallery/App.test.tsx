@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6300 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6450 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -182,7 +182,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6300 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6450 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -226,7 +226,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6300 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6450 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -326,4 +326,12 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-command-close");
   await app.waitUntil(() => !app.shows("role:listbox[Commands]"), { timeout: 5000 });
   await app.waitFor("text:Command dismissed", { timeout: 3000 });
+  // Menubar: the File title opens its menu on press; choosing New closes and reports.
+  expect(app.texts("id:demo-menubar-status")[0]).toBe("ToneMenubar · File / Edit / Help");
+  await app.press("id:demo-menubar-trigger-file");
+  await app.waitFor("id:demo-menubar-file-new", { timeout: 5000 });
+  await app.waitFor("text:File menu open", { timeout: 3000 });
+  await app.press("id:demo-menubar-file-new");
+  await app.waitUntil(() => !app.shows("id:demo-menubar-file-new"), { timeout: 5000 });
+  await app.waitFor("text:New document created", { timeout: 3000 });
 });
