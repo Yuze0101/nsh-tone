@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 10810 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 11350 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 10810 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 11350 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1017,5 +1017,21 @@ test("input-group dark screenshot", async () => {
   await app.waitFor("text:ToneInputGroup", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/input-group/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("checkbox-group light screenshot", async () => {
+  const app = await open("../src/shots/checkbox-group.tsx", { colorScheme: "light", width: 760, height: 570 });
+  await app.waitFor("text:ToneCheckboxGroup", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/checkbox-group/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("checkbox-group dark screenshot", async () => {
+  const app = await open("../src/shots/checkbox-group.tsx", { colorScheme: "dark", width: 760, height: 570 });
+  await app.waitFor("text:ToneCheckboxGroup", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/checkbox-group/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

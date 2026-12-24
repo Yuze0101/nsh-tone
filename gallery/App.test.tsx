@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11430 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12010 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11430 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12010 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11430 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12010 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -609,4 +609,21 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(copyStyle.borderWidths).toEqual([0, 0, 0, 1]);
   await app.press("id:demo-ig-copy");
   await app.waitUntil(() => app.texts("id:demo-ig-status")[0] === "url handbook-docs · copies 1", { timeout: 5000 });
+  // Checkbox group: list, card and inline row toggles update the status line.
+  expect(app.texts("id:demo-cg-status")[0]).toBe("channels sync,mentions · scopes offline · 0 updates");
+  expect(app.accessibility("id:demo-cg-channels")!.label).toBe("Notification channels");
+  expect(app.accessibility("id:demo-cg-sync")!.checked).toBe("true");
+  expect(app.accessibility("id:demo-cg-scopes")!.label).toBe("Sync scope");
+  expect(app.viewStyle("id:demo-cg-offline")!.borderColors?.[0]).toBe("#d4d4d8ff");
+  expect(app.accessibility("id:demo-cg-backup")!.disabled).toBe(true);
+  await app.press("id:demo-cg-digest");
+  await app.waitUntil(() => app.texts("id:demo-cg-status")[0] === "channels sync,mentions,digest · scopes offline · 1 updates", { timeout: 5000 });
+  await app.press("id:demo-cg-realtime");
+  await app.waitUntil(() => app.texts("id:demo-cg-status")[0] === "channels sync,mentions,digest · scopes offline,realtime · 2 updates", { timeout: 5000 });
+  expect(app.viewStyle("id:demo-cg-realtime")!.backgroundColor).toBe("#09090b0f");
+  await app.press("id:demo-cg-offline");
+  await app.waitUntil(() => app.texts("id:demo-cg-status")[0] === "channels sync,mentions,digest · scopes realtime · 3 updates", { timeout: 5000 });
+  await app.press("id:demo-cg-push");
+  await app.waitUntil(() => app.texts("id:demo-cg-status")[0] === "channels sync,mentions,digest · scopes realtime · 4 updates", { timeout: 5000 });
+  expect(app.accessibility("id:demo-cg-push")!.checked).toBe("true");
 });

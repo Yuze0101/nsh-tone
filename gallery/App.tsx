@@ -70,6 +70,7 @@ import { MotionRootDemo } from "./src/demos/motion-root";
 import { DensityToggleDemo } from "./src/demos/density-toggle";
 import { FontSizeControlDemo } from "./src/demos/font-size-control";
 import { InputGroupDemo } from "./src/demos/input-group";
+import { CheckboxGroupDemo } from "./src/demos/checkbox-group";
 import {
   ToneApp,
   ToneInput,
@@ -511,6 +512,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Input Group 组合输入框" hint="frame · addons · labels · flush buttons · sizes · invalid · disabled">
             <InputGroupDemo />
+          </GalleryCard>
+          <GalleryCard title="Checkbox Group 复选框组" hint="list · cards · icons · meta · horizontal · disabled · controlled">
+            <CheckboxGroupDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

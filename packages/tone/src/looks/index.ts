@@ -48,3 +48,4 @@ export * from "./rating";
 export * from "./mark";
 export * from "./font-size-control";
 export * from "./input-group";
+export * from "./checkbox-group";

@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 66/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 42/92 条目，总完成 77/222
-- **上一个完成**：`input-group`（ToneInputGroup + Addon/Text/Button）—— 基于 `ToneInputGroupContext` 的组合输入框：微凹框架（sm 32/md 36/lg 42、accent focus-within、danger 无效环、禁用 50%）、齐平附加条与 9pt 外圆角分隔线、muted 500 标签、可显式对齐的齐平侧按钮，`ToneInput` 组内去井无边框填满；4/4 测试、760×310 双色截图、双语文档、画廊 Input Group 卡片
-- **下一个**：`checkbox-group`（复选框组 ToneCheckboxGroup，P1 原子，bucket B Checkbox + View；已置 in_progress）
+- **进度**：components 67/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 43/92 条目，总完成 78/222
+- **上一个完成**：`checkbox-group`（ToneCheckboxGroup）—— 多选复选框组：list/cards 变体、vertical/horizontal、图标/描述/meta、受控与非受控值、组/项禁用、必填星号、内联 danger 错误行、zh/en 默认读屏名与 aria 别名；4/4 测试、760×570 双色截图、双语文档、画廊 Checkbox Group 卡片
+- **下一个**：`preset-tile`（预设卡片 TonePresetTile，P1 原子，bucket B View + Text；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，77/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，78/222 done）
 
 ## 已完成
 
@@ -95,10 +95,11 @@
 | density-toggle | 2026-12-25 | `packages/tone/src/ui/density-toggle.tsx`、`packages/tone/src/ui/toggle-group.tsx`、`tests/components/{density-toggle.test.tsx,entries/density-toggle.tsx}`、`gallery/src/{demos,shots}/density-toggle.tsx`、`docs-site/src/content/api/density-toggle.{zh,en}.md`、`docs/screenshots/density-toggle/{light,dark}.png`、D-063 | ToneDensityToggle：ToggleGroup 受控密度切换、showSpacious、旧版 comfortable 锁存、zh/en、主题联动；4/4 测试、3/3 画廊、audit 253 文件 0 违规 |
 | font-size-control | 2026-12-25 | `packages/tone/src/ui/font-size-control.tsx`、`packages/tone/src/looks/font-size-control.ts`、`tests/components/{font-size-control.test.tsx,entries/font-size-control.tsx}`、`gallery/src/{demos,shots}/font-size-control.tsx`、`docs-site/src/content/api/font-size-control.{zh,en}.md`、`docs/screenshots/font-size-control/{light,dark}.png`、D-064 | ToneFontSizeControl：ToneToggleGroup 分段 + ToneButton 步进器、受控档位/自定义 steps/zh 标签/主题字号联动；4/4 测试、3/3 画廊、audit 257 文件 0 违规 |
 | input-group | 2026-12-25 | `packages/tone/src/ui/input-group.tsx`、`packages/tone/src/ui/input.tsx`、`packages/tone/src/looks/input-group.ts`、`tests/components/{input-group.test.tsx,entries/input-group.tsx}`、`gallery/src/{demos,shots}/input-group.tsx`、`docs-site/src/content/api/input-group.{zh,en}.md`、`docs/screenshots/input-group/{light,dark}.png`、D-065 | ToneInputGroup + Addon/Text/Button：上下文框架、无边框内嵌输入、显式对齐按钮、尺寸/无效/禁用/深色；4/4 测试、3/3 画廊、audit 261 文件 0 违规 |
+| checkbox-group | 2026-12-25 | `packages/tone/src/ui/checkbox-group.tsx`、`packages/tone/src/looks/checkbox-group.ts`、`tests/components/{checkbox-group.test.tsx,entries/checkbox-group.tsx}`、`gallery/src/{demos,shots}/checkbox-group.tsx`、`docs-site/src/content/api/checkbox-group.{zh,en}.md`、`docs/screenshots/checkbox-group/{light,dark}.png`、D-066 | ToneCheckboxGroup：list/cards 多选组、图标/描述/meta、受控与非受控、组/项禁用、必填、内联错误行、zh/en 与 aria 别名、深色；4/4 测试、3/3 画廊、audit 265 文件 0 违规 |
 
 ## 进行中
 
-- `checkbox-group`（ToneCheckboxGroup，2026-12-25 起）：P1 原子，bucket B Checkbox + View；下一步实现复选框组（ToneCheckboxGroup）+ 测试 + demo/截图/双语文档
+- `preset-tile`（TonePresetTile，2026-12-25 起）：P1 原子，bucket B View + Text；下一步实现预设卡片（TonePresetTile）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -113,6 +114,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #67：`checkbox-group`（ToneCheckboxGroup）
+
+- 实现：新 look `packages/tone/src/looks/checkbox-group.ts`（`CheckboxGroupVariant`/`CheckboxGroupOrientation`；`checkboxGroupLook`：root 列 gap 8、标签 14pt/500/ink-secondary、groupStyle 列表垂直列/水平换行 columnGap 20 rowGap 8、卡片垂直列/水平等宽换行 stretch、errorRow 行 center gap 6、errorText 13pt/500/danger-ink、列表 body/labelRow/listLabelStyle（14pt，多行 500 单行 400，禁用 ink-disabled）/listDescriptionStyle（14pt/400/ink-muted/leadingBody）；`checkboxCardLook`：行两端对齐 gap 12、触控最小高 44、paddingH 12、paddingV rowPy、radii.lg 16、1pt 边（无效 danger+表面/选中 accent-border+selected/空闲 border+surface）、grow flexGrow 1/flexBasis 240/minWidth 200、hover 仅空闲可用 border-hover、active scale .99、focusRing、disabled .45、body/text/label/description/meta/trailing；全 token）。新 UI `packages/tone/src/ui/checkbox-group.tsx`（`ToneCheckboxGroup`：外层标签+选项+错误列；标签 required 追加 ` *`；内层 View role group + accessibilityState disabled/invalid + 读屏名显式→label→默认 Checkbox group/复选框组；aria-invalid 参与 hasError；error 字符串渲染 role alert 行（circle-alert 12 + 13pt/500 danger-ink），无折叠动画；aria-describedby 映射 description；受控/非受控值数组，勾选追加取消保序，onValueChange + onChange 别名；disabled 组/项传播；sound/name 接受对齐；Live orientation/variant/value/disabled/required/error/locale/style/wrapperStyle/class/className/id/testID）、列表项复用 `ToneCheckbox`（自定义 14pt 标题/说明与 14pt 图标，label/description 提供读屏）、卡片项为可聚焦可按压 View role checkbox（accessibilityState checked/disabled/invalid + label + hint/description；checkboxLook 16pt 盒 + 11pt 勾号；图标 16pt、meta 右侧）；别名 `CheckboxGroup`/`CheckboxGroupOption`/`CheckboxGroupProps` 与默认导出；`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/checkbox-group.test.tsx` 4/4（入口 `entries/checkbox-group.tsx`，900×1900）：组 role group/读屏名/disabled/invalid；列表与卡片项 role checkbox checked/disabled/label/description、44pt 行高；组标签 14/500/`#323236`、列表标题 14/500（有说明）或 400/`#09090b`、禁用 `#a1a1aa`、说明 14/400/`#505056`、尾注 13/500；卡片选中 bg `#09090b0f`/边 `#d4d4d8ff`/圆角 16/边框宽 1/高 64、空闲 `#ffffffff`/`#e8e8ebff`/高 63、禁用 opacity .45/高 44、盒 16pt 选中 `#09090bff`、勾号 11pt、错误卡边 `#ce2d32ff`/bg `#ffffffff`、错误盒选中 `#ce2d32ff`/未选 `#ffffffff`+`#ce2d32ff` 边、错误文案 13pt/500/`#bf2328ff` 且唯一 role alert；受控追加/取消/重选顺序与日志、非受控 b→b,a→a→none、禁用项/禁用组按压 `ERR_NSH_TEST_DISABLED`、水平列表列间距 20、错误卡片仍可切换；水平卡片三列 281/282/281 同 y、右缘 880；required 星号、zh-CN 默认复选框组、zh-TW 标签渠道、aria-label/aria-invalid 别名；深色组标签 `#d4d4d8ff`、标题 `#fafafaff`、禁用 `#52525bff`、说明/尾注 `#b4b4baff`、错误文案 `#ff9592ff`、选中卡 bg `#ffffff1a`/边 `#fafafa33`、空闲卡 `#171719ff`/`#262629ff`、错误卡 `#171719ff`/`#cb3c41ff`、选中盒 `#fafafaff`、错误盒 `#c6292eff`/`#171719ff`。
+- Demo/截图：`gallery/src/demos/checkbox-group.tsx` + `gallery/src/shots/checkbox-group.tsx` 新 **Checkbox Group 复选框组 卡片**（Input Group 之后，末尾）：受控列表组（图标+说明+无说明项）、Sync scope 卡片组（选中/空闲/禁用+meta）、Inline delivery 水平行、状态行 `demo-cg-status`；`gallery/App.test.tsx` 3/3（初始状态/样式、列表与卡片切换、状态更新 0→4）；headless 11430→12010（footer 底部 11987）、Web 10810→11350（footer 底部 11322）；新增 `docs/screenshots/checkbox-group/{light,dark}.png` 760×570 并重拍 gallery 双色。
+- 文档：`docs-site/src/content/api/checkbox-group.{zh,en}.md`（order 67；选项与组 API、别名、look 导出、列表/卡片/无障碍/交互/无效/必填/本地化/水平/深色实测、与 Tone 差异：View+ToneCheckbox/卡片 View 代替 Base UI/原生 input、flex-wrap 等宽代替响应式网格、错误行无折叠动画与末文案锁存、无 ToneFieldContext/音效、aria 映射与 required 星号、图标名与扩展、列表/卡片细节）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 265 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（78/222）；TSV `audit=pass`；决策 D-066；下一项 `preset-tile` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #66：`input-group`（ToneInputGroup + Addon/Text/Button）
 
