@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 8860 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 9350 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 8860 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 9350 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -857,5 +857,21 @@ test("prose dark screenshot", async () => {
   await app.waitFor("text:ToneProse", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/prose/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("mobile-nav-stack light screenshot", async () => {
+  const app = await open("../src/shots/mobile-nav-stack.tsx", { colorScheme: "light", width: 760, height: 530 });
+  await app.waitFor("text:ToneMobileNavStack", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/mobile-nav-stack/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("mobile-nav-stack dark screenshot", async () => {
+  const app = await open("../src/shots/mobile-nav-stack.tsx", { colorScheme: "dark", width: 760, height: 530 });
+  await app.waitFor("text:ToneMobileNavStack", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/mobile-nav-stack/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

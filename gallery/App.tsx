@@ -60,6 +60,7 @@ import { TableDemo } from "./src/demos/table";
 import { DataTableDemo } from "./src/demos/data-table";
 import { CodeBlockDemo } from "./src/demos/code-block";
 import { ProseDemo } from "./src/demos/prose";
+import { MobileNavStackDemo } from "./src/demos/mobile-nav-stack";
 import {
   ToneApp,
   ToneInput,
@@ -471,6 +472,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Prose 排版正文" hint="markdown · headings · quotes · lists · code · tables · CJK scale">
             <ProseDemo />
+          </GalleryCard>
+          <GalleryCard title="Mobile Nav Stack 移动端导航栈" hint="stack · push · pop · back · elevated page · bounded preview">
+            <MobileNavStackDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

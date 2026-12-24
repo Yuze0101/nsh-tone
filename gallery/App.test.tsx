@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9380 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9890 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -16,6 +16,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Data Table 数据表格",
     "Code Block 代码块",
     "Prose 排版正文",
+    "Mobile Nav Stack 移动端导航栈",
     "Disclosure 披露",
     "Navigation 导航",
     "Overlays & Menus 浮层与菜单",
@@ -188,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9380 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9890 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -232,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9380 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9890 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -433,4 +434,20 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-prose-sm");
   await app.waitUntil(() => app.texts("id:demo-prose-status")[0]!.startsWith("sm · link"), { timeout: 5000 });
   await app.waitUntil(() => app.spanStyle("id:demo-prose >> text:Completed")!.fontSize === 14, { timeout: 5000 });
+  // Mobile nav stack: push detail, book, pop back through both pages; status tracks page and pops.
+  expect(app.texts("id:demo-mnav-status")[0]).toBe("Explore · pops 0");
+  expect(app.layout("id:demo-mnav-frame")!.width).toBe(340);
+  expect(app.layout("id:demo-mnav-frame")!.height).toBe(320);
+  await app.press("id:demo-mnav-route-walk");
+  await app.waitFor("id:demo-mnav-book", { timeout: 5000 });
+  expect(app.texts("id:demo-mnav-status")[0]).toBe("Route Detail · pops 0");
+  await app.press("id:demo-mnav-book");
+  await app.waitFor("text:¥68.00", { timeout: 5000 });
+  expect(app.texts("id:demo-mnav-status")[0]).toBe("Confirm · pops 0");
+  await app.press("id:demo-mnav-back-checkout");
+  await app.waitFor("id:demo-mnav-book", { timeout: 5000 });
+  expect(app.texts("id:demo-mnav-status")[0]).toBe("Route Detail · pops 0");
+  await app.press("id:demo-mnav-back-detail");
+  await app.waitUntil(() => app.shows("id:demo-mnav-route-camp"), { timeout: 5000 });
+  expect(app.texts("id:demo-mnav-status")[0]).toBe("Explore · pops 0");
 });

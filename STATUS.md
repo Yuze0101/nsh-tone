@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 56/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 32/92 条目，总完成 67/222
-- **上一个完成**：`prose`（ToneProse）—— `nsh/base` TextView 包装 + `looks/prose.ts` `proseLook`：Tone `.tone-prose` 阅读排版映射到 TextView 部件（65ch/40ic 近似 measure、sm/base/lg 14/15/17、1.75/中文 1.82 行高、H1–H6 字号/行高/字距/边距/底边、strong/em/del/underline/mark/code/kbd/link、引用与语义告警、列表、代码块、表格、分割线、图片、脚注），markdown/html/document、lang/locale zh、as→无障碍角色、TextView 链接/任务/选择/流式等透传；2/2 测试、760×840 双色截图、双语文档、画廊 Prose 卡片
-- **下一个**：`mobile-nav-stack`（移动端导航栈 ToneMobileNavStack，P1 原子，bucket A NavStack/NavPage；已置 in_progress）
+- **进度**：components 57/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 33/92 条目，总完成 68/222
+- **上一个完成**：`mobile-nav-stack`（ToneMobileNavStack）—— NSH `createNavStack`/`NavStack`/`NavPage` 包装 + `looks/mobile-nav-stack.ts` `mobileNavStackLook`：受控 stack 条目（key/title/render，按 key 复用路由保活）、属性同步不触发 onPop、原生返回键/浏览器返回/系统侧滑返回回调 onPop、slide 过渡、前台页 shadowLg 抬升、tone-bg 根/页面、contained 100% 或 flex+窗口最小高、locale 标签、空栈占位；2/2 测试（4 入口）、760×530 双色截图、双语文档、画廊 Mobile Nav Stack 卡片
+- **下一个**：`button-group`（按钮组 ToneButtonGroup，P1 原子，bucket B Button + View；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，67/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，68/222 done）
 
 ## 已完成
 
@@ -85,10 +85,11 @@
 | data-table | 2026-12-24 | `packages/tone/src/ui/data-table.tsx`、`packages/tone/src/looks/data-table.ts`、`packages/tone/src/ui/checkbox.tsx`、`tests/components/{data-table.test.tsx,entries/data-table.tsx}`、`gallery/src/{demos,shots}/data-table.tsx`、`docs-site/src/content/api/data-table.{zh,en}.md`、`docs/screenshots/data-table/{light,dark}.png`、D-053 | ToneDataTable：NSH DataTable 包装、搜索/facet 工具栏、排序、复选框多选 + 批量条、列显隐、本地/manual 分页、骨架/错误/空态、卡片视图、hideBelowMd、边缘渐隐、密度行高；6/6 测试、3/3 画廊、audit 214 文件 0 违规 |
 | code-block | 2026-12-25 | `packages/tone/src/ui/code-block.tsx`、`packages/tone/src/ui/code-block-tokens.ts`、`packages/tone/src/looks/code-block.ts`、`tests/components/{code-block.test.tsx,entries/code-block.tsx}`、`gallery/src/{demos,shots}/code-block.tsx`、`docs-site/src/content/api/code-block.{zh,en}.md`、`docs/screenshots/code-block/{light,dark}.png`、D-054 | ToneCodeBlock：View/Text/Scroll 自建代码面板、轻量 tokenizer 语法配色、语言标签/胶囊标签页键盘、换行切换、复制当前标签源码、行号/高亮/增删 diff 行与沟槽、48pt 渐隐折叠栏、maxHeight 双向滚动；5/5 测试、3/3 画廊、audit 219 文件 0 违规 |
 | prose | 2026-12-25 | `packages/tone/src/ui/prose.tsx`、`packages/tone/src/looks/prose.ts`、`tests/components/{prose.test.tsx,entries/prose.tsx}`、`gallery/src/{demos,shots}/prose.tsx`、`docs-site/src/content/api/prose.{zh,en}.md`、`docs/screenshots/prose/{light,dark}.png`、D-055 | ToneProse：TextView 包装 + proseLook 排版映射、65ch/40ic measure、H1–H6 与行内样式、引用/告警/列表/代码块/表格、zh 行高字距、as 角色、TextView 能力透传；2/2 测试、3/3 画廊、audit 223 文件 0 违规 |
+| mobile-nav-stack | 2026-12-25 | `packages/tone/src/ui/mobile-nav-stack.tsx`、`packages/tone/src/looks/mobile-nav-stack.ts`、`tests/components/{mobile-nav-stack.test.tsx,entries/mobile-nav-stack*.tsx}`、`gallery/src/{demos,shots}/mobile-nav-stack.tsx`、`docs-site/src/content/api/mobile-nav-stack.{zh,en}.md`、`docs/screenshots/mobile-nav-stack/{light,dark}.png`、D-056 | ToneMobileNavStack：NavStack/NavPage 包装、受控 stack 同步/保活、onPop、原生返回/slide、阴影抬升、contained、locale 标签；2/2 测试（4 入口）、3/3 画廊、audit 227 文件 0 违规 |
 
 ## 进行中
 
-- `mobile-nav-stack`（ToneMobileNavStack，2026-12-25 起）：P1 原子，bucket A NavStack/NavPage；下一步实现移动端导航栈（ToneMobileNavStack）+ 测试 + demo/截图/双语文档
+- `button-group`（ToneButtonGroup，2026-12-25 起）：P1 原子，bucket B Button + View；下一步实现按钮组（ToneButtonGroup）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -103,6 +104,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #57：`mobile-nav-stack`（ToneMobileNavStack）
+
+- 实现：新 look `packages/tone/src/looks/mobile-nav-stack.ts`（`mobileNavStackLook`：根 `tone-bg` + contained true `height: 100%` / false `flex: 1` + `minHeight: windowSize().height`、`stackStyle`、`pageStyle(pushed)` 前台 `shadowLg`、`pageBodyStyle`，无颜色字面量；导出 `MOBILE_NAV_EDGE_WIDTH` 28 / `MOBILE_NAV_POP_THRESHOLD` 0.35）。新 UI `packages/tone/src/ui/mobile-nav-stack.tsx`（`ToneMobileNavStack` 包装 `createNavStack`/`NavStack`/`NavPage`：`ToneMobileNavEntry { key, title?, render }`；按 key 复用路由对象保活；`entries` signal + `effect` 跟随 `stack` 属性，key 序列变化 `nav.setRoutes` 并用 `lastKeys` 区分属性同步与原生 onChange，原生弹出时调 `onPop`；空栈占位不挂载 NavStack；`NavPage animation="slide" contentBackground={false} title={entry.title} popOnSwipe={edgeSwipeBack !== false && depth>1 && Boolean(onPop)} style={pageStyle(depth>1)}`；body View `accessibilityLabel=title`；根 `accessibilityLabel` 默认 `Mobile navigation stack` / zh `移动端导航栈`；`class`/`className`/`style`/`testID`；导出 + `MobileNavStack` 别名/默认）。`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/mobile-nav-stack.test.tsx` 2/2（4 入口：main 840×900、edge、nopop、variants）：340×360 预览框内根/页面 338×358；浅/深 `#ffffffff`/`#0a0a0bff`；根标签与 locale 切换；页面标签 `Explore`/`Route Detail`；推入 detail/checkout、根隐藏、前台页 2 层阴影、日志；程序化 `program:detail`/`program:root` 与外部 `ext:detail`/`ext:root` 同步不调用 onPop；原生 `app.back()` 弹出并 `pop:2->1 · pops 1`；`edgeSwipeBack=false` + edgeWidth 36 + popThreshold 0.5 时 app.back 仍弹出并 log pop；无 onPop 时 app.back 弹出到根；空栈根 300×80；`contained={false}` 根高 800（窗口高）被 100pt 父框裁剪。
+- Demo/截图：`gallery/src/demos/mobile-nav-stack.tsx` 新 **Mobile Nav Stack 移动端导航栈 卡片**（Prose 之后，末尾）：340×320 预览框，Explore → Route Detail → Confirm 三页 + 返回按钮（`‹` 字形 + Back 标签）+ 状态行 `demo-mnav-status`；`gallery/src/shots/mobile-nav-stack.tsx`；`gallery/App.test.tsx` 3/3（区段扫描、推入/Book/Confirm ¥68.00、两级返回按钮状态同步）；`gallery/.shots/Screenshots.test.tsx` 新增 mobile-nav-stack light/dark（760×530）与 gallery 1100×9350；headless 9380→9890（footer 底部 9863）、Web 8860→9350（footer 底部 9328）；`docs/screenshots/mobile-nav-stack/{light,dark}.png` 目检。
+- 文档：`docs-site/src/content/api/mobile-nav-stack.{zh,en}.md`（order 57；Stack 模型/受控同步/过渡/返回与 onPop/edgeSwipeBack/contained 表面/无障碍本地化/页面头部/与 Tone 差异：无 motion 视差、无 Web Pointer 边缘拖拽、edgeWidth/popThreshold 仅形态、无触感/RTL 偏移、无 onPop 时返回键仍弹出、key 唯一）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 227 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（68/222）；TSV `audit=pass`；决策 D-056；下一项 `button-group` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #56：`prose`（ToneProse）
 
