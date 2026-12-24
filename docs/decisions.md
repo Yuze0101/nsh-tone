@@ -361,6 +361,15 @@
 
 ---
 
+### D-049 Collapsible（P1 `collapsible`，2026-12-24）
+- **决定**：
+  - 新 look `packages/tone/src/looks/collapsible.ts`：`collapsibleLook({ disabled, variant, style })` 返回 `rootStyle`（bordered：`radii.lg` 16pt 圆角、1px `tone-border`、`tone-bg-surface` 背景；plain 无框）、`triggerStyle`（`width: "100%"`、row 居中 space-between、gap 8、上下 `rowPy` 10、水平内边距 plain 10 / bordered 14、`radii.md` 10pt 圆角、透明底、背景过渡、触屏 `minHeight: 44`）、`triggerHoverStyle`/`triggerActiveStyle`（禁用时不填充）、`triggerFocusVisibleStyle`（`focusRing()`）、`triggerDisabledStyle`（`opacity: 0.45`）、`labelStyle`（`tone-text-caption` 14pt/500 `tone-ink`）、`triggerBodyStyle`（flexGrow 1/flexShrink 1/minWidth 0）、`contentStyle`（paddingTop 4/paddingBottom 10/同款水平内边距）；`collapsibleChevronStyle(open)` 返回 14×14pt 容器与 180°/0° 旋转 + 200ms transform 过渡。`looks/index.ts` 导出，无颜色字面量。
+  - 新 UI `packages/tone/src/ui/collapsible.tsx`：`ToneCollapsible` 包装基座 `Collapsible`（`open` 受控/内部 `signal(defaultOpen ?? false)`，`reveal` 默认 true 走原生弹簧揭示，关闭期间内容保留挂载且基座隐藏读屏/指针，`reveal={false}` 即时开关）与基座 `Button` 触发（`expanded`、`disabled`、`accessibilityLabel`、hover/active/focusVisible/disabled 样式；`onPress` 在禁用时忽略，受控只回调 `onOpenChange(next)`，非受控先更新内部再回调）。`trigger: JSX.Element | string`（字符串自动渲染 `labelStyle` 文本，节点自定样式）；可选 14pt `chevron-down` 箭头（`showChevron` 默认 true、`chevronSide` 默认 `"end"`，禁用 tint `tone-ink-disabled` 否则 `tone-ink-muted`）；`variant` plain/bordered。导出 `ToneCollapsible`（默认同名）、`ToneCollapsibleProps`，look 导出 `CollapsibleVariant`、`CollapsibleChevronSide`、`collapsibleLook`、`collapsibleChevronStyle`。
+- **验证**：`tests/components/collapsible.test.tsx` 3/3（入口 `entries/collapsible.tsx`，浅/深 800×800 桌面 Linux）：关闭默认状态/触发 360×37 圆角 10 标签 14/500 `#09090bff`/箭头 14×14、打开内容与 `expanded`/关闭移除；`defaultOpen` 面板 `(20,138)` 360×72 与内容 `(30,142)` 内缩 10、bordered 根 `(20,224)` 360×70 圆角 16 边框 `[1,1,1,1]` `#e8e8ebff` 背景 `#ffffffff` 触发/内容 x21、`showChevron=false`、`chevronSide=start` 箭头左于标签；受控切换、禁用 45% 且拒绝按压、深色标签 `#fafafaff`/卡片 `#171719ff`/边框 `#262629ff`。画廊 `gallery/src/demos/collapsible.tsx` 位于 Disclosure 卡片（Accordion 之后），`gallery/App.test.tsx` 3/3（外部按钮收起受控日志、按压高级段展开）；headless 6720→7100、Web 1100×6440→1100×6780；截图 760×560 light/dark 目检（修正 demo 顶层 token 读取导致深色过暗）与 gallery 重拍。
+- **证据**：`packages/tone/src/{ui/collapsible.tsx,looks/collapsible.ts}`、`packages/tone/src/{ui,looks}/index.ts`、`tests/components/{collapsible.test.tsx,entries/collapsible.tsx}`、`gallery/src/{demos,shots}/collapsible.tsx`、`gallery/{App.tsx,App.test.tsx,.shots/Screenshots.test.tsx}`、`scripts/screenshot.ts`、`tests/gallery.test.ts`、`docs/screenshots/collapsible/{light,dark}.png`、`docs/screenshots/gallery/{light,dark}.png`、`docs-site/src/content/api/collapsible.{zh,en}.md`、`docs/registry/components.tsv`。守卫：look-guard 3/3；`node scripts/tone.mjs audit` 199 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（61/222）。
+
+---
+
 ## Pending（待确认 / 待验证）
 
 | 编号 | 事项 | 影响 | 什么时候定 |

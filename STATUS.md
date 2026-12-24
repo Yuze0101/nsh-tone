@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 49/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 25/92 条目，总完成 60/222
-- **上一个完成**：`pagination`（TonePagination）—— `looks/pagination.ts` `paginationLook` + 基座 `Button`/`ToneSelect` 自建 `role="navigation"` 分页栏：左侧 `totalItems` 行数与每页选择器（`Rows per page`），右侧 compact 计数 + 首页/上一页/页码胶囊（Tone 页码范围算法、智能省略号）/下一页/末页；桌面 32pt/触屏 44pt 圆胶囊、当前页 `tone-bg-selected` + ink/600、字形 `« ‹ › »`、省略号 28×32；`page`/`pageCount` 受控夹取、`variant=compact`、`showPageNumbers`、`siblingCount`、`disabled` 60%；4/4 测试、760×300 双色截图、双语文档、画廊 Navigation 卡片
-- **下一个**：`collapsible`（折叠容器 ToneCollapsible，P1 原子，bucket A Collapsible；已置 in_progress）
+- **进度**：components 50/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 26/92 条目，总完成 61/222
+- **上一个完成**：`collapsible`（ToneCollapsible）—— `looks/collapsible.ts` `collapsibleLook` + 基座 `Collapsible`/`Button`：单段折叠（Tone 14pt/500 ink 触发标签、可选 14pt 旋转箭头 start/end、hover/active/focus/45% disabled、面板 4/10 内边距、弹簧揭示且内容保留挂载）；受控 `open`/`defaultOpen`/`onOpenChange(next)`/`disabled`/`reveal`；plain 与 bordered（1px 边框 + 16pt 圆角 + surface）；3/3 测试、760×560 双色截图、双语文档、画廊 Disclosure 卡片
+- **下一个**：`tree-view`（树形目录 ToneTreeView，P1 原子，bucket A Tree；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，60/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，61/222 done）
 
 ## 已完成
 
@@ -78,10 +78,11 @@
 | command-dialog | 2026-12-24 | `packages/tone/src/ui/command-dialog.tsx`、`packages/tone/src/looks/command-dialog.ts`、`tests/components/{command-dialog.test.tsx,entries/command-dialog.tsx}`、`gallery/src/demos/command-dialog.tsx`、`gallery/src/shots/command-dialog.tsx`、`docs-site/src/content/api/command-dialog.{zh,en}.md`、`docs/screenshots/command-dialog/{light,dark}.png` | V-046：ToneCommandDialog（搜索优先命令面板，分组/键盘/计数页脚；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 187 文件 0 违规） |
 | menubar | 2026-12-24 | `packages/tone/src/ui/menubar.tsx`、`packages/tone/src/looks/menubar.ts`、`tests/components/{menubar.test.tsx,entries/menubar.tsx}`、`gallery/src/demos/menubar.tsx`、`gallery/src/shots/menubar.tsx`、`docs-site/src/content/api/menubar.{zh,en}.md`、`docs/screenshots/menubar/{light,dark}.png` | V-047：ToneMenubar（应用菜单栏，标题条/下拉菜单/悬停与方向键；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 191 文件 0 违规） |
 | pagination | 2026-12-24 | `packages/tone/src/ui/pagination.tsx`、`packages/tone/src/looks/pagination.ts`、`tests/components/{pagination.test.tsx,entries/pagination.tsx}`、`gallery/src/{demos,shots}/pagination.tsx`、`docs-site/src/content/api/pagination.{zh,en}.md`、`docs/screenshots/pagination/{light,dark}.png`、D-048 | TonePagination：总行数/每页选择器 + compact 计数 + 首页/上一页/页码（智能省略号）/下一页/末页；32pt/44pt 圆胶囊、当前页 bg-selected+ink/600；受控页码夹取、siblingCount、disabled；4/4 测试、3/3 画廊、audit 195 文件 0 违规 |
+| collapsible | 2026-12-24 | `packages/tone/src/ui/collapsible.tsx`、`packages/tone/src/looks/collapsible.ts`、`tests/components/{collapsible.test.tsx,entries/collapsible.tsx}`、`gallery/src/{demos,shots}/collapsible.tsx`、`docs-site/src/content/api/collapsible.{zh,en}.md`、`docs/screenshots/collapsible/{light,dark}.png`、D-049 | ToneCollapsible：单段折叠（触发行 + 旋转箭头 + 弹簧面板）、受控/非受控/禁用、plain 与 bordered；3/3 测试、3/3 画廊、audit 199 文件 0 违规 |
 
 ## 进行中
 
-- `collapsible`（ToneCollapsible，2026-12-24 起）：P1 原子，bucket A Collapsible；下一步实现折叠容器（收起/展开、受控 open、触发按钮/内容、禁用与动效）+ 测试 + demo/截图/双语文档
+- `tree-view`（ToneTreeView，2026-12-24 起）：P1 原子，bucket A Tree；下一步实现树形目录（层级节点、展开/折叠、选择、受控与键盘/无障碍）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -96,6 +97,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #50：`collapsible`（ToneCollapsible）
+
+- 实现：新 look `packages/tone/src/looks/collapsible.ts`（`collapsibleLook({disabled,variant,style})`：`rootStyle` bordered 1px border/16pt/surface、`triggerStyle` 整宽 row space-between gap8 py10 px10/14 圆角10 背景过渡 触屏 minHeight44、hover/active/focusRing/45% disabled、`labelStyle` 14pt/500 ink、`triggerBodyStyle` flex1 minWidth0、`contentStyle` padding 4/10/同内缩；`collapsibleChevronStyle(open)` 14×14 容器 rotate 180/0 200ms 过渡）；新 UI `packages/tone/src/ui/collapsible.tsx`（基座 `Collapsible` + `Button`，受控 `open`/内部 `defaultOpen`、`onOpenChange(next)`、`disabled` 拒绝按压、`reveal` 默认弹簧揭示内容保留挂载、`trigger` 字符串或 JSX、`showChevron`/`chevronSide`、`variant` plain/bordered，`testID` root/trigger/content/chevron）；导出 `ToneCollapsible`/`ToneCollapsibleProps`/`CollapsibleVariant`/`CollapsibleChevronSide`。
+- 测试：`tests/components/collapsible.test.tsx` 3/3（入口 `entries/collapsible.tsx`，浅/深 800×800 桌面 Linux）：关闭默认状态、触发 360×37 圆角 10/标签 14/500 `#09090bff`/箭头 14×14、打开/关闭与 `expanded` 切换；`defaultOpen` 面板与内缩、bordered 几何/边框/背景/16pt 圆角、`showChevron=false`、`chevronSide=start` 顺序；受控开合、禁用 45% + `ERR_NSH_TEST_DISABLED` 且内容保留、深色 token 切换恢复。
+- Demo/截图：`gallery/src/demos/collapsible.tsx` 位于 **Disclosure 披露卡片**（AccordionDemo 后 + 分隔线）：状态行 `demo-collapsible-status`、外部切换按钮 `demo-collapsible-toggle`、受控日志段、非受控高级段与 bordered 段；`gallery/App.test.tsx` 3/3（外部按钮收起日志、按压高级段展开）；`shots/collapsible.tsx` 展示两段展开 + bordered；headless 6720→7100、Web 1100×6440→1100×6780；`docs/screenshots/collapsible/{light,dark}.png` 760×560 目检（修正 demo 顶层 token 读取导致深色过暗）与 gallery 重拍。
+- 文档：`docs-site/src/content/api/collapsible.{zh,en}.md`（order 50；特性/用法/Props/实测 token 与布局/无障碍与键盘/审计与验证，并记录与 Tone 的差异：基座 Button、原生弹簧 reveal、200ms 箭头过渡、无 ref/className、扩展 props）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 199 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（61/222）；TSV `audit=pass`；决策 D-049；下一项 `tree-view` 已置 in_progress。
+
 
 ### 2026-12-24 · P1 组件 #49：`pagination`（TonePagination）
 

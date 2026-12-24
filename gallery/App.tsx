@@ -53,6 +53,7 @@ import { ContextMenuDemo } from "./src/demos/context-menu";
 import { CommandDialogDemo } from "./src/demos/command-dialog";
 import { MenubarDemo } from "./src/demos/menubar";
 import { PaginationDemo } from "./src/demos/pagination";
+import { CollapsibleDemo } from "./src/demos/collapsible";
 import {
   ToneApp,
   ToneInput,
@@ -240,6 +241,8 @@ function DisclosureSection() {
   return (
     <GalleryCard title="Disclosure 披露" hint="accordion * collapsible">
       <AccordionDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <CollapsibleDemo />
     </GalleryCard>
   );
 }

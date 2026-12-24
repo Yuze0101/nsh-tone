@@ -34,3 +34,4 @@ export * from "./context-menu";
 export * from "./command-dialog";
 export * from "./menubar";
 export * from "./pagination";
+export * from "./collapsible";
