@@ -9,3 +9,4 @@ export * from "./looks";
 export * from "./icons";
 
 export * from "./fonts";
+export * from "./ui";
