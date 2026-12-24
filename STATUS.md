@@ -1,0 +1,65 @@
+# STATUS.md — 进度快照
+
+> 每次循环结束必须更新本文件顶部「快照」与「本轮记录」。机器可读进度以 `node scripts/progress.mjs` 为准。
+
+## 快照（更新于 2026-12-24）
+
+- **当前阶段**：P0 地基 —— **未开始**（等待用户明确指令「开始 P0」）
+- **进度**：components 0/116 component、0/88 pattern；workstreams 1/18（W-01 已完成）
+- **上一个完成**：W-01 协议与驾驶舱（PLAN / STATUS / decisions / 组件矩阵 / workstreams / progress 门禁 / CLAUDE.md / 分析报告）
+- **下一个**：P0-1 / W-02 —— fork NSH 到 `vendor/nsh` + 缺口验证 spike
+- **阻塞**：无
+- **NEEDS INPUT**：无
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规）
+
+## 已完成
+
+| 项 | 日期 | 证据 | 说明 |
+|---|---|---|---|
+| 仓库分析 | 2026-12-24 | `docs/tonenote-to-nsh-analysis.md` | Tone UI 全量清点 + NSH 能力矩阵 + 116 原子分类（49 A / 51 B / 16 C）+ 依赖替换表 |
+| 决策记录 | 2026-12-24 | `docs/decisions.md` | D-001..D-014（14 项决策）+ 遗留待确认项 |
+| 驾驶舱协议 | 2026-12-24 | `CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/registry/components.tsv`、`docs/registry/workstreams.tsv`、`scripts/progress.mjs` | 204 条目矩阵 + 18 工作流 + DoD 门禁 |
+
+## 进行中
+
+- （无）
+
+## 下一步队列（P0 顺序）
+
+1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
+2. `W-03`（P0-2）theme 生成管线：`theme/schema/` → `tone.theme.json` + `tailwind.json` + 对比度校验
+3. `W-04`（P0-3）主题运行时与 ThemeController（`theme.ts` / `finishes.ts` / `motion.ts` / `runtime.tsx` / `ToneThemeScope`）
+4. `W-06`（P0-4）图标管线（ToneIcon + Lucide 子集）
+5. `W-07`（P0-5）字体包与 feature 组织（拉丁三套 + CJK 四套）
+6. `W-05`（P0-6）look 基础设施 + 首批 look + 颜色字面量守卫
+7. `W-09`（P0-7）gallery 应用 + NSH 测试 harness + 截图脚本
+8. `P0 组件 ×26`（P0-8）逐项 `done`（清单见 `PLAN.md`）
+9. `W-08`（P0-9）fork 补效果初版（随组件按需）
+
+## 本轮记录（最新在上）
+
+### 2026-12-24 · 建立协议与驾驶舱（未开始 P0）
+
+- 产出：`CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/decisions.md`、`docs/registry/components.tsv`（204 行）、`docs/registry/workstreams.tsv`（18 行）、`scripts/progress.mjs`、`docs/tonenote-to-nsh-analysis.md`
+- 从 Tone `apps/web/src/components/docs/catalog-index.ts` 抽取 204 条目（116 component + 88 pattern），已核对与 `modules/ui` 文件名一一对应
+- 校验：`node scripts/progress.mjs` 显示 0%；`--check` PASS
+- 说明：用户明确要求 **P0 先不要开始**
+
+## NEEDS INPUT
+
+- （无）
+
+## 假设记录（Assumptions）
+
+| 日期 | 假设 | 依据 | 何时验证 |
+|---|---|---|---|
+| 2026-12-24 | 精确库名/包名待定，暂以项目目录 `nsh-tonenote` 指代（`nsh-tone` 为占位示意名） | D-005 选 NSH 生态命名，未定具体名 | P0-1 前请用户确认 |
+| 2026-12-24 | 局部主题作用域默认覆盖密度/字号/圆角/动效模式；深浅色暂按全局 | D-009 | P0-3（W-04）设计 ToneThemeScope 时确认 |
+| 2026-12-24 | 建议目录布局：`packages/tone/`（库本体）、`gallery/`、`tests/`、`docs-site/`、`skills/`、`theme/`、`scripts/`、`vendor/nsh/`；矩阵文档路径按此给出 | 分析报告 §5 | P0 启动建骨架时可微调，如调整同步更新本表与矩阵路径 |
+| 2026-12-24 | GenUI 先 TSX 纯 TS 引擎，QuickJS 性能不够再下沉 Rust nshm | D-011 | P2（W-14）spike |
+| 2026-12-24 | 分析用的两个仓库浅克隆在任务临时目录，不随项目保存；需要时重新 clone | 避免污染工作目录 | 需要复核仓库时 |
+
+## 已知偏差 / 待复核
+
+- `website/modules/tailwind-reference.md` 将容器查询列为不支持，但 `website/docs/tailwind.md` 与 `nsh-core` 源码已实现 `@container`；以源码与 P0-1 spike 实测为准。
+- 缺口验证项：NSH `Input` 是否暴露 IME 组合输入状态（`isComposing`）尚未实测（P0-1 第一优先验证）。

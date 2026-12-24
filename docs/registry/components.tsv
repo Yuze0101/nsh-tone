@@ -1,0 +1,205 @@
+id	kind	name	name_zh	export	category	chunk	bucket	nsh	phase	status	impl	test	demo	doc	shot	audit	notes
+button	component	Button	按钮	ToneButton	core	core	A	Button	P0	todo						todo	
+button-group	component	Button Group	按钮组	ToneButtonGroup	core	core	B	Button + View	P1	todo						todo	
+badge	component	Badge	徽章	ToneBadge	core	core	B	View/Text	P0	todo						todo	
+card	component	Card	卡片	ToneCard	core	core	B	View	P0	todo						todo	
+separator	component	Separator	分割线	ToneSeparator	core	core	B	View	P0	todo						todo	
+kbd	component	Kbd	快捷键	ToneKbd	core	core	B	Text	P0	todo						todo	
+label	component	Label	标签	ToneLabel	core	core	B	Text	P0	todo						todo	
+copy-button	component	Copy Button	复制按钮	ToneCopyButton	core	core	A	Button + Clipboard	P1	todo						todo	
+stateful-button	component	Stateful Button	多态按钮	ToneStatefulButton	core	core	A	Button	P1	todo						todo	
+toggle	component	Toggle	切换按钮	ToneToggle	core	core	A	Toggle	P1	todo						todo	
+toggle-group	component	Toggle Group	切换按钮组	ToneToggleGroup	core	core	A	ToggleGroup	P1	todo						todo	
+toolbar	component	Toolbar	工具栏	ToneToolbar	core	core	A	Toolbar	P1	todo						todo	
+aspect-ratio	component	Aspect Ratio	宽高比容器	ToneAspectRatio	core	core	B	View (style)	P1	todo						todo	
+scroll-area	component	Scroll Area	滚动容器	ToneScrollArea	core	core	A	Scroll + Scrollbar	P1	todo						todo	
+animated-icon	pattern	Animated Icon	微动效图标	ToneAnimatedIcon	core	core	-	-	P3	todo						todo	
+split-button	component	Split Button	分段下拉按钮	ToneSplitButton	core	core	A	Button + Menu	P1	todo						todo	
+inline-edit	component	Inline Edit	行内编辑	ToneInlineEdit	core	core	B	Input	P1	todo						todo	
+rating	component	Rating	评分	ToneRating	core	core	B	View/Button	P1	todo						todo	
+carousel	component	Carousel	轮播画廊	ToneCarousel	core	core	A	Carousel	P1	todo						todo	
+audio-player	component	Audio Player	音频波形播放器	ToneAudioPlayer	core	core	C	Sound/AudioPlayer (verify)	P1	todo						todo	
+mark	component	Brand Mark	品牌标识	ToneMark	core	core	B	Text	P1	todo						todo	
+hover-highlight	component	Hover Highlight	滑移高亮列表	ToneHoverHighlight	core	core	C	pointer + gradient	P1	todo						todo	
+morph-card	component	Morph Card	形变卡片	ToneMorphCard	core	core	C	sharedBounds + LayoutAnimation	P1	todo						todo	
+motion-root	component	Motion Root	动效根容器	ToneMotionRoot	core	core	B	context	P1	todo						todo	
+presence	component	Presence & Collapse	进退场容器	TonePresence	core	core	C	createMotion lifecycle	P1	todo						todo	
+sound	component	Sound Provider	微声效反馈	ToneSoundProvider	core	core	A	Sound/AudioPlayer	P1	todo						todo	
+density-toggle	component	Density Toggle	密度切换	ToneDensityToggle	core	core	B	ToggleGroup + theme	P1	todo						todo	
+font-size-control	component	Font Size Control	字号调节	ToneFontSizeControl	core	core	B	Slider/ToggleGroup + theme	P1	todo						todo	
+input	component	Input	输入框	ToneInput	form	form	A	Input	P0	todo						todo	
+input-group	component	Input Group	组合输入框	ToneInputGroup	form	form	B	View + Input	P1	todo						todo	
+textarea	component	Textarea	多行文本框	ToneTextarea	form	form	A	Input (multiline)	P0	todo						todo	
+number-field	component	Number Field	数字步进框	ToneNumberField	form	form	A	NumberInput	P1	todo						todo	
+checkbox	component	Checkbox	复选框	ToneCheckbox	form	form	A	Checkbox	P0	todo						todo	
+checkbox-group	component	Checkbox Group	复选框组	ToneCheckboxGroup	form	form	B	Checkbox + View	P1	todo						todo	
+radio-group	component	Radio Group	单选组	ToneRadioGroup	form	form	A	RadioGroup	P0	todo						todo	
+switch	component	Switch	开关	ToneSwitch	form	form	A	Switch	P0	todo						todo	
+slider	component	Slider	滑块	ToneSlider	form	form	A	Slider	P0	todo						todo	
+arc-slider	component	Arc Slider	弧形滑块	ToneArcSlider	form	form	C	Canvas + pan	P1	todo						todo	
+preset-tile	component	Preset Tile	预设卡片	TonePresetTile	form	form	B	View + Text	P1	todo						todo	
+select	component	Select	下拉选择	ToneSelect	form	form	A	Select	P0	todo						todo	
+combobox	component	Combobox	可检索下拉框	ToneCombobox	form	form	A	Combobox	P0	todo						todo	
+otp-input	component	OTP Input	验证码输入	ToneOtpInput	form	form	A	OtpInput	P1	todo						todo	
+tag-input	component	Tag Input	标签输入框	ToneTagInput	form	form	B	Input + View	P1	todo						todo	
+calendar	component	Calendar	日历	ToneCalendar	form	form	A	Calendar	P1	todo						todo	
+date-picker	component	Date Picker	日期选择器	ToneDatePicker	form	form	A	DatePicker	P1	todo						todo	
+date-range-picker	pattern	Date Range Picker	日期范围选择	ToneDateRangePicker	form	form	-	-	P3	todo						todo	
+file-dropzone	component	File Dropzone	文件拖拽上传	ToneFileDropzone	form	form	B	DragAndDrop	P1	todo						todo	
+form	component	Form	表单	ToneForm	form	form	B	signals + Field	P1	todo						todo	
+field	component	Field	表单项	ToneField	form	form	B	View + Label + Input	P0	todo						todo	
+field-group	pattern	Field Group	表单项分组	ToneFieldGroup	form	form	-	-	P3	todo						todo	
+filter-bar	pattern	Filter Bar	条件筛选条	ToneFilterBar	form	form	-	-	P3	todo						todo	
+time-picker	component	Time Picker	时间选择器	ToneTimePicker	form	form	A	TimeField	P1	todo						todo	
+date-time-picker	pattern	Date Time Picker	日期时间选择器	ToneDateTimePicker	form	form	-	-	P3	todo						todo	
+tree-select	component	Tree Select	树形选择器	ToneTreeSelect	form	form	B	Tree + Combobox	P1	todo						todo	
+cascader	pattern	Cascader	级联选择器	ToneCascader	form	form	-	-	P3	todo						todo	
+mention-input	component	Mention Input	提及输入框	ToneMentionInput	form	form	C	Input + Popover	P1	todo						todo	
+color-picker	component	Color Picker	颜色选择器	ToneColorPicker	form	form	A	ColorPicker	P1	todo						todo	
+rich-text-editor	component	Rich Text Editor	富文本编辑器	ToneRichTextEditor	form	form	A	RichEditor	P1	todo						todo	
+signature-pad	component	Signature Pad	手写签名板	ToneSignaturePad	form	form	C	Canvas + pan	P1	todo						todo	
+transfer	component	Transfer	双栏穿梭框	ToneTransfer	form	form	B	Tree/List + Checkbox	P1	todo						todo	
+dialog	component	Dialog	对话框	ToneDialog	overlay	overlay	A	Dialog	P0	todo						todo	
+confirm-dialog	component	Confirm Dialog	确认对话框	ToneConfirmDialog	overlay	overlay	A	Dialog(role=alertdialog)	P1	todo						todo	
+sheet	component	Sheet	抽屉面板	ToneSheet	overlay	overlay	A	Sheet	P0	todo						todo	
+drawer	component	Drawer	底部抽屉	ToneDrawer	overlay	overlay	A	Sheet	P1	todo						todo	
+popover	component	Popover	气泡卡片	TonePopover	overlay	overlay	A	Popover	P0	todo						todo	
+tooltip	component	Tooltip	文字提示	ToneTooltip	overlay	overlay	A	Tooltip	P0	todo						todo	
+hover-card	component	Hover Card	悬浮资料卡	ToneHoverCard	overlay	overlay	A	HoverCard	P1	todo						todo	
+dropdown-menu	component	Dropdown Menu	下拉菜单	ToneDropdownMenu	overlay	overlay	A	Menu	P0	todo						todo	
+context-menu	component	Context Menu	右键菜单	ToneContextMenu	overlay	overlay	A	ContextMenu	P1	todo						todo	
+command-dialog	component	Command Dialog	命令面板	ToneCommandDialog	overlay	overlay	A	Command + Dialog	P1	todo						todo	
+shortcut-sheet	pattern	Shortcut Sheet	快捷键速查表	ToneShortcutSheet	overlay	overlay	-	-	P3	todo						todo	
+lightbox	component	Lightbox	媒体灯箱	ToneLightbox	overlay	overlay	B	Dialog + Image	P1	todo						todo	
+image-compare	pattern	Image Compare	图像对比滑块	ToneImageCompare	core	overlay	-	-	P3	todo						todo	
+tour	component	Tour	功能导览	ToneTour	overlay	overlay	C	Popover + overlay + state	P1	todo						todo	
+tabs	component	Tabs	选项卡	ToneTabs	navigation	navigation	A	Tabs/Tab	P0	todo						todo	
+segmented-control	component	Segmented Control	分段控制器	ToneSegmentedControl	navigation	navigation	B	ToggleGroup + sharedElement	P1	todo						todo	
+navigation-menu	component	Navigation Menu	顶部导航菜单	ToneNavigationMenu	navigation	navigation	C	MenuBar/Sheet	P1	todo						todo	
+locale-switcher	component	Locale Switcher	语言切换器	ToneLocaleSwitcher	navigation	navigation	B	Menu/Select + nsh/i18n	P1	todo						todo	
+floating-bar	component	Floating Bar	悬浮操作条	ToneFloatingBar	navigation	navigation	B	View + LayoutAnimation	P1	todo						todo	
+menubar	component	Menubar	应用菜单栏	ToneMenubar	navigation	navigation	A	MenuBar	P1	todo						todo	
+breadcrumb	component	Breadcrumb	面包屑	ToneBreadcrumb	navigation	navigation	B	View + Link	P1	todo						todo	
+pagination	component	Pagination	分页	TonePagination	navigation	navigation	A	Pagination	P1	todo						todo	
+accordion	component	Accordion	手风琴	ToneAccordion	navigation	navigation	A	Accordion	P0	todo						todo	
+collapsible	component	Collapsible	折叠容器	ToneCollapsible	navigation	navigation	A	Collapsible	P1	todo						todo	
+stepper	component	Stepper	步骤条	ToneStepper	navigation	navigation	B	View/Text	P1	todo						todo	
+tree-view	component	Tree View	树形目录	ToneTreeView	navigation	navigation	A	Tree	P1	todo						todo	
+sidebar-nav	component	Sidebar Nav	侧边导航	ToneSidebarNav	navigation	navigation	B	View + Scroll	P1	todo						todo	
+split-pane	pattern	Split Pane	可拖拽分栏	ToneSplitPane	navigation	navigation	-	-	P3	todo						todo	
+app-shell	pattern	App Shell	应用框架	ToneAppShell	navigation	navigation	-	-	P3	todo						todo	
+page-header	pattern	Page Header	页头	TonePageHeader	navigation	navigation	-	-	P3	todo						todo	
+settings-section	pattern	Settings Section	设置区块	ToneSettingsSection	navigation	navigation	-	-	P3	todo						todo	
+toc	component	Table of Contents	文档目录	ToneToc	navigation	navigation	B	Scroll + scrollValue	P1	todo						todo	
+alert	component	Alert	提示条	ToneAlert	data	feedback	B	View/Text	P1	todo						todo	
+banner	component	Banner	通栏公告	ToneBanner	data	feedback	B	View/Text	P1	todo						todo	
+toaster	component	Toaster	轻提示通知	ToneToaster	data	feedback	A	ToastStack	P0	todo						todo	
+progress	component	Progress	进度条	ToneProgress	data	feedback	A	Progress	P0	todo						todo	
+meter	component	Meter	用量仪表条	ToneMeter	data	feedback	A	Progress	P1	todo						todo	
+spinner	component	Spinner	加载指示器	ToneSpinner	data	feedback	B	View (animate-spin)	P0	todo						todo	
+skeleton	component	Skeleton	骨架屏	ToneSkeleton	data	feedback	B	View (animate-pulse)	P0	todo						todo	
+empty-state	pattern	Empty State	空状态	ToneEmptyState	data	feedback	-	-	P3	todo						todo	
+status-view	component	Status View	状态页	ToneStatusView	data	feedback	B	View/Text + Button	P1	todo						todo	
+progress-ring	component	Progress Ring	环形进度条	ToneProgressRing	data	feedback	C	Canvas/SVG arc	P1	todo						todo	
+callout	component	Callout	提示框	ToneCallout	data	feedback	B	View/Text	P1	todo						todo	
+avatar	pattern	Avatar	头像	ToneAvatar	data	data	-	-	P2	todo						todo	
+table	component	Table	表格	ToneTable	data	data	A	Table	P1	todo						todo	
+data-table	component	Data Table	数据表格	ToneDataTable	data	data	A	DataTable	P1	todo						todo	
+virtual-data-grid	pattern	Virtual Data Grid	虚拟滚动网格	ToneVirtualDataGrid	data	data	-	-	P2	todo						todo	
+descriptions	component	Descriptions	键值描述列表	ToneDescriptions	data	data	B	View/Text	P1	todo						todo	
+kpi-card	component	KPI Card	指标卡片	ToneKpiCard	data	data	B	View/Text	P1	todo						todo	
+rolling-number	component	Rolling Number	滚动数字	ToneRollingNumber	data	data	C	animated values	P1	todo						todo	
+timeline	component	Timeline	时间轴	ToneTimeline	data	data	B	View/Text	P1	todo						todo	
+code-block	component	Code Block	代码块	ToneCodeBlock	data	data	A	TextView (code)	P1	todo						todo	
+qr-code	component	QR Code	矢量二维码	ToneQrCode	data	data	C	TS encoder + Canvas	P1	todo						todo	
+prose	component	Prose	排版正文	ToneProse	data	data	A	TextView (markdown)	P1	todo						todo	
+line-area-chart	pattern	Line & Area Chart	折线面积图	ToneLineAreaChart	data	data	-	-	P2	todo						todo	
+bar-chart	pattern	Bar Chart	柱状图	ToneBarChart	data	data	-	-	P2	todo						todo	
+donut-chart	pattern	Donut Chart	环形图	ToneDonutChart	data	data	-	-	P2	todo						todo	
+sparkline	pattern	Sparkline	迷你趋势线	ToneSparkline	data	data	-	-	P2	todo						todo	
+heatmap-grid	pattern	Heatmap Grid	热力矩阵图	ToneHeatmapGrid	data	data	-	-	P2	todo						todo	
+breakdown-bar	pattern	Breakdown Bar	占比分段条	ToneBreakdownBar	data	data	-	-	P2	todo						todo	
+combo-chart	pattern	Combo Chart	柱线组合图	ToneComboChart	data	data	-	-	P2	todo						todo	
+matrix-heatmap	pattern	Matrix Heatmap	二维矩阵热力图	ToneMatrixHeatmap	data	data	-	-	P2	todo						todo	
+funnel-chart	pattern	Funnel Chart	转化漏斗图	ToneFunnelChart	data	data	-	-	P2	todo						todo	
+radial-gauge	pattern	Radial Gauge	环形仪表盘	ToneRadialGauge	data	data	-	-	P2	todo						todo	
+chart-card	pattern	Chart Card	图表卡片	ToneChartCard	data	data	-	-	P2	todo						todo	
+chart-sync-provider	pattern	Chart Sync Provider	多图联动	ToneChartSyncProvider	data	data	-	-	P2	todo						todo	
+shortcut-recorder	pattern	Shortcut Recorder	快捷键录制器	ToneShortcutRecorder	form	patterns	-	-	P3	todo						todo	
+property-inspector	pattern	Property Inspector	属性检查器	TonePropertyInspector	blocks	patterns	-	-	P3	todo						todo	
+master-detail	pattern	Master Detail	主从分栏视图	ToneMasterDetail	blocks	patterns	-	-	P3	todo						todo	
+notification-center	pattern	Notification Center	通知中心	ToneNotificationCenter	blocks	patterns	-	-	P3	todo						todo	
+activity-feed	pattern	Activity Feed	变更动态	ToneActivityFeed	blocks	patterns	-	-	P3	todo						todo	
+kanban-board	pattern	Kanban Board	看板视图	ToneKanbanBoard	blocks	patterns	-	-	P3	todo						todo	
+permission-matrix	pattern	Permission Matrix	权限矩阵	TonePermissionMatrix	blocks	patterns	-	-	P3	todo						todo	
+api-key-list	pattern	API Key List	密钥管理列表	ToneApiKeyList	blocks	patterns	-	-	P3	todo						todo	
+pricing-table	pattern	Pricing Table	定价方案表	TonePricingTable	blocks	patterns	-	-	P3	todo						todo	
+prompt-composer	component	Prompt Composer	对话输入框	TonePromptComposer	blocks	ai	B	Input(multiline) + Button	P1	todo						todo	
+chat-message	component	Chat Message	对话气泡	ToneChatMessage	blocks	ai	B	View + Avatar	P1	todo						todo	
+stream-markdown	pattern	Stream Markdown	流式 Markdown	ToneStreamMarkdown	blocks	ai	-	-	P2	todo						todo	
+reasoning-panel	pattern	Reasoning Panel	推理过程面板	ToneReasoningPanel	blocks	ai	-	-	P2	todo						todo	
+tool-trace	component	Tool Trace	工具调用轨迹	ToneToolTrace	blocks	ai	B	Collapsible + View	P1	todo						todo	
+inline-review	pattern	Inline Review	行内修订审阅	ToneInlineReview	blocks	ai	-	-	P2	todo						todo	
+approval-card	component	Approval Card	操作审批卡	ToneApprovalCard	blocks	ai	B	View + Button	P1	todo						todo	
+diff-viewer	pattern	Diff Viewer	代码差异视图	ToneDiffViewer	blocks	ai	-	-	P2	todo						todo	
+agent-tree	pattern	Agent Tree	多智能体执行树	ToneAgentTree	blocks	ai	-	-	P2	todo						todo	
+token-meter	pattern	Token Meter	Token 用量条	ToneTokenMeter	blocks	ai	-	-	P2	todo						todo	
+sources-bar	pattern	Sources Bar	引用来源条	ToneSourcesBar	blocks	ai	-	-	P2	todo						todo	
+agent-plan-card	pattern	Agent Plan Card	任务规划清单	ToneAgentPlanCard	blocks	ai	-	-	P2	todo						todo	
+model-switcher	component	Model Switcher	模型切换器	ToneModelSwitcher	blocks	ai	B	Menu/Select	P1	todo						todo	
+artifact-canvas	pattern	Artifact Canvas	产物分屏画布	ToneArtifactCanvas	blocks	ai	-	-	P2	todo						todo	
+chat-thread	pattern	Chat Thread	对话流	ToneChatThread	blocks	ai	-	-	P2	todo						todo	
+tool-call-card	pattern	Tool Call Card	工具调用卡	ToneToolCallCard	blocks	ai	-	-	P2	todo						todo	
+context-tray	pattern	Context Tray	上下文用量面板	ToneContextTray	blocks	ai	-	-	P2	todo						todo	
+agent-graph	pattern	Agent Graph	智能体编排图	ToneAgentGraph	blocks	ai	-	-	P2	todo						todo	
+thinking-shimmer	component	Thinking Shimmer	思考微光文案	ToneThinkingShimmer	blocks	ai	B	View (animate-pulse)	P1	todo						todo	
+glass	pattern	Overlay Glass	浮层玻璃	ToneGlass	core	fluid-mobile	-	-	P2	todo						todo	
+glass-pill	pattern	Glass Pill	玻璃胶囊	ToneGlassPill	core	fluid-mobile	-	-	P2	todo						todo	
+progressive-blur	pattern	Progressive Blur	渐进模糊	ToneProgressiveBlur	core	fluid-mobile	-	-	P2	todo						todo	
+scroll-header	pattern	Scroll Header	滚动吸顶玻璃栏	ToneScrollHeader	core	fluid-mobile	-	-	P2	todo						todo	
+fluid-tray	pattern	Fluid Tray	流体多级托盘	ToneFluidTray	core	fluid-mobile	-	-	P2	todo						todo	
+dynamic-pill	pattern	Dynamic Pill	灵动状态胶囊	ToneDynamicPill	core	fluid-mobile	-	-	P2	todo						todo	
+selection-toolbar	pattern	Selection Toolbar	划词悬浮工具栏	ToneSelectionToolbar	core	fluid-mobile	-	-	P2	todo						todo	
+transition-panel	component	Transition Panel	动效切换容器	ToneTransitionPanel	core	fluid-mobile	C	sharedElement + presence	P1	todo						todo	
+page-transition	component	Page Transition	页面转场容器	TonePageTransition	core	fluid-mobile	C	NavStack + sharedElement	P1	todo						todo	
+animated-list	component	Animated List	动效列表	ToneAnimatedList	core	fluid-mobile	C	LayoutAnimation + Presence	P1	todo						todo	
+spatial-stage	pattern	Spatial Stage	空间舞台	ToneSpatialStage	core	fluid-mobile	-	-	P2	todo						todo	
+slide-to-confirm	pattern	Slide to Confirm	滑动确认	ToneSlideToConfirm	core	fluid-mobile	-	-	P2	todo						todo	
+mobile-header	pattern	Mobile Header	移动端导航栏	ToneMobileHeader	navigation	fluid-mobile	-	-	P2	todo						todo	
+bottom-tab-bar	pattern	Bottom Tab Bar	底部标签栏	ToneBottomTabBar	navigation	fluid-mobile	-	-	P2	todo						todo	
+floating-dock	pattern	Floating Dock	悬浮栏	ToneFloatingDock	navigation	fluid-mobile	-	-	P2	todo						todo	
+action-sheet	pattern	Action Sheet	底部操作表	ToneActionSheet	overlay	fluid-mobile	-	-	P2	todo						todo	
+swipe-row	pattern	Swipe Row	滑动操作行	ToneSwipeRow	navigation	fluid-mobile	-	-	P2	todo						todo	
+pull-refresh	pattern	Pull Refresh	下拉刷新	TonePullRefresh	navigation	fluid-mobile	-	-	P2	todo						todo	
+desktop-titlebar	pattern	Desktop Titlebar	桌面端标题栏	ToneDesktopTitlebar	navigation	fluid-mobile	-	-	P2	todo						todo	
+wheel-picker	component	Wheel Picker	滚轮选择器	ToneWheelPicker	form	fluid-mobile	C	Scroll/List + scrollValue	P1	todo						todo	
+mobile-nav-stack	component	Mobile Nav Stack	移动端导航栈	ToneMobileNavStack	navigation	fluid-mobile	A	NavStack/NavPage	P1	todo						todo	
+mobile-search-bar	component	Mobile Search Bar	移动端搜索栏	ToneMobileSearchBar	form	fluid-mobile	B	Input + Button	P1	todo						todo	
+index-bar	component	Index Bar	字母索引栏	ToneIndexBar	navigation	fluid-mobile	B	View/Text + Scroll	P1	todo						todo	
+infinite-scroll	component	Infinite Scroll	触底无限加载	ToneInfiniteScroll	data	fluid-mobile	B	List/Scroll onScroll	P1	todo						todo	
+number-keyboard	component	Number Keyboard	安全数字键盘	ToneNumberKeyboard	form	fluid-mobile	B	View + Button grid	P1	todo						todo	
+list-cell	component	Inset List Cell	分组列表项	ToneListCell	navigation	fluid-mobile	B	View + Text	P1	todo						todo	
+sticky-action-bar	component	Sticky Action Bar	底部吸底操作栏	ToneStickyActionBar	navigation	fluid-mobile	B	View	P1	todo						todo	
+editorial-hero	pattern	Editorial Hero	内容首屏	ToneEditorialHero	navigation	editorial-blocks	-	-	P3	todo						todo	
+indexed-list	pattern	Indexed List	编号索引列表	ToneIndexedList	navigation	editorial-blocks	-	-	P3	todo						todo	
+feature-stage	pattern	Feature Stage	特性切换舞台	ToneFeatureStage	navigation	editorial-blocks	-	-	P3	todo						todo	
+directory-bar	pattern	Directory Bar	目录筛选栏	ToneDirectoryBar	navigation	editorial-blocks	-	-	P3	todo						todo	
+showcase-card	pattern	Showcase Card	作品展示卡	ToneShowcaseCard	core	editorial-blocks	-	-	P3	todo						todo	
+action-tile	pattern	Action Tile	操作卡片	ToneActionTile	core	editorial-blocks	-	-	P3	todo						todo	
+marquee	pattern	Marquee	无缝滚动带	ToneMarquee	core	editorial-blocks	-	-	P3	todo						todo	
+slash-menu	pattern	Slash Menu	斜杠指令菜单	ToneSlashMenu	overlay	editorial-blocks	-	-	P3	todo						todo	
+annotation-thread	pattern	Annotation Thread	行内批注	ToneAnnotationThread	navigation	editorial-blocks	-	-	P3	todo						todo	
+document-header	pattern	Document Header	文档页头	ToneDocumentHeader	navigation	editorial-blocks	-	-	P3	todo						todo	
+bookmark-card	pattern	Bookmark Card	链接书签卡	ToneBookmarkCard	data	editorial-blocks	-	-	P3	todo						todo	
+editorial-section	pattern	Editorial Section	内容章节容器	ToneEditorialSection	navigation	editorial-blocks	-	-	P3	todo						todo	
+directory-header	pattern	Directory Header	目录页头	ToneDirectoryHeader	navigation	editorial-blocks	-	-	P3	todo						todo	
+auth-glass-block	pattern	Auth Glass	登录验证	ToneAuthGlassBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+settings-workspace-block	pattern	Settings Workspace	设置中心	ToneSettingsWorkspaceBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+ai-workspace-block	pattern	AI Workspace	AI 协作工作台	ToneAiWorkspaceBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+analytics-dashboard-block	pattern	Analytics Dashboard	数据分析仪表盘	ToneAnalyticsDashboardBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+editorial-portal-block	pattern	Editorial Portal	内容门户	ToneEditorialPortalBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+agent-studio-block	pattern	Agent Studio	智能体工作室	ToneAgentStudioBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+issue-workspace-block	pattern	Issue Workspace	研发工单工作台	ToneIssueWorkspaceBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+billing-team-block	pattern	Billing & Team	计费与团队权限	ToneBillingTeamBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+onboarding-wizard-block	pattern	Onboarding Wizard	初始化向导	ToneOnboardingWizardBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
+knowledge-docs-block	pattern	Knowledge Docs	知识库工作台	ToneKnowledgeDocsBlock	blocks	editorial-blocks	-	-	P3	todo						todo	
