@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 9350 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 9740 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 9350 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 9740 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -889,5 +889,21 @@ test("button-group dark screenshot", async () => {
   await app.waitFor("text:ToneButtonGroup", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/button-group/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("aspect-ratio light screenshot", async () => {
+  const app = await open("../src/shots/aspect-ratio.tsx", { colorScheme: "light", width: 760, height: 440 });
+  await app.waitFor("text:ToneAspectRatio", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/aspect-ratio/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("aspect-ratio dark screenshot", async () => {
+  const app = await open("../src/shots/aspect-ratio.tsx", { colorScheme: "dark", width: 760, height: 440 });
+  await app.waitFor("text:ToneAspectRatio", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/aspect-ratio/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

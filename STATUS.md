@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 58/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 34/92 条目，总完成 69/222
-- **上一个完成**：`button-group`（ToneButtonGroup）—— View + context 包装 + `looks/button-group.ts` `buttonGroupLook` 与 `looks/button.ts` attached 分支：纸质宿主（tone-bg-card、1pt tone-border、10pt 连续圆角、4pt 内边距、shadowXs）、按钮间 hairline 分隔线（tone-border-strong，相邻激活按钮 110ms 淡出，ToneButton context 注册检测）、水平/垂直、非附着 gap 6、组 size/disabled 传播、attached 变体与紧凑尺寸（28/28/32/38 全平台）；3/3 测试、760×440 双色截图、双语文档、画廊 Button Group 卡片
-- **下一个**：`aspect-ratio`（宽高比容器 ToneAspectRatio，P1 原子，bucket B View (style)；已置 in_progress）
+- **进度**：components 59/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 35/92 条目，总完成 70/222
+- **上一个完成**：`aspect-ratio`（ToneAspectRatio）—— View 原生 aspectRatio 包装 + `looks/aspect-ratio.ts` `aspectRatioLook`：全宽 minWidth 0 相对定位 overflow hidden、ratio 默认 16/9 且非法值回退、rounded 圆角梯度（none/sm/md/lg/xl 读 ToneMetrics.radii）、style 最后合并覆盖比例/圆角/边框背景/内边距、`aspectRatioFitStyle(cover/contain)` 媒体填充辅助、动态 ratio/rounded 响应；2/2 测试、760×440 双色截图、双语文档、画廊 Aspect Ratio 卡片
+- **下一个**：`inline-edit`（行内编辑 ToneInlineEdit，P1 原子，bucket B Input；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，69/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，70/222 done）
 
 ## 已完成
 
@@ -87,10 +87,11 @@
 | prose | 2026-12-25 | `packages/tone/src/ui/prose.tsx`、`packages/tone/src/looks/prose.ts`、`tests/components/{prose.test.tsx,entries/prose.tsx}`、`gallery/src/{demos,shots}/prose.tsx`、`docs-site/src/content/api/prose.{zh,en}.md`、`docs/screenshots/prose/{light,dark}.png`、D-055 | ToneProse：TextView 包装 + proseLook 排版映射、65ch/40ic measure、H1–H6 与行内样式、引用/告警/列表/代码块/表格、zh 行高字距、as 角色、TextView 能力透传；2/2 测试、3/3 画廊、audit 223 文件 0 违规 |
 | mobile-nav-stack | 2026-12-25 | `packages/tone/src/ui/mobile-nav-stack.tsx`、`packages/tone/src/looks/mobile-nav-stack.ts`、`tests/components/{mobile-nav-stack.test.tsx,entries/mobile-nav-stack*.tsx}`、`gallery/src/{demos,shots}/mobile-nav-stack.tsx`、`docs-site/src/content/api/mobile-nav-stack.{zh,en}.md`、`docs/screenshots/mobile-nav-stack/{light,dark}.png`、D-056 | ToneMobileNavStack：NavStack/NavPage 包装、受控 stack 同步/保活、onPop、原生返回/slide、阴影抬升、contained、locale 标签；2/2 测试（4 入口）、3/3 画廊、audit 227 文件 0 违规 |
 | button-group | 2026-12-25 | `packages/tone/src/ui/button-group.tsx`、`packages/tone/src/ui/button.tsx`、`packages/tone/src/looks/button-group.ts`、`packages/tone/src/looks/button.ts`、`tests/components/{button-group.test.tsx,entries/button-group.tsx}`、`gallery/src/{demos,shots}/button-group.tsx`、`docs-site/src/content/api/button-group.{zh,en}.md`、`docs/screenshots/button-group/{light,dark}.png`、D-057 | ToneButtonGroup：View + context 包装、buttonGroupLook + attached 变体/尺寸、纸质宿主、hairline 分隔线激活淡出、水平/垂直、非附着 gap 6、size/disabled 传播；3/3 测试、3/3 画廊、audit 231 文件 0 违规 |
+| aspect-ratio | 2026-12-25 | `packages/tone/src/ui/aspect-ratio.tsx`、`packages/tone/src/looks/aspect-ratio.ts`、`tests/components/{aspect-ratio.test.tsx,entries/aspect-ratio.tsx}`、`gallery/src/{demos,shots}/aspect-ratio.tsx`、`docs-site/src/content/api/aspect-ratio.{zh,en}.md`、`docs/screenshots/aspect-ratio/{light,dark}.png`、D-058 | ToneAspectRatio：NSH 原生 aspectRatio 画框、ratio 默认/回退 16/9、rounded 半径梯度、style 覆盖、裁剪与绝对子项、aspectRatioFitStyle 辅助、动态响应；2/2 测试、3/3 画廊、audit 235 文件 0 违规 |
 
 ## 进行中
 
-- `aspect-ratio`（ToneAspectRatio，2026-12-25 起）：P1 原子，bucket B View (style)；下一步实现宽高比容器（ToneAspectRatio）+ 测试 + demo/截图/双语文档
+- `inline-edit`（ToneInlineEdit，2026-12-25 起）：P1 原子，bucket B Input；下一步实现行内编辑（ToneInlineEdit）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -105,6 +106,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #59：`aspect-ratio`（ToneAspectRatio）
+
+- 实现：新 look `packages/tone/src/looks/aspect-ratio.ts`（`ToneAspectRatioRounded`、`ToneAspectRatioFit`、`DEFAULT_ASPECT_RATIO` 16/9、`safeAspectRatio` 有限正数校验回退、`aspectRatioFitStyle(fit)` 返回 `{ width: "100%", height: "100%", objectFit }`、`aspectRatioLook({ ratio?, rounded?, style? })` rootStyle：`position: relative`、`width: 100%`、`minWidth: 0`、`overflow: hidden`、`aspectRatio`、按 rounded 映射 `ToneMetrics.radii`（sm 6/md 10/lg 16/xl 22，none 无）、`style` 最后合并）。新 UI `packages/tone/src/ui/aspect-ratio.tsx`（`ToneAspectRatio` View 包装，props `ratio`/`rounded`/`fit`/`children`/`class`/`className`/`style`/`testID`/`accessibilityLabel`；`ToneAspectRatioProps`/`AspectRatio`/`AspectRatioProps`/默认导出；helper/常量经 looks 根入口导出避免重复）；`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/aspect-ratio.test.tsx` 2/2（入口 `entries/aspect-ratio.tsx`，1100×2000）：320 父宽默认 320×180、4/3 320×240 + lg `[16,16,16,16]` + 1pt 边框 `#e8e8ebff` + 背景 `#fafafaff`、1:1 320×320 + xl `[22,22,22,22]`、21/9 320×137 + sm `[6,6,6,6]`、非法 0/-2/NaN 回退 320×180；400×400 子项不撑大画框且 `clipped: true`；绝对子项偏移 (13,9)（含 1pt 边框）；style 覆盖 aspectRatio 2 + borderRadius 4 + padding 6 → 320×160/圆角 4/子项 308×148，inline aspectRatio 4 → 320×80，fit 画框 320×320；`aspectRatioFitStyle("cover"/"contain")` 输出；动态 ratio/rounded 切换（180→320→180、无圆角↔xl）与 accessibilityLabel。
+- Demo/截图：`gallery/src/demos/aspect-ratio.tsx` + `gallery/src/shots/aspect-ratio.tsx` 新 **Aspect Ratio 宽高比容器 卡片**（Button Group 之后，末尾）：ToneButtonGroup ghost 分段比例 16:9/4:3/21:9/1:1、Radius 循环按钮、420 宽取景框（十字线/四角角标/中心比例胶囊徽标）与状态行 `demo-ar-status`；`gallery/App.test.tsx` 3/3（420×237、4:3→315、Radius→none 无圆角、21:9→180）；headless 9890→10280（footer 底部 10252）、Web 9350→9740（footer 底部 9717）；新增 760×440 light/dark 截图并重拍 gallery 双色；目检后修正竖十字线 `flex: 1` 填充并补齐四角角标。
+- 文档：`docs-site/src/content/api/aspect-ratio.{zh,en}.md`（order 59；API/look 辅助/`fit` 与 `aspectRatioFitStyle` 等价写法/实测尺寸与裁剪/圆角梯度/style 覆盖/动态响应/与 Tone 差异：NSH 原生 aspectRatio 取整、无后代选择器所以 fit 用辅助函数、无 DOM `data-slot` 与 HTMLAttributes/ref、半径走 ToneMetrics.radii、圆形圆角）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 235 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（70/222）；TSV `audit=pass`；决策 D-058；下一项 `inline-edit` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #58：`button-group`（ToneButtonGroup）
 

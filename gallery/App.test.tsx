@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9890 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10280 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9890 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10280 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9890 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10280 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -463,4 +463,18 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-bg-save");
   await app.press("id:demo-bg-publish");
   await app.waitFor("text:Range week · View board · Actions 2", { timeout: 5000 });
+  // Aspect ratio: ratio picker updates the live frame height; radius cycles the corner ladder.
+  expect(app.texts("id:demo-ar-status")[0]).toBe("16:9 · radius xl");
+  expect(app.layout("id:demo-ar-frame")!.width).toBe(420);
+  expect(app.layout("id:demo-ar-frame")!.height).toBe(237);
+  expect(app.viewStyle("id:demo-ar-frame")!.cornerRadii).toEqual([22, 22, 22, 22]);
+  await app.press("id:demo-ar-ratio-4x3");
+  await app.waitFor("text:4:3 · radius xl", { timeout: 5000 });
+  await app.waitUntil(() => app.layout("id:demo-ar-frame")!.height === 315, { timeout: 5000 });
+  await app.press("id:demo-ar-radius");
+  await app.waitFor("text:4:3 · radius none", { timeout: 5000 });
+  expect(app.viewStyle("id:demo-ar-frame")!.cornerRadii).toBeUndefined();
+  await app.press("id:demo-ar-ratio-21x9");
+  await app.waitFor("text:21:9 · radius none", { timeout: 5000 });
+  await app.waitUntil(() => app.layout("id:demo-ar-frame")!.height === 180, { timeout: 5000 });
 });

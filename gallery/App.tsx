@@ -62,6 +62,7 @@ import { CodeBlockDemo } from "./src/demos/code-block";
 import { ProseDemo } from "./src/demos/prose";
 import { MobileNavStackDemo } from "./src/demos/mobile-nav-stack";
 import { ButtonGroupDemo } from "./src/demos/button-group";
+import { AspectRatioDemo } from "./src/demos/aspect-ratio";
 import {
   ToneApp,
   ToneInput,
@@ -479,6 +480,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Button Group 按钮组" hint="attached paper host · hairlines · variants · sizes · vertical · detached · disabled">
             <ButtonGroupDemo />
+          </GalleryCard>
+          <GalleryCard title="Aspect Ratio 宽高比容器" hint="native aspectRatio · ratio picker · radius ladder · relative clipping">
+            <AspectRatioDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
