@@ -24,3 +24,4 @@ export * from "./kbd";
 export * from "./label";
 export * from "./field";
 export * from "./spinner";
+export * from "./skeleton";

@@ -14,3 +14,4 @@ export * from "./badge";
 export * from "./kbd";
 export * from "./label";
 export * from "./spinner";
+export * from "./skeleton";
