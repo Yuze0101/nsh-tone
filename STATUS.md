@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 18/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 27/222 条目
-- **上一个完成**：`progress`（ToneProgress）—— `nsh/base` Progress 包装：`progressLook` 药丸轨道 + 七种语义色填充、`sm`/`md`/`lg` 4/6/10pt 与 `height` 覆盖、`label`/`valueLabel`/`showValue` 表头、`max` 换算与 0–100 夹取、`indeterminate` 三分之一呼吸段（`w-1/3 animate-pulse motion-reduce:animate-none`）、`progressbar` 角色；test 2/2、demo、双语文档、760×420 light/dark 截图、audit pass
-- **下一个**：`badge`（ToneBadge：徽章，待做）
+- **进度**：components 19/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 28/222 条目
+- **上一个完成**：`badge`（ToneBadge）—— `View`/`Text` 组合 + `looks/badge.ts`：`soft`/`solid`/`outline` × 七种色系（neutral/accent/success/warning/danger/info/ai）、`sm`/`md`/`lg` 18/22/26pt、`pill`/`rounded`、`dot`/`icon`/`count`（`max` 溢出 99+）/`children`、文字 600 等宽数字；test 3/3、demo、双语文档、760×360 light/dark 截图、audit pass
+- **下一个**：`card`（ToneCard：卡片，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，27/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，28/222 done）
 
 ## 已完成
 
@@ -45,6 +45,7 @@
 | accordion | 2026-12-24 | `packages/tone/src/ui/accordion.tsx`、`tests/components/{accordion.test.tsx,entries/accordion.tsx}`、`gallery/src/demos/accordion.tsx`、`gallery/src/shots/accordion.tsx`、`docs-site/src/content/api/accordion.{zh,en}.md`、`docs/screenshots/accordion/{light,dark}.png` | 声明式 items（title/content/hint/icon/disabled）、disclosure looks（36/44pt、悬停/按压/焦点环、45% 禁用、200ms 箭头旋转）、单开/多开、collapsible、reveal/keepMounted、受控/defaultValue、onChange/onValueChange、根禁用；实测单开切换/多开/不可折叠/受控/根禁用/主题切换；nsh test 3/3；760×500 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | toaster | 2026-12-24 | `packages/tone/src/ui/toaster.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{toaster.test.tsx,entries/toaster.tsx}`、`gallery/src/demos/toaster.tsx`、`gallery/src/shots/toaster.tsx`、`docs-site/src/content/api/toaster.{zh,en}.md`、`docs/screenshots/toaster/{light,dark}.png` | nsh/base ToastManager/ToastStack/Toast 包装：单挂载 ToneToaster + toast/updateToast/dismissToast/dismissAllToasts；纸面卡片 toastLook、六类图标/语义色 toastKindTint（loading 旋转+reduceMotion）、action/close、时长/Infinity/onDismiss、200ms 进出场、桌面右下 340 / 触摸底部全宽、Escape/滑动/展开暂停；实测 action/close/dismiss-all/更新/自动消失/Escape/主题切换；nsh test 3/3；760×300 截图 + gallery 1100×3400；harness 15/15；audit pass |
 | progress | 2026-12-24 | `packages/tone/src/ui/progress.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{progress.test.tsx,entries/progress.tsx}`、`gallery/src/demos/progress.tsx`、`gallery/src/shots/progress.tsx`、`docs-site/src/content/api/progress.{zh,en}.md`、`docs/screenshots/progress/{light,dark}.png` | nsh/base Progress 包装：progressLook 药丸轨道/七色语义填充、sm/md/lg 4/6/10pt + height 覆盖、label/value 表头、max 换算与 0–100 夹取、valueLabel/showValue、indeterminate 呼吸段（look 扩展 motion-reduce）、progressbar 角色；实测尺寸/夹取/自定义值/不确定/响应式 +10/主题切换；nsh test 2/2；760×420 截图 + gallery 1100×3400；harness 15/15；audit pass |
+| badge | 2026-12-24 | `packages/tone/src/ui/badge.tsx`、`packages/tone/src/looks/badge.ts`、`tests/components/{badge.test.tsx,entries/badge.tsx}`、`gallery/src/demos/badge.tsx`、`gallery/src/shots/badge.tsx`、`docs-site/src/content/api/badge.{zh,en}.md`、`docs/screenshots/badge/{light,dark}.png` | View/Text 组合（bucket B）+ looks/badge.ts：soft/solid/outline × 七色（neutral/accent/success/warning/danger/info/ai）、sm/md/lg 18/22/26pt、pill/rounded、dot/icon/count（max 溢出 99+）/children；实测填充/边框/圆角/高度/字号/计数/dot/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -63,6 +64,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #19：`badge`（ToneBadge）
+
+- 实现 `packages/tone/src/ui/badge.tsx` + 新 look 家族 `packages/tone/src/looks/badge.ts`（`looks/index.ts` 导出）：`View`/`Text` 组合（bucket B，无基座 Badge）；`badgeLook` 三变体（soft：neutral `tone-bg-muted`、accent `alphaOf(tone-accent-solid,0.12)`、语义色 `alphaOf(tone-<tone>-ink,0.12)` + 1px `tone-*-border` 发丝边；solid：`tone-primary`/`tone-accent-solid`/`tone-<tone>-solid` + `tone-ink-on-*` 反色无边框；outline：透明底 + 同 soft 文字/边框）；七色系；`sm`/`md`/`lg` 18/22/26pt（内边距 6/8/10、字号 11/12/13、圆点 5/6/6、图标 12/14/16）；`pill` 9999 / `rounded` `radii.sm` 6；`dot`、`icon`（ToneIcon 随 ink 着色）、`count` 经 `formatBadgeCount(count, max)`（默认 99 → `99+`）、`children` 优先；文字 600 等宽数字；`accessibilityLabel` 时 `accessible` 分组；`testID` + 圆点 `${testID}-dot`；`style`/`class`
+- 测试：`tests/components/badge.test.tsx` 3/3（soft success `#156f571f`/边 `#cde8dbff`/圆角 `[9999×4]`/文字 `#156f57ff` 600 12pt；neutral `#09090b0b`/`#e8e8ebff`/`#323236ff`；AI `#524ec2ff`；solid success `#1a7e64ff` 无边框 + `#ffffffff`；solid warning `#ffc53dff`/`#09090bff`；solid neutral `#09090bff`/`#ffffffff`；outline 无背景/边 `#cde8dbff` `[1,1,1,1]`；高度 18/22/26、字号 11/13；rounded `[6,6,6,6]`；style 覆盖 `[2,2,2,2]`；dot 背景 `#156f57ff` 宽 6、dot-only `label:Offline`；计数 7/`99+`/`4+`；自定义 `v1.3`；主题切换 soft `#1fd8a4ff`/`#1fd8a41f`、solid `#17785eff`、warning 文字 `#0a0a0bff`）；组件套件 60/60（19 文件）
+- Demo/截图：新增 `gallery/src/demos/badge.tsx`（Active/Draft/New/Pending/3/Beta/AI/99+）接入 `gallery/App.tsx` Status & Icons 卡片顶部，`gallery/App.test.tsx` 断言徽章节点与 `99+`；`gallery/src/shots/badge.tsx`（soft/solid/outline 三行七色 + 尺寸/形状/指示 + demo）→ `docs/screenshots/badge/{light,dark}.png`（760×360，已视觉复查并从 400 收紧）；gallery 截图重拍（1100×3400，页脚完整）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/badge.{zh,en}.md`（order 19）
+- 审计/门禁：look-guard 通过（新增 look 家族全 token）；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 28/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #18：`progress`（ToneProgress）
 

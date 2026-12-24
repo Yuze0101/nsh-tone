@@ -1,7 +1,7 @@
 id	kind	name	name_zh	export	category	chunk	bucket	nsh	phase	status	impl	test	demo	doc	shot	audit	notes
 button	component	Button	按钮	ToneButton	core	core	A	Button	P0	done	packages/tone/src/ui/button.tsx	tests/components/button.test.tsx;tests/components/entries/button.tsx	gallery/src/demos/button.tsx	docs-site/src/content/api/button.zh.md;docs-site/src/content/api/button.en.md	docs/screenshots/button/light.png;docs/screenshots/button/dark.png	pass	D-023 样板：6 变体×8 尺寸，loading/selected/disabled/icon/a11y；nsh test 4/4；harness 15/15；截图 web 760×480（macOS 待节点）
 button-group	component	Button Group	按钮组	ToneButtonGroup	core	core	B	Button + View	P1	todo						todo	
-badge	component	Badge	徽章	ToneBadge	core	core	B	View/Text	P0	todo						todo	
+badge	component	Badge	徽章	ToneBadge	core	core	B	View/Text	P0	done	packages/tone/src/ui/badge.tsx	tests/components/badge.test.tsx;tests/components/entries/badge.tsx	gallery/src/demos/badge.tsx	docs-site/src/content/api/badge.zh.md;docs-site/src/content/api/badge.en.md	docs/screenshots/badge/light.png;docs/screenshots/badge/dark.png	pass	View/Text 组合（bucket B）+ looks/badge.ts：soft/solid/outline × 七种语义色（neutral/accent/success/warning/danger/info/ai）、sm/md/lg 18/22/26pt、pill/rounded 形状、dot/icon/count（max 溢出 99+）/children；文字 600 等宽数字、13 个 token 配方；实测颜色/边框/圆角/尺寸/计数/图片点/主题切换；nsh test 3/3；截图 760×360
 card	component	Card	卡片	ToneCard	core	core	B	View	P0	todo						todo	
 separator	component	Separator	分割线	ToneSeparator	core	core	B	View	P0	todo						todo	
 kbd	component	Kbd	快捷键	ToneKbd	core	core	B	Text	P0	todo						todo	

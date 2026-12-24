@@ -127,14 +127,14 @@ test("select dark screenshot", async () => {
 });
 
 test("combobox light screenshot", async () => {
-  const app = await open("../src/shots/combobox.tsx", { colorScheme: "light", width: 760, height: 400 });
+  const app = await open("../src/shots/combobox.tsx", { colorScheme: "light", width: 760, height: 360 });
   await app.waitFor("text:ToneCombobox", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/combobox/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("combobox dark screenshot", async () => {
-  const app = await open("../src/shots/combobox.tsx", { colorScheme: "dark", width: 760, height: 400 });
+  const app = await open("../src/shots/combobox.tsx", { colorScheme: "dark", width: 760, height: 360 });
   await app.waitFor("text:ToneCombobox", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/combobox/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -269,5 +269,19 @@ test("progress dark screenshot", async () => {
   const app = await open("../src/shots/progress.tsx", { colorScheme: "dark", width: 760, height: 420 });
   await app.waitFor("text:ToneProgress", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/progress/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("badge light screenshot", async () => {
+  const app = await open("../src/shots/badge.tsx", { colorScheme: "light", width: 760, height: 360 });
+  await app.waitFor("text:ToneBadge", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/badge/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("badge dark screenshot", async () => {
+  const app = await open("../src/shots/badge.tsx", { colorScheme: "dark", width: 760, height: 360 });
+  await app.waitFor("text:ToneBadge", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/badge/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
