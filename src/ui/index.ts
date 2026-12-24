@@ -1,3 +1,4 @@
 // NSH Tone UI components (Tone UI v1.3 rebuild on nsh/base).
 export * from "./button";
 export * from "./input";
+export * from "./textarea";

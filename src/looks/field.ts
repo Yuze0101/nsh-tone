@@ -140,6 +140,10 @@ export interface InputLookOptions extends FieldLookOptions {
   /** Start/end content padding overrides (points), for leading/trailing adornments. */
   startPad?: Live<number | undefined>;
   endPad?: Live<number | undefined>;
+  /** Multiline vertical padding override (points). */
+  verticalPad?: Live<number | undefined>;
+  /** Multiline minimum height override (points), e.g. ToneTextarea's 68/84/108pt. */
+  minHeight?: Live<number | undefined>;
 }
 
 /**
@@ -168,10 +172,12 @@ export function inputLook(options: InputLookOptions = {}) {
         : wellStyle(axis, { size: size(), invalid: invalid(), multiline });
       const startPad = read(options.startPad) ?? d.padX;
       const endPad = read(options.endPad) ?? d.padX;
+      const padY = read(options.verticalPad) ?? d.padY;
+      const minH = read(options.minHeight) ?? d.height;
       const out: InputStyle = {
         ...well,
         ...(multiline
-          ? { minHeight: d.height, paddingTop: d.padY, paddingBottom: d.padY }
+          ? { minHeight: minH, paddingTop: padY, paddingBottom: padY }
           : { height: d.height }),
         paddingStart: startPad,
         paddingEnd: endPad,
