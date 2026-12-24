@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 4640 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 4740 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 4640 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 4740 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -559,5 +559,23 @@ test("calendar dark screenshot", async () => {
   const app = await open("../src/shots/calendar.tsx", { colorScheme: "dark", width: 760, height: 410 });
   await app.waitFor("text:ToneCalendar", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/calendar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("date-picker light screenshot", async () => {
+  const app = await open("../src/shots/date-picker.tsx", { colorScheme: "light", width: 760, height: 470 });
+  await app.waitFor("text:ToneDatePicker", { timeout: 10000 });
+  await app.press("role:combobox[Schedule]");
+  await app.waitFor("role:button[This week]", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/date-picker/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("date-picker dark screenshot", async () => {
+  const app = await open("../src/shots/date-picker.tsx", { colorScheme: "dark", width: 760, height: 470 });
+  await app.waitFor("text:ToneDatePicker", { timeout: 10000 });
+  await app.press("role:combobox[Schedule]");
+  await app.waitFor("role:button[This week]", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/date-picker/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

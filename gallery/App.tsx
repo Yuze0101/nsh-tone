@@ -18,6 +18,7 @@ import { InputDemo } from "./src/demos/input";
 import { NumberFieldDemo } from "./src/demos/number-field";
 import { OtpInputDemo } from "./src/demos/otp-input";
 import { CalendarDemo } from "./src/demos/calendar";
+import { DatePickerDemo } from "./src/demos/date-picker";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
 import { RadioGroupDemo } from "./src/demos/radio-group";
@@ -162,7 +163,7 @@ function ButtonsSection() {
 
 function FieldsSection() {
   return (
-    <GalleryCard title="Fields 表单" hint="Calendar · OTP · NumberField · ToneField · ToneInput · ToneSelect · ToneCombobox · error">
+    <GalleryCard title="Fields 表单" hint="DatePicker · Calendar · OTP · NumberField · ToneField · ToneInput · ToneSelect · ToneCombobox · error">
       <FieldDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <InputDemo />
@@ -172,6 +173,8 @@ function FieldsSection() {
       <OtpInputDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <CalendarDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <DatePickerDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <SelectDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
