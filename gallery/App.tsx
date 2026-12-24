@@ -77,6 +77,7 @@ import { FileDropzoneDemo } from "./src/demos/file-dropzone";
 import { FormDemo } from "./src/demos/form";
 import { TreeSelectDemo } from "./src/demos/tree-select";
 import { TransferDemo } from "./src/demos/transfer";
+import { LightboxDemo } from "./src/demos/lightbox";
 import {
   ToneApp,
   ToneInput,
@@ -539,6 +540,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Transfer 穿梭框" hint="dual pane · search · select all · move">
             <TransferDemo />
+          </GalleryCard>
+          <GalleryCard title="Lightbox 媒体灯箱" hint="fullscreen viewer · zoom · rotate · thumbs">
+            <LightboxDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

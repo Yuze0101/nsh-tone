@@ -838,4 +838,28 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.texts("id:demo-tf-main-source-list")).toEqual([
     "Visual AuditAutomated gateDraftsNot readyWhat's NewRelease notes",
   ]);
+  // Lightbox: open gallery, next slide, zoom/reset, close; thumbnail opens at a slide.
+  expect(app.texts("id:demo-lb-status")[0]).toBe("slide 0 · changes 0 · closes 0");
+  await app.press("id:demo-lb-open");
+  await app.waitFor("role:dialog[Mountain lake]", { timeout: 5000 });
+  expect(app.texts("id:demo-lb-counter")).toEqual(["1 / 4"]);
+  await app.press("id:demo-lb-next");
+  await app.waitUntil(
+    () => app.texts("id:demo-lb-status")[0] === "slide 1 · changes 1 · closes 0",
+    { timeout: 5000 }
+  );
+  expect(app.texts("id:demo-lb-title")).toEqual(["Forest path"]);
+  await app.press("id:demo-lb-zoom-in");
+  await app.waitUntil(() => app.texts("id:demo-lb-zoom-reset")[0] === "125%", { timeout: 5000 });
+  await app.press("id:demo-lb-zoom-reset");
+  await app.waitUntil(() => app.texts("id:demo-lb-zoom-reset")[0] === "1:1", { timeout: 5000 });
+  await app.press("id:demo-lb-close");
+  await app.waitUntil(() => app.shows("role:dialog") === false, { timeout: 5000 });
+  await app.waitUntil(() => app.texts("id:demo-lb-status")[0] === "slide 1 · changes 1 · closes 1", { timeout: 5000 });
+  await app.press("id:demo-lb-thumb-2");
+  await app.waitFor("role:dialog[Ocean cliffs]", { timeout: 5000 });
+  expect(app.texts("id:demo-lb-status")[0]).toBe("slide 2 · changes 1 · closes 1");
+  await app.press("id:demo-lb-close");
+  await app.waitUntil(() => app.shows("role:dialog") === false, { timeout: 5000 });
+  await app.waitUntil(() => app.texts("id:demo-lb-status")[0] === "slide 2 · changes 1 · closes 2", { timeout: 5000 });
 });

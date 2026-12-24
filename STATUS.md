@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 73/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 49/92 条目，总完成 84/222
-- **上一个完成**：`transfer`（ToneTransfer）—— 双栏穿梭框卡片：16pt 圆角 + shadowCard、onLayout ≥420pt 双栏 / 低于阈值堆叠、两 listbox 面板（全选复选头 + 计数、独立搜索行 32pt 凹槽井 + 聚焦环、16pt 复选选项行、禁用/悬停/选中）、中间 32pt 纸面移动钮与随布局旋转/镜像的 chevron、可见启用项全选与移动、键盘 Arrow/Home/End 循环跳过禁用 + Space/Enter 原生激活、空格/Enter 键盘焦点恢复、中文文案、`name` 注册 ToneForm、深色；6/6 测试、760×820 双色截图、双语文档、画廊 Transfer 卡片
-- **下一个**：`lightbox`（媒体灯箱 ToneLightbox，P1 原子，bucket B Dialog + Image；已置 in_progress）
+- **进度**：components 74/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 50/92 条目，总完成 85/222
+- **上一个完成**：`lightbox`（ToneLightbox）—— 常暗全屏图片查看器：base Dialog + Image、深色 92% 遮罩、玻璃头部（计数/标题/说明/关闭钮）、40pt 圆形上/下张、90% 宽 / 72% 高适配图片盒（16pt 圆角 + shadowLg）、加载环与错误 alert、浮动玻璃控制胶囊（上/下张、缩小、重置 1:1/%、放大、旋转、下载）、44pt 缩略图 tab 轨、0.5–4× 缩放、旋转/平移、滚轮/捏合/双击/拖拽滑动与下滑关闭、全局键盘快捷键、中英文案、应用深浅色下保持常暗；6/6 测试、760×820 双色截图、双语文档、画廊 Lightbox 卡片
+- **下一个**：`segmented-control`（分段控制器 ToneSegmentedControl，P1 原子，bucket B ToggleGroup + sharedElement；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，84/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，85/222 done）
 
 ## 已完成
 
@@ -102,10 +102,11 @@
 | form | 2026-12-25 | `packages/tone/src/ui/{form.tsx,form-context.ts,field.tsx,input.tsx,textarea.tsx,button.tsx,checkbox-group.tsx}`、`packages/tone/src/looks/form.ts`、`tests/components/{form.test.tsx,entries/form.tsx}`、`gallery/src/{demos,shots}/form.tsx`、`docs-site/src/content/api/form.{zh,en}.md`、`docs/screenshots/form/{light,dark}.png`、D-070 | ToneForm + ToneFieldset + ToneFormField：errors 映射、具名控件值注册与 values 合并、onSubmit/preventDefault/onFormSubmit、Enter 与 type=submit、card/plain fieldset 与禁用透传、字段上下文继承、ToneFormField 适配、深色；4/4 测试、3/3 画廊、audit 282 文件 0 违规 |
 | tree-select | 2026-12-25 | `packages/tone/src/ui/tree-select.tsx`、`packages/tone/src/looks/tree-select.ts`、`tests/components/{tree-select.test.tsx,entries/tree-select.tsx}`、`gallery/src/{demos,shots}/tree-select.tsx`、`docs-site/src/content/api/tree-select.{zh,en}.md`、`docs/screenshots/tree-select/{light,dark}.png`、D-071 | ToneTreeSelect：可搜索层级选择、Popover/Sheet、showPath、多选芯片 +N 与底栏、复选指示/徽标、键盘树导航、表单上下文、深色；6/6 测试、3/3 画廊、audit 286 文件 0 违规 |
 | transfer | 2026-12-25 | `packages/tone/src/ui/transfer.tsx`、`packages/tone/src/looks/transfer.ts`、`tests/components/{transfer.test.tsx,entries/transfer.tsx,entries/transfer-keyboard.tsx}`、`gallery/src/{demos,shots}/transfer.tsx`、`docs-site/src/content/api/transfer.{zh,en}.md`、`docs/screenshots/transfer/{light,dark}.png`、D-072 | ToneTransfer：双栏 listbox、复选指示 + 全选/半选、独立搜索、可见勾选移动、随宽度 420pt 切双栏/堆叠、旋转 chevron、键盘循环/Enter-Space、表单 name、深色；6/6 测试、3/3 画廊、audit 290 文件 0 违规 |
+| lightbox | 2026-12-25 | `packages/tone/src/ui/lightbox.tsx`、`packages/tone/src/looks/lightbox.ts`、`packages/tone/src/theme.ts`、`tests/components/{lightbox.test.tsx,entries/lightbox.tsx}`、`gallery/src/{demos,shots}/lightbox.tsx`、`gallery/src/assets/lightbox-{1,2,3,4}.png`、`docs-site/src/content/api/lightbox.{zh,en}.md`、`docs/screenshots/lightbox/{light,dark}.png`、D-073 | ToneLightbox：常暗全屏 Dialog + Image、缩放/旋转/平移、滚轮/双击/拖拽、缩略图轨、加载/错误、zh/en、主题独立；6/6 测试、3/3 画廊、audit 294 文件 0 违规 |
 
 ## 进行中
 
-- `lightbox`（ToneLightbox，2026-12-25 起）：P1 原子，bucket B Dialog + Image；下一步实现媒体灯箱 + 测试 + demo/截图/双语文档
+- `segmented-control`（ToneSegmentedControl，2026-12-25 起）：P1 原子，bucket B ToggleGroup + sharedElement；下一步实现分段控制器 + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -120,6 +121,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #74：`lightbox`（ToneLightbox）
+- 实现：主题层新增 `toneDarkToken`/`toneDarkColor`（按当前 config 缓存深色派生 token，不改应用外观）；新 look `packages/tone/src/looks/lightbox.ts`（常暗 92% 遮罩根、58pt 玻璃头/计数 pill/标题/说明/36pt 关闭、40pt 圆形上/下张、适配图片盒 16 圆角 + shadowLg、24pt 加载环、错误卡片、深色 glass-floating 控制胶囊/36pt 按钮/52pt 重置/分隔线、44pt 缩略图轨、深色焦点环；全深色 token）。新 UI `packages/tone/src/ui/lightbox.tsx`（`ToneLightbox`：base `Dialog` 全屏 `flex:1` 淡入、打开聚焦关闭钮、关闭钮/空白舞台/向下拖拽/Escape 关闭、受控/非受控索引 + loop、上一张/下一张/缩略图、0.5–4× 缩放步进 0.25、旋转 90°、平移夹取、滚轮/触控板捏合/原生捏合/双击/拖拽滑动与下滑关闭、加载环/错误 alert、`fitBox` 由 onLayout + Image.onLoad 自然尺寸计算、下载 onDownload 或 http/https openUrl、中英文案、打开期间 keymap 绑定 Left/Right/Home/End/plus/minus/0/r、`testID` 派生、`ui/index.ts`/`looks/index.ts` 导出）。修正 web 目标 `onLoadStart` 覆盖 loaded 导致图片停在 loading 的问题（移除 onLoadStart/fadeDuration，首次 effect 不重置媒体；web 实测图片 opacity 1）；双击用偶数 clickCount；禁用工具栏按钮 45% 满足 TONE-022。
+- 测试：`tests/components/lightbox.test.tsx` 6/6（入口 `entries/lightbox.tsx` 900×650 linux）：浅色常暗结构全部几何/颜色/阴影/圆角、tab 状态、关闭；导航按钮/缩略图/键盘/横向拖拽/向下拖拽关闭；缩放按钮/边界禁用/旋转/重置/滚轮/键盘/双击；舞台按压与 Escape 关闭、nochrome（loop false/无缩略图/无下载/禁 backdrop）、单项与 openUrl 下载；中文本地化与 `failImages` 错误卡片；主题独立 + onDownload 日志。
+- Demo/截图：`gallery/src/demos/lightbox.tsx`（打开按钮 + 3 张预览 + 受控索引状态行）、`gallery/src/shots/lightbox.tsx`（全屏 760×820，4 张 960×640 新样例图 `gallery/src/assets/lightbox-{1..4}.png`）、`gallery/App.tsx` 新增 **Lightbox 媒体灯箱** 卡片；`gallery/App.test.tsx` 3/3（打开、next、zoom 125%/复位、关闭、缩略图打开 Ocean cliffs、关闭）；`docs/screenshots/lightbox/{light,dark}.png` 760×820 已目检（浅色应用第 1 张 Mountain lake，深色应用第 2 张 Forest path，验证常暗 token 且两图不同）；gallery 双色重拍并目检底部 Transfer + Lightbox 卡片；画廊高度保持 headless 13920 / web 13240（新卡片 478×72/73 落在既有行内）；更新 `gallery/.shots/Screenshots.test.tsx` lightbox tests、`tests/gallery.test.ts` dims、`scripts/screenshot.ts` EXPECTED。
+- 文档：`docs-site/src/content/api/lightbox.{zh,en}.md`（order 74，group core；类型、API 全表、look 导出、呈现/导航/缩放旋转平移/手势/键盘/下载/媒体状态/语言行为、布局/导航/缩放/无 chrome/中文错误/主题独立/web 截图实测、与 Tone 差异与扩展）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 294 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test lightbox.test.tsx` 6/6；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 4/4；`progress.mjs --check --strict` 0 违规（85/222）；TSV `audit=pass`；决策 D-073；下一项 `segmented-control` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #73：`transfer`（ToneTransfer）
 - 实现：新 look `packages/tone/src/looks/transfer.ts`（`TransferLookOptions`、`TransferOptionState`、`transferLook`：16 圆角 `tone-bg-card`+`shadowCard` 根卡、column/row 切换与等宽 pane、38pt 头部/全选/计数、32pt 凹槽搜索井与 accent 聚焦环、无边框搜索 Input、10 圆角选项行与 16pt bevel/trough 复选指示、0.45 禁用、32pt 纸面操作钮与 `shadowXs`/hover/active/focus/disabled、随 `wide` 旋转的 chevron 包裹；全 token）。新 UI `packages/tone/src/ui/transfer.tsx`（`ToneTransfer`/`Transfer`/`TransferProps`/默认导出、`ToneTransferItem`：目标/源按 `items` 原序切分、受控/非受控目标 id 数组、独立勾选集合与查询、可见启用项全选/清空、可见勾选移动（追加/过滤 + 清理勾选）、独立实时计数、`role=listbox`/`role=option`/`role=button` 无障碍态、`onLayout` 420pt 响应式布局、选项 ArrowUp/Down 循环 + Home/End 跳过禁用 + 忽略 IME、Space/Enter 原生按压、键盘勾选后 `setTimeout(0)` 焦点恢复、英文/中文文案、`name` 通过 `useToneFormValue` 注册 ToneForm、`testID` 派生、`ui/index.ts`/`looks/index.ts` 导出）。实现中修复 `renderPane` 提前读取 signals 导致受控搜索输入失焦只留首字符的问题：所有动态读取移入 JSX 表达式。

@@ -1145,3 +1145,25 @@ test("transfer dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/transfer/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("lightbox light screenshot", async () => {
+  const app = await open("../src/shots/lightbox.tsx", { colorScheme: "light", width: 760, height: 820 });
+  await app.waitFor("text:Mountain lake", { timeout: 10000 });
+  await app.waitUntil(() => app.viewStyle("id:shot-lb-image")?.opacity === 1, { timeout: 5000 });
+  await new Promise((r) => setTimeout(r, 200));
+  const png = await app.screenshot("docs/screenshots/lightbox/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("lightbox dark screenshot", async () => {
+  const app = await open("../src/shots/lightbox.tsx", { colorScheme: "dark", width: 760, height: 820 });
+  await app.waitFor("text:Mountain lake", { timeout: 10000 });
+  await app.waitUntil(() => app.viewStyle("id:shot-lb-image")?.opacity === 1, { timeout: 5000 });
+  // The viewer forces dark tokens either way; advance to slide 2 for the dark shot.
+  await app.press("id:shot-lb-next");
+  await app.waitFor("text:Forest path", { timeout: 5000 });
+  await app.waitUntil(() => app.viewStyle("id:shot-lb-image")?.opacity === 1, { timeout: 5000 });
+  await new Promise((r) => setTimeout(r, 200));
+  const png = await app.screenshot("docs/screenshots/lightbox/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

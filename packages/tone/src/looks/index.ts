@@ -55,3 +55,4 @@ export * from "./file-dropzone";
 export * from "./form";
 export * from "./tree-select";
 export * from "./transfer";
+export * from "./lightbox";
