@@ -350,3 +350,107 @@ export const TONE_RESPONSIVE_REFERENCE = {
   "safe-left": "env(safe-area-inset-left, 0px)",
   "safe-right": "env(safe-area-inset-right, 0px)",
 } as const;
+
+/** Tone's first six curated accents (TONE_ACCENT_PRESETS) with calibrated light/dark tokens. */
+export const TONE_ACCENT_CALIBRATED_SCHEMA = [
+  {
+    id: "obsidian",
+    labelZh: "纯墨",
+    labelEn: "Graphite",
+    hex: "#09090b",
+    isMono: true,
+    light: { accent: "#09090b", solid: "#09090b", solidHover: "#27272a", active: "#000000", onAccent: "#ffffff", ink: "#09090b", soft: "#f4f4f5", border: "#d4d4d8", ring: "rgba(9, 9, 11, 0.2)", selectionBg: "rgba(9, 9, 11, 0.12)", bgSelected: "rgba(9, 9, 11, 0.06)" },
+    dark: { accent: "#fafafa", solid: "#fafafa", solidHover: "#e4e4e7", active: "#d4d4d8", onAccent: "#0a0a0b", ink: "#fafafa", soft: "rgba(250, 250, 250, 0.1)", border: "rgba(250, 250, 250, 0.2)", ring: "rgba(250, 250, 250, 0.28)", selectionBg: "rgba(250, 250, 250, 0.2)", bgSelected: "rgba(250, 250, 250, 0.12)" },
+  },
+  {
+    id: "terracotta",
+    labelZh: "赤陶",
+    labelEn: "Tomato",
+    hex: "#cc3a1d",
+    isMono: false,
+    light: { accent: "#cc3a1d", solid: "#cc3a1d", solidHover: "#b73116", active: "#a32911", onAccent: "#ffffff", ink: "#b92c11", soft: "#feebe7", border: "#f9c6bc", ring: "rgba(204, 58, 29, 0.3)", selectionBg: "rgba(204, 58, 29, 0.16)", bgSelected: "rgba(204, 58, 29, 0.09)" },
+    dark: { accent: "#c43519", solid: "#c43519", solidHover: "#d33e20", active: "#a32911", onAccent: "#ffffff", ink: "#ff977d", soft: "rgba(204, 58, 29, 0.18)", border: "rgba(229, 77, 46, 0.36)", ring: "rgba(255, 151, 125, 0.38)", selectionBg: "rgba(229, 77, 46, 0.24)", bgSelected: "rgba(229, 77, 46, 0.16)" },
+  },
+  {
+    id: "cobalt",
+    labelZh: "蔚蓝",
+    labelEn: "Blue",
+    hex: "#006fca",
+    isMono: false,
+    light: { accent: "#006fca", solid: "#006fca", solidHover: "#005eb0", active: "#004e94", onAccent: "#ffffff", ink: "#1d5796", soft: "#f2f6fb", border: "#d7e4f2", ring: "rgba(0, 111, 202, 0.28)", selectionBg: "rgba(0, 111, 202, 0.16)", bgSelected: "rgba(0, 111, 202, 0.09)" },
+    dark: { accent: "#0068c0", solid: "#0068c0", solidHover: "#0b75d1", active: "#0058a6", onAccent: "#ffffff", ink: "#70b8ff", soft: "rgba(0, 112, 204, 0.16)", border: "rgba(0, 144, 255, 0.36)", ring: "rgba(112, 184, 255, 0.38)", selectionBg: "rgba(0, 144, 255, 0.24)", bgSelected: "rgba(0, 144, 255, 0.16)" },
+  },
+  {
+    id: "forest",
+    labelZh: "青松",
+    labelEn: "Jade",
+    hex: "#1a7e64",
+    isMono: false,
+    light: { accent: "#1a7e64", solid: "#1a7e64", solidHover: "#146b54", active: "#0f5945", onAccent: "#ffffff", ink: "#156f57", soft: "#eef8f3", border: "#cde8db", ring: "rgba(26, 126, 100, 0.28)", selectionBg: "rgba(26, 126, 100, 0.16)", bgSelected: "rgba(26, 126, 100, 0.09)" },
+    dark: { accent: "#17785e", solid: "#17785e", solidHover: "#1e856a", active: "#12644e", onAccent: "#ffffff", ink: "#1fd8a4", soft: "rgba(27, 127, 101, 0.16)", border: "rgba(41, 163, 131, 0.36)", ring: "rgba(31, 216, 164, 0.38)", selectionBg: "rgba(41, 163, 131, 0.24)", bgSelected: "rgba(41, 163, 131, 0.16)" },
+  },
+  {
+    id: "indigo",
+    labelZh: "鸢尾",
+    labelEn: "Iris",
+    hex: "#5b5bd6",
+    isMono: false,
+    light: { accent: "#5b5bd6", solid: "#5b5bd6", solidHover: "#5151cd", active: "#4747b8", onAccent: "#ffffff", ink: "#5753c6", soft: "#f0f1fe", border: "#cbd1fb", ring: "rgba(91, 91, 214, 0.28)", selectionBg: "rgba(91, 91, 214, 0.16)", bgSelected: "rgba(91, 91, 214, 0.09)" },
+    dark: { accent: "#5b5bd6", solid: "#5b5bd6", solidHover: "#6e6ade", active: "#5151cd", onAccent: "#ffffff", ink: "#b1a9ff", soft: "rgba(91, 91, 214, 0.16)", border: "rgba(91, 91, 214, 0.36)", ring: "rgba(91, 91, 214, 0.38)", selectionBg: "rgba(91, 91, 214, 0.24)", bgSelected: "rgba(91, 91, 214, 0.16)" },
+  },
+  {
+    id: "crimson",
+    labelZh: "朱砂",
+    labelEn: "Red",
+    hex: "#ce2d32",
+    isMono: false,
+    light: { accent: "#ce2d32", solid: "#ce2d32", solidHover: "#b82328", active: "#a11c21", onAccent: "#ffffff", ink: "#bf2328", soft: "#fdf1f2", border: "#f4d1d2", ring: "rgba(206, 45, 50, 0.28)", selectionBg: "rgba(206, 45, 50, 0.16)", bgSelected: "rgba(206, 45, 50, 0.09)" },
+    dark: { accent: "#c6292e", solid: "#c6292e", solidHover: "#d6353a", active: "#a82024", onAccent: "#ffffff", ink: "#ff9592", soft: "rgba(207, 46, 51, 0.16)", border: "rgba(229, 72, 77, 0.36)", ring: "rgba(255, 149, 146, 0.38)", selectionBg: "rgba(229, 72, 77, 0.24)", bgSelected: "rgba(229, 72, 77, 0.16)" },
+  },
+] as const;
+
+/** Radix-family semantic status seeds (FAMILY_SEMANTIC_STATUS.radix) used to recalibrate per canvas. */
+export const TONE_STATUS_SEED_SCHEMA = {
+  light: { success: "#1a7e64", warning: "#b87700", danger: "#ce2d32", info: "#2563a8", ai: "#5b5bd6" },
+  dark: { success: "#17785e", warning: "#ffc53d", danger: "#c6292e", info: "#0068c0", ai: "#5858d2" },
+} as const;
+
+export const TONE_DENSITY_SCHEMA = {
+  compact: {
+    "control-h": 30, "control-h-sm": 26, "control-h-md": 30, "control-h-lg": 36,
+    "row-py": 6, "card-p": 14, "gap-inline": 4, "gap-field": 8, "gap-section": 18, "grid-gutter": 16,
+  },
+  default: {
+    "control-h": 36, "control-h-sm": 32, "control-h-md": 36, "control-h-lg": 42,
+    "row-py": 10, "card-p": 20, "gap-inline": 6, "gap-field": 12, "gap-section": 24, "grid-gutter": 20,
+  },
+  spacious: {
+    "control-h": 44, "control-h-sm": 38, "control-h-md": 44, "control-h-lg": 48,
+    "row-py": 14, "card-p": 24, "gap-inline": 8, "gap-field": 16, "gap-section": 32, "grid-gutter": 24,
+  },
+} as const;
+
+export const TONE_FONT_SIZE_SCALE: Record<string, number> = {
+  "12": 0.8, "13": 0.8667, "14": 0.9333, "15": 1, "16": 1.0667,
+  "17": 1.1333, "18": 1.2, "19": 1.2667, "20": 1.3333,
+};
+
+export const TONE_FONT_LEADING: Record<string, { body: number; normal: number }> = {
+  "12": { body: 1.68, normal: 1.72 }, "13": { body: 1.66, normal: 1.7 }, "14": { body: 1.64, normal: 1.67 },
+  "15": { body: 1.62, normal: 1.65 }, "16": { body: 1.6, normal: 1.62 }, "17": { body: 1.58, normal: 1.6 },
+  "18": { body: 1.55, normal: 1.56 }, "19": { body: 1.53, normal: 1.54 }, "20": { body: 1.5, normal: 1.52 },
+};
+
+export const TONE_RADIUS_PRESET_SCHEMA = {
+  none: { sm: 0, md: 0, lg: 0, xl: 0, cornerShape: "round" },
+  sm: { sm: 3, md: 5, lg: 8, xl: 12, cornerShape: "superellipse(1.5)" },
+  md: { sm: 6, md: 10, lg: 16, xl: 22, cornerShape: "superellipse(1.75)" },
+  lg: { sm: 8, md: 14, lg: 20, xl: 28, cornerShape: "superellipse(1.9)" },
+  full: { sm: 12, md: 18, lg: 26, xl: 34, cornerShape: "superellipse(2)" },
+} as const;
+
+export const TONE_WEIGHT_SCHEMA = {
+  light: { light: 300, regular: 350, medium: 450, semibold: 550, bold: 600 },
+  normal: { light: 300, regular: 400, medium: 500, semibold: 600, bold: 700 },
+  bold: { light: 400, regular: 500, medium: 600, semibold: 700, bold: 700 },
+} as const;

@@ -89,6 +89,19 @@
 - **待确认**：`tone-*` 前缀命名如用户倾向其他方案（如短名），只需改生成器映射；记入 STATUS 假设。
 - **证据**：`scripts/build-theme.ts`、`theme/schema/`、`packages/tone/theme/`、`tests/theme.test.ts`、`tests/theme-check/`。
 
+### D-017 主题运行时与 ThemeController（W-04，2026-12-24）
+- **决定**：
+  - NSH `setTheme` 是整份替换、未给 token 回落到 NSH 默认主题，因此每次切换都从生成的 `BASE_TONE_THEME` + 派生覆盖合成完整 `cssVars`（`composeToneTheme`）再 `setTheme`；切换后所有 `tone-*` 与内置别名（`background`/`primary`…）即时生效。
+  - `ToneThemeController`：`setCanvas`（neutral/sand/slate/paper）、`setAccent`（首批 6 个精选 preset：obsidian/terracotta/cobalt/forest/indigo/crimson，或任意 `#rrggbb` 走 OKLCH 派生）、`setDensity`（compact/default/spacious）、`setFontSize`（12–20）、`setRadius`（none/sm/md/lg/full）、`setFontWeight`（light/normal/bold）、`setMotion`（full/reduced/instant）、`set({...})`、`reset()`、`derive()`、`apply()`；配置存于名为 `configSignal` 的 NSH signal，可响应式读取（`toneThemeConfig()`）。
+  - 派生逻辑移植自 Tone `theme-engine.ts` + `color.ts`（MIT）：4 画布 × 6 强调 × light/dark 的 accent/status/switch 校准与 WCAG 守卫；自定义 hex 走 OKLCH 派生（色彩夹在 C 0.06–0.18、L 钳制；单色走 mono 分支；纯度不足回落 obsidian .24/.9 区间）；status 组按 `deriveCalibratedStatusGroup` 按画布重校准（种子用 Radix 家族）；`tone-chart-4` 跟随 accent。禁用纯色字面量逻辑/预设数据由生成器写入 `packages/tone/src/generated/`，确保 nshm 自包含（文件不出包）。
+  - `ToneThemeScope`（`runtime.tsx`）用 TSX `context()` 覆盖 **density / fontSize / radius / fontWeight / motion** 五轴；未设轴继承外层 scope 再回落到全局配置；深浅色仍为全局 `setColorScheme`（D-009，P-002 未决）。look 层通过 `useToneScope()` / `useToneMetrics()` / `useToneMotion()` 读取并生成 `style`（NSH 无子树 CSS 变量）。
+  - `finishes.ts`：阴影/bevel/玻璃（来自 elevation/glass schema 生成的 `finishes-data.ts`）按 `colorScheme()` 取 light/dark；提供 `toneFocusShadow`/`toneInputFocusShadow`/`toneDangerFocusShadow`（把 `var()`/`color-mix()` 解析成具体 `rgba()`，因主题 token 不承载阴影）、`toneGlassStyle(kind, {clarity})`、`toneBackdropFilter`。Tone solid-first：默认表面不玻璃，仅浮层/媒体小控件用玻璃；Linux/GPUI 等降级由 look/平台层处理。
+  - `motion.ts`：从 motion schema 生成 durations/easings/springs；`resolveTransition(mode, spec)`：instant→0ms linear；reduced（或系统 `reduceMotion()`）→120ms `out` 无弹簧位移；full→指定时长/缓动（默认 160ms `out`）或弹簧 `{stiffness,damping,mass}`；`toneTransitionStyle`/`toneSpringTimingFunction`。全局 motion=instant/reduced 同时改写 theme 里的 `tone-dur-*` 数值（0 / 120ms，skeleton 保留 1600）。
+  - P0-4 额外：`ToneApp` 根容器（`flex-1 bg-tone-bg font-sans` + 默认 scope）。
+- **验证**：`tests/runtime-check`（path 依赖 `../../packages/tone`）`nsh check` ✅、`nsh test` 4/4 ✅（4 画布、6 强调、light/dark、自定义 hex AA、五轴、嵌套 scope、finishes/motion）；`node --test tests/color.test.ts` 6/6；`node --test tests/theme.test.ts` 7/7；`build-theme --check` 通过。
+- **假设**：验收所说「6 强调」取 Tone `TONE_ACCENT_PRESETS` 前六个；其余 61+ 预设与 6 个 palette family 未纳入 P0（P1 可扩展生成器）。记入 STATUS 假设。
+- **证据**：`packages/tone/`（nsh.json、src/*、README.md）、`tests/runtime-check/`、`tests/color.test.ts`、`scripts/build-theme.ts`。
+
 ---
 
 ## Pending（待确认 / 待验证）

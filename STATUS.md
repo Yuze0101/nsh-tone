@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 3/18（W-01、W-02、W-03 已完成）
-- **上一个完成**：W-03（P0-2）theme 生成管线：`theme/schema/` → `packages/tone/theme/{tone.theme.json,tailwind.json,contrast-report.*}`，362/362 token 归类、52/52 对比度检查通过、`nsh check`/`nsh test` 验证通过
-- **下一个**：W-04（P0-3）主题运行时与 ThemeController（`theme.ts` / `finishes.ts` / `motion.ts` / `runtime.tsx` / `ToneThemeScope`）
+- **进度**：components 0/116 component、0/88 pattern；workstreams 4/18（W-01..W-04 已完成）
+- **上一个完成**：W-04（P0-3）主题运行时与 ThemeController：`packages/tone` TSX nshm（theme/finishes/motion/runtime），4 画布 × 6 强调 × light/dark、OKLCH 自定义派生、五轴切换、`ToneThemeScope` 局部覆盖；`nsh test` 4/4 + `node --test` 13/13
+- **下一个**：W-05（P0-6）look 基础设施（looks 约定 + 禁止颜色字面量守卫 + 首批 look）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -21,6 +21,7 @@
 | 驾驶舱协议 | 2026-12-24 | `CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/registry/components.tsv`、`docs/registry/workstreams.tsv`、`scripts/progress.mjs` | 204 条目矩阵 + 18 工作流 + DoD 门禁 |
 | W-02（P0-1） | 2026-12-24 | `vendor/nsh`、`docs/spikes/gaps.md`、`docs/spikes/app/`、`docs/decisions.md` D-015 | fork NSH（pin `855df3a`，分支 `nsh-tone`）+ 9 项缺口验证；`nsh check` PASS、`nsh test` 2/2 |
 | W-03（P0-2） | 2026-12-24 | `theme/schema/`、`scripts/build-theme.ts`、`packages/tone/theme/`、`tests/theme.test.ts`、`tests/theme-check/`、D-016 | 362/362 Tone token 归类（149 色/140 数/4 字体/25 tailwind/44 排除）；52/52 WCAG+APCA 通过；node test 7/7、`nsh check` PASS、`nsh test` 2/2 |
+| W-04（P0-3） | 2026-12-24 | `packages/tone/`（nsh.json + src + README）、`tests/runtime-check/`、`tests/color.test.ts`、D-017 | 4 画布 × 6 强调 × light/dark、OKLCH hex AA 派生、density/fontSize/radius/weight/motion 轴、`ToneThemeScope` 嵌套；nsh test 4/4、node test 13/13 |
 
 ## 进行中
 
@@ -39,6 +40,16 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · W-04（P0-3）主题运行时与 ThemeController
+
+- 建立 `packages/tone` TSX nshm（`nsh.json` 导出 `nsh-tone` → `src/index.tsx`）：`color.ts`、`theme.ts`、`finishes.ts`、`motion.ts`、`runtime.tsx` + 生成数据 `src/generated/{base-theme,theme-presets,finishes-data,motion-data}.ts`
+- `scripts/build-theme.ts` 增出 4 个运行期数据文件（nshm 自包含，不引包外文件）；仍 362/362 token 归类、52/52 对比度
+- API：`ToneThemeController.{set,reset,derive,apply,setCanvas,setAccent,setDensity,setFontSize,setRadius,setFontWeight,setMotion}`、`composeToneTheme`、`ToneThemeScope`、`ToneApp`、`useToneScope/useToneMetrics/useToneMotion`、`toneFinishes/toneFocusShadow/toneGlassStyle`、`resolveTransition`
+- 验证：`tests/runtime-check`（`nsh add --path ../../packages/tone`）`nsh check` ✅、`nsh test` 4/4 ✅；`node --test tests/color.test.ts` 6/6；`tests/theme.test.ts` 7/7
+- 备注：一次 NSH 测试因窗口高 900 裁剪了下半部分 scope 探针文本，改为 2400 高后确认嵌套 scope 生效（非运行时问题）
+- 假设：6 强调 = Tone 前 6 个精选 preset（obsidian/terracotta/cobalt/forest/indigo/crimson）；其余预设后置 P1
+- 未决：P-002 局部深浅色（当前全局，D-009 默认）；P-001 库名占位 `nsh-tone`
 
 ### 2026-12-24 · W-03（P0-2）theme 生成管线
 
@@ -79,7 +90,9 @@
 | 2026-12-24 | GenUI 先 TSX 纯 TS 引擎，QuickJS 性能不够再下沉 Rust nshm | D-011 | P2（W-14）spike |
 | 2026-12-24 | 分析用的两个仓库浅克隆在任务临时目录，不随项目保存；需要时重新 clone | 避免污染工作目录 | 需要复核仓库时 |
 | 2026-12-24 | Tone 原始 token 统一 `tone-*` 前缀，NSH 内置 shadcn 名保留并 alias 到原 token（D-016） | 避免 `accent` 等命名冲突，1:1 可追溯 | 若用户偏好其他前缀，改 `scripts/build-theme.ts` 映射即可 |
-| 2026-12-24 | 阴影/玻璃渐变不进 `tailwind.json`（light/dark 不同），由 W-04 `finishes.ts` 提供 | NSH tailwind 扩展静态单值 | W-04 实现时确认 |
+| 2026-12-24 | 阴影/玻璃渐变不进 `tailwind.json`（light/dark 不同），由 W-04 `finishes.ts` 提供 | NSH tailwind 扩展静态单值 | 已实现（D-017） |
+| 2026-12-24 | 「6 个强调色」取 Tone `TONE_ACCENT_PRESETS` 前六个（obsidian/terracotta/cobalt/forest/indigo/crimson）；其余精选与 6 个 palette 家族 P1 扩展 | PLAN 写 6 强调，Tone 全集 70+ | P1 扩展主题库时确认 |
+| 2026-12-24 | 自定义 hex accent 的 OKLCH 派生与 status 重校准移植自 Tone `theme-engine.ts`；非精选家族的 status 种子用 Radix 家族 | 与 Tone 自定义 hex 行为一致 | 若需全家族逐项对照，P1 补 |
 
 ## 已知偏差 / 待复核
 
