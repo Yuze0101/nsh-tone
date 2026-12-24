@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 8/18（W-01..W-08 已完成）
-- **上一个完成**：W-08（P0-9）fork 补效果初版：`vendor/nsh@5b5c995` 新增 `cornerExponent`（core style + web `corner-shape:superellipse(K)` + Rust builder）；backlog 清单 `docs/spikes/fork-effects.md`；cargo 测试 93+1、web check、JS syntax 通过
-- **下一个**：W-09（P0-7）gallery 应用 + NSH 测试 harness + 截图脚本
+- **进度**：components 0/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）
+- **上一个完成**：W-09（P0-7）gallery 应用（两栏 8 区段 + 实时主题工具条）+ `scripts/run-tests.ts` harness（ALL PASS 13/13 步骤）+ `scripts/screenshot.ts`（web 目标 light/dark 1100×1500 PNG）；gallery `nsh test` 2/2
+- **下一个**：P0-8 首批组件 `button`（ToneButton：包装 `nsh/base` Button + buttonLook，impl/test/demo/doc/shot/audit 齐备）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -26,6 +26,7 @@
 | W-06 | 2026-12-24 | `theme/icons/`、`scripts/build-icons.ts`、`packages/tone/src/icons.tsx`、`tests/icons-check/`、`tests/icons.test.ts`、D-019 | 41 Lucide SVG（ISC）+ 42 native key；25 个 ToneIcon 导出；尺寸 12/14/16/20/24；nsh test 3/3、node test 5/5 |
 | W-07 | 2026-12-24 | `packages/tone/src/fonts/`、`packages/tone/fonts/{manifest.json,licenses,README.md}`、`packages/tone/src/generated/fonts/`、`scripts/build-fonts.ts`、`tests/fonts-check/`、`tests/fonts.test.ts`、D-020 | Latin 3 默认；CJK 4 套 feature 子路径可增减；13 字体嵌入 WOFF2+registerFont；授权附齐；nsh test 2/2、node test 4/4 |
 | W-08 | 2026-12-24 | `vendor/nsh@5b5c995`（`crates/nsh-core/src/style.rs`、`element/style.rs`、`crates/nsh-platform-web/src/encode.rs`、`web/nsh.js`）、`docs/spikes/fork-effects.md`、D-021 | `cornerExponent` 0.5–4 + web `superellipse(K)` 精确渲染；native 0.6 近似；backlog 列明；cargo test 94/94、web check、JS check |
+| W-09 | 2026-12-24 | `gallery/`（App.tsx + tests + README + .shots）、`scripts/run-tests.ts`、`scripts/screenshot.ts`、`tests/README.md`、`tests/gallery.test.ts`、`docs/screenshots/gallery/{light,dark}.png`、D-022 | gallery 8 区段 + 实时主题工具条；harness ALL PASS 13/13；web 截图 light/dark 1100×1500 实测；gallery test 2/2 |
 
 ## 进行中
 
@@ -44,6 +45,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · W-09（P0-7）gallery + NSH 测试 harness + 截图脚本
+
+- `gallery/`：nsh.json（theme/tailwind/path dep `nsh-tone` + lock）、App.tsx（两栏 8 区段覆盖全部 look 家族 + 主题工具条 + ToneThemeScope demo + 引入 MiSans 展示中文）、App.test.tsx 2/2、README、`.shots/Screenshots.test.tsx`
+- `scripts/run-tests.ts`：node tests 6 文件 + 6 个 NSH 应用 `nsh check`/`nsh test`；本轮输出 `ALL PASS 13/13`；`tests/README.md` 记录实测注意事项
+- `scripts/screenshot.ts`：真实目标截图（macOS 主机默认 macos，其余 web）；本轮 Linux 主机 `--target web` 出 `docs/screenshots/gallery/light.png`（191KB）/ `dark.png`（195KB），1100×1500，视觉复查无裁切
+- 发现：`nsh test --target linux` 在本无显示环境出暗/空白图（不采用）；截图需真实目标（headless 不绘制）；gallery-ready 哨兵需独立 Text 才能用精确 `text:` waitFor；顶层读取 controller config 非响应式，工具条改为 getter 读取
+- 未决：macOS 宿主截图待后续 macOS 节点（不伪造）；COMPONENT 组件 demo 随 P0-8 接入 `gallery/src/demos/`
 
 ### 2026-12-24 · W-08（P0-9）fork 补效果初版
 
@@ -133,6 +142,7 @@
 | 2026-12-24 | 自定义 hex accent 的 OKLCH 派生与 status 重校准移植自 Tone `theme-engine.ts`；非精选家族的 status 种子用 Radix 家族 | 与 Tone 自定义 hex 行为一致 | 若需全家族逐项对照，P1 补 |
 | 2026-12-24 | 字体以 base64 嵌进生成 TS + 运行时 `registerFont`（替代 import .woff2），因 NSH 拒绝 app 目录外资产导入；原始 WOFF2 仅保存在 gitignored `theme/fonts/source/` 供重建 | NSH `plugin.rs ship()` 限制；nshm 无资产导入机制 | fork 支持 nshm 资产后改回文件导入（W-08/P1） |
 | 2026-12-24 | `cornerExponent` 的 native 渲染保持 continuous 0.6 近似；精确 native 指数后置 backlog。TSX looks 暂不设置 `cornerExponent`（当前测试用系统 `nsh 0.11.0` 类型无此键），换 fork CLI 后接入 1.75 / 胶囊 1.06 | W-08 fork 初版范围 | P0 组件验收前若用 fork CLI 构建则补上 |
+| 2026-12-24 | 当前截图证据用 `nsh test --target web`（真实 web 运行时，1100×1500 PNG）；macOS light/dark 截图在 macOS 节点补拍；Linux `--target linux` 在无显示环境不可用 | 本机为 Linux 无 macOS 宿主，D-012 规定 macOS 首个验收 | macOS 可用时运行 `node scripts/screenshot.ts`（默认 macos） |
 
 ## 已知偏差 / 待复核
 

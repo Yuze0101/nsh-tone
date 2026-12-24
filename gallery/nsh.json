@@ -1,0 +1,160 @@
+{
+  "name": "NSH Tone Gallery",
+  "id": "com.example.nsh-tone-gallery",
+  "theme": "../packages/tone/theme/tone.theme.json",
+  "dependencies": {
+    "nsh-tone": {
+      "path": "../packages/tone"
+    }
+  },
+  "tailwind": {
+    "radius": {
+      "sm": 6,
+      "md": 10,
+      "lg": 16,
+      "xl": 22,
+      "pill": 9999
+    },
+    "fontFamily": {
+      "sans": "Tone CJK Sans",
+      "mono": "Tone Mono",
+      "display": "Tone CJK Sans",
+      "kbd": "Tone Sans"
+    },
+    "fontSize": {
+      "2xs": 12,
+      "xs": 12,
+      "sm": 13,
+      "caption": 14,
+      "base": 15,
+      "lg": 17,
+      "xl": 19,
+      "xl-plus": 21,
+      "2xl": 25,
+      "3xl": 31
+    },
+    "fontWeight": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "tracking": {
+      "tighter": -0.028,
+      "tight": -0.018,
+      "normal": 0,
+      "wide": 0.02,
+      "display": -0.024,
+      "heading": -0.015,
+      "body": -0.004
+    },
+    "leading": {
+      "none": 1,
+      "tight": 1.22,
+      "snug": 1.38,
+      "body": 1.62,
+      "normal": 1.65,
+      "relaxed": 1.75
+    },
+    "ease": {
+      "out": [
+        0.23,
+        1,
+        0.32,
+        1
+      ],
+      "exit": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "exit-spatial": [
+        0.55,
+        0,
+        1,
+        0.45
+      ],
+      "in-out": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "drawer": [
+        0.32,
+        0.72,
+        0,
+        1
+      ],
+      "dialog-spring": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "press-release": [
+        0.22,
+        1.04,
+        0.36,
+        1
+      ],
+      "spring": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "spring-snappy": [
+        0.22,
+        1.03,
+        0.36,
+        1
+      ],
+      "spring-tactile": [
+        0.22,
+        1.08,
+        0.36,
+        1
+      ],
+      "spring-soft": [
+        0.19,
+        1,
+        0.22,
+        1
+      ],
+      "skeleton": [
+        0.4,
+        0,
+        0.2,
+        1
+      ]
+    },
+    "blur": {
+      "edge-sm": 8,
+      "edge-md": 16,
+      "edge-lg": 28,
+      "glass": 14,
+      "glass-clear": 4,
+      "glass-bar": 18,
+      "glass-pill": 10,
+      "glass-floating": 24,
+      "glass-media": 16
+    },
+    "breakpoints": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "2xl": 1536
+    },
+    "container": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "editorial": 1440
+    }
+  }
+}

@@ -1,0 +1,52 @@
+// Gallery skeleton + test harness + screenshot artifact checks (W-09).
+// Run: node --test tests/gallery.test.ts
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+test("gallery manifest uses the generated Tone theme and tailwind extension", () => {
+  const nsh = JSON.parse(readFileSync(join(ROOT, "gallery/nsh.json"), "utf8"));
+  assert.equal(nsh.name, "NSH Tone Gallery");
+  assert.equal(resolve(ROOT, "gallery", nsh.theme), join(ROOT, "packages/tone/theme/tone.theme.json"));
+  const tailwind = JSON.parse(readFileSync(join(ROOT, "packages/tone/theme/tailwind.json"), "utf8"));
+  assert.deepEqual(nsh.tailwind, tailwind, "gallery nsh.json tailwind drifted from packages/tone/theme/tailwind.json");
+  assert.equal(nsh.dependencies["nsh-tone"].path, "../packages/tone");
+  assert.ok(existsSync(join(ROOT, "gallery/tsconfig.json")));
+  assert.ok(existsSync(join(ROOT, "gallery/App.tsx")));
+  assert.ok(existsSync(join(ROOT, "gallery/App.test.tsx")));
+  assert.ok(existsSync(join(ROOT, "gallery/.shots/Screenshots.test.tsx")));
+});
+
+test("harness scripts exist and are wired", () => {
+  for (const file of ["scripts/run-tests.ts", "scripts/screenshot.ts", "tests/README.md"]) {
+    assert.ok(existsSync(join(ROOT, file)), `missing ${file}`);
+  }
+  const runner = readFileSync(join(ROOT, "scripts/run-tests.ts"), "utf8");
+  assert.match(runner, /tests\/.*\.test\.ts|\.endsWith\("\.test\.ts"\)/);
+  assert.match(runner, /nsh/);
+  const shots = readFileSync(join(ROOT, "scripts/screenshot.ts"), "utf8");
+  assert.match(shots, /--target/);
+  assert.match(shots, /Screenshots\.test\.tsx/);
+  assert.match(shots, /process\.platform === "darwin" \? "macos" : "web"/);
+});
+
+test("gallery light/dark screenshots are real PNGs with expected size", () => {
+  for (const name of ["light", "dark"]) {
+    const file = join(ROOT, "docs/screenshots/gallery", `${name}.png`);
+    assert.ok(existsSync(file), `missing ${name}.png`);
+    const data = readFileSync(file);
+    assert.ok(statSync(file).size > 10_000, `${name}.png too small`);
+    assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${name}.png is not a PNG`);
+    // IHDR width/height (big-endian at bytes 16..24).
+    assert.equal(data.readUInt32BE(16), 1100);
+    assert.equal(data.readUInt32BE(20), 1500);
+  }
+  // The two appearances must differ (not a duplicated image).
+  const light = readFileSync(join(ROOT, "docs/screenshots/gallery/light.png"));
+  const dark = readFileSync(join(ROOT, "docs/screenshots/gallery/dark.png"));
+  assert.notDeepEqual(light, dark);
+});

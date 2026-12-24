@@ -144,6 +144,15 @@
 - **验证**：`cargo test -p nsh-core --lib corner_exponent` 1/1；`cargo test -p nsh-core --lib style::` 93/93；`cargo check -p nsh-platform-web --lib` 通过；`node --check vendor/nsh/crates/nsh-platform-web/web/nsh.js` 通过。
 - **证据**：`vendor/nsh@5b5c995`（4 文件）、`docs/spikes/fork-effects.md`。
 
+### D-022 gallery、NSH 测试 harness 与截图脚本（W-09，2026-12-24）
+- **决定**：
+  - `gallery/`：NSH 应用（`nsh.json` theme 指 `../packages/tone/theme/tone.theme.json`，内嵌生成的 `tailwind`，依赖 `nsh-tone` path `../packages/tone`，`nsh.lock` 入库）。App 为两栏画廊：Buttons / Fields / Selection / Tabs & Progress / Disclosure / Overlays & Menus / Surfaces & Scope / Status & Icons，全部用 `nsh/base` 组件 + W-05 looks 复合而成；顶部实时主题工具条（Scheme/Canvas/Accent/Density/Size/Radius/Weight/Motion/Reset）与 `ToneThemeScope` compact 演示；默认导入 `nsh-tone/fonts/misans` 展示中文（bundle ~16.6MB）。`App.test.tsx` 覆盖渲染区段、主题工具条切换（画布/外观/强调/reset）与交互件（accordion/switch/tabs/progress）。
+  - `tests/` harness：`scripts/run-tests.ts` 一次跑完 `tests/*.test.ts`（node --test）与所有 NSH 测试应用（`gallery`、`tests/{theme,runtime,looks,icons,fonts}-check`）的 `nsh check` + `nsh test`；`--only <substr>` 过滤；`tests/README.md` 记录命令与实测到的 NSH 测试行为（spanStyle 选择器、waitFor 精确匹配、空视图 viewStyle null、真实目标截图等）。
+  - 截图脚本 `scripts/screenshot.ts`：`--target` 默认 macOS 主机用 `macos`、其余用 `web`；在真实目标上运行 `gallery/.shots/Screenshots.test.tsx`（隐藏目录不被 `nsh test` 默认发现），生成 `docs/screenshots/gallery/{light,dark}.png`（当前 Linux 主机用 `--target web` 实测 1100×1500 PNG：light 191,078 B / dark 195,033 B）。`nsh test --target linux` 本机为无显示环境（截图暗/空白），不作证据。
+  - 截图限制：本机是 Linux，无 macOS 宿主；macOS light/dark 截图待 macOS 节点验收（与 D-012 对应，记入 STATUS 假设/待办），不伪造 macOS 证据；`--target web` 截图作为当前画廊视觉证据。
+- **验证**：`node scripts/run-tests.ts` → ALL PASS 13/13 步骤（node tests 6 文件 + 6 个 NSH 应用 × check/test）；`node scripts/screenshot.ts --target web` → 2 tests pass + 2 PNG（1100×1500）；`gallery` `nsh check` 无类型错误；`gallery` `nsh test` 2/2。
+- **证据**：`gallery/`（App.tsx、App.test.tsx、nsh.json、nsh.lock、README.md、.shots/Screenshots.test.tsx）、`scripts/run-tests.ts`、`scripts/screenshot.ts`、`tests/README.md`、`tests/gallery.test.ts`、`docs/screenshots/gallery/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

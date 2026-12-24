@@ -1,0 +1,58 @@
+import { expect, open, test } from "nsh/test";
+
+test("gallery renders sections and theme toolbar switches theme axes", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 1700 });
+  await app.waitFor("text:gallery-ready", { timeout: 15000 });
+  const texts = app.texts().join("|");
+  for (const section of [
+    "Buttons 按钮",
+    "Fields 表单",
+    "Selection 选择",
+    "Tabs & Progress 标签与进度",
+    "Disclosure 披露",
+    "Overlays & Menus 浮层与菜单",
+    "Surfaces & Scope 表面与作用域",
+    "Status & Icons 图标集",
+  ]) {
+    expect(texts).toContain(section);
+  }
+  expect(app.viewStyle("id:gallery-root")!.backgroundColor).toBe("#ffffffff");
+  expect(app.spanStyle("text:Display name").fontFamily).toContain("MiSans VF");
+
+  // Canvas cycles neutral -> sand.
+  await app.press("id:gallery-canvas");
+  await app.waitFor("text:Canvas: sand");
+  expect(app.viewStyle("id:gallery-root")!.backgroundColor).toBe("#fdfdfcff");
+
+  // Scheme toggles to dark (sand dark bg).
+  await app.press("id:gallery-scheme");
+  await app.waitFor("text:Scheme: dark");
+  expect(app.viewStyle("id:gallery-root")!.backgroundColor).toBe("#101010ff");
+
+  // Accent cycles obsidian -> terracotta.
+  await app.press("id:gallery-accent");
+  await app.waitFor("text:Accent: terracotta");
+
+  // Reset returns to light? reset only resets ToneThemeController config, not colorScheme.
+  await app.press("id:gallery-reset");
+  await app.waitFor("text:Canvas: neutral");
+  expect(app.viewStyle("id:gallery-root")!.backgroundColor).toBe("#0a0a0bff");
+});
+
+test("gallery interactive widgets work", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 1700 });
+  await app.waitFor("text:gallery-ready", { timeout: 15000 });
+  // Accordion: second panel opens after pressing its trigger.
+  await app.press("text:Motion physics · 动效物理");
+  await app.waitFor("text:4 springs: snappy 520/38/0.9 · tactile 500/30/0.8 · fluid 420/34/0.85 · gentle 320/34/1.0.", { timeout: 8000 });
+  expect(app.texts().join("|")).toContain("4 springs:");
+  // Switch toggles.
+  await app.press("id:gallery-switch");
+  expect(app.texts().join("|")).toContain("Off · 关");
+  // Tabs switch.
+  await app.press("text:Tokens");
+  expect(app.texts().join("|")).toContain("Tokens");
+  // Progress +10%.
+  await app.press("id:gallery-progress-actions");
+  expect(app.texts().join("|")).toContain("78%");
+});
