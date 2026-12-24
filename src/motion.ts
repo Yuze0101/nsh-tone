@@ -15,9 +15,18 @@ export interface ToneSpringSpec {
   mass: number;
 }
 
+export type ToneTimingFunction =
+  | "ease"
+  | "ease-in"
+  | "ease-out"
+  | "ease-in-out"
+  | "linear"
+  | `cubic-bezier(${string})`
+  | `spring(${string})`;
+
 export interface ToneEasingSpec {
   points: readonly [number, number, number, number];
-  css: string;
+  css: ToneTimingFunction;
 }
 
 export interface ToneSpringMetrics {
@@ -111,7 +120,7 @@ export interface ToneTransition {
   reduced: boolean;
   /** Milliseconds; 0 when instant or reduced. */
   durationMs: number;
-  easingCss: string;
+  easingCss: ToneTimingFunction;
   easingPoints: readonly [number, number, number, number];
   spring?: ToneSpringSpec;
 }
@@ -166,7 +175,7 @@ export function toneTransitionStyle(
 ): {
   transitionProperty: string;
   transitionDuration: number;
-  transitionTimingFunction: string;
+  transitionTimingFunction: ToneTimingFunction;
 } {
   const t = resolveTransition(mode, spec);
   return {
@@ -177,7 +186,7 @@ export function toneTransitionStyle(
 }
 
 /** NSH spring easing string for `transitionTimingFunction` / `style` (`spring(k, c, m)`). */
-export function toneSpringTimingFunction(name: ToneSpringName): string {
+export function toneSpringTimingFunction(name: ToneSpringName): ToneTimingFunction {
   const s = TONE_SPRINGS[name] ?? TONE_SPRINGS.fluid!;
   return `spring(${s.stiffness}, ${s.damping}, ${s.mass})`;
 }

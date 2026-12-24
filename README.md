@@ -48,10 +48,36 @@ ToneThemeController.reset();
 </ToneThemeScope>
 ```
 
+## Look layer (`src/looks/`)
+
+Shared props for `nsh/base` components; every colour comes from theme tokens,
+finishes or motion — never a colour literal (`tests/look-guard.test.ts`).
+
+| Family | Exports |
+|---|---|
+| `button.ts` | `buttonLook` (primary/secondary/ghost/destructive/accent/link × xs–lg + icons, selected/disabled/busy, presses at scale 0.98), `buttonLabel`, `buttonGlyph`, `iconButtonLook` |
+| `field.ts` | `fieldLook` / `fieldText` (recessed wrapper with focus-within halo), `inputLook` (lone Input well), `fieldLabelStyle`, `fieldDescriptionStyle`, `fieldErrorStyle` |
+| `listbox.ts` | `pickerLook` / `comboboxLook`, `listboxPopupLook`, `listboxOptionLook` / `listboxOptionLabel`, `listboxHeaderStyle`, `listboxEmptyStyle`, `listboxSearchStyle` |
+| `menu.ts` | `menuPopupLook`, `menuSheetLook`, `menuItemLook` / `menuItemLabel` / `menuItemGlyph` / `menuItemNote`, `menuSeparator`, `menuLabelStyle` |
+| `overlay.ts` | `backdropStyle`, `popoverLook`, `tooltipLook` / `tooltipText` / `tooltipNote`, `dialogCard` / `dialogTitleStyle` / `dialogTextStyle`, `sheetPanelStyle`, `toastLook` / `toastTitle` / `toastText`, `noticeLook` |
+| `surface.ts` | `cardStyle` / `cardLook`, `insetSurfaceStyle`, `rowLook`, `dividerStyle`, `sectionTitleStyle` / `bodyTextStyle` / `mutedTextStyle`, `glassSurfaceLook` |
+| `choice.ts` | `checkboxLook` / `checkboxMarkStyle`, `radioLook` / `radioDotStyle`, `switchLook`, `choiceLabelStyle`, `choiceDescriptionStyle` |
+| `tabs.ts` | `tabsListStyle` / `tabsIndicatorStyle` / `underlineTabsIndicatorStyle`, `tabLook` / `tabLabelStyle` (aliases `segmentedTrackStyle`, `segmentLook`, `segmentLabelStyle`) |
+| `meter.ts` | `progressLook` (track + indicator for `nsh/base` `Progress`), `meterTrackStyle`, `meterFillStyle`, `meterLabelStyle`, `meterValueStyle` |
+| `disclosure.ts` | `disclosureTriggerLook`, `disclosureLabelStyle`, `disclosurePanelStyle`, `disclosureChevronStyle` |
+
+Looks read the nearest `ToneThemeScope` via `useLookAxis()` (density, font size,
+radius, weight, motion), platform pointer/touch (`hitSlopFor` 44pt on touch),
+and return reactive getters so theme/canvas/accent/axis switches follow live.
+Tone solid-first is preserved: cards/dialogs/toasts use opaque paper; glass is
+opt-in via `glassSurfaceLook(kind)` / `toneGlassStyle` for media overlays.
+
 ## Verification
 
 ```sh
 (cd tests/runtime-check && nsh check && nsh test)   # 4 NSH tests: presets, axes, scope, OKLCH, motion, finishes
+(cd tests/looks-check && nsh check && nsh test)     # 3 NSH tests: look colours/states light/dark, interactions
 node --test tests/color.test.ts                     # 6 pure color-math tests
 node --test tests/theme.test.ts                     # generated theme artifacts + coverage + contrast
+node --test tests/look-guard.test.ts                # source guard: no colour literals in looks/ui
 ```
