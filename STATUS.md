@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 11/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 20/222 条目
-- **上一个完成**：`sheet`（ToneSheet）—— `nsh/base` Sheet 包装：`sheetPanelStyle` 纸面（底/顶全宽、左右默认 360/自定义、`maxWidth: 90%`）、`tone-scrim`、grabber 药丸（`sheetGrabberStyle/HitStyle`，读屏 adjustable）、title/description/children/footer（固定底部）、ghost 关闭钮、受控/`defaultOpen`、side bottom/top/left/right、Escape/返回/遮罩/下滑取消、detents；test 3/3、demo、双语文档、760×560 light/dark 截图、audit pass
-- **下一个**：`popover`（TonePopover：气泡卡片，待做）
+- **进度**：components 12/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 21/222 条目
+- **上一个完成**：`popover`（TonePopover）—— `nsh/base` Popover 包装：`popoverLook` 锚定纸面（10pt 圆角/1px 边/shadowPopover/padding 14·16/compact/GAP 8）、`popoverTitleStyle`/`popoverDescriptionStyle` 头部、`showClose` ghost `icon-xs` 关闭钮、footer 右对齐、placement/align/offset/margin/width、受控/`defaultOpen`、Escape/外部点击/关闭钮、`onPosition`、160ms opacity+scale(0.96) 过渡；test 3/3、demo、双语文档、760×420 light/dark 截图、audit pass
+- **下一个**：`tooltip`（ToneTooltip：文字提示，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，20/222 done）
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，21/222 done）
 
 ## 已完成
 
@@ -38,6 +38,7 @@
 | combobox | 2026-12-24 | `packages/tone/src/ui/combobox.tsx`、`tests/components/{combobox.test.tsx,entries/combobox.tsx}`、`gallery/src/demos/combobox.tsx`、`gallery/src/shots/combobox.tsx`、`docs-site/src/content/api/combobox.{zh,en}.md`、`docs/screenshots/combobox/{light,dark}.png` | 可编辑过滤/keywords、单选+多选 chips `+N`、clearable、远程搜索 `shouldFilter=false`、分组/描述/图标/check、label/error、受控/非受控、invalid/disabled；实测过滤选 Vue/清除/多选保持展开/远程 query/sheet back 后清除；nsh test 3/3；760×400 + gallery 1100×3200；harness 15/15；audit pass |
 | dialog | 2026-12-24 | `packages/tone/src/ui/dialog.tsx`、`tests/components/{dialog.test.tsx,entries/dialog.tsx}`、`gallery/src/demos/dialog.tsx`、`gallery/src/shots/dialog.tsx`、`docs-site/src/content/api/dialog.{zh,en}.md`、`docs/screenshots/dialog/{light,dark}.png` | 居中纸面卡片+scrim、title/description/body/footer、ghost 关闭钮、360/440/560、受控/defaultOpen、Escape/遮罩/下滑/alertdialog；修复主题切换卡片不重着色；实测关闭/取消/遮罩/禁用 Escape/主题切换；nsh test 4/4；760×560 截图；harness 15/15；audit pass |
 | sheet | 2026-12-24 | `packages/tone/src/ui/sheet.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{sheet.test.tsx,entries/sheet.tsx}`、`gallery/src/demos/sheet.tsx`、`gallery/src/shots/sheet.tsx`、`docs-site/src/content/api/sheet.{zh,en}.md`、`docs/screenshots/sheet/{light,dark}.png` | 底/顶/左/右边缘面板、纸面内圆角+scrim、grabber 药丸 adjustable、title/description/footer 固定底、ghost 关闭钮、受控/defaultOpen、Escape/遮罩/下滑、detents、侧宽 360/自定义；实测取消/右面板 320/禁用 Escape/detents large/主题切换；nsh test 3/3；760×560 截图；harness 15/15；audit pass |
+| popover | 2026-12-24 | `packages/tone/src/ui/popover.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{popover.test.tsx,entries/popover.tsx}`、`gallery/src/demos/popover.tsx`、`gallery/src/shots/popover.tsx`、`docs-site/src/content/api/popover.{zh,en}.md`、`docs/screenshots/popover/{light,dark}.png` | 锚定纸面卡片、title/description/showClose/footer、placement/align/offset/margin/width/compact、受控/defaultOpen、Escape/外部点击/关闭钮、onPosition、fade+scale；实测展开/定位 200pt/右侧 12pt/外部点击/主题切换；nsh test 3/3；760×420 截图 + gallery 1100×3300；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -56,6 +57,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #12：`popover`（TonePopover）
+
+- 实现 `packages/tone/src/ui/popover.tsx` 包装 `nsh/base` `Popover`：卡片 `popoverLook`（`tone-bg-popover`/`tone-border`/`radii.md` 10/`shadowPopover`/padding 14·16/`compact` 12+4/`width`）、新增 `looks/overlay.ts` `popoverTitleStyle`（`text.sm` 600）与 `popoverDescriptionStyle`（`text.xs` muted）；可选 header（title/description）+ `showClose` ghost `icon-xs` 关闭钮 + `footer` 右对齐行；`placement/align/offset/margin`、受控 `open`/`defaultOpen`、`closeOnEscape/closeOnPressOutside`、`onOpen/onClose/onCancel/onOpenChange/onPosition`；弹出层 160ms `opacity`+`scale(0.96)`（起始/结束样式）；`${testID}-title/-description/-close/-footer`
+- 测试：`tests/components/popover.test.tsx` 3/3（light：初始不渲染，点击触发后卡片 token/圆角/位于触发器下方且在视口内，trigger expanded true，Done 关闭后 expanded false 并记录 done；桌面 `platform:linux`：Escape→`basic false cancel`+onCancel 计数，外部点击→`plain false pressOutside` 且外部按钮收到 1 次按压，关闭钮→`close false cancel`，`placement=right align=start offset=12 width=200` 落到触发器右侧 12pt 且 `Position: right`，Escape 关闭；light→dark 切换后重新打开卡片 `#1d1d20ff`/`#262629ff`/标题 `#fafafaff`）；组件套件 40/40（12 文件）
+- Demo/截图：`gallery/src/demos/popover.tsx`（Overlays & Menus 区段追加 Dimensions 触发器+状态）；`gallery/src/shots/popover.tsx` → `docs/screenshots/popover/{light,dark}.png`（760×420，已视觉复查）；gallery 内容增高，截图画布 3200→3300（`Screenshots.test.tsx`/`tests/gallery.test.ts` 同步），复跑 gallery light/dark 并确认页脚完整；`gallery/App.test.tsx` 追加 popover 开/关交互 3/3
+- 文档：`docs-site/src/content/api/popover.{zh,en}.md`（order 12）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check` 0 违规 21/222
 
 ### 2026-12-24 · P0-8 组件 #11：`sheet`（ToneSheet）
 

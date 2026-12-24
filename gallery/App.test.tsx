@@ -82,4 +82,9 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-sheet-details-done");
   await app.waitUntil(() => !app.shows("role:dialog[Details]"));
   await app.waitFor("text:Details closed", { timeout: 3000 });
+  await app.press("id:demo-popover-trigger");
+  await app.waitFor("id:demo-popover", { timeout: 5000 });
+  await app.press("id:demo-popover-done");
+  await app.waitUntil(() => !app.shows("id:demo-popover"));
+  await app.waitFor("text:Popover closed", { timeout: 3000 });
 });

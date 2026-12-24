@@ -34,6 +34,22 @@ export function popoverLook(options: PopoverLookOptions = {}): ViewStyle {
   };
 }
 
+/** A popover's title: 13pt semibold ink. */
+export function popoverTitleStyle(): TextStyle {
+  const axis = useLookAxis();
+  return { fontSize: axis.metrics().text.sm, fontWeight: 600, color: toneColor("tone-ink") };
+}
+
+/** A popover's description under its title: 12pt muted. */
+export function popoverDescriptionStyle(): TextStyle {
+  const axis = useLookAxis();
+  return {
+    fontSize: axis.metrics().text.xs,
+    color: toneColor("tone-ink-muted"),
+    lineHeight: axis.metrics().text.xs * axis.metrics().leadingBody,
+  };
+}
+
 export function tooltipLook(options: { rich?: boolean } = {}): ViewStyle {
   const axis = useLookAxis();
   const m = axis.metrics();

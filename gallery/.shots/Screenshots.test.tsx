@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3200 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3200 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -165,5 +165,19 @@ test("sheet dark screenshot", async () => {
   const app = await open("../src/shots/sheet.tsx", { colorScheme: "dark", width: 760, height: 560 });
   await app.waitFor("role:dialog[Filters]", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/sheet/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("popover light screenshot", async () => {
+  const app = await open("../src/shots/popover.tsx", { colorScheme: "light", width: 760, height: 420 });
+  await app.waitFor("id:demo-popover", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/popover/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("popover dark screenshot", async () => {
+  const app = await open("../src/shots/popover.tsx", { colorScheme: "dark", width: 760, height: 420 });
+  await app.waitFor("id:demo-popover", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/popover/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
