@@ -29,8 +29,8 @@ import { ToneIcon } from "../icons";
 export type { ToneCalendarVariant };
 export type { CalendarEntry, CalendarValue, DateMatcher };
 
-const DEFAULT_WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
-const DEFAULT_MONTHS = [
+export const TONE_CALENDAR_WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
+export const TONE_CALENDAR_MONTHS = [
   "January",
   "February",
   "March",
@@ -83,8 +83,65 @@ export interface ToneCalendarProps {
   testID?: string;
 }
 
-function labelAt(list: readonly string[] | undefined, fallback: readonly string[], index: number): string {
+export function toneCalendarLabel(
+  list: readonly string[] | undefined,
+  fallback: readonly string[],
+  index: number,
+): string {
   return list?.[index] ?? fallback[index] ?? String(index);
+}
+
+export interface ToneCalendarItemOptions {
+  weekdays?: readonly string[];
+  months?: readonly string[];
+  weekdayClass: string;
+  todayDotClass: string;
+  /** Single-month header: wrap Previous/Next icons in a 68pt content area so the two toggles pair in the middle. */
+  pairHeaderArrows: boolean;
+}
+
+/**
+ * ToneCalendar / ToneDatePicker default item drawing shared by both
+ * components: chevron arrows, short weekdays, day digits with today's dot and
+ * month/year names. Item state colours come from the item's classes; content
+ * does not set ink colour so selected/range states show through.
+ */
+export function toneCalendarItem(entry: CalendarEntry, options: ToneCalendarItemOptions): JSX.Element {
+  const monthName = (value: number) => toneCalendarLabel(options.months, TONE_CALENDAR_MONTHS, value - 1);
+  const weekdayName = (value: number) => toneCalendarLabel(options.weekdays, TONE_CALENDAR_WEEKDAYS, value);
+  switch (entry.kind) {
+    case "previous":
+      return options.pairHeaderArrows ? (
+        <View style={{ width: 68, justifyContent: "flex-start" }}>
+          <ToneIcon name="chevron-right" size={16} style={{ transform: "rotate(180deg)" }} />
+        </View>
+      ) : (
+        <ToneIcon name="chevron-right" size={16} style={{ transform: "rotate(180deg)" }} />
+      );
+    case "next":
+      return options.pairHeaderArrows ? (
+        <View style={{ width: 68, justifyContent: "flex-end" }}>
+          <ToneIcon name="chevron-right" size={16} />
+        </View>
+      ) : (
+        <ToneIcon name="chevron-right" size={16} />
+      );
+    case "weekday":
+      return <Text class={options.weekdayClass}>{weekdayName(entry.value)}</Text>;
+    case "day":
+      return (
+        <View style={{ alignItems: "center", justifyContent: "center", gap: 1 }}>
+          <Text style={entry.today ? { fontWeight: 600 } : undefined}>{entry.value}</Text>
+          {entry.today ? <View class={options.todayDotClass} /> : null}
+        </View>
+      );
+    case "monthToggle":
+    case "month":
+      return <Text>{monthName(entry.value)}</Text>;
+    case "yearToggle":
+    case "year":
+      return <Text>{entry.value}</Text>;
+  }
 }
 
 /**
@@ -97,49 +154,20 @@ export function ToneCalendar(props: ToneCalendarProps) {
     months: () => props.numberOfMonths,
     style: props.style,
   });
-  const monthName = (value: number) => labelAt(props.months, DEFAULT_MONTHS, value - 1);
-  const weekdayName = (value: number) => labelAt(props.weekdays, DEFAULT_WEEKDAYS, value);
   // The header spreads its children evenly. A single-month header pairs the
   // two toggles in the middle between two wide arrow hit areas (68pt of
   // content inside the 4pt item padding); multi-month headers keep their
   // natural arrows so each month's title stays nearer its own month.
   const multiMonth = (props.numberOfMonths ?? 1) > 1;
 
-  const drawItem = (entry: CalendarEntry): JSX.Element => {
-    switch (entry.kind) {
-      case "previous":
-        return multiMonth ? (
-          <ToneIcon name="chevron-right" size={16} style={{ transform: "rotate(180deg)" }} />
-        ) : (
-          <View style={{ width: 68, justifyContent: "flex-start" }}>
-            <ToneIcon name="chevron-right" size={16} style={{ transform: "rotate(180deg)" }} />
-          </View>
-        );
-      case "next":
-        return multiMonth ? (
-          <ToneIcon name="chevron-right" size={16} />
-        ) : (
-          <View style={{ width: 68, justifyContent: "flex-end" }}>
-            <ToneIcon name="chevron-right" size={16} />
-          </View>
-        );
-      case "weekday":
-        return <Text class={look.weekdayClass}>{weekdayName(entry.value)}</Text>;
-      case "day":
-        return (
-          <View style={{ alignItems: "center", justifyContent: "center", gap: 1 }}>
-            <Text style={entry.today ? { fontWeight: 600 } : undefined}>{entry.value}</Text>
-            {entry.today ? <View class={look.todayDotClass} /> : null}
-          </View>
-        );
-      case "monthToggle":
-      case "month":
-        return <Text>{monthName(entry.value)}</Text>;
-      case "yearToggle":
-      case "year":
-        return <Text>{entry.value}</Text>;
-    }
-  };
+  const drawItem = (entry: CalendarEntry): JSX.Element =>
+    toneCalendarItem(entry, {
+      weekdays: props.weekdays,
+      months: props.months,
+      weekdayClass: look.weekdayClass,
+      todayDotClass: look.todayDotClass,
+      pairHeaderArrows: !multiMonth,
+    });
 
   return (
     <Calendar

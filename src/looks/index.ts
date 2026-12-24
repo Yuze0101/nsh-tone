@@ -23,3 +23,4 @@ export * from "./carousel";
 export * from "./number-field";
 export * from "./otp";
 export * from "./calendar";
+export * from "./date-picker";
