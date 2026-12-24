@@ -54,3 +54,4 @@ export * from "./tag-input";
 export * from "./file-dropzone";
 export * from "./form";
 export * from "./tree-select";
+export * from "./transfer";

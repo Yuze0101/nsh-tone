@@ -76,6 +76,7 @@ import { TagInputDemo } from "./src/demos/tag-input";
 import { FileDropzoneDemo } from "./src/demos/file-dropzone";
 import { FormDemo } from "./src/demos/form";
 import { TreeSelectDemo } from "./src/demos/tree-select";
+import { TransferDemo } from "./src/demos/transfer";
 import {
   ToneApp,
   ToneInput,
@@ -535,6 +536,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Tree Select 树形选择器" hint="search · showPath · chips · disabled">
             <TreeSelectDemo />
+          </GalleryCard>
+          <GalleryCard title="Transfer 穿梭框" hint="dual pane · search · select all · move">
+            <TransferDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

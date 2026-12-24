@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13210 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13920 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13210 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13920 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13210 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13920 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -794,4 +794,48 @@ test("gallery dialog and sheet demos open and close", async () => {
     { timeout: 5000 }
   );
   await app.waitUntil(() => !app.shows("id:demo-ts-region-tree"));
+  // Transfer: wide move, narrow move back, and per-pane search filter + clear.
+  expect(app.texts("id:demo-tf-status")[0]).toBe("target tokens · narrow deploy · changes 0·0");
+  expect(app.texts("id:demo-tf-main-source-count")).toEqual(["4"]);
+  expect(app.texts("id:demo-tf-main-target-list")).toEqual(["Design TokensRead & export"]);
+  await app.press("id:demo-tf-main-source-item-deploy");
+  await app.wait(20);
+  await app.press("id:demo-tf-main-to-target");
+  await app.waitUntil(
+    () => app.texts("id:demo-tf-status")[0] === "target tokens,deploy · narrow deploy · changes 1·0",
+    { timeout: 5000 }
+  );
+  expect(app.texts("id:demo-tf-main-source-count")).toEqual(["3"]);
+  expect(app.texts("id:demo-tf-main-target-list")).toEqual([
+    "Design TokensRead & exportProduction DeployCloudflare Pages",
+  ]);
+  expect(app.texts("id:demo-tf-main-source-list")).toEqual([
+    "Visual AuditAutomated gateDraftsNot readyWhat's NewRelease notes",
+  ]);
+  await app.press("id:demo-tf-narrow-source-item-audit");
+  await app.wait(20);
+  await app.press("id:demo-tf-narrow-to-target");
+  await app.waitUntil(
+    () => app.texts("id:demo-tf-status")[0] === "target tokens,deploy · narrow deploy,audit · changes 1·1",
+    { timeout: 5000 }
+  );
+  expect(app.texts("id:demo-tf-narrow-target-count")).toEqual(["2"]);
+  await app.press("id:demo-tf-narrow-target-item-deploy");
+  await app.wait(20);
+  await app.press("id:demo-tf-narrow-to-source");
+  await app.waitUntil(
+    () => app.texts("id:demo-tf-status")[0] === "target tokens,deploy · narrow audit · changes 1·2",
+    { timeout: 5000 }
+  );
+  expect(app.texts("id:demo-tf-narrow-target-list")).toEqual(["Visual AuditAutomated gate"]);
+  await app.type("id:demo-tf-main-source-search", "visual");
+  await app.waitUntil(
+    () => app.texts("id:demo-tf-main-source-list")[0] === "Visual AuditAutomated gate",
+    { timeout: 5000 }
+  );
+  await app.clear("id:demo-tf-main-source-search");
+  await app.waitUntil(() => app.texts("id:demo-tf-main-source-count")[0] === "3", { timeout: 5000 });
+  expect(app.texts("id:demo-tf-main-source-list")).toEqual([
+    "Visual AuditAutomated gateDraftsNot readyWhat's NewRelease notes",
+  ]);
 });
