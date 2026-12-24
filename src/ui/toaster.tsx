@@ -245,7 +245,7 @@ function ToastItem(props: { entry: ToastEntry; idPrefix: string }) {
       accessibilityLabel={label()}
       role={role()}
       onDismissRequest={() => dismissToast(props.entry.id)}
-      class="transition-all duration-200 ease-out"
+      class="transition duration-200 ease-out"
       startingClass="opacity-0 translate-y-4"
       endingClass="opacity-0 scale-95"
       swipingClass="transition-none"
