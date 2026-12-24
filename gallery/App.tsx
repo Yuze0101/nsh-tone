@@ -80,6 +80,7 @@ import { TransferDemo } from "./src/demos/transfer";
 import { LightboxDemo } from "./src/demos/lightbox";
 import { SegmentedControlDemo } from "./src/demos/segmented-control";
 import { LocaleSwitcherDemo } from "./src/demos/locale-switcher";
+import { FloatingBarDemo } from "./src/demos/floating-bar";
 import {
   ToneApp,
   ToneInput,
@@ -551,6 +552,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Locale Switcher 语言切换器" hint="6 forms · dialog / popover / menu · i18n">
             <LocaleSwitcherDemo />
+          </GalleryCard>
+          <GalleryCard title="Floating Bar 悬浮操作条" hint="selection dock · count pill · clear · fixed / inline · Esc">
+            <FloatingBarDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

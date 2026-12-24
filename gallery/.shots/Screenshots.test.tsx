@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 13540 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 13740 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 13540 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 13740 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1197,5 +1197,21 @@ test("locale-switcher dark screenshot", async () => {
   await app.waitFor("text:ToneLocaleSwitcher", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/locale-switcher/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("floating-bar light screenshot", async () => {
+  const app = await open("../src/shots/floating-bar.tsx", { colorScheme: "light", width: 760, height: 280 });
+  await app.waitFor("text:ToneFloatingBar", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/floating-bar/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("floating-bar dark screenshot", async () => {
+  const app = await open("../src/shots/floating-bar.tsx", { colorScheme: "dark", width: 760, height: 280 });
+  await app.waitFor("text:ToneFloatingBar", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/floating-bar/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

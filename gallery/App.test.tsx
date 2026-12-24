@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14210 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14410 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14210 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14410 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14210 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14410 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -919,4 +919,28 @@ test("gallery dialog and sheet demos open and close", async () => {
     () => app.texts("id:demo-ls-status")[0] === "locale en · i18n en · changes 5",
     { timeout: 5000 }
   );
+  // Floating bar: selection dock count, tag/archive, add/restore reopen, clear and Escape.
+  expect(app.texts("id:demo-fb-status")[0]).toBe("selected 3 · last none");
+  expect(app.texts("id:demo-fb-count-value")).toContain("3");
+  await app.press("id:demo-fb-tag");
+  await app.waitUntil(() => app.texts("id:demo-fb-status")[0] === "selected 3 · last tag 3", { timeout: 5000 });
+  await app.press("id:demo-fb-archive");
+  await app.waitUntil(() => app.texts("id:demo-fb-status")[0] === "selected 0 · last archive 3", { timeout: 5000 });
+  await app.waitUntil(() => !app.shows("id:demo-fb"), { timeout: 5000 });
+  await app.press("id:demo-fb-add");
+  await app.waitFor("id:demo-fb", { timeout: 5000 });
+  await app.waitUntil(() => app.viewStyle("id:demo-fb")?.opacity === 1, { timeout: 5000 });
+  expect(app.texts("id:demo-fb-count-value")).toContain("1");
+  await app.press("id:demo-fb-add");
+  await app.waitUntil(() => app.texts("id:demo-fb-count-value").includes("2"), { timeout: 5000 });
+  await app.press("id:demo-fb-restore");
+  await app.waitUntil(() => app.texts("id:demo-fb-status")[0] === "selected 3 · last restore", { timeout: 5000 });
+  await app.press("id:demo-fb-clear");
+  await app.waitUntil(() => app.texts("id:demo-fb-status")[0] === "selected 0 · last clear", { timeout: 5000 });
+  await app.waitUntil(() => !app.shows("id:demo-fb"), { timeout: 5000 });
+  await app.press("id:demo-fb-restore");
+  await app.waitFor("id:demo-fb", { timeout: 5000 });
+  await app.waitUntil(() => app.viewStyle("id:demo-fb")?.opacity === 1, { timeout: 5000 });
+  await app.keyboard.press("escape");
+  await app.waitUntil(() => app.texts("id:demo-fb-status")[0] === "selected 0 · last clear", { timeout: 5000 });
 });

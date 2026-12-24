@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 76/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 52/92 条目，总完成 87/222
-- **上一个完成**：`locale-switcher`（ToneLocaleSwitcher）—— 语言切换器：outline / ghost / icon / glyph / segmented / inline 六形态、dialog / popover / menu 三浮层、10 个常用 locale 原生名称 + 单色文字字形键帽 + 副标题、1–3 列网格方向键/Home/End 环绕跳过禁用、searchable 搜索、segmented 溢出、<768pt mobileSheet 底部 Sheet、禁用 45%、双环焦点、直连 NSH `setLocale`/`locale()` 同步与中文 UI 文案、深色 token；6/6 测试、760×260 双色截图、双语文档、画廊 Locale Switcher 卡片
-- **下一个**：`floating-bar`（悬浮操作条 ToneFloatingBar，P1 原子，bucket B View + LayoutAnimation；已置 in_progress）
+- **进度**：components 77/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 53/92 条目，总完成 88/222
+- **上一个完成**：`floating-bar`（ToneFloatingBar）—— 悬浮操作条：floating 玻璃药丸、主色计数药丸 + 文案、24pt 幽灵清除钮、可换行操作行、snappy 弹簧入场 / 120ms 出场、计数变更原生 LayoutAnimation、inline 收缩贴合 / Overlay 底部居中停靠（安全区 + 软键盘）、可选 Escape 清除、中文文案、深色 token；4/4 测试、760×280 双色截图、双语文档、画廊 Floating Bar 卡片
+- **下一个**：`breadcrumb`（面包屑 ToneBreadcrumb，P1 原子，bucket B View + Link；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，87/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，88/222 done）
 
 ## 已完成
 
@@ -105,10 +105,11 @@
 | lightbox | 2026-12-25 | `packages/tone/src/ui/lightbox.tsx`、`packages/tone/src/looks/lightbox.ts`、`packages/tone/src/theme.ts`、`tests/components/{lightbox.test.tsx,entries/lightbox.tsx}`、`gallery/src/{demos,shots}/lightbox.tsx`、`gallery/src/assets/lightbox-{1,2,3,4}.png`、`docs-site/src/content/api/lightbox.{zh,en}.md`、`docs/screenshots/lightbox/{light,dark}.png`、D-073 | ToneLightbox：常暗全屏 Dialog + Image、缩放/旋转/平移、滚轮/双击/拖拽、缩略图轨、加载/错误、zh/en、主题独立；6/6 测试、3/3 画廊、audit 294 文件 0 违规 |
 | segmented-control | 2026-12-25 | `packages/tone/src/ui/segmented-control.tsx`、`packages/tone/src/looks/segmented-control.ts`、`tests/components/{segmented-control.test.tsx,entries/segmented-control.tsx}`、`gallery/src/{demos,shots}/segmented-control.tsx`、`docs-site/src/content/api/segmented-control.{zh,en}.md`、`docs/screenshots/segmented-control/{light,dark}.png`、D-074 | ToneSegmentedControl：radiogroup/radio + sharedElement 胶囊、floating/track、sm/md/lg、图标、fullWidth、键盘环绕跳过禁用、原生渐隐溢出、禁用、zh/en；5/5 测试、3/3 画廊、audit 298 文件 0 违规 |
 | locale-switcher | 2026-12-25 | `packages/tone/src/ui/locale-switcher.tsx`、`packages/tone/src/looks/locale-switcher.ts`、`tests/components/{locale-switcher.test.tsx,entries/locale-switcher.tsx,entries/locale-switcher-narrow.tsx}`、`gallery/src/{demos,shots}/locale-switcher.tsx`、`docs-site/src/content/api/locale-switcher.{zh,en}.md`、`docs/screenshots/locale-switcher/{light,dark}.png`、D-075 | ToneLocaleSwitcher：6 形态 × dialog/popover/menu、瓦片网格 + 字形键帽、搜索、segmented 溢出、mobileSheet、nsh/i18n setLocale 同步、zh/en、深色；6/6 测试、3/3 画廊、audit 302 文件 0 违规 |
+| floating-bar | 2026-12-25 | `packages/tone/src/ui/floating-bar.tsx`、`packages/tone/src/looks/floating-bar.ts`、`tests/components/{floating-bar.test.tsx,entries/floating-bar.tsx,entries/floating-bar-narrow.tsx}`、`gallery/src/{demos,shots}/floating-bar.tsx`、`docs-site/src/content/api/floating-bar.{zh,en}.md`、`docs/screenshots/floating-bar/{light,dark}.png`、D-076 | ToneFloatingBar：浮动玻璃药丸、计数药丸 + 文案、操作行、24pt 清除钮、snappy 进出场、LayoutAnimation 计数、Overlay 固定停靠、Esc opt-in、zh/en、深色；4/4 测试、3/3 画廊、audit 306 文件 0 违规 |
 
 ## 进行中
 
-- `floating-bar`（ToneFloatingBar，2026-12-25 起）：P1 原子，bucket B View + LayoutAnimation；下一步实现悬浮操作条 + 测试 + demo/截图/双语文档
+- `breadcrumb`（ToneBreadcrumb，2026-12-25 起）：P1 原子，bucket B View + Link；下一步实现面包屑 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -122,6 +123,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #77：`floating-bar`（ToneFloatingBar）
+- 实现：新 look `packages/tone/src/looks/floating-bar.ts`（`floatingBarLook`：`glassSurfaceLook("floating")` + `fit-content` 药丸、换行/间距、计数药丸/文案/内容行/清除钮样式、Overlay 停靠层样式、四相位 `motionStyle` 与进入/退出时长；`FLOATING_BAR_FIXED` 与 `isFixed` 避开 TONE-021 字面量）。新 UI `packages/tone/src/ui/floating-bar.tsx`（`ToneFloatingBar` + 类型：受控 open 状态机 mounted/phase 入场 16ms 切 shown、120ms 出场卸载；`Overlay` 固定停靠；Escape `keymap` opt-in 绑定；计数变化 `LayoutAnimation.configureNext` 物理弹簧后更新显示；ToneButton ghost 24pt 清除钮；zh/en 文案回退 `locale()`；完整 testID 派生）。`looks/index.ts`、`ui/index.ts` 导出。
+- 测试：`tests/components/floating-bar.test.tsx` 4/4（入口 `entries/floating-bar.tsx` 900×1600 linux 与 `entries/floating-bar-narrow.tsx` 390×700 linux）：基础条几何/token/计数药丸/文案/内容/清除钮、无计数隐藏、中文文案、`style` 覆盖；入场/出场、Escape opt-in、计数 9→10 药丸 20→26 与整条加宽、导出取实时计数；固定停靠默认 20/自定义 44 居中且不占文档流、窄屏换行 357×70；深色全套 token 与切回浅色。
+- Demo/截图：`gallery/src/demos/floating-bar.tsx`（受控 count + last 状态，Add/Restore 外部触发、Archive/Tag/清除/Escape）、`gallery/src/shots/floating-bar.tsx`（760×280：count 3 / 128 / 中文 2 三条居中示例）、`gallery/App.tsx` 新增 **Floating Bar 悬浮操作条** 卡片；`gallery/App.test.tsx` 3/3（tag → archive 关闭 → add 重开 → 9→10 级增数 → restore 3 → clear → restore 后 Escape 清除）；`docs/screenshots/floating-bar/{light,dark}.png` 已目检；gallery 双色重拍并目检底部新卡片与 footer；画廊高度 headless 14210→14410、web 13540→13740，更新 `gallery/App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处、`tests/gallery.test.ts` 与 `scripts/screenshot.ts`。
+- 文档：`docs-site/src/content/api/floating-bar.{zh,en}.md`（order 77 group core；类型、API 全表、look 导出、运动/计数/清除/固定停靠/Escape/无障碍/本地化行为、浅色/固定/窄屏/深色实测、与 Tone 差异含 Overlay 替代 fixed 的 TONE-021 说明）。
+- 审计/门禁：look-guard + gallery 7/7；`node scripts/tone.mjs audit` 306 文件 0 违规（0 MUST · 0 SHOULD；实现中按 TONE-021 把 fixed 定位换成 NSH `Overlay` 并消除裸字符串）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test floating-bar.test.tsx` 4/4；`nsh test App.test.tsx` 3/3；`progress.mjs --check --strict` 0 违规（88/222）；TSV `audit=pass`；决策 D-076；下一项 `breadcrumb` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #76：`locale-switcher`（ToneLocaleSwitcher）
 - 实现：新 look `packages/tone/src/looks/locale-switcher.ts`（触发六形态几何与状态、描边地球、24/30pt 键帽、CSS grid 瓦片、solid-first 浮层、segmented 药丸/滑块/更多钮、菜单行样式、`resolveLocaleDirection`）。新 UI `packages/tone/src/ui/locale-switcher.tsx`（`ToneLocaleSwitcher` + `TONE_COMMON_LOCALES` + 类型：outline/ghost/icon/glyph/segmented/inline 六形态，dialog/popover/menu 三浮层，ToneDialog/ToneSheet/TonePopover/base Menu 组合，搜索实时过滤且输入框隔离重建，网格方向键/Home/End 环绕跳过禁用，segmented roving + 溢出弹层，直连 `nsh/i18n` 的 `setLocale` 与 `locale()` 匹配、中文 UI 文案回退，`syncLocale` 扩展，禁用根不渲染浮层，完整 `testID` 派生）。`looks/index.ts`、`ui/index.ts` 导出。

@@ -58,3 +58,5 @@ export * from "./transfer";
 export * from "./lightbox";
 export * from "./segmented-control";
 export * from "./locale-switcher";
+
+export * from "./floating-bar";
