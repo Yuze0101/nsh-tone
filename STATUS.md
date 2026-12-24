@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 29/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 35/222 条目，总完成 40/222
-- **上一个完成**：`toggle`（ToneToggle）—— `nsh/base` `Toggle` + 新 look `looks/toggle.ts`（`toggleLook`/`toggleLabel`/`toggleGlyph`）：ghost（关透明/开 `tone-bg-selected`）与 outline（关 surface+border-strong+shadowXs，开 selected+border-hover）、sm/md/lg 指针 28/32/38 与触摸 32/36/42、纯图标正方形/带标签内边距、关 muted 墨/开 ink 墨、hover/active 0.98/双环 focus/45% disabled/44pt hitSlop、受控 `pressed`+`onChange`/`onPressedChange` 与非受控 `defaultPressed`、图标+标签/纯图标；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
-- **下一个**：`toggle-group`（切换按钮组 ToneToggleGroup，P1 原子，bucket A ToggleGroup）
+- **进度**：components 30/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 36/222 条目，总完成 41/222
+- **上一个完成**：`toggle-group`（ToneToggleGroup）—— `nsh/base` `ToggleGroup` + `looks/toggle.ts` `toggleGroupLook` + `ToneToggle`：items 声明式、single（默认，`collapsible` 可清空 `""`）/ multiple 数组值、受控 `value` 与非受控 `defaultValue`、`onChange({value})`+`onValueChange`、ghost 凹槽轨（`tone-bg-muted`+`tone-border`、圆角 10、padding 3、gap 2）/ outline（无轨 gap 4）、`variant`/`size` 透传 sm/md/lg、`orientation` 水平/垂直、整组/单项禁用 45%、toolbar 角色与方向键、项 testID；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
+- **下一个**：`toolbar`（工具栏 ToneToolbar，P1 原子，bucket A Toolbar）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，40/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，41/222 done）
 
 ## 已完成
 
@@ -58,10 +58,11 @@
 | stateful-button | 2026-12-24 | `packages/tone/src/ui/stateful-button.tsx`、`tests/components/{stateful-button.test.tsx,entries/stateful-button.tsx}`、`gallery/src/demos/stateful-button.tsx`、`gallery/src/shots/stateful-button.tsx`、`docs-site/src/content/api/stateful-button.{zh,en}.md`、`docs/screenshots/stateful-button/{light,dark}.png` | ToneButton 组合（bucket A）：非受控异步 onPress 走 idle→loading→success/error（默认 loadingLabel label…、Done/check、Try again/circle-x，onSuccess/onError/onStateChange，duration 1600ms 复位 + cleanup）；同步点击保持 idle、同步抛出 error；受控 state 直接渲染；successVariant/errorVariant/icon；实测标签/事件顺序/禁用/拒绝/受控/深色 token；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | toggle | 2026-12-24 | `packages/tone/src/ui/toggle.tsx`、`packages/tone/src/looks/toggle.ts`、`tests/components/{toggle.test.tsx,entries/toggle.tsx}`、`gallery/src/demos/toggle.tsx`、`gallery/src/shots/toggle.tsx`、`docs-site/src/content/api/toggle.{zh,en}.md`、`docs/screenshots/toggle/{light,dark}.png` | nsh/base Toggle + 新 look toggleLook/toggleLabel/toggleGlyph：ghost/outline、关 muted/开 ink、开态 tone-bg-selected（outline + border-hover）、sm/md/lg 指针 28/32/38 与触摸 32/36/42、纯图标方形/文本内边距、字 13/14/15·500、图标 14/15/18、hover/active 0.98/focus 双环/45% disabled/44pt hitSlop、受控 pressed+onChange/onPressedChange 与非受控 defaultPressed、图标+标签/纯图标；实测 pressed 状态/回调/变体/尺寸/禁用/深色 token；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
+| toggle-group | 2026-12-24 | `packages/tone/src/ui/toggle-group.tsx`、`packages/tone/src/looks/toggle.ts`、`tests/components/{toggle-group.test.tsx,entries/toggle-group.tsx}`、`gallery/src/demos/toggle-group.tsx`、`gallery/src/shots/toggle-group.tsx`、`docs-site/src/content/api/toggle-group.{zh,en}.md`、`docs/screenshots/toggle-group/{light,dark}.png` | nsh/base ToggleGroup + toggleGroupLook/ToneToggle：items 声明式、single（默认，collapsible 清空 ""）/multiple、受控 value/非受控 defaultValue、onChange({value})+onValueChange、ghost 凹槽轨（tone-bg-muted+tone-border、圆角 10、padding 3、gap 2）/outline（无轨 gap 4）、variant/size 透传、orientation 水平/垂直、整组/单项禁用 45%、toolbar 角色与方向键、项 testID；实测单选/清空/多选/受控/固定受控/禁用/图标/尺寸/垂直/深色/指针；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 
 ## 进行中
 
-- （无）
+- `toolbar`（ToneToolbar，2026-12-24 起）：P1 原子，bucket A Toolbar；读档后基于 nsh/base Toolbar 实现工具栏容器（分组/间隔/方向/roving focus） + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -76,6 +77,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #30：`toggle-group`（ToneToggleGroup）
+
+- 实现：`packages/tone/src/looks/toggle.ts` 新增 `toggleGroupLook`（ghost 轨道 `tone-bg-muted`+1px `tone-border`、`radii.md` 10、padding 3、gap 2；outline 无轨道 gap 4；水平 row 居中/垂直 column 拉伸；合并 `style`）+ `packages/tone/src/ui/toggle-group.tsx`（`ui/index.ts` 导出）。包装 `nsh/base` `ToggleGroup`（toolbar 角色、单一 Tab 停留点与方向键），`items` 声明式渲染 `ToneToggle`：single（默认，字符串；`collapsible` 再按清空 `""`，否则保持且不发事件）/ multiple（字符串数组，可清空）；受控 `value`/非受控 `defaultValue`，`onChange({ value })` 与 `onValueChange(value)` 都调用；受控未更新时保持显示父值但照常发事件；`variant`/`size` 透传（sm/md/lg），`orientation` 水平/垂直，`disabled` 整组禁用并合并单项；项 `accessibilityLabel` 默认 `label`，testID 默认 `${testID}-item-${value}`
+- 测试：`tests/components/toggle-group.test.tsx` 2/2（浅色/触摸：根 toolbar 角色 + `accessibilityLabel` "Text alignment"、子项 Left/Center/Right/Justify；轨道 `#09090b0b`/边框 `#e8e8ebff`/圆角 10/组高 44/md 按钮 36；单选默认 Center，按 Right 迁移并 `right|v:right`，再按已选不发事件，禁用 Justify 抛 `ERR_NSH_TEST_DISABLED`；outline `collapsible` 按 Bold 清空 `""`、按 Italic 选中 `italic`、无轨道背景；多选依次增删得到 `["bold","italic"]`/`["bold","italic","underline"]`/`["italic","underline"]`/`["underline"]`；受控 Day→Week→Month；固定受控按 Two 发事件但 One 保持；整组禁用 45% 且拒绝；纯图标 outline 方形、名称 Bookmark/Favorite、可切换选中；触摸 sm 32/lg 42、轨道更高、水平 x 递增、垂直 y 递增；linux/深色：指针 sm 28/lg 38、图标 32×32，深色轨道 `#ffffff13`、选中 `#ffffff1a`、ink `#fafafaff`/muted `#b4b4baff`、outline `#171719ff`/`#3f3f44ff`，按压 Left 选中填充 `#ffffff1a`，多选 Italic 得 `["bold","italic"]`，禁用 45%）；look-guard 通过
+- Demo/截图：`gallery/src/demos/toggle-group.tsx`（受控对齐单选、格式多选、outline 图标组、可清空强调组与状态文字）接入 Buttons 卡片与 `gallery/App.test.tsx` 断言（Center 选中、按 Right 状态更新、按书签 Pinned bookmark）；`gallery/src/shots/toggle-group.tsx`（ghost 单选/多选/禁用组 + outline 图标/可清空/尺寸行）→ `docs/screenshots/toggle-group/{light,dark}.png`（760×190，视觉复查并裁高）；gallery light/dark 重拍（1100×3680）；gallery 3/3
+- 文档：`docs-site/src/content/api/toggle-group.{zh,en}.md`（order 30）
+- 审计/门禁：`node scripts/tone.mjs audit` 120 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 41/222；TSV `audit=pass`；决策 D-029
 
 ### 2026-12-24 · P1 组件 #29：`toggle`（ToneToggle）
 

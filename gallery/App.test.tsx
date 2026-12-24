@@ -32,6 +32,12 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   expect(app.shows("id:demo-copy-default")).toBe(true);
   expect(app.shows("id:demo-stateful-save")).toBe(true);
   expect(app.shows("id:demo-toggle-bold")).toBe(true);
+  expect(app.shows("id:demo-tg-align")).toBe(true);
+  expect(app.accessibility("id:demo-tg-align-item-center")!.pressed).toBe("true");
+  await app.press("id:demo-tg-align-item-right");
+  await app.waitFor("text:Align right · Format bold+italic · Emphasis bold · Pinned none", { timeout: 2000 });
+  await app.press("id:demo-tg-bookmark");
+  await app.waitFor("text:Align right · Format bold+italic · Emphasis bold · Pinned bookmark", { timeout: 2000 });
 
   // Canvas cycles neutral -> sand.
   await app.press("id:gallery-canvas");

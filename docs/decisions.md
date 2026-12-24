@@ -204,6 +204,16 @@
 - **验证**：`tests/components/toggle.test.tsx` 2/2（light 受控/非受控、pressed 无障碍状态、回调顺序、ghost/outline 颜色、触摸 32/36/42 与图标方形、禁用 45% + `ERR_NSH_TEST_DISABLED`；linux 指针 28/32/38 + dark token 颜色）；look-guard 通过（新 look 无色字面量）；audit 117 文件 0 违规；harness ALL PASS 17/17；截图 760×190；gallery 3/3。
 - **证据**：`packages/tone/src/{ui/toggle.tsx,looks/toggle.ts}`、`tests/components/{toggle.test.tsx,entries/toggle.tsx}`、`gallery/src/{demos,shots}/toggle.tsx`、`docs-site/src/content/api/toggle.{zh,en}.md`、`docs/screenshots/toggle/{light,dark}.png`。
 
+### D-029 Toggle Group（P1 `toggle-group`，2026-12-24）
+- **决定**：
+  - `looks/toggle.ts` 新增 `toggleGroupLook({ variant, orientation, style })`：`ghost`（默认）轨道 `tone-bg-muted` + 1px `tone-border`、圆角 `radii.md`（10pt）、padding 3、gap 2；`outline` 无背景/边框/内边距、gap 4；水平 row 居中 / 垂直 column 拉伸，`alignSelf: "flex-start"`，合并 `style`；全部读 token，无颜色字面量。
+  - `packages/tone/src/ui/toggle-group.tsx` 的 `ToneToggleGroup` 包装 `nsh/base` `ToggleGroup`（toolbar 角色、`accessibilityLabel`、单一 Tab 停留点与方向键 `axis={orientation}`），`items` 声明式渲染 `ToneToggle`：
+    - `type="single"`（默认）值为字符串；默认按当前已选项不取消也不触发回调，`collapsible` 时清空为 `""`；`type="multiple"` 值为字符串数组，任意增删、允许空数组。
+    - 受控 `value` / 非受控 `defaultValue`（默认无选中 / `[]`），`onChange({ value })` 与 `onValueChange(value)` 都调用；受控父级不更新时仍发事件但保持显示父值。
+    - `variant`/`size` 透传（sm/md/lg 指针 28/32/38、触摸 32/36/42），`orientation` 决定行/列与方向键轴，`disabled` 整组禁用并合并单项 `disabled`；项 `accessibilityLabel` 默认 `label`、`testID` 默认 `${testID}-item-${value}`。
+- **验证**：`tests/components/toggle-group.test.tsx` 2/2（单选迁移/再按已选不发事件、outline collapsible 清空、多选增删、受控跟随与固定受控拒绝显示变化、整组/单项禁用 45% + `ERR_NSH_TEST_DISABLED`、纯图标名称与方形、触摸/指针尺寸、垂直布局、track/selected/outline/ink 浅深色 token、toolbar 角色与子项顺序）；look-guard 通过；audit 120 文件 0 违规；harness ALL PASS 17/17；截图 760×190（`docs/screenshots/toggle-group/{light,dark}.png`）；gallery 3/3（1100×3680）。
+- **证据**：`packages/tone/src/{ui/toggle-group.tsx,looks/toggle.ts}`、`tests/components/{toggle-group.test.tsx,entries/toggle-group.tsx}`、`gallery/src/{demos,shots}/toggle-group.tsx`、`docs-site/src/content/api/toggle-group.{zh,en}.md`、`docs/screenshots/toggle-group/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

@@ -429,3 +429,17 @@ test("toggle dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/toggle/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("toggle-group light screenshot", async () => {
+  const app = await open("../src/shots/toggle-group.tsx", { colorScheme: "light", width: 760, height: 190 });
+  await app.waitFor("text:ToneToggleGroup", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/toggle-group/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("toggle-group dark screenshot", async () => {
+  const app = await open("../src/shots/toggle-group.tsx", { colorScheme: "dark", width: 760, height: 190 });
+  await app.waitFor("text:ToneToggleGroup", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/toggle-group/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
