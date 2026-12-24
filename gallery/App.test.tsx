@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13920 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14170 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13920 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14170 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 13920 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14170 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -862,4 +862,25 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-lb-close");
   await app.waitUntil(() => app.shows("role:dialog") === false, { timeout: 5000 });
   await app.waitUntil(() => app.texts("id:demo-lb-status")[0] === "slide 2 · changes 1 · closes 2", { timeout: 5000 });
+  // Segmented control: controlled presses on floating/track/full-width rows.
+  expect(app.texts("id:demo-seg-status")[0]).toBe("view week · mode board · density default · changes 0");
+  expect(app.accessibility("id:demo-seg-view")!.role).toBe("radiogroup");
+  expect(app.accessibility("id:demo-seg-view")!.label).toBe("Segmented control");
+  expect(app.accessibility("id:demo-seg-view-item-week")!.checked).toBe("true");
+  await app.press("id:demo-seg-view-item-month");
+  await app.waitUntil(
+    () => app.texts("id:demo-seg-status")[0] === "view month · mode board · density default · changes 1",
+    { timeout: 5000 }
+  );
+  expect(app.accessibility("id:demo-seg-view-item-month")!.checked).toBe("true");
+  await app.press("id:demo-seg-mode-item-timeline");
+  await app.waitUntil(
+    () => app.texts("id:demo-seg-status")[0] === "view month · mode timeline · density default · changes 2",
+    { timeout: 5000 }
+  );
+  await app.press("id:demo-seg-density-item-spacious");
+  await app.waitUntil(
+    () => app.texts("id:demo-seg-status")[0] === "view month · mode timeline · density spacious · changes 3",
+    { timeout: 5000 }
+  );
 });

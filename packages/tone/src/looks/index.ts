@@ -56,3 +56,4 @@ export * from "./form";
 export * from "./tree-select";
 export * from "./transfer";
 export * from "./lightbox";
+export * from "./segmented-control";

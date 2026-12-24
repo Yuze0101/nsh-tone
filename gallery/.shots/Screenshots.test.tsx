@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 13240 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 13490 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 13240 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 13490 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1165,5 +1165,21 @@ test("lightbox dark screenshot", async () => {
   await app.waitUntil(() => app.viewStyle("id:shot-lb-image")?.opacity === 1, { timeout: 5000 });
   await new Promise((r) => setTimeout(r, 200));
   const png = await app.screenshot("docs/screenshots/lightbox/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("segmented-control light screenshot", async () => {
+  const app = await open("../src/shots/segmented-control.tsx", { colorScheme: "light", width: 760, height: 300 });
+  await app.waitFor("text:ToneSegmentedControl", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/segmented-control/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("segmented-control dark screenshot", async () => {
+  const app = await open("../src/shots/segmented-control.tsx", { colorScheme: "dark", width: 760, height: 300 });
+  await app.waitFor("text:ToneSegmentedControl", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/segmented-control/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

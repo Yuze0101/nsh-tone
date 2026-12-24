@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 74/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 50/92 条目，总完成 85/222
-- **上一个完成**：`lightbox`（ToneLightbox）—— 常暗全屏图片查看器：base Dialog + Image、深色 92% 遮罩、玻璃头部（计数/标题/说明/关闭钮）、40pt 圆形上/下张、90% 宽 / 72% 高适配图片盒（16pt 圆角 + shadowLg）、加载环与错误 alert、浮动玻璃控制胶囊（上/下张、缩小、重置 1:1/%、放大、旋转、下载）、44pt 缩略图 tab 轨、0.5–4× 缩放、旋转/平移、滚轮/捏合/双击/拖拽滑动与下滑关闭、全局键盘快捷键、中英文案、应用深浅色下保持常暗；6/6 测试、760×820 双色截图、双语文档、画廊 Lightbox 卡片
-- **下一个**：`segmented-control`（分段控制器 ToneSegmentedControl，P1 原子，bucket B ToggleGroup + sharedElement；已置 in_progress）
+- **进度**：components 75/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 51/92 条目，总完成 86/222
+- **上一个完成**：`segmented-control`（ToneSegmentedControl）—— 胶囊分段切换器：`role=radiogroup` + `role=radio` + 共享元素物理弹簧激活胶囊、floating/track 变体、sm/md/lg 32/36/42pt、图标 + 字符串标签、隐藏 600 粗体占位防行宽跳动、指针/触控内边距与 44pt hitSlop、45% 单选项/整组禁用、双环焦点、fullWidth 等分、横向 Scroll + 原生 12pt 渐隐边、Tab roving/方向键/Home/End 环绕跳过禁用并选中聚焦、Space/Enter、中英文分组读屏名；5/5 测试、760×300 双色截图、双语文档、画廊 Segmented Control 卡片
+- **下一个**：`locale-switcher`（语言切换器 ToneLocaleSwitcher，P1 原子，bucket B Menu/Select + nsh/i18n；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，85/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，86/222 done）
 
 ## 已完成
 
@@ -103,11 +103,11 @@
 | tree-select | 2026-12-25 | `packages/tone/src/ui/tree-select.tsx`、`packages/tone/src/looks/tree-select.ts`、`tests/components/{tree-select.test.tsx,entries/tree-select.tsx}`、`gallery/src/{demos,shots}/tree-select.tsx`、`docs-site/src/content/api/tree-select.{zh,en}.md`、`docs/screenshots/tree-select/{light,dark}.png`、D-071 | ToneTreeSelect：可搜索层级选择、Popover/Sheet、showPath、多选芯片 +N 与底栏、复选指示/徽标、键盘树导航、表单上下文、深色；6/6 测试、3/3 画廊、audit 286 文件 0 违规 |
 | transfer | 2026-12-25 | `packages/tone/src/ui/transfer.tsx`、`packages/tone/src/looks/transfer.ts`、`tests/components/{transfer.test.tsx,entries/transfer.tsx,entries/transfer-keyboard.tsx}`、`gallery/src/{demos,shots}/transfer.tsx`、`docs-site/src/content/api/transfer.{zh,en}.md`、`docs/screenshots/transfer/{light,dark}.png`、D-072 | ToneTransfer：双栏 listbox、复选指示 + 全选/半选、独立搜索、可见勾选移动、随宽度 420pt 切双栏/堆叠、旋转 chevron、键盘循环/Enter-Space、表单 name、深色；6/6 测试、3/3 画廊、audit 290 文件 0 违规 |
 | lightbox | 2026-12-25 | `packages/tone/src/ui/lightbox.tsx`、`packages/tone/src/looks/lightbox.ts`、`packages/tone/src/theme.ts`、`tests/components/{lightbox.test.tsx,entries/lightbox.tsx}`、`gallery/src/{demos,shots}/lightbox.tsx`、`gallery/src/assets/lightbox-{1,2,3,4}.png`、`docs-site/src/content/api/lightbox.{zh,en}.md`、`docs/screenshots/lightbox/{light,dark}.png`、D-073 | ToneLightbox：常暗全屏 Dialog + Image、缩放/旋转/平移、滚轮/双击/拖拽、缩略图轨、加载/错误、zh/en、主题独立；6/6 测试、3/3 画廊、audit 294 文件 0 违规 |
+| segmented-control | 2026-12-25 | `packages/tone/src/ui/segmented-control.tsx`、`packages/tone/src/looks/segmented-control.ts`、`tests/components/{segmented-control.test.tsx,entries/segmented-control.tsx}`、`gallery/src/{demos,shots}/segmented-control.tsx`、`docs-site/src/content/api/segmented-control.{zh,en}.md`、`docs/screenshots/segmented-control/{light,dark}.png`、D-074 | ToneSegmentedControl：radiogroup/radio + sharedElement 胶囊、floating/track、sm/md/lg、图标、fullWidth、键盘环绕跳过禁用、原生渐隐溢出、禁用、zh/en；5/5 测试、3/3 画廊、audit 298 文件 0 违规 |
 
 ## 进行中
 
-- `segmented-control`（ToneSegmentedControl，2026-12-25 起）：P1 原子，bucket B ToggleGroup + sharedElement；下一步实现分段控制器 + 测试 + demo/截图/双语文档
-
+- `locale-switcher`（ToneLocaleSwitcher，2026-12-25 起）：P1 原子，bucket B Menu/Select + nsh/i18n；下一步实现语言切换器 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -121,6 +121,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #75：`segmented-control`（ToneSegmentedControl）
+- 实现：新 look `packages/tone/src/looks/segmented-control.ts`（`segmentedControlLook`：floating/track 宿主与行样式、分段 32/36/42 高与指针 12/16/20、触控 10/12/16 内边距、fullWidth 等分、单选项/整组 45% 禁用、hover、双环焦点、`tone-bg-elevated` + `tone-border`/深色 `tone-border-strong` + `shadowXs` 纸面胶囊、单列 grid 隐藏 600 粗体占位、图标 14/15/16、触控上下 hitSlop、`SEGMENTED_PILL_SPRING`）。新 UI `packages/tone/src/ui/segmented-control.tsx`（`ToneSegmentedControl` 泛型 + 别名：横向 `Scroll` `role=radiogroup`，`fadingEdgeLength={12}`/`scrollbar={false}`/`bounces={false}`；每项 `role=radio` + roving `focusable` + checked/disabled；受控 value/非受控 defaultValue + onChange/onValueChange；点击选中聚焦；Right/Down 向前、Left/Up 向后、Home/End，环绕跳过禁用并选中聚焦 + `ViewRef.reveal(nearest, animated:false)`；Space/Enter；悬停信号升墨；激活胶囊以 unique `sharedElement` + 380/39 弹簧切换，reduced/instant 直接就位；haptic/sound 为 API 对齐无操作；zh 默认分组名 `分段控制`）。`looks/index.ts`、`ui/index.ts` 导出。
+- 测试：`tests/components/segmented-control.test.tsx` 5/5（入口 `entries/segmented-control.tsx` 900×2000 linux）：浅色 floating/track/fullWidth/尺寸/图标/标签/胶囊几何与 token、禁用根与全禁选项、中文、自定义 JSX 图标；点击受控/非受控选择、胶囊移动、再次点击无回调、禁用段 `ERR_NSH_TEST_DISABLED`、track 选择；Tab roving 到下一组、方向键环绕跳过 Gamma、Home/End/Space/Enter；悬停底+墨色标签、键盘焦点 3 层环、深色全套 token 与切回；180pt 约束溢出不撑宽父级、滚轮横滚、End/Home 选中并滚动目标可见。
+- Demo/截图：`gallery/src/demos/segmented-control.tsx`（floating sm 图标、track md、floating lg fullWidth 三行 + 状态行）、`gallery/src/shots/segmented-control.tsx`（760×300 展示 floating/track/sm/md/lg/全宽/禁用）、`gallery/App.tsx` 新增 **Segmented Control 分段控制器** 卡片；`gallery/App.test.tsx` 3/3（三项受控点击状态）；`docs/screenshots/segmented-control/{light,dark}.png` 760×300 已目检；gallery 双色重拍并目检底部新卡片与 footer；画廊高度 headless 13920→14170、web 13240→13490，更新 `gallery/App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处、`tests/gallery.test.ts` 与 `scripts/screenshot.ts`。
+- 文档：`docs-site/src/content/api/segmented-control.{zh,en}.md`（order 75 group core；类型、API 全表、look 导出、选择/roving/键盘/悬停/读屏/溢出行为、浅色/尺寸/轨道/全宽/禁用/中文/深色/焦点/溢出实测、与 Tone 差异：无拖拽液滴、字符串 label、原生 fading edge、haptic/sound 无操作、无 RTL 检测）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 298 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test segmented-control.test.tsx` 5/5；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 4/4；`progress.mjs --check --strict` 0 违规（86/222）；TSV `audit=pass`；决策 D-074；下一项 `locale-switcher` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #74：`lightbox`（ToneLightbox）
 - 实现：主题层新增 `toneDarkToken`/`toneDarkColor`（按当前 config 缓存深色派生 token，不改应用外观）；新 look `packages/tone/src/looks/lightbox.ts`（常暗 92% 遮罩根、58pt 玻璃头/计数 pill/标题/说明/36pt 关闭、40pt 圆形上/下张、适配图片盒 16 圆角 + shadowLg、24pt 加载环、错误卡片、深色 glass-floating 控制胶囊/36pt 按钮/52pt 重置/分隔线、44pt 缩略图轨、深色焦点环；全深色 token）。新 UI `packages/tone/src/ui/lightbox.tsx`（`ToneLightbox`：base `Dialog` 全屏 `flex:1` 淡入、打开聚焦关闭钮、关闭钮/空白舞台/向下拖拽/Escape 关闭、受控/非受控索引 + loop、上一张/下一张/缩略图、0.5–4× 缩放步进 0.25、旋转 90°、平移夹取、滚轮/触控板捏合/原生捏合/双击/拖拽滑动与下滑关闭、加载环/错误 alert、`fitBox` 由 onLayout + Image.onLoad 自然尺寸计算、下载 onDownload 或 http/https openUrl、中英文案、打开期间 keymap 绑定 Left/Right/Home/End/plus/minus/0/r、`testID` 派生、`ui/index.ts`/`looks/index.ts` 导出）。修正 web 目标 `onLoadStart` 覆盖 loaded 导致图片停在 loading 的问题（移除 onLoadStart/fadeDuration，首次 effect 不重置媒体；web 实测图片 opacity 1）；双击用偶数 clickCount；禁用工具栏按钮 45% 满足 TONE-022。

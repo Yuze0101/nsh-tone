@@ -78,6 +78,7 @@ import { FormDemo } from "./src/demos/form";
 import { TreeSelectDemo } from "./src/demos/tree-select";
 import { TransferDemo } from "./src/demos/transfer";
 import { LightboxDemo } from "./src/demos/lightbox";
+import { SegmentedControlDemo } from "./src/demos/segmented-control";
 import {
   ToneApp,
   ToneInput,
@@ -543,6 +544,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Lightbox 媒体灯箱" hint="fullscreen viewer · zoom · rotate · thumbs">
             <LightboxDemo />
+          </GalleryCard>
+          <GalleryCard title="Segmented Control 分段控制器" hint="pill switcher · sizes · floating / track · full width">
+            <SegmentedControlDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
