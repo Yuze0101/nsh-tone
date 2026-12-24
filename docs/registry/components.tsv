@@ -73,7 +73,7 @@ shortcut-sheet	pattern	Shortcut Sheet	快捷键速查表	ToneShortcutSheet	overl
 lightbox	component	Lightbox	媒体灯箱	ToneLightbox	overlay	overlay	B	Dialog + Image	P1	todo						todo	
 image-compare	pattern	Image Compare	图像对比滑块	ToneImageCompare	core	overlay	-	-	P3	todo						todo	
 tour	component	Tour	功能导览	ToneTour	overlay	overlay	C	Popover + overlay + state	P1	todo						todo	
-tabs	component	Tabs	选项卡	ToneTabs	navigation	navigation	A	Tabs/Tab	P0	todo						todo	
+tabs	component	Tabs	选项卡	ToneTabs	navigation	navigation	A	Tabs/Tab	P0	done	packages/tone/src/ui/tabs.tsx	tests/components/tabs.test.tsx;tests/components/entries/tabs.tsx	gallery/src/demos/tabs.tsx	docs-site/src/content/api/tabs.zh.md;docs-site/src/content/api/tabs.en.md	docs/screenshots/tabs/light.png;docs/screenshots/tabs/dark.png	pass	nsh/base Tabs/Tab 包装：segmented 凹槽轨道+滑块与 underline 细线+墨条（indicatorClass bottom-0 h-0.5 bg-foreground，选中无滑块底）、声明式 items、受控/defaultValue、图标、禁用、水平/垂直、tabpanel 内容、onChange/onValueChange；实测切换/禁用/受控/垂直/主题切换；nsh test 3/3；harness 15/15；截图 760×360
 segmented-control	component	Segmented Control	分段控制器	ToneSegmentedControl	navigation	navigation	B	ToggleGroup + sharedElement	P1	todo						todo	
 navigation-menu	component	Navigation Menu	顶部导航菜单	ToneNavigationMenu	navigation	navigation	C	MenuBar/Sheet	P1	todo						todo	
 locale-switcher	component	Locale Switcher	语言切换器	ToneLocaleSwitcher	navigation	navigation	B	Menu/Select + nsh/i18n	P1	todo						todo	

@@ -13,3 +13,4 @@ export * from "./sheet";
 export * from "./popover";
 export * from "./tooltip";
 export * from "./dropdown-menu";
+export * from "./tabs";

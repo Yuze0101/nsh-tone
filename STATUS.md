@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 14/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 23/222 条目
-- **上一个完成**：`dropdown-menu`（ToneDropdownMenu）—— `nsh/base` Menu 包装：声明式 `items`（item/checkbox/radio/separator/label）、图标/快捷键/危险/禁用、`menuPopupLook` 弹层（1px 边/10pt 圆角/4 padding/minWidth 180）+160ms `opacity`+`scale(0.96)`、`menuItemLook` 行（30/44pt）、勾选/圆点指示器 150ms 过渡、`keepOpen` 响应式实时刷新与单选关闭、Escape/外部点击、`onSelect`；test 3/3、demo、双语文档、760×420 light/dark 截图、audit pass
-- **下一个**：`tabs`（ToneTabs：选项卡，待做）
+- **进度**：components 15/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 24/222 条目
+- **上一个完成**：`tabs`（ToneTabs）—— `nsh/base` Tabs/Tab 包装：声明式 `items`（id/label/icon/disabled/content）、`segmented` 凹槽轨道+凸起滑块、`underline` 细线轨道+2pt 墨条（`bottom-0 h-0.5 rounded-full bg-foreground`，选中无滑块底）、受控/`defaultValue`、`onChange`/`onValueChange`、水平/垂直、`tabpanel` 内容；test 3/3、demo、双语文档、760×360 light/dark 截图、audit pass
+- **下一个**：`accordion`（ToneAccordion：手风琴，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，23/222 done）
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，24/222 done）
 
 ## 已完成
 
@@ -41,6 +41,7 @@
 | popover | 2026-12-24 | `packages/tone/src/ui/popover.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{popover.test.tsx,entries/popover.tsx}`、`gallery/src/demos/popover.tsx`、`gallery/src/shots/popover.tsx`、`docs-site/src/content/api/popover.{zh,en}.md`、`docs/screenshots/popover/{light,dark}.png` | 锚定纸面卡片、title/description/showClose/footer、placement/align/offset/margin/width/compact、受控/defaultOpen、Escape/外部点击/关闭钮、onPosition、fade+scale；实测展开/定位 200pt/右侧 12pt/外部点击/主题切换；nsh test 3/3；760×420 截图 + gallery 1100×3300；harness 15/15；audit pass |
 | tooltip | 2026-12-24 | `packages/tone/src/ui/tooltip.tsx`、`tests/components/{tooltip.test.tsx,entries/tooltip.tsx}`、`gallery/src/demos/tooltip.tsx`、`gallery/src/shots/tooltip.tsx`、`docs-site/src/content/api/tooltip.{zh,en}.md`、`docs/screenshots/tooltip/{light,dark}.png` | 触发器收缩包装 + 基座 Tooltip、纸面气泡、label+shortcut/富内容、placement/offset/delay/disabled/rich、受控/非受控、悬停与键盘焦点即显、120ms opacity；实测悬停定位/富内容/禁用/焦点切换/受控/主题切换；nsh test 3/3；760×220 截图；harness 15/15；audit pass |
 | dropdown-menu | 2026-12-24 | `packages/tone/src/ui/dropdown-menu.tsx`、`tests/components/{dropdown-menu.test.tsx,entries/dropdown-menu.tsx}`、`gallery/src/demos/dropdown-menu.tsx`、`gallery/src/shots/dropdown-menu.tsx`、`docs-site/src/content/api/dropdown-menu.{zh,en}.md`、`docs/screenshots/dropdown-menu/{light,dark}.png` | 声明式 items 菜单、图标/快捷键/危险/禁用、纸面弹层 fade+scale、勾选/圆点指示器、keepOpen 实时刷新、单选关闭、Escape/外部点击；实测选择/危险/复选/单选/外部点击/主题切换；nsh test 3/3；760×420 截图；harness 15/15；audit pass |
+| tabs | 2026-12-24 | `packages/tone/src/ui/tabs.tsx`、`packages/tone/src/looks/tabs.ts`、`tests/components/{tabs.test.tsx,entries/tabs.tsx}`、`gallery/src/demos/tabs.tsx`、`gallery/src/shots/tabs.tsx`、`docs-site/src/content/api/tabs.{zh,en}.md`、`docs/screenshots/tabs/{light,dark}.png` | segmented 凹槽轨道+滑块、underline 细线+墨条、声明式 items/图标/禁用/受控/defaultValue、水平/垂直、tabpanel、onChange/onValueChange；实测切换/禁用/受控/垂直/主题切换；nsh test 3/3；760×360 截图 + gallery 1100×3400；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -59,6 +60,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #15：`tabs`（ToneTabs）
+
+- 实现 `packages/tone/src/ui/tabs.tsx` 包装 `nsh/base` `Tabs`/`Tab`：声明式 `ToneTabItem`（id/label/icon/disabled/content）；`variant` segmented（`tabsListStyle` 凹槽轨道 + `tabsIndicatorStyle` 凸起滑块）与 underline（新增 `looks/tabs.ts` `underlineTabsListStyle(orientation)`；指示器用 `indicatorClass="bottom-0 h-0.5 rounded-full bg-foreground"`，垂直 `right-0 w-0.5`，且 `tabLook({ underline: true })` 不渲染选中滑块底）；受控 `value`/`defaultValue`（默认首个未禁用项）、`onChange`/`onValueChange`、`orientation` 水平/垂直、`tabpanel` 活动内容（`role="tabpanel"`，`${testID}-panel`）、图标/标签随状态着色；`${testID}-tab-${id}`
+- 测试：`tests/components/tabs.test.tsx` 3/3（segmented light：轨道 `#f4f4f5ff`/圆角 10/边 `#09090b0e`/高度 26/横向；选中标签 `#09090bff` 600、未选 `#505056ff`、滑块 `#ffffffff`；点 Tokens 切换面板与回调、选中态更新、禁用项按压 `ERR_NSH_TEST_DISABLED`；underline+受控+垂直：下边框 `[0,0,1,0]`、点 Usage 面板/日志/选中色更新、垂直布局 y 递增、点 Second 更新；主题切换 light→dark 轨道/滑块/文字全部重着色）；组件套件 49/49（15 文件）
+- Demo/截图：`gallery/src/demos/tabs.tsx` 替换 Tabs · Progress · Slider 区段的手写 Tabs；`gallery/src/shots/tabs.tsx` → `docs/screenshots/tabs/{light,dark}.png`（760×360，segmented + underline，已视觉复查并修复 underline 墨条显示）；gallery 内容增高，截图画布 3300→3400（`Screenshots.test.tsx`/`tests/gallery.test.ts` 同步）并确认页脚完整；`gallery/App.test.tsx` 改用 `id:demo-tabs-tab-tokens` 并验证面板 3/3
+- 文档：`docs-site/src/content/api/tabs.{zh,en}.md`（order 15）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check` 0 违规 24/222
 
 ### 2026-12-24 · P0-8 组件 #14：`dropdown-menu`（ToneDropdownMenu）
 

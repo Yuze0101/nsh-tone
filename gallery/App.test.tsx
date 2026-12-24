@@ -52,8 +52,9 @@ test("gallery interactive widgets work", async () => {
   await app.press("id:demo-switch-notifications");
   expect(app.texts().join("|")).toContain("Notifications off");
   // Tabs switch.
-  await app.press("text:Tokens");
-  expect(app.texts().join("|")).toContain("Tokens");
+  await app.press("id:demo-tabs-tab-tokens");
+  await app.waitFor("text:Active: tokens", { timeout: 3000 });
+  await app.waitFor("text:Tokens · 362 classified tokens in the theme.", { timeout: 3000 });
   // Progress +10%.
   await app.press("id:gallery-progress-actions");
   expect(app.texts().join("|")).toContain("78%");

@@ -2,8 +2,6 @@ import { mount, signal, Text, View, token, colorScheme, setColorScheme, type Tex
 import { Window } from "nsh/desktop";
 import {
   Button,
-  Tabs,
-  Tab,
   Progress,
   Accordion,
   AccordionItem,
@@ -24,6 +22,7 @@ import { DialogDemo } from "./src/demos/dialog";
 import { SheetDemo } from "./src/demos/sheet";
 import { PopoverDemo } from "./src/demos/popover";
 import { TooltipDemo } from "./src/demos/tooltip";
+import { TabsDemo } from "./src/demos/tabs";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -39,10 +38,6 @@ import {
   TONE_MOTION_MODES,
   buttonLook,
   buttonLabel,
-  tabsListStyle,
-  tabsIndicatorStyle,
-  tabLook,
-  tabLabelStyle,
   progressLook,
   disclosureTriggerLook,
   disclosureLabelStyle,
@@ -178,21 +173,10 @@ function RadioSection() {
 }
 
 function TabsMeterSection() {
-  const tab = signal("overview");
   const amount = signal(68);
   return (
     <GalleryCard title="Tabs · Progress · Slider 标签、进度与滑块" hint="sunk track · thumb · drag">
-      <Tabs testID="gallery-tabs" style={tabsListStyle()} indicatorStyle={tabsIndicatorStyle()}>
-        <Tab selected={tab() === "overview"} onPress={() => tab.set("overview")} {...tabLook({ selected: () => tab() === "overview" })}>
-          <Text style={tabLabelStyle({ selected: () => tab() === "overview" })}>Overview 概览</Text>
-        </Tab>
-        <Tab selected={tab() === "tokens"} onPress={() => tab.set("tokens")} {...tabLook({ selected: () => tab() === "tokens" })}>
-          <Text style={tabLabelStyle({ selected: () => tab() === "tokens" })}>Tokens</Text>
-        </Tab>
-        <Tab selected={tab() === "audit"} onPress={() => tab.set("audit")} {...tabLook({ selected: () => tab() === "audit" })}>
-          <Text style={tabLabelStyle({ selected: () => tab() === "audit" })}>Audit</Text>
-        </Tab>
-      </Tabs>
+      <TabsDemo />
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <Text style={fontSans("tone-text-xs")}>Import budget 导入预算</Text>

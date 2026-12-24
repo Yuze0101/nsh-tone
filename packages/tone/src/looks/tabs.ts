@@ -36,17 +36,31 @@ export function tabsIndicatorStyle(): ViewStyle {
   };
 }
 
-export function underlineTabsIndicatorStyle(): ViewStyle {
+/** The track of underline tabs: a hairline under (or beside) the row. */
+export function underlineTabsListStyle(orientation: "horizontal" | "vertical" = "horizontal"): ViewStyle {
+  const vertical = orientation === "vertical";
   return {
-    height: 2,
-    borderRadius: 1,
-    backgroundColor: toneColor("tone-ink"),
+    flexDirection: vertical ? "column" : "row",
+    alignItems: vertical ? "flex-start" : "stretch",
+    gap: 4,
+    alignSelf: "flex-start",
+    ...(vertical
+      ? { borderRightWidth: 1, borderColor: toneColor("tone-border-subtle") }
+      : { borderBottomWidth: 1, borderColor: toneColor("tone-border-subtle") }),
   };
+}
+
+export function underlineTabsIndicatorStyle(orientation: "horizontal" | "vertical" = "horizontal"): ViewStyle {
+  return orientation === "vertical"
+    ? { width: 2, borderRadius: 1, backgroundColor: toneColor("tone-ink"), right: 0 }
+    : { height: 2, borderRadius: 1, backgroundColor: toneColor("tone-ink"), bottom: 0 };
 }
 
 export interface TabLookOptions {
   selected?: Live<boolean | undefined>;
   disabled?: Live<boolean | undefined>;
+  /** Underline tabs: no selected pill fill (the underline marks the selection). */
+  underline?: boolean;
 }
 
 /** One tab / segment (`nsh/base` `Tab` or a `Radio` inside `RadioGroup`). */
@@ -82,7 +96,7 @@ export function tabLook(options: TabLookOptions = {}) {
       return { backgroundColor: toneColor("tone-bg-active") };
     },
     get selectedStyle(): ViewStyle | undefined {
-      if (!selected()) return undefined;
+      if (!selected() || options.underline) return undefined;
       return { backgroundColor: toneColor("tone-bg-surface") };
     },
     get focusVisibleStyle(): ViewStyle {
