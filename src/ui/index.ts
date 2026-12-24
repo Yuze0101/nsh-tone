@@ -58,3 +58,4 @@ export * from "./prose";
 export * from "./mobile-nav-stack";
 export * from "./button-group";
 export * from "./aspect-ratio";
+export * from "./inline-edit";
