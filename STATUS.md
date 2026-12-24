@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 30/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 36/222 条目，总完成 41/222
-- **上一个完成**：`toggle-group`（ToneToggleGroup）—— `nsh/base` `ToggleGroup` + `looks/toggle.ts` `toggleGroupLook` + `ToneToggle`：items 声明式、single（默认，`collapsible` 可清空 `""`）/ multiple 数组值、受控 `value` 与非受控 `defaultValue`、`onChange({value})`+`onValueChange`、ghost 凹槽轨（`tone-bg-muted`+`tone-border`、圆角 10、padding 3、gap 2）/ outline（无轨 gap 4）、`variant`/`size` 透传 sm/md/lg、`orientation` 水平/垂直、整组/单项禁用 45%、toolbar 角色与方向键、项 testID；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
-- **下一个**：`toolbar`（工具栏 ToneToolbar，P1 原子，bucket A Toolbar）
+- **进度**：components 31/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 37/222 条目，总完成 42/222
+- **上一个完成**：`toolbar`（ToneToolbar / ToneToolbarGroup / ToneToolbarSeparator）—— `nsh/base` `Toolbar`/`ToolbarGroup`/`ToolbarSeparator` + `looks/toolbar.ts`：raised（`tone-bg-surface`+`tone-border`+`shadowXs`）/ outline（surface+`tone-border-strong` 无阴影）/ ghost（透明），圆角 10；sm/md/lg 内边距 3/4/6、间距 2/4/6、竖线 16/20/24pt；水平/垂直、`fullWidth`/`wrap`、命名分组、细线分隔、整栏/分组禁用自动 45% 拒绝按压、toolbar 角色 + 单 Tab 停留点方向键/Home/End/Space 漫游（linux 实测）；test 2/2、demo、双语文档、760×200 light/dark 截图、audit pass
+- **下一个**：`scroll-area`（滚动容器 ToneScrollArea，P1 原子，bucket A Scroll + Scrollbar）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，41/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，42/222 done）
 
 ## 已完成
 
@@ -59,10 +59,11 @@
 | toggle | 2026-12-24 | `packages/tone/src/ui/toggle.tsx`、`packages/tone/src/looks/toggle.ts`、`tests/components/{toggle.test.tsx,entries/toggle.tsx}`、`gallery/src/demos/toggle.tsx`、`gallery/src/shots/toggle.tsx`、`docs-site/src/content/api/toggle.{zh,en}.md`、`docs/screenshots/toggle/{light,dark}.png` | nsh/base Toggle + 新 look toggleLook/toggleLabel/toggleGlyph：ghost/outline、关 muted/开 ink、开态 tone-bg-selected（outline + border-hover）、sm/md/lg 指针 28/32/38 与触摸 32/36/42、纯图标方形/文本内边距、字 13/14/15·500、图标 14/15/18、hover/active 0.98/focus 双环/45% disabled/44pt hitSlop、受控 pressed+onChange/onPressedChange 与非受控 defaultPressed、图标+标签/纯图标；实测 pressed 状态/回调/变体/尺寸/禁用/深色 token；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
 | toggle-group | 2026-12-24 | `packages/tone/src/ui/toggle-group.tsx`、`packages/tone/src/looks/toggle.ts`、`tests/components/{toggle-group.test.tsx,entries/toggle-group.tsx}`、`gallery/src/demos/toggle-group.tsx`、`gallery/src/shots/toggle-group.tsx`、`docs-site/src/content/api/toggle-group.{zh,en}.md`、`docs/screenshots/toggle-group/{light,dark}.png` | nsh/base ToggleGroup + toggleGroupLook/ToneToggle：items 声明式、single（默认，collapsible 清空 ""）/multiple、受控 value/非受控 defaultValue、onChange({value})+onValueChange、ghost 凹槽轨（tone-bg-muted+tone-border、圆角 10、padding 3、gap 2）/outline（无轨 gap 4）、variant/size 透传、orientation 水平/垂直、整组/单项禁用 45%、toolbar 角色与方向键、项 testID；实测单选/清空/多选/受控/固定受控/禁用/图标/尺寸/垂直/深色/指针；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
+| toolbar | 2026-12-24 | `packages/tone/src/ui/toolbar.tsx`、`packages/tone/src/looks/toolbar.ts`、`tests/components/{toolbar.test.tsx,entries/toolbar.tsx}`、`gallery/src/demos/toolbar.tsx`、`gallery/src/shots/toolbar.tsx`、`docs-site/src/content/api/toolbar.{zh,en}.md`、`docs/screenshots/toolbar/{light,dark}.png` | nsh/base Toolbar/ToolbarGroup/ToolbarSeparator + toolbarLook/toolbarGroupLook/toolbarSeparatorLook：raised/outline/ghost、圆角 10、sm/md/lg 内边距 3/4/6 与间距 2/4/6、竖线 16/20/24、水平/垂直、fullWidth/wrap、命名分组、整栏/分组禁用 45%、toolbar 角色与键盘漫游；实测点击/禁用/垂直/换行/桌面键盘/深色；nsh test 2/2；760×200 截图 + gallery 1100×3680；harness 17/17；audit pass |
 
 ## 进行中
 
-- `toolbar`（ToneToolbar，2026-12-24 起）：P1 原子，bucket A Toolbar；读档后基于 nsh/base Toolbar 实现工具栏容器（分组/间隔/方向/roving focus） + 测试 + demo/截图/双语文档
+- `scroll-area`（ToneScrollArea，2026-12-24 起）：P1 原子，bucket A Scroll + Scrollbar；读档后基于 nsh/base Scroll/Scrollbar 实现滚动容器与滚动条外观 + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -77,6 +78,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #31：`toolbar`（ToneToolbar / ToneToolbarGroup / ToneToolbarSeparator）
+
+- 实现：新 look `packages/tone/src/looks/toolbar.ts`（`toolbarLook`/`toolbarGroupLook`/`toolbarSeparatorLook`，`looks/index.ts` 导出，全部 token/finishes）+ `packages/tone/src/ui/toolbar.tsx`（`ui/index.ts` 导出）。包装 `nsh/base` `Toolbar`/`ToolbarGroup`/`ToolbarSeparator`（toolbar 角色与名称、group 角色、单 Tab 停留点与方向键/Home/End、子项禁用传播）：`raised` 纸面 `tone-bg-surface`+1px `tone-border`+`shadowXs`、`outline` 纸面+`tone-border-strong` 无阴影、`ghost` 透明无边框，圆角 `radii.md` 10；sm/md/lg 内边距 3/4/6 与间距 2/4/6；`orientation` 水平 row 居中 / 垂直 column 拉伸；`fullWidth` alignSelf stretch、`wrap` 换行；分组默认 gap 2 并随 `orientation`；分隔线 `tone-border`，竖线 1×16/20/24、横线 1pt 拉伸；`disabled` 整栏/分组时子控件自动 45% 且拒绝按压
+- 测试：`tests/components/toolbar.test.tsx` 2/2（浅色/触摸：根 toolbar 角色/名称、分组 History/Marks/Alignment、Redo 禁用、Bold 按下；raised `#ffffffff`/`#e8e8ebff`/圆角 10/有阴影/栏高 42/按钮 32；竖线 `#e8e8ebff` 宽 1 高 20 与 sm 高 16 位置；Undo/Italic/Underline 交互与事件、禁用 Redo 抛 `ERR_NSH_TEST_DISABLED`、Center 单选且重复静默；sm outline `#d4d4d8ff` 无阴影高 40；lg ghost 无背景/边框/阴影高 54 字号 15；整栏禁用时子项 disabled/45%/拒绝/无事件；垂直栏图标项等宽纵排、横线宽等于分组且位于 Lock 与 Clear 间、Lock/Clear 交互；160pt 列 fullWidth+wrap 宽 160 且 Gamma 换行；桌面 linux/深色：raised `#171719ff`/边 `#262629ff`/阴影、指针高度 38/28、sm outline 边 `#3f3f44ff` 高 36、lg ghost 高 50、分隔线与垂直栏边 `#262629ff`、选中 `#ffffff1a`/ink `#fafafaff`/禁用 45%；Tab 进入 Undo → Right 跳过 Redo 到 Bold → Space 关；Right/Space 开 Italic/Underline；Home+Space Undo；End+Space 选 Center；三次 Tab 进垂直栏 Down+Space 选 Lock、Down+Space 触发 Clear；点击 sm 切换按钮得 `#ffffff1a`）；look-guard 通过
+- Demo/截图：`gallery/src/demos/toolbar.tsx`（格式化栏、垂直工具面板、outline 栏与状态文字）接入 Buttons 卡片与 `gallery/App.test.tsx` 断言（toolbar 角色/名称、按 Italic 状态 `Marks bold,italic · Align left · Tool bookmark`、按 Lock 后 `... Tool lock`）；`gallery/src/shots/toolbar.tsx`（raised 格式化栏、outline 图标栏、ghost lg 栏）→ `docs/screenshots/toolbar/{light,dark}.png`（760×200，视觉复查并裁高）；gallery light/dark 重拍（1100×3680）；gallery 3/3
+- 文档：`docs-site/src/content/api/toolbar.{zh,en}.md`（order 31）
+- 审计/门禁：`node scripts/tone.mjs audit` 124 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 42/222；TSV `audit=pass`；决策 D-030
 
 ### 2026-12-24 · P1 组件 #30：`toggle-group`（ToneToggleGroup）
 

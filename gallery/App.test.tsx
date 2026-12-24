@@ -34,6 +34,12 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   expect(app.shows("id:demo-toggle-bold")).toBe(true);
   expect(app.shows("id:demo-tg-align")).toBe(true);
   expect(app.accessibility("id:demo-tg-align-item-center")!.pressed).toBe("true");
+  expect(app.accessibility("id:demo-toolbar-format")!.role).toBe("toolbar");
+  expect(app.accessibility("id:demo-toolbar-format")!.label).toBe("Formatting");
+  await app.press("id:demo-toolbar-italic");
+  await app.waitFor("text:Marks bold,italic · Align left · Tool bookmark", { timeout: 2000 });
+  await app.press("id:demo-toolbar-lock");
+  await app.waitFor("text:Marks bold,italic · Align left · Tool lock", { timeout: 2000 });
   await app.press("id:demo-tg-align-item-right");
   await app.waitFor("text:Align right · Format bold+italic · Emphasis bold · Pinned none", { timeout: 2000 });
   await app.press("id:demo-tg-bookmark");

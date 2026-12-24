@@ -214,6 +214,13 @@
 - **验证**：`tests/components/toggle-group.test.tsx` 2/2（单选迁移/再按已选不发事件、outline collapsible 清空、多选增删、受控跟随与固定受控拒绝显示变化、整组/单项禁用 45% + `ERR_NSH_TEST_DISABLED`、纯图标名称与方形、触摸/指针尺寸、垂直布局、track/selected/outline/ink 浅深色 token、toolbar 角色与子项顺序）；look-guard 通过；audit 120 文件 0 违规；harness ALL PASS 17/17；截图 760×190（`docs/screenshots/toggle-group/{light,dark}.png`）；gallery 3/3（1100×3680）。
 - **证据**：`packages/tone/src/{ui/toggle-group.tsx,looks/toggle.ts}`、`tests/components/{toggle-group.test.tsx,entries/toggle-group.tsx}`、`gallery/src/{demos,shots}/toggle-group.tsx`、`docs-site/src/content/api/toggle-group.{zh,en}.md`、`docs/screenshots/toggle-group/{light,dark}.png`。
 
+### D-030 Toolbar（P1 `toolbar`，2026-12-24）
+- **决定**：
+  - 新 look `packages/tone/src/looks/toolbar.ts`：`toolbarLook`（`raised` 默认 = `tone-bg-surface` + 1px `tone-border` + `shadowXs`；`outline` = surface + `tone-border-strong` 无阴影；`ghost` 透明无边框；圆角 `radii.md` 10；sm/md/lg 内边距 3/4/6 与间距 2/4/6；水平 row 居中/垂直 column 拉伸；`fullWidth` alignSelf stretch、`wrap` 换行）、`toolbarGroupLook`（默认行、gap 2、可配 gap 与垂直方向）、`toolbarSeparatorLook`（`tone-border`，竖线 1×16/20/24pt、横线 1pt 拉伸，圆角 1）。
+  - `packages/tone/src/ui/toolbar.tsx` 导出 `ToneToolbar` / `ToneToolbarGroup` / `ToneToolbarSeparator`，包装 `nsh/base` 同名组件：toolbar 根角色与 `accessibilityLabel`、group 角色、单 Tab 停留点与方向键/Home/End/Space 由 base 负责；`orientation` 映射 base `axis`（创建时固定）；整栏/分组 `disabled` 交给 base 自动禁用子控件（实测 ToneButton/ToneToggle 自动 45% 并拒绝按压）；分隔线方向默认 `vertical`（用于水平栏），垂直栏横线传 `horizontal`；组内控件间距默认 2pt，工具栏自身 gap 随 `size`。
+- **验证**：`tests/components/toolbar.test.tsx` 2/2（浅色/触摸：栏/组/规则/状态、按键与禁用、垂直与换行、fullWidth；桌面 linux/深色：指针尺寸、深色 token、Tab/方向键跳过禁用/Home/End/Space 与垂直栏 Down 漫游、点击切换）；look-guard 通过；audit 124 文件 0 违规；harness ALL PASS 17/17；截图 760×200（`docs/screenshots/toolbar/{light,dark}.png`）；gallery 3/3（1100×3680）。
+- **证据**：`packages/tone/src/{ui/toolbar.tsx,looks/toolbar.ts}`、`tests/components/{toolbar.test.tsx,entries/toolbar.tsx}`、`gallery/src/{demos,shots}/toolbar.tsx`、`docs-site/src/content/api/toolbar.{zh,en}.md`、`docs/screenshots/toolbar/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）
