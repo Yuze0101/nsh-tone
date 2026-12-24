@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 28/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 35/222 条目，总完成 39/222
-- **上一个完成**：`stateful-button`（ToneStatefulButton）—— `ToneButton` 组合（bucket A，无新 look）：非受控异步 `onPress` 返回 Promise 走 `idle → loading → success / error`（loadingLabel 默认 `label…` + spinner/busy/拒绝按压且不变暗；success Done+check / error Try again+circle-x；`onSuccess`/`onError`/`onStateChange`；`duration` 1600ms 复位与 `cleanup()`）；同步返回保持 idle、同步抛出进 error；受控 `state` 直接渲染并跳过内部转换/计时；`successVariant`/`errorVariant`/`icon` 覆盖；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
-- **下一个**：`toggle`（切换按钮 ToneToggle，P1 原子，bucket A Toggle）
+- **进度**：components 29/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 35/222 条目，总完成 40/222
+- **上一个完成**：`toggle`（ToneToggle）—— `nsh/base` `Toggle` + 新 look `looks/toggle.ts`（`toggleLook`/`toggleLabel`/`toggleGlyph`）：ghost（关透明/开 `tone-bg-selected`）与 outline（关 surface+border-strong+shadowXs，开 selected+border-hover）、sm/md/lg 指针 28/32/38 与触摸 32/36/42、纯图标正方形/带标签内边距、关 muted 墨/开 ink 墨、hover/active 0.98/双环 focus/45% disabled/44pt hitSlop、受控 `pressed`+`onChange`/`onPressedChange` 与非受控 `defaultPressed`、图标+标签/纯图标；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
+- **下一个**：`toggle-group`（切换按钮组 ToneToggleGroup，P1 原子，bucket A ToggleGroup）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，39/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，40/222 done）
 
 ## 已完成
 
@@ -56,6 +56,7 @@
 | W-11 | 2026-12-24 | `packages/tone/nsh.json`、`packages/tone/src/{blocks,charts,genui}/index.ts`、`scripts/tone.mjs`、`tests/package.test.ts`、`tests/package-check/`、`docs/packaging.md`、D-025 | nshm 0.1.0 + exports 增 icons/blocks/charts/genui（后三预留 `export {}`）+ fonts；`tone.mjs init`：`nsh init --template ts` → theme/tailwind 深度合并/dependency，`--force/--dependency/--no-dependency/--no-scaffold/--dry-run/--json`，幂等；package test 4/4、package-check 1/1、nsh.lock 更新、harness 17/17 |
 | copy-button | 2026-12-24 | `packages/tone/src/ui/copy-button.tsx`、`tests/components/{copy-button.test.tsx,entries/copy-button.tsx}`、`gallery/src/demos/copy-button.tsx`、`gallery/src/shots/copy-button.tsx`、`docs-site/src/content/api/copy-button.{zh,en}.md`、`docs/screenshots/copy-button/{light,dark}.png` | ToneButton + Clipboard（bucket A）：成功/失败/拒绝三路、Copied+check / Copy failed+circle-x、duration 1600ms 重置与 cleanup、pending loading、纯图标状态读屏名、onCopy/onError/onStatusChange、writeText 覆盖、variant/size 透传；实测剪贴板/标签/回调/禁用/失败/拒绝/Live text/深色 token；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | stateful-button | 2026-12-24 | `packages/tone/src/ui/stateful-button.tsx`、`tests/components/{stateful-button.test.tsx,entries/stateful-button.tsx}`、`gallery/src/demos/stateful-button.tsx`、`gallery/src/shots/stateful-button.tsx`、`docs-site/src/content/api/stateful-button.{zh,en}.md`、`docs/screenshots/stateful-button/{light,dark}.png` | ToneButton 组合（bucket A）：非受控异步 onPress 走 idle→loading→success/error（默认 loadingLabel label…、Done/check、Try again/circle-x，onSuccess/onError/onStateChange，duration 1600ms 复位 + cleanup）；同步点击保持 idle、同步抛出 error；受控 state 直接渲染；successVariant/errorVariant/icon；实测标签/事件顺序/禁用/拒绝/受控/深色 token；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
+| toggle | 2026-12-24 | `packages/tone/src/ui/toggle.tsx`、`packages/tone/src/looks/toggle.ts`、`tests/components/{toggle.test.tsx,entries/toggle.tsx}`、`gallery/src/demos/toggle.tsx`、`gallery/src/shots/toggle.tsx`、`docs-site/src/content/api/toggle.{zh,en}.md`、`docs/screenshots/toggle/{light,dark}.png` | nsh/base Toggle + 新 look toggleLook/toggleLabel/toggleGlyph：ghost/outline、关 muted/开 ink、开态 tone-bg-selected（outline + border-hover）、sm/md/lg 指针 28/32/38 与触摸 32/36/42、纯图标方形/文本内边距、字 13/14/15·500、图标 14/15/18、hover/active 0.98/focus 双环/45% disabled/44pt hitSlop、受控 pressed+onChange/onPressedChange 与非受控 defaultPressed、图标+标签/纯图标；实测 pressed 状态/回调/变体/尺寸/禁用/深色 token；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
 
 ## 进行中
@@ -75,6 +76,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #29：`toggle`（ToneToggle）
+
+- 实现：新 look `packages/tone/src/looks/toggle.ts`（`toggleLook`/`toggleLabel`/`toggleGlyph`，`looks/index.ts` 导出，全部 token/finishes）+ `packages/tone/src/ui/toggle.tsx`（`ui/index.ts` 导出）。`nsh/base` `Toggle` 包装（button 角色/pressed 状态/键盘激活/禁用）；`ghost` 关态透明/开态 `tone-bg-selected`，`outline` 关态 `tone-bg-surface`+`tone-border-strong`+`shadowXs`、开态 selected+`tone-border-hover`；hover `tone-bg-hover`（开态抑制）/active `tone-bg-active`+scale 0.98/焦点双环/禁用 45%/触摸 hitSlop 44pt；sm/md/lg 指针 28/32/38、触摸 32/36/42，纯图标正方形，文本内边距 8/10/14（指针）或 10/12/16（触摸），字号 13/14/15、500 字重，图标 14/15/18，圆角 sm/md 6/lg 10；关态 muted 墨色、开态 ink 墨色；受控 `pressed` + `onChange`/`onPressedChange`（都调用）与非受控 `defaultPressed`；`label`/`icon`/`children` 内容；`accessibilityLabel` 默认 label（纯图标需设置）
+- 测试：`tests/components/toggle.test.tsx` 2/2（受控 Bold 初始 pressed:"false"、muted `#505056ff`、透明底；按压 → pressed:"true"、事件 `bold:true|bold2:true`、选中 `#09090b0f`、ink `#09090bff`；再按复原；defaultPressed 图标+标签初始开；Favorite 记录 fav:false；outline 关 `#ffffffff`/`#d4d4d8ff`、开 `#09090b0f`/`#717176ff`；触摸高 32/36/42、图标方形、文本宽>高、字号 13/14/15、500；纯图标名称 Bookmark/Lock；禁用 45% + `ERR_NSH_TEST_DISABLED` 无回调；linux 指针高 28/32/38、图标 32×32；深色 muted `#b4b4baff`、outline `#171719ff`/`#3f3f44ff`、开 `#ffffff1a`/`#86868dff`、Bold 按压后 `#ffffff1a`/`#fafafaff`）；look-guard 通过
+- Demo/截图：`gallery/src/demos/toggle.tsx`（受控 Bold/Italic/Underline/Preview + outline/纯图标）接入 Buttons 卡片与 `gallery/App.test.tsx` 断言；`gallery/src/shots/toggle.tsx`（ghost/outline 行 + 纯图标/标签尺寸行）→ `docs/screenshots/toggle/{light,dark}.png`（760×190，视觉复查）；gallery light/dark 重拍（1100×3680）；gallery 3/3
+- 文档：`docs-site/src/content/api/toggle.{zh,en}.md`（order 29）
+- 审计/门禁：`node scripts/tone.mjs audit` 117 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 40/222；TSV `audit=pass`；决策 D-028
 
 ### 2026-12-24 · P1 组件 #28：`stateful-button`（ToneStatefulButton）
 

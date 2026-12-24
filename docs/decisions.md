@@ -196,6 +196,14 @@
 - **验证**：`tests/components/stateful-button.test.tsx` 2/2（异步 loading→success→idle 事件序列与拒绝重复按压、同步点击保持 idle、同步抛出/异步拒绝 error、自定义标签/图标/变体、受控状态切换与按压透传、禁用、深色 token）；look-guard 通过；audit 113 文件 0 违规；harness ALL PASS 17/17；截图 `docs/screenshots/stateful-button/{light,dark}.png` 760×190；gallery 3/3。
 - **证据**：`packages/tone/src/ui/stateful-button.tsx`、`tests/components/{stateful-button.test.tsx,entries/stateful-button.tsx}`、`gallery/src/{demos,shots}/stateful-button.tsx`、`docs-site/src/content/api/stateful-button.{zh,en}.md`、`docs/screenshots/stateful-button/{light,dark}.png`。
 
+### D-028 Toggle（P1 `toggle`，2026-12-24）
+- **决定**：
+  - 新增 look 家族 `packages/tone/src/looks/toggle.ts`（`toggleLook` / `toggleLabel` / `toggleGlyph`，全部取 token/finishes）：`ghost`（默认，关态透明，开态 `tone-bg-selected`）与 `outline`（关态 `tone-bg-surface` + `tone-border-strong` + `shadowXs`，开态 `tone-bg-selected` + `tone-border-hover`）；hover `tone-bg-hover`（开态抑制）、active `tone-bg-active` + scale 0.98、focus-visible `focusRing`、disabled 45%、`hitSlopFor` 44pt 触摸扩区。
+  - 尺寸与 ToneButton 同源的 `useLookAxis` 指针/触摸差异：sm/md/lg = 指针 28/32/38、触摸 32/36/42；纯图标正方形，带标签水平内边距 8/10/14（指针）或 10/12/16（触摸）；字号 13/14/15、图标 14/15/18、圆角 sm/md `radii.sm`、lg `radii.md`、gap 指针 6 / 触摸 8；关态 muted 墨、开态 ink 墨。
+  - `ToneToggle`（`packages/tone/src/ui/toggle.tsx`）包装 `nsh/base` `Toggle`：`label`/`icon`/`children` 内容；受控 `pressed` + `onChange(pressed)`（别名 `onPressedChange`，两者都调用）与非受控 `defaultPressed`；`variant`/`size`/`disabled`/`accessibilityLabel`（默认 label）/`style`/`class`/`testID` 透传；`Toggle` 本身负责 button 角色、pressed 状态、键盘激活与禁用语义。
+- **验证**：`tests/components/toggle.test.tsx` 2/2（light 受控/非受控、pressed 无障碍状态、回调顺序、ghost/outline 颜色、触摸 32/36/42 与图标方形、禁用 45% + `ERR_NSH_TEST_DISABLED`；linux 指针 28/32/38 + dark token 颜色）；look-guard 通过（新 look 无色字面量）；audit 117 文件 0 违规；harness ALL PASS 17/17；截图 760×190；gallery 3/3。
+- **证据**：`packages/tone/src/{ui/toggle.tsx,looks/toggle.ts}`、`tests/components/{toggle.test.tsx,entries/toggle.tsx}`、`gallery/src/{demos,shots}/toggle.tsx`、`docs-site/src/content/api/toggle.{zh,en}.md`、`docs/screenshots/toggle/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）
