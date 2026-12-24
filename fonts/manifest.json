@@ -1,0 +1,222 @@
+{
+  "source": "Tone UI v1.3.0 font stack (realchendahuang/tonenote@95cdb924, scripts/sync-fonts.ts) with complete single-family WOFF2 files for NSH",
+  "features": {
+    "latin (default, bundled by nsh-tone)": [
+      "latin/instrument-sans",
+      "latin/instrument-sans-italic",
+      "latin/inter-variable",
+      "latin/inter-variable-italic",
+      "mono/ibm-plex-mono-regular",
+      "mono/ibm-plex-mono-medium",
+      "mono/ibm-plex-mono-semibold"
+    ],
+    "cjk/misans (nsh-tone/fonts/misans)": [
+      "cjk/misans"
+    ],
+    "cjk/harmony (nsh-tone/fonts/harmony)": [
+      "cjk/harmony-regular",
+      "cjk/harmony-medium",
+      "cjk/harmony-semibold",
+      "cjk/harmony-bold"
+    ],
+    "cjk/oppo (nsh-tone/fonts/oppo)": [
+      "cjk/oppo"
+    ],
+    "cjk/system (nsh-tone/fonts/system, no files)": []
+  },
+  "fonts": {
+    "latin/instrument-sans": {
+      "path": "latin/instrument-sans-latin.woff2",
+      "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971",
+      "bytes": 30092,
+      "role": "display",
+      "family": "Instrument Sans",
+      "style": "normal",
+      "weight": "400 700",
+      "source": "@fontsource-variable/instrument-sans@5.3.1/files/instrument-sans-latin-wght-normal.woff2",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/OFL-InstrumentSans.txt"
+    },
+    "latin/instrument-sans-italic": {
+      "path": "latin/instrument-sans-latin-italic.woff2",
+      "sha256": "77210cdde0281b5ecb0d592e063a98656f1bc36993a3b98f506eb91ff4a433a5",
+      "bytes": 31828,
+      "role": "display",
+      "family": "Instrument Sans",
+      "style": "italic",
+      "weight": "400 700",
+      "source": "@fontsource-variable/instrument-sans@5.3.1/files/instrument-sans-latin-wght-italic.woff2",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/OFL-InstrumentSans.txt"
+    },
+    "latin/inter-variable": {
+      "path": "latin/inter-variable.woff2",
+      "sha256": "6729dfb89cf8331936bba17c452d74207b5850c96d550e5ad8351db4aa97b287",
+      "bytes": 99732,
+      "role": "sans",
+      "family": "Inter Variable",
+      "style": "normal",
+      "weight": "100 900",
+      "source": "inter-ui@4.1.1/variable-latin/InterVariable-subset.woff2",
+      "version": "4.1.1",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/OFL-Inter.txt"
+    },
+    "latin/inter-variable-italic": {
+      "path": "latin/inter-variable-italic.woff2",
+      "sha256": "23961ac7e44edbeae75fa4c63895d51ded2dae7d21c9ddb209163246d7204ee9",
+      "bytes": 109532,
+      "role": "sans",
+      "family": "Inter Variable",
+      "style": "italic",
+      "weight": "100 900",
+      "source": "inter-ui@4.1.1/variable-latin/InterVariable-Italic-subset.woff2",
+      "version": "4.1.1",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/OFL-Inter.txt"
+    },
+    "mono/ibm-plex-mono-regular": {
+      "path": "mono/ibm-plex-mono-regular.woff2",
+      "sha256": "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
+      "bytes": 49248,
+      "role": "mono",
+      "family": "IBM Plex Mono",
+      "style": "normal",
+      "weight": "400",
+      "source": "@ibm/plex-mono@2.5.0/fonts/complete/woff2/IBMPlexMono-Regular.woff2",
+      "version": "2.5.0",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/OFL-IBMPlexMono.txt"
+    },
+    "mono/ibm-plex-mono-medium": {
+      "path": "mono/ibm-plex-mono-medium.woff2",
+      "sha256": "33faf307fa6031fb4062276d7320a6d632de890cbb347576fd80cfa01077bc25",
+      "bytes": 50400,
+      "role": "mono",
+      "family": "IBM Plex Mono",
+      "style": "normal",
+      "weight": "500",
+      "source": "@ibm/plex-mono@2.5.0/fonts/complete/woff2/IBMPlexMono-Medium.woff2",
+      "version": "2.5.0",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/OFL-IBMPlexMono.txt"
+    },
+    "mono/ibm-plex-mono-semibold": {
+      "path": "mono/ibm-plex-mono-semibold.woff2",
+      "sha256": "6a825b4824c01cbb401e829e5a066a1818411bcb3538b5a5792c5ca9b82343c3",
+      "bytes": 50600,
+      "role": "mono",
+      "family": "IBM Plex Mono",
+      "style": "normal",
+      "weight": "600",
+      "source": "@ibm/plex-mono@2.5.0/fonts/complete/woff2/IBMPlexMono-SemiBold.woff2",
+      "version": "2.5.0",
+      "license": "OFL-1.1",
+      "licenseFile": "licenses/OFL-IBMPlexMono.txt"
+    },
+    "cjk/misans": {
+      "path": "cjk/misans/MiSansVF.woff2",
+      "sha256": "02685dd2edff6b037bd5732315a04b188fb79adc14cdb2d8a1d8d3c49c10a241",
+      "bytes": 11915032,
+      "role": "cjk",
+      "preset": "misans",
+      "family": "MiSans VF",
+      "style": "normal",
+      "weight": "150 700",
+      "source": "https://raw.githubusercontent.com/dsrkafuu/misans/main/raw/Normal/MiSansVF.ttf",
+      "version": "MiSans VF (HyperOS)",
+      "transform": "fontTools TTF -> WOFF2 (lossless)",
+      "license": "MiSans Free Commercial License",
+      "licenseFile": "licenses/LICENSE-MiSans.txt",
+      "licensePdf": "licenses/LICENSE-MiSans.pdf",
+      "attribution": "MiSans by Xiaomi Inc."
+    },
+    "cjk/harmony-regular": {
+      "path": "cjk/harmony/harmonyos-sans-sc-regular.woff2",
+      "sha256": "c137fb84d531818e3e013b3b1c6227d7ffbe53d2c5ef6392e8849821264c929a",
+      "bytes": 4327016,
+      "role": "cjk",
+      "preset": "harmony",
+      "family": "HarmonyOS Sans SC",
+      "style": "normal",
+      "weight": "400",
+      "source": "https://raw.githubusercontent.com/KincaidYang/fonts/main/HarmonyOS_SansSC_Regular.woff2",
+      "version": "HarmonyOS Sans SC",
+      "license": "HarmonyOS Sans Free Commercial License",
+      "licenseFile": "licenses/LICENSE-HarmonyOS-Sans.txt",
+      "attribution": "HarmonyOS Sans by Huawei Device Co., Ltd."
+    },
+    "cjk/harmony-medium": {
+      "path": "cjk/harmony/harmonyos-sans-sc-medium.woff2",
+      "sha256": "6a37ff8382eb60a2122286e3ac6734526cb758709f27210875596e4759864daa",
+      "bytes": 4408176,
+      "role": "cjk",
+      "preset": "harmony",
+      "family": "HarmonyOS Sans SC",
+      "style": "normal",
+      "weight": "500",
+      "source": "https://raw.githubusercontent.com/KincaidYang/fonts/main/HarmonyOS_SansSC_Medium.woff2",
+      "version": "HarmonyOS Sans SC",
+      "license": "HarmonyOS Sans Free Commercial License",
+      "licenseFile": "licenses/LICENSE-HarmonyOS-Sans.txt",
+      "attribution": "HarmonyOS Sans by Huawei Device Co., Ltd."
+    },
+    "cjk/harmony-semibold": {
+      "path": "cjk/harmony/harmonyos-sans-sc-semibold.woff2",
+      "sha256": "dc3c1bec5845286918b6acc815a3c2b6f63ee6aefcf6b6c942160d4ba0ae079b",
+      "bytes": 4427464,
+      "role": "cjk",
+      "preset": "harmony",
+      "family": "HarmonyOS Sans SC",
+      "style": "normal",
+      "weight": "600",
+      "source": "https://raw.githubusercontent.com/KincaidYang/fonts/main/HarmonyOS_SansSC_Semibold.woff2",
+      "version": "HarmonyOS Sans SC",
+      "license": "HarmonyOS Sans Free Commercial License",
+      "licenseFile": "licenses/LICENSE-HarmonyOS-Sans.txt",
+      "attribution": "HarmonyOS Sans by Huawei Device Co., Ltd."
+    },
+    "cjk/harmony-bold": {
+      "path": "cjk/harmony/harmonyos-sans-sc-bold.woff2",
+      "sha256": "1e92221a4e9f836c7d29db5000fbc31b225a627a044f4bc29d80aa70620b7ae5",
+      "bytes": 4451804,
+      "role": "cjk",
+      "preset": "harmony",
+      "family": "HarmonyOS Sans SC",
+      "style": "normal",
+      "weight": "700",
+      "source": "https://raw.githubusercontent.com/KincaidYang/fonts/main/HarmonyOS_SansSC_Bold.woff2",
+      "version": "HarmonyOS Sans SC",
+      "license": "HarmonyOS Sans Free Commercial License",
+      "licenseFile": "licenses/LICENSE-HarmonyOS-Sans.txt",
+      "attribution": "HarmonyOS Sans by Huawei Device Co., Ltd."
+    },
+    "cjk/oppo": {
+      "path": "cjk/oppo/OPPO-Sans-4.0.woff2",
+      "sha256": "3fb46776108c80cf7dab4d3172b2666d36fdcf4020fec75e1529be368f2a9246",
+      "bytes": 13644820,
+      "role": "cjk",
+      "preset": "oppo",
+      "family": "OPPO Sans 4.0",
+      "style": "normal",
+      "weight": "100 700",
+      "source": "https://raw.githubusercontent.com/limon/OPPO-Sans-4.0/master/OPPO%20Sans%204.0.ttf",
+      "version": "4.0",
+      "transform": "fontTools TTF -> WOFF2 (lossless)",
+      "license": "OPPO Sans Free Commercial License",
+      "licenseFile": "licenses/LICENSE-OPPO-Sans.txt",
+      "attribution": "OPPO Sans 4.0 by Guangdong OPPO Mobile Telecommunications Corp., Ltd."
+    }
+  },
+  "licenses": [
+    "licenses/LICENSE-HarmonyOS-Sans.txt",
+    "licenses/LICENSE-MiSans.pdf",
+    "licenses/LICENSE-MiSans.txt",
+    "licenses/LICENSE-OPPO-Sans.txt",
+    "licenses/OFL-IBMPlexMono.txt",
+    "licenses/OFL-InstrumentSans.txt",
+    "licenses/OFL-Inter.txt"
+  ]
+}

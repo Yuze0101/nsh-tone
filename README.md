@@ -13,6 +13,9 @@ theme controller, finishes, motion and scopes. Looks/UI components arrive in W-0
 | `src/motion.ts` | `TONE_DURATIONS`, `TONE_EASINGS`, `TONE_SPRINGS`, `resolveTransition`, `toneTransitionStyle`, `resolveMotion` |
 | `src/runtime.tsx` | `ToneThemeScope`, `ToneApp`, `useToneScope`, `useToneMetrics`, `useToneMotion` |
 | `src/icons.tsx` | `ToneIcon` + 24 named `ToneIcon*` components (Canvas + Path2D over 41 Lucide icons) |
+| `src/fonts/` | feature modules + family stacks: Latin default (`latin.ts`), CJK opt-ins (`misans.ts`, `harmony.ts`, `oppo.ts`, `system.ts`), `register.ts` |
+| `src/generated/fonts/` | build-emitted embedded WOFF2 base64 data (from `scripts/build-fonts.ts`) |
+| `fonts/` | `manifest.json` (provenance + SHA-256), `licenses/` (OFL + MiSans/HarmonyOS/OPPO notices), `README.md` |
 
 ## Usage
 
@@ -91,6 +94,16 @@ opt-in via `glassSurfaceLook(kind)` / `toneGlassStyle` for media overlays.
   with SF Symbol / Material names) → `node scripts/build-icons.ts` →
   `src/generated/{lucide-icons,icon-map}.ts` (`--check` verifies freshness).
 
+## Fonts (`src/fonts/`, `fonts/`)
+
+Latin three ship by default (Instrument Sans, Inter Variable, IBM Plex Mono);
+CJK four are opt-in subpath features: `nsh-tone/fonts/misans`,
+`nsh-tone/fonts/harmony`, `nsh-tone/fonts/oppo`, `nsh-tone/fonts/system`
+(no files). `nsh-tone/fonts` exports `toneFontFamily(preset, role)`,
+`TONE_FONT_STACKS`, `TONE_CJK_FONT_PRESETS`. See `fonts/README.md` for the
+feature matrix, licenses and the NSH asset-import constraint that led to
+embedded WOFF2 base64 + runtime `registerFont` (D-020).
+
 ## Verification
 
 ```sh
@@ -101,4 +114,7 @@ node --test tests/theme.test.ts                     # generated theme artifacts 
 node --test tests/look-guard.test.ts                # source guard: no colour literals in looks/ui
 (cd tests/icons-check && nsh check && nsh test)     # 3 NSH tests: sizes 12/14/16/20/24, 41 icons, 25 exports
 node --test tests/icons.test.ts                     # icon pipeline freshness + data/export integrity
+(cd tests/fonts-check && nsh check && nsh test)    # 2 NSH tests: Latin + 3 CJK features render, system-only entry
+node --test tests/fonts.test.ts                    # embedded font hashes/WOFF2, feature isolation, licenses
+node scripts/build-fonts.ts --check                # font modules match manifest
 ```
