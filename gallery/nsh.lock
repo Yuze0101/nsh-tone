@@ -3,16 +3,20 @@
   "packages": [
     {
       "name": "nsh-tone",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "path": "../packages/tone",
       "exports": {
         "nsh-tone": "src/index.tsx",
+        "nsh-tone/blocks": "src/blocks/index.ts",
+        "nsh-tone/charts": "src/charts/index.ts",
         "nsh-tone/fonts": "src/fonts/index.ts",
         "nsh-tone/fonts/harmony": "src/fonts/harmony.ts",
         "nsh-tone/fonts/latin": "src/fonts/latin.ts",
         "nsh-tone/fonts/misans": "src/fonts/misans.ts",
         "nsh-tone/fonts/oppo": "src/fonts/oppo.ts",
-        "nsh-tone/fonts/system": "src/fonts/system.ts"
+        "nsh-tone/fonts/system": "src/fonts/system.ts",
+        "nsh-tone/genui": "src/genui/index.ts",
+        "nsh-tone/icons": "src/icons.tsx"
       }
     }
   ]

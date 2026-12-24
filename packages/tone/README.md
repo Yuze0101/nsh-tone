@@ -1,7 +1,8 @@
 # packages/tone — NSH Tone library (placeholder name `nsh-tone`)
 
-A TSX nshm (`nsh.json`: exports `nsh-tone` → `src/index.tsx`). P0 runtime layer:
-theme controller, finishes, motion and scopes. Looks/UI components arrive in W-05+.
+A TSX nshm (`nsh.json`: exports `nsh-tone` → `src/index.tsx`, plus `nsh-tone/icons`,
+`nsh-tone/blocks`, `nsh-tone/charts`, `nsh-tone/genui` and the font subpaths).
+P0 runtime layer: theme controller, finishes, motion and scopes.
 
 | File | Role |
 |---|---|
@@ -104,6 +105,19 @@ CJK four are opt-in subpath features: `nsh-tone/fonts/misans`,
 feature matrix, licenses and the NSH asset-import constraint that led to
 embedded WOFF2 base64 + runtime `registerFont` (D-020).
 
+## Packaging and init (W-11)
+
+- Manifest: `nsh.json` version `0.1.0`, `nsh: ">=0.11"`; subpaths `nsh-tone/icons`
+  (real: `ToneIcon` + icon data), `nsh-tone/blocks`, `nsh-tone/charts`,
+  `nsh-tone/genui` (reserved empty modules until P3 / P2 / W-14), and
+  `nsh-tone/fonts*`. See `docs/packaging.md`.
+- `node scripts/tone.mjs init [DIR]` (the `nsh-tone init` scaffold) creates a
+  TSX app with `nsh init --template ts` when needed, then writes `theme`
+  (relative path to `theme/tone.theme.json`), merges the generated `tailwind`
+  extension, and adds the `nsh-tone` path dependency. Flags: `--name`,
+  `--force`, `--dependency <dir>`, `--no-dependency`, `--no-scaffold`,
+  `--dry-run`, `--json`.
+
 ## Verification
 
 ```sh
@@ -117,4 +131,6 @@ node --test tests/icons.test.ts                     # icon pipeline freshness + 
 (cd tests/fonts-check && nsh check && nsh test)    # 2 NSH tests: Latin + 3 CJK features render, system-only entry
 node --test tests/fonts.test.ts                    # embedded font hashes/WOFF2, feature isolation, licenses
 node scripts/build-fonts.ts --check                # font modules match manifest
+node --test tests/package.test.ts                  # nshm manifest, subpath entries, init scaffold/merge/flags
+(cd tests/package-check && nsh check && nsh test)  # every subpath import resolves in a real NSH app
 ```

@@ -1,0 +1,31 @@
+import { mount, signal, Text, View } from "nsh";
+import { Window } from "nsh/desktop";
+import { ToneApp, ToneButton, toneToken } from "nsh-tone";
+import { LUCIDE_ICON_NAMES, TONE_ICON_SIZES, ToneIcon } from "nsh-tone/icons";
+import * as blocks from "nsh-tone/blocks";
+import * as charts from "nsh-tone/charts";
+import * as genui from "nsh-tone/genui";
+import { TONE_CJK_FONT_PRESETS, TONE_FONT_STACKS, TONE_LATIN_FAMILIES } from "nsh-tone/fonts";
+
+function PackageCheck() {
+  const pressed = signal("idle");
+  return (
+    <ToneApp>
+      <View testID="pkg-root" style={{ flex: 1, padding: 24, gap: 10 }}>
+        <Text testID="pkg-title">Package check</Text>
+        <ToneButton testID="pkg-button" label="Press" onPress={() => pressed.set("pressed")} />
+        <Text testID="pkg-state">{pressed()}</Text>
+        <View testID="pkg-icon-box" style={{ width: 24, height: 24 }}>
+          <ToneIcon testID="pkg-icon" name="check" size={16} />
+        </View>
+        <Text testID="pkg-icon-sizes">{Object.values(TONE_ICON_SIZES).join("/")}</Text>
+        <Text testID="pkg-icons">{String(LUCIDE_ICON_NAMES.length)}</Text>
+        <Text testID="pkg-reserved">{`${Object.keys(blocks).length},${Object.keys(charts).length},${Object.keys(genui).length}`}</Text>
+        <Text testID="pkg-fonts">{`${Object.keys(TONE_FONT_STACKS).join(",")}|${Object.keys(TONE_CJK_FONT_PRESETS).length}|${Object.keys(TONE_LATIN_FAMILIES).length}`}</Text>
+        <Text testID="pkg-token">{String(toneToken("tone-bg"))}</Text>
+      </View>
+    </ToneApp>
+  );
+}
+
+mount(() => <Window id="main"><PackageCheck /></Window>);

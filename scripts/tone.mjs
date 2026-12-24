@@ -15,7 +15,7 @@
  * Usage: node scripts/tone.mjs <command> [options]
  * Run `node scripts/tone.mjs help` for flags.
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1389,6 +1389,192 @@ export function handoffMarkdown(h) {
   return lines.join("\n");
 }
 
+
+// ---------------------------------------------------------------------------
+// init — write Tone theme/tailwind (and dependency) into an app's nsh.json
+// ---------------------------------------------------------------------------
+
+const TONE_PKG = join(ROOT, "packages/tone");
+const TONE_THEME_FILE = join(TONE_PKG, "theme/tone.theme.json");
+const TONE_TAILWIND_FILE = join(TONE_PKG, "theme/tailwind.json");
+
+function posixRelative(fromDir, toPath) {
+  let rel = relative(fromDir, toPath).split(sep).join("/");
+  if (!rel.startsWith(".")) rel = `./${rel}`;
+  return rel;
+}
+
+function isPlainObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+function deepMerge(base, override) {
+  if (isPlainObject(base) && isPlainObject(override)) {
+    const out = { ...base };
+    for (const [key, value] of Object.entries(override)) {
+      out[key] = key in out ? deepMerge(out[key], value) : value;
+    }
+    return out;
+  }
+  return override === undefined ? base : override;
+}
+
+/**
+ * Configure an app directory for nsh-tone: scaffold with `nsh init` when it
+ * has no nsh.json, then write `theme` (pointing at packages/tone/theme/
+ * tone.theme.json), merge the generated `tailwind` extension and add the
+ * `nsh-tone` dependency (by path) unless present.
+ */
+export function initApp(options = {}) {
+  const appDir = resolve(process.cwd(), options.dir ?? ".");
+  const dryRun = !!options.dryRun;
+  const force = !!options.force;
+  const warnings = [];
+  let createdApp = false;
+  let manifestPath = join(appDir, "nsh.json");
+  let manifest;
+  let existed = existsSync(manifestPath);
+
+  if (!existed) {
+    if (options.noScaffold) {
+      return { error: `no nsh.json in ${appDir} (remove --no-scaffold to run \`nsh init --template ts\`)` };
+    }
+    if (dryRun) {
+      manifest = {
+        name: options.name ?? basename(appDir),
+        id: `com.example.${basename(appDir).toLowerCase().replace(/[^a-z0-9]/g, "") || "app"}`,
+        version: "1.0.0",
+        build: 1,
+      };
+      createdApp = true;
+    } else {
+      const args = ["init", appDir, "--template", "ts"];
+      if (options.name) args.push("--name", String(options.name));
+      const res = spawnSync("nsh", args, { encoding: "utf8" });
+      if (res.error || res.status !== 0) {
+        const detail = res.error ? res.error.message : `${res.stdout ?? ""}${res.stderr ?? ""}`.trim();
+        return { error: `failed to scaffold ${appDir} with \`nsh init\`: ${detail || `exit ${res.status}`}` };
+      }
+      createdApp = true;
+      existed = existsSync(manifestPath);
+      if (!existed) return { error: `nsh init did not create ${manifestPath}` };
+    }
+  }
+
+  if (!manifest) {
+    const raw = readFileSync(manifestPath, "utf8");
+    try {
+      manifest = JSON.parse(raw);
+    } catch (e) {
+      return { error: `cannot parse ${manifestPath}: ${e.message}` };
+    }
+    if (!isPlainObject(manifest)) return { error: `${manifestPath} must contain a JSON object` };
+  }
+
+  const before = JSON.stringify(manifest);
+  const themeAbs = TONE_THEME_FILE;
+  const themeRel = posixRelative(appDir, themeAbs);
+  let themeAction;
+  if (manifest.theme === undefined || manifest.theme === null || manifest.theme === "") {
+    manifest.theme = themeRel;
+    themeAction = "set";
+  } else if (resolve(appDir, String(manifest.theme)) === themeAbs) {
+    themeAction = "unchanged";
+  } else if (force) {
+    manifest.theme = themeRel;
+    themeAction = "replaced";
+  } else {
+    themeAction = "preserved";
+    warnings.push(`existing theme "${manifest.theme}" kept; pass --force to point at ${themeRel}`);
+  }
+
+  const tailwindExt = JSON.parse(readFileSync(TONE_TAILWIND_FILE, "utf8"));
+  const existingTailwind = isPlainObject(manifest.tailwind) ? manifest.tailwind : {};
+  const mergedTailwind = force
+    ? deepMerge(existingTailwind, tailwindExt)
+    : deepMerge(tailwindExt, existingTailwind);
+  manifest.tailwind = mergedTailwind;
+
+  let dependency = { name: "nsh-tone", action: "skipped", spec: undefined };
+  if (!options.noDependency) {
+    const pkgDir = options.dependency ? resolve(process.cwd(), String(options.dependency)) : TONE_PKG;
+    const spec = { path: posixRelative(appDir, pkgDir) };
+    if (!isPlainObject(manifest.dependencies)) manifest.dependencies = {};
+    const current = manifest.dependencies["nsh-tone"];
+    if (current === undefined) {
+      manifest.dependencies["nsh-tone"] = spec;
+      dependency = { name: "nsh-tone", action: "added", spec };
+    } else if (JSON.stringify(current) === JSON.stringify(spec)) {
+      dependency = { name: "nsh-tone", action: "unchanged", spec: current };
+    } else if (force) {
+      manifest.dependencies["nsh-tone"] = spec;
+      dependency = { name: "nsh-tone", action: "updated", spec };
+    } else {
+      dependency = { name: "nsh-tone", action: "preserved", spec: current };
+      warnings.push("existing nsh-tone dependency kept; pass --force to point it at " + spec.path);
+    }
+  }
+
+  const changed = createdApp || JSON.stringify(manifest) !== before;
+  if (!dryRun && changed) {
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+  }
+  return {
+    appDir,
+    manifestPath: relative(process.cwd(), manifestPath) || "nsh.json",
+    createdApp,
+    scaffolded: createdApp,
+    dryRun,
+    changed,
+    theme: { field: manifest.theme, library: relative(ROOT, themeAbs).split(sep).join("/"), action: themeAction },
+    tailwind: {
+      keys: Object.keys(mergedTailwind),
+      added: Object.keys(tailwindExt).filter((k) => !(k in existingTailwind)),
+    },
+    dependency,
+    warnings,
+  };
+}
+
+function commandInit(args) {
+  const { positional, flags } = parseArgs(args);
+  const dir = positional[0] ?? ".";
+  if (positional.length > 1) {
+    console.error(`init takes at most one directory (got ${positional.length})`);
+    return 1;
+  }
+  const result = initApp({
+    dir,
+    name: flags.name !== undefined && flags.name !== true ? String(flags.name) : undefined,
+    force: !!flags.force,
+    dryRun: !!flags["dry-run"],
+    noScaffold: !!flags["no-scaffold"],
+    noDependency: !!flags["no-dependency"],
+    dependency: flags.dependency !== undefined && flags.dependency !== true ? String(flags.dependency) : undefined,
+  });
+  if (result.error) {
+    console.error(result.error);
+    return 1;
+  }
+  if (flags.json) {
+    console.log(JSON.stringify(result, null, 2));
+    return 0;
+  }
+  const lines = [];
+  if (result.createdApp) lines.push(`${result.dryRun ? "would create" : "created"} app: ${relative(process.cwd(), result.appDir) || "."}`);
+  lines.push(`nsh.json: ${result.manifestPath}${result.changed ? (result.dryRun ? " (would change)" : " (updated)") : " (unchanged)"}`);
+  lines.push(`theme: ${result.theme.field} (${result.theme.action})`);
+  lines.push(`tailwind: ${result.tailwind.keys.join(", ")}${result.tailwind.added.length ? ` (+${result.tailwind.added.length})` : ""}`);
+  lines.push(`dependency nsh-tone: ${result.dependency.action}${result.dependency.spec ? ` ${JSON.stringify(result.dependency.spec)}` : ""}`);
+  for (const w of result.warnings) lines.push(`warning: ${w}`);
+  if (!result.dryRun && result.changed) {
+    lines.push("");
+    lines.push(`Next: cd ${relative(process.cwd(), result.appDir) || "."} && nsh check`);
+  }
+  console.log(lines.join("\n"));
+  return 0;
+}
+
 // ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
@@ -1404,6 +1590,10 @@ const BOOLEAN_FLAGS = new Set([
   "help",
   "version",
   "no-color",
+  "force",
+  "dry-run",
+  "no-dependency",
+  "no-scaffold",
 ]);
 
 function parseArgs(args) {
@@ -1469,6 +1659,17 @@ Commands:
   recipe [name]              Copy-in TSX recipes (--json)
   scaffold <kind>            Ready-to-run starter files: ${Object.keys(SCAFFOLDS).join(", ")}
       --out <file>           Write the file (default: print to stdout)
+  init [DIR]                 Configure an app for nsh-tone: scaffolds with
+                             "nsh init --template ts" when nsh.json is missing,
+                             writes theme/tailwind + nsh-tone dependency
+      --name <name>          App display name for a newly scaffolded app
+      --force                Replace an existing theme/dependency, let Tone
+                             tailwind keys win conflicts
+      --dependency <dir>     Path to the nsh-tone package (default packages/tone)
+      --no-dependency        Do not add/change the nsh-tone dependency
+      --no-scaffold          Require an existing nsh.json (never run nsh init)
+      --dry-run              Report without writing nsh.json
+      --json                 Machine-readable summary
   plan [--next N]            Next actionable queue items (--json)
   handoff                    Compact handoff brief (--json)
       --out <file>           Write Markdown to a file
@@ -1719,6 +1920,7 @@ export function runCli(argv) {
   if (cmd === "scaffold") return commandScaffold(rest);
   if (cmd === "plan") return commandPlan(rest);
   if (cmd === "handoff") return commandHandoff(rest);
+  if (cmd === "init") return commandInit(rest);
   console.error(`unknown command "${cmd}"\n`);
   console.error(HELP);
   return 1;

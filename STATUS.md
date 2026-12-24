@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 26/116 component、0/88 pattern；workstreams 10/18（W-01..W-10 已完成）；P0 完成 35/222 条目，总完成 36/222
-- **上一个完成**：`W-10`（审计 CLI v1）—— `scripts/tone.mjs` 零依赖离线 CLI：24 条静态规则 TONE-001..024（TSX 类名/style/结构，16 MUST / 8 SHOULD，注释剥离、引擎豁免、TONE-009/014 限 TSX）+ `principles`（11 原则中英）+ `tokens --slice`（362 token light/dark）+ `api`（204 条目元数据/Usage/全文）+ `recipe`（5 配方）+ `scaffold`（5 个可运行入口，均通过 `nsh check`）+ `plan`/`handoff`；对仓库 audit 0 违规并修复 toaster `transition-all`；test 7/7、全量 harness 15/15、文档 `docs/tone-cli.md`
-- **下一个**：`W-11`（nshm 打包与 init 脚手架：`nsh-tone init` 写 nsh.json 的 theme/tailwind，P1 工作流）
+- **进度**：components 26/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 35/222 条目，总完成 37/222
+- **上一个完成**：`W-11`（nshm 打包与 init 脚手架）—— `packages/tone/nsh.json` 版本 `0.1.0` + 子路径 exports（`icons` 真实导出；`blocks`/`charts`/`genui` 预留空模块保持子路径稳定）；`node scripts/tone.mjs init [DIR]`：无 `nsh.json` 时 `nsh init --template ts`，写入 `theme`（相对 `packages/tone/theme/tone.theme.json`）、深度合并生成 `tailwind`、添加路径依赖 `nsh-tone`，支持 `--force/--dependency/--no-dependency/--no-scaffold/--dry-run/--json` 且幂等；`tests/package.test.ts` 4/4、`tests/package-check` 1/1、8 个锁文件更新为 0.1.0、文档 `docs/packaging.md`
+- **下一个**：`copy-button`（复制按钮 ToneCopyButton，P1 原子，bucket A Button + Clipboard）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，36/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，37/222 done）
 
 ## 已完成
 
@@ -53,6 +53,7 @@
 | field | 2026-12-24 | `packages/tone/src/ui/field.tsx`、`tests/components/{field.test.tsx,entries/field.tsx}`、`gallery/src/demos/field.tsx`、`gallery/src/shots/field.tsx`、`docs-site/src/content/api/field.{zh,en}.md`、`docs/screenshots/field/{light,dark}.png` | View + ToneLabel 组合（bucket B）：标签行（required/optional/invalid/disabled/trailing）、控件、非空 error 的 alert 行（circle-alert 12 + fieldErrorStyle）替换描述、error=true 仅标非法、无标签回退；实测 y 次序/星号/读屏名称/错误告警与描述隐藏/禁用/尾部/主题切换；nsh test 2/2；760×270 截图 + gallery 1100×3680；harness 15/15；audit pass |
 | spinner | 2026-12-24 | `packages/tone/src/ui/spinner.tsx`、`packages/tone/src/looks/spinner.ts`、`tests/components/{spinner.test.tsx,entries/spinner.tsx}`、`gallery/src/demos/spinner.tsx`、`gallery/src/shots/spinner.tsx`、`docs-site/src/content/api/spinner.{zh,en}.md`、`docs/screenshots/spinner/{light,dark}.png` | View 组合（bucket B）+ spinnerLook：圆环直径/边框（14/18/24/显式 32；max(2,round(d/8))）、22% 轨道 + borderTopColor 实弧、八色调、animate-spin（reduceMotion 关闭）、label 右侧/下方与字号梯度、progressbar + busy + 默认 Loading；实测尺寸/边框/标签布局/读屏/色调/主题切换；nsh test 2/2；760×230 截图 + gallery 1100×3680；harness 15/15；audit pass |
 | W-10 | 2026-12-24 | `scripts/tone.mjs`、`tests/audit-cli.test.ts`、`docs/tone-cli.md`、D-024 | 零依赖离线 CLI：24 条静态规则 TONE-001..024（16 MUST/8 SHOULD，TSX 类/style/结构，引擎豁免）+ principles/tokens --slice/api/recipe/scaffold/plan/handoff；仓库 audit 0 违规（104 文件）并修复 toaster transition-all；test 7/7；5 scaffold nsh check 通过；harness 15/15 |
+| W-11 | 2026-12-24 | `packages/tone/nsh.json`、`packages/tone/src/{blocks,charts,genui}/index.ts`、`scripts/tone.mjs`、`tests/package.test.ts`、`tests/package-check/`、`docs/packaging.md`、D-025 | nshm 0.1.0 + exports 增 icons/blocks/charts/genui（后三预留 `export {}`）+ fonts；`tone.mjs init`：`nsh init --template ts` → theme/tailwind 深度合并/dependency，`--force/--dependency/--no-dependency/--no-scaffold/--dry-run/--json`，幂等；package test 4/4、package-check 1/1、nsh.lock 更新、harness 17/17 |
 | skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
 
 ## 进行中
@@ -72,6 +73,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 W-11：nshm 打包与 init 脚手架
+
+- 打包：`packages/tone/nsh.json` 版本 `0.0.0 → 0.1.0`；exports 增 `nsh-tone/icons`（`src/icons.tsx`，真实导出）、`nsh-tone/blocks`（`src/blocks/index.ts`）、`nsh-tone/charts`（`src/charts/index.ts`）、`nsh-tone/genui`（`src/genui/index.ts`），后三者是预留空模块（注释归属 P3/P2/W-14 + `export {}`，不提前发明 API）；字体子路径保持。新增 `tests/package-check` NSH 应用同时导入全部子路径并渲染断言（41 图标名、尺寸 12/14/16/20/24、预留 0 导出、4 CJK preset + 3 Latin、主题 token、ToneButton 交互）→ `nsh check` ✅、`nsh test` 1/1。版本升级后 gallery 与 tests/{components,fonts,icons,looks,runtime}-check 的 `nsh.lock` 更新为 0.1.0 及新 exports。
+- init：`scripts/tone.mjs` 新增 `initApp()` + `init [DIR]` 子命令：目录无 `nsh.json` 时调用 `nsh init DIR --template ts [--name]`；`theme` 写为指向 `packages/tone/theme/tone.theme.json` 的相对路径（已有不同 theme 默认保留 + warning，`--force` 替换）；`tailwind` 与生成 `tailwind.json` 深度合并（默认保留应用已有值、只补缺失键，`--force` 库值覆盖冲突，应用自有键保留）；`dependencies["nsh-tone"]` 添加路径依赖（已有保留，`--force`/`--dependency <dir>` 更新，`--no-dependency` 跳过）；`--no-scaffold`、`--dry-run`、`--json`；重复运行幂等（`changed:false`，manifest 字节不变）
+- 文档：`docs/packaging.md`（exports 表、init 流程/选项、验证证据）；`packages/tone/README.md` 与 `tests/README.md` 更新
+- 验证：`node --test tests/package.test.ts` 4/4（manifest 完整性/预留模块约束；全新应用 init 幂等 + 换 `scaffold page` 后 `nsh check` 通过；已有应用合并/保留/`--force`/`--dependency`/`--no-dependency`/`--dry-run`/`--no-scaffold`；help）；仓库外 `/tmp` 应用 init 后 `nsh check` 通过；`node scripts/run-tests.ts` ALL PASS 17/17（node 8 文件 + 8 NSH 应用）；`tone.mjs audit` 107 文件 0 违规；`progress.mjs --check --strict` 0 违规 37/222；决策 D-025
 
 ### 2026-12-24 · P1 W-10：审计 CLI v1（`tone.mjs`）
 

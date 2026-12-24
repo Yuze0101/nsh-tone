@@ -9,12 +9,15 @@
    - `icons.test.ts` — Lucide subset/icon map data + 25 `ToneIcon*` exports + sizes
    - `fonts.test.ts` — embedded WOFF2 hashes/signatures, feature isolation, licenses
    - `gallery.test.ts` — gallery manifest sync, harness scripts, light/dark PNG evidence
+   - `audit-cli.test.ts` — `tone.mjs` 24 static rules, content queries, scaffolds, plan/handoff
+   - `package.test.ts` — `nsh.json` subpath exports + `tone.mjs init` scaffold/merge/idempotency
 2. **NSH test apps** — each directory runs `nsh check` then `nsh test`:
    - `theme-check` — generated theme + tailwind resolve in a real NSH build (2 tests)
    - `runtime-check` — ThemeController, 4 canvas × 6 accent, light/dark, OKLCH custom, scope, finishes/motion (4 tests)
    - `looks-check` — 10 look families on `nsh/base` components, light/dark styles + interactions (3 tests)
    - `icons-check` — ToneIcon at 12/14/16/20/24, 41 Lucide icons, 25 exports, theme re-tint (3 tests)
    - `fonts-check` — Latin default + CJK misans/harmony/oppo/system features register & render (2 tests)
+   - `package-check` — imports every `nsh-tone` subpath (icons/blocks/charts/genui/fonts) and renders (1 test)
    - `components` — component tests by id (`tests/components/<id>.test.tsx` + `entries/<id>.tsx` fixtures); `button.test.tsx` (4 tests), `input.test.tsx` (4 tests) `textarea.test.tsx` (4 tests) `checkbox.test.tsx` (3 tests) `radio-group.test.tsx` (3 tests) `switch.test.tsx` (3 tests) `slider.test.tsx` (3 tests) and `select.test.tsx` (3 tests)
    - `../gallery` — gallery skeleton sections + theme toolbar/widgets (2 tests)
    - `../gallery/.shots` — hidden from normal discovery; run explicitly by the screenshot script (2 tests)

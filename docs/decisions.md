@@ -172,6 +172,14 @@
 - **验证**：`node scripts/tone.mjs audit` → 104 文件 24 规则 0 MUST 0 SHOULD；`node --test tests/audit-cli.test.ts` 7/7；`node scripts/run-tests.ts` ALL PASS 15/15；5 个 scaffold 在临时应用 `nsh check` 全通过。
 - **证据**：`scripts/tone.mjs`、`tests/audit-cli.test.ts`、`docs/tone-cli.md`。
 
+### D-025 nshm 打包与 init 脚手架（W-11，2026-12-24）
+- **决定**：
+  - `packages/tone/nsh.json` 升版本 `0.1.0`（占位包名 `nsh-tone` 不变，P-001 仍未决）；`exports` 增 `nsh-tone/icons` → `src/icons.tsx`（真实导出）、`nsh-tone/blocks` → `src/blocks/index.ts`、`nsh-tone/charts` → `src/charts/index.ts`、`nsh-tone/genui` → `src/genui/index.ts`；字体 feature 子路径保持。`blocks/charts/genui` 为**预留子路径**：注释写明归属阶段（P3/P2/W-14）+ `export {}`，当前不发明 API，测试断言零导出；`icons` 真实可用。
+  - NSH 0.11 TSX nshm 无 `bin`/生命周期钩子，因此 `nsh-tone init` 作为 `scripts/tone.mjs init [DIR]` 提供（与 W-10 CLI 同一入口）。流程：目录无 `nsh.json` 时调用 `nsh init DIR --template ts [--name]` 生成标准应用；写 `theme` 为指向 `packages/tone/theme/tone.theme.json` 的相对路径；把生成 `tailwind.json` 深度合并进 `nsh.json` 的 `tailwind`（默认应用已有值优先，`--force` 让库值覆盖冲突，应用自有的 `colors` 等保留）；`dependencies["nsh-tone"]` 默认写 `{ path: <到 packages/tone 的相对路径> }`。`--force`、`--dependency <dir>`、`--no-dependency`、`--no-scaffold`、`--dry-run`、`--json`；重复运行幂等（`changed:false`），保留/覆盖决策在 warnings 与 JSON 中报告。
+  - 版本变化后各测试应用与 gallery 的 `nsh.lock` 由 `nsh check/test` 重新解析为 `0.1.0` 且含新 exports（gallery、tests/components、fonts/icons/looks/runtime-check 已更新；新增 `tests/package-check` 应用同时导入全部子路径）。
+- **验证**：`node --test tests/package.test.ts` 4/4；`tests/package-check` `nsh check` ✅、`nsh test` 1/1；全新 init 应用（含仓库外 `/tmp` 路径）`nsh check` 通过，换成 `scaffold page` 后亦通过；`node scripts/run-tests.ts` ALL PASS 17/17（node 8 文件 + 8 个 NSH 应用 × check/test）；`tone.mjs audit` 107 文件 0 违规。
+- **证据**：`packages/tone/nsh.json`、`packages/tone/src/{icons.tsx,blocks/index.ts,charts/index.ts,genui/index.ts}`、`scripts/tone.mjs`、`tests/package.test.ts`、`tests/package-check/`、`docs/packaging.md`、`packages/tone/README.md`。
+
 ---
 
 ## Pending（待确认 / 待验证）
