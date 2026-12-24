@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5160 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5260 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -134,6 +134,19 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await new Promise((r) => setTimeout(r, 100));
   await app.keyboard.press("a");
   await app.waitUntil(() => app.texts("id:demo-time-status")[0]!.includes("Daily cutoff 05:45"), { timeout: 2000 });
+  expect(app.texts("id:demo-color-status")[0]).toBe("Accent #2563a8 · Tint #5b5bd6");
+  await app.press("id:demo-color-accent-trigger");
+  await app.waitFor("id:demo-color-accent-popup", { timeout: 2000 });
+  await app.press("id:demo-color-accent-preset-1");
+  await app.waitUntil(() => app.texts("id:demo-color-status")[0]!.startsWith("Accent #ce2d32"), { timeout: 2000 });
+  await app.keyboard.press("Escape");
+  await app.waitUntil(() => app.layout("id:demo-color-accent-popup") === null, { timeout: 2000 });
+  await app.press("id:demo-color-tint-trigger");
+  await app.waitFor("id:demo-color-tint-popup", { timeout: 2000 });
+  await app.press("id:demo-color-tint-preset-2");
+  await app.waitUntil(() => app.texts("id:demo-color-status")[0]!.includes("Tint rgb(26 126 100)"), { timeout: 2000 });
+  await app.keyboard.press("Escape");
+  await app.waitUntil(() => app.layout("id:demo-color-tint-popup") === null, { timeout: 2000 });
   await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 5000 });
   await app.press("id:demo-sound-click");
   await app.waitFor("text:Played: click", { timeout: 2000 });
@@ -169,7 +182,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5160 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5260 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -196,7 +209,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5160 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5260 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });

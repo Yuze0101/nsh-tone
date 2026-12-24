@@ -763,6 +763,9 @@ export interface ToneMetrics {
   weights: Record<string, number>;
 }
 
+/** Tone's default color for a color picker before the user picks one (opaque black). */
+export const TONE_COLOR_PICKER_DEFAULT = "#000000";
+
 export type ToneAxisSettings = Pick<
   ToneThemeConfig,
   "density" | "fontSize" | "radius" | "fontWeight"
