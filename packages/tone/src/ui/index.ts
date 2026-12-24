@@ -61,3 +61,4 @@ export * from "./aspect-ratio";
 export * from "./inline-edit";
 export * from "./rating";
 export * from "./mark";
+export * from "./motion-root";

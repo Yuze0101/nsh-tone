@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10760 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11010 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10760 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11010 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10760 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11010 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -532,4 +532,18 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.viewStyle("id:demo-mark-ring-seal-dot")!.boxShadow?.[0]).toMatchObject({ spread: 2 });
   expect(app.accessibility("id:demo-mark-status-dot")!.role).toBe("status");
   expect(app.accessibility("id:demo-mark-status-dot")!.label).toBe("System healthy");
+  // Motion root: local tier switches resolve the boundary and drive transition styles.
+  expect(app.texts("id:demo-motion-status")[0]).toBe(
+    "tier full · state full · 220ms · cubic-bezier(0.23, 1, 0.32, 1) · sample shown"
+  );
+  expect(app.texts("id:demo-motion-note")[0]).toBe("Boundary renders no wrapper · requested full");
+  await app.press("id:demo-motion-tier-reduced");
+  await app.waitUntil(() => app.texts("id:demo-motion-status")[0]!.includes("tier reduced · state reduced · 120ms"), { timeout: 5000 });
+  await app.press("id:demo-motion-tier-instant");
+  await app.waitUntil(() => app.texts("id:demo-motion-status")[0]!.includes("tier instant · state instant · 0ms · linear"), { timeout: 5000 });
+  await app.press("id:demo-motion-toggle");
+  await app.waitUntil(() => app.texts("id:demo-motion-status")[0]!.includes("sample hidden"), { timeout: 5000 });
+  expect(app.texts("id:demo-motion-toggle")[0]).toBe("Show sample");
+  await app.press("id:demo-motion-toggle");
+  await app.waitUntil(() => app.texts("id:demo-motion-status")[0]!.includes("sample shown"), { timeout: 5000 });
 });

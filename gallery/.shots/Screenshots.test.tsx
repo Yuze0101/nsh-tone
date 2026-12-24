@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 10150 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 10390 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 10150 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 10390 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -953,5 +953,21 @@ test("mark dark screenshot", async () => {
   await app.waitFor("text:ToneMark · ToneSealDot", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/mark/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("motion-root light screenshot", async () => {
+  const app = await open("../src/shots/motion-root.tsx", { colorScheme: "light", width: 760, height: 280 });
+  await app.waitFor("text:ToneMotionRoot", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/motion-root/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("motion-root dark screenshot", async () => {
+  const app = await open("../src/shots/motion-root.tsx", { colorScheme: "dark", width: 760, height: 280 });
+  await app.waitFor("text:ToneMotionRoot", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/motion-root/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

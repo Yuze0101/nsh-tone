@@ -66,6 +66,7 @@ import { AspectRatioDemo } from "./src/demos/aspect-ratio";
 import { InlineEditDemo } from "./src/demos/inline-edit";
 import { RatingDemo } from "./src/demos/rating";
 import { MarkDemo } from "./src/demos/mark";
+import { MotionRootDemo } from "./src/demos/motion-root";
 import {
   ToneApp,
   ToneInput,
@@ -495,6 +496,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Brand Mark 品牌标识" hint="Monolith T · surface/mono · seal dots · tones · sizes · pulse · ring · status label">
             <MarkDemo />
+          </GalleryCard>
+          <GalleryCard title="Motion Root 动效根容器" hint="full / reduced / instant · transparent layout · resolved tier · transition styles">
+            <MotionRootDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

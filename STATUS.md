@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 62/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 38/92 条目，总完成 73/222
-- **上一个完成**：`mark`（ToneMark + ToneSealDot）—— NSH `Canvas`/`Path2D` 品牌徽标 + `View` 状态点 + `looks/mark.ts` `markLook`/`sealDotLook`：surface 墨色 T + accent 角帽 / mono 反相 squircle 容器（默认 28pt，size/style 实时）、无标题装饰或 image 角色 title；七种语义状态色（danger 别名 destructive）、sm 6/md 8/lg 10 或数值、55% 透明 `animate-ping` 脉冲（reduceMotion 关闭）、2pt 表面镂空环、独立 status 标签；4/4 测试、760×280 双色截图、双语文档、画廊 Brand Mark 卡片
-- **下一个**：`motion-root`（动效根容器 ToneMotionRoot，P1 原子，bucket B context；已置 in_progress）
+- **进度**：components 63/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 39/92 条目，总完成 74/222
+- **上一个完成**：`motion-root`（ToneMotionRoot）—— 基于 `ToneThemeScope` 上下文的三态动效边界：`motion` Live 属性 / 继承最近作用域或全局配置，`resolveMotion` 合并系统 `reduceMotion()`（full + 系统减弱 → reduced 120ms，instant 始终 0ms linear），不渲染任何视图（布局透明），嵌套覆盖与作用域继承；4/4 测试、760×280 双色截图、双语文档、画廊 Motion Root 卡片
+- **下一个**：`density-toggle`（密度切换 ToneDensityToggle，P1 原子，bucket B ToggleGroup + theme；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，73/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，74/222 done）
 
 ## 已完成
 
@@ -91,10 +91,11 @@
 | inline-edit | 2026-12-25 | `packages/tone/src/ui/inline-edit.tsx`、`packages/tone/src/looks/inline-edit.ts`、`tests/components/{inline-edit.test.tsx,entries/inline-edit.tsx}`、`gallery/src/{demos,shots}/inline-edit.tsx`、`docs-site/src/content/api/inline-edit.{zh,en}.md`、`docs/screenshots/inline-edit/{light,dark}.png`、D-059 | ToneInlineEdit：Button + Input + signal/keymap、inlineEditLook 字阶/输入井/控制胶囊、单行镜像/多行自动增高、校验/trim/allowEmpty、同步异步保存、Escape/Enter/mod+Enter/失焦、IME、locale/a11y、成功闪色；5/5 测试、3/3 画廊、audit 239 文件 0 违规 |
 | rating | 2026-12-25 | `packages/tone/src/ui/rating.tsx`、`packages/tone/src/looks/rating.ts`、`tests/components/{rating.test.tsx,entries/rating.tsx}`、`gallery/src/{demos,shots}/rating.tsx`、`docs-site/src/content/api/rating.{zh,en}.md`、`docs/screenshots/rating/{light,dark}.png`、D-060 | ToneRating：View + Canvas 路径星/圆字形、半星/可清除/悬停预览、radiogroup 键盘、只读/禁用/错误、zh/en/a11y；4/4 测试、3/3 画廊、audit 243 文件 0 违规 |
 | mark | 2026-12-25 | `packages/tone/src/ui/mark.tsx`、`packages/tone/src/looks/mark.ts`、`tests/components/{mark.test.tsx,entries/mark.tsx}`、`gallery/src/{demos,shots}/mark.tsx`、`docs-site/src/content/api/mark.{zh,en}.md`、`docs/screenshots/mark/{light,dark}.png`、D-061 | ToneMark + ToneSealDot：Canvas Path2D surface/mono 徽标、七种状态色/三尺寸/脉冲/镂空环/status 标签；4/4 测试、3/3 画廊、audit 247 文件 0 违规 |
+| motion-root | 2026-12-25 | `packages/tone/src/ui/motion-root.tsx`、`tests/components/{motion-root.test.tsx,entries/motion-root.tsx}`、`gallery/src/{demos,shots}/motion-root.tsx`、`docs-site/src/content/api/motion-root.{zh,en}.md`、`docs/screenshots/motion-root/{light,dark}.png`、D-062 | ToneMotionRoot：ToneThemeScope 三态动效边界、透明布局、嵌套/作用域/系统减弱解析；4/4 测试、3/3 画廊、audit 250 文件 0 违规 |
 
 ## 进行中
 
-- `motion-root`（ToneMotionRoot，2026-12-25 起）：P1 原子，bucket B context；下一步实现动效根容器（ToneMotionRoot）+ 测试 + demo/截图/双语文档
+- `density-toggle`（ToneDensityToggle，2026-12-25 起）：P1 原子，bucket B ToggleGroup + theme；下一步实现密度切换（ToneDensityToggle）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -109,6 +110,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #63：`motion-root`（ToneMotionRoot）
+
+- 实现：`packages/tone/src/ui/motion-root.tsx`（纯上下文边界，无独立 look）：`ToneMotionRoot` 用 `useToneScope()` 读最近作用域档位，`requested = read(props.motion) ?? scope.motion()`，`effective = resolveMotion(requested()).mode`，渲染 `<ToneThemeScope motion={effective()}>{children}</ToneThemeScope>`，不产生布局盒；`motion` 为 NSH 扩展 Live 属性（省略时继承 ToneThemeScope/全局），full + 系统 `reduceMotion()` 收窄为 reduced（120ms ease-out），instant 始终 0ms linear；复用 `resolveMotion`/`resolveTransition`/`toneTransitionStyle`/`useToneMotion` 作为后代过渡解析；导出 `ToneMotionRoot`、别名 `MotionRoot`/`MotionRootProps`、默认；`ui/index.ts` 导出。
+- 测试：`tests/components/motion-root.test.tsx` 4/4（入口 `entries/motion-root.tsx`，900×700）：无包裹布局（Before 宽 47 x20、Inside x77、After x134，同 y51；多子项渲染）；reduced → 120ms ease-out style 120；别名 full → 200ms 保留、style 160；实时 full→reduced→instant→full 切换（200/120/0ms、style 160/120/0、instant linear）；嵌套 outer reduced 内 inner full 恢复、inner instant 0ms、ToneThemeScope instant 继承；系统 reducedMotion:true 下 full/继承根 → reduced（sys=true），显式 instant 仍 0ms linear。
+- Demo/截图：`gallery/src/demos/motion-root.tsx` + `gallery/src/shots/motion-root.tsx` 新 **Motion Root 动效根容器 卡片**（Brand Mark 之后，末尾）：Full/Reduced/Instant 分段 + sample 显示/隐藏切换（opacity/scale 过渡样式跟随 `useLookAxis().motion`）+ 状态行 `demo-motion-status` 与说明 `demo-motion-note`；`gallery/App.test.tsx` 3/3（状态、档位切换 dur、sample 切换）；headless 10760→11010（footer 底部 10989）、Web 10150→10390（footer 底部 10370）；新增 `docs/screenshots/motion-root/{light,dark}.png` 760×280 并重拍 gallery 双色；目检后将 sample 第二行 `tone-bg-subtle` 改为 `tone-bg-active` 提升可见性。
+- 文档：`docs-site/src/content/api/motion-root.{zh,en}.md`（order 63；API/相关动效导出/透明布局与档位实测/嵌套与系统减弱行为/与 Tone 差异：无 Framer MotionConfig、normal→full 命名、NSH full+系统减弱收窄为 120ms 档、可选本地 motion 属性、无 DOM data-tone-motion、原生关键帧由 reduceMotion 自身处理）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 250 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（74/222）；TSV `audit=pass`；决策 D-062；下一项 `density-toggle` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #62：`mark`（ToneMark + ToneSealDot）
 
