@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6450 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6720 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -12,6 +12,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Selection 选择",
     "Tabs · Progress · Slider 标签、进度与滑块",
     "Disclosure 披露",
+    "Navigation 导航",
     "Overlays & Menus 浮层与菜单",
     "Carousel 轮播画廊",
     "Sound 微声效",
@@ -182,7 +183,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6450 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6720 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -226,7 +227,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6450 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6720 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -334,4 +335,15 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-menubar-file-new");
   await app.waitUntil(() => !app.shows("id:demo-menubar-file-new"), { timeout: 5000 });
   await app.waitFor("text:New document created", { timeout: 3000 });
+  // Pagination: Next advances the controlled page; compact counter follows.
+  expect(app.texts("id:demo-pagination-status")[0]).toBe("Page 1 of 12 · 10 rows/page");
+  await app.press("id:demo-pagination-next");
+  await app.waitFor("text:Page 2 of 12 · 10 rows/page", { timeout: 5000 });
+  expect(app.accessibility("id:demo-pagination-page-2")!.current).toBe("page");
+  await app.press("id:demo-pagination-page-4");
+  await app.waitFor("text:Page 4 of 12 · 10 rows/page", { timeout: 5000 });
+  expect(app.accessibility("id:demo-pagination-page-4")!.current).toBe("page");
+  await app.press("id:demo-pagination-compact-next");
+  await app.waitFor("text:Compact · page 7 of 12", { timeout: 5000 });
+  expect(app.texts("id:demo-pagination-compact-counter")[0]).toBe("7 / 12");
 });

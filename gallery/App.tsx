@@ -52,6 +52,7 @@ import { DropdownDemo } from "./src/demos/dropdown-menu";
 import { ContextMenuDemo } from "./src/demos/context-menu";
 import { CommandDialogDemo } from "./src/demos/command-dialog";
 import { MenubarDemo } from "./src/demos/menubar";
+import { PaginationDemo } from "./src/demos/pagination";
 import {
   ToneApp,
   ToneInput,
@@ -290,6 +291,14 @@ function OverlaySection() {
   );
 }
 
+function NavigationSection() {
+  return (
+    <GalleryCard title="Navigation 导航" hint="numbered pills · ellipses · compact counter">
+      <PaginationDemo />
+    </GalleryCard>
+  );
+}
+
 function SurfaceScopeSection() {
   return (
     <GalleryCard title="Surfaces & Scope 表面与作用域" hint="ToneThemeScope local axis overrides">
@@ -375,6 +384,7 @@ function App() {
           <SelectionSection />
           <TabsMeterSection />
           <DisclosureSection />
+          <NavigationSection />
           <OverlaySection />
           <SurfaceScopeSection />
           <GalleryCard title="Status & Icons 图标集" hint="41 Lucide icons · tone-ink reactive">

@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 48/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 24/92 条目，总完成 59/222
-- **上一个完成**：`menubar`（ToneMenubar）—— `nsh/base` `Menu` + `looks/menubar.ts` `menubarLook` + 共享菜单纸面：横向 `role="toolbar"` 标题条（标题桌面 32pt/触屏 44pt、10pt 圆角、13/500 ink-secondary 标签，悬停/按下/打开 bg-selected+ink，禁用 45%）、`menus` 声明式菜单与共享 `ToneMenuItem` 行、单开协调 + 悬停切换、底部左对齐弹出（192pt 最小宽/16pt 圆角/padding 6/360pt 上限）、选择自关 `select`、Escape/外部按压、自管 roving 焦点（Left/Right/Home/End 循环跳过禁用）避开了 base Toolbar+Menu 触发器的 hover panic；实测 4/4、760×420 截图、gallery Overlays 卡片 + web 1100×6200；audit 191 文件 0 违规
-- **下一个**：`pagination`（分页 TonePagination，P1 原子，bucket A Pagination；已置 in_progress）
+- **进度**：components 49/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 25/92 条目，总完成 60/222
+- **上一个完成**：`pagination`（TonePagination）—— `looks/pagination.ts` `paginationLook` + 基座 `Button`/`ToneSelect` 自建 `role="navigation"` 分页栏：左侧 `totalItems` 行数与每页选择器（`Rows per page`），右侧 compact 计数 + 首页/上一页/页码胶囊（Tone 页码范围算法、智能省略号）/下一页/末页；桌面 32pt/触屏 44pt 圆胶囊、当前页 `tone-bg-selected` + ink/600、字形 `« ‹ › »`、省略号 28×32；`page`/`pageCount` 受控夹取、`variant=compact`、`showPageNumbers`、`siblingCount`、`disabled` 60%；4/4 测试、760×300 双色截图、双语文档、画廊 Navigation 卡片
+- **下一个**：`collapsible`（折叠容器 ToneCollapsible，P1 原子，bucket A Collapsible；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，59/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，60/222 done）
 
 ## 已完成
 
@@ -77,10 +77,11 @@
 | context-menu | 2026-12-24 | `packages/tone/src/ui/context-menu.tsx`、`packages/tone/src/looks/context-menu.ts`、`tests/components/{context-menu.test.tsx,entries/context-menu.tsx}`、`gallery/src/demos/context-menu.tsx`、`gallery/src/shots/context-menu.tsx`、`docs-site/src/content/api/context-menu.{zh,en}.md`、`docs/screenshots/context-menu/{light,dark}.png` | V-045：ToneContextMenu（右键/长按菜单，声明式 items/滚动上限/sheet；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 183 文件 0 违规） |
 | command-dialog | 2026-12-24 | `packages/tone/src/ui/command-dialog.tsx`、`packages/tone/src/looks/command-dialog.ts`、`tests/components/{command-dialog.test.tsx,entries/command-dialog.tsx}`、`gallery/src/demos/command-dialog.tsx`、`gallery/src/shots/command-dialog.tsx`、`docs-site/src/content/api/command-dialog.{zh,en}.md`、`docs/screenshots/command-dialog/{light,dark}.png` | V-046：ToneCommandDialog（搜索优先命令面板，分组/键盘/计数页脚；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 187 文件 0 违规） |
 | menubar | 2026-12-24 | `packages/tone/src/ui/menubar.tsx`、`packages/tone/src/looks/menubar.ts`、`tests/components/{menubar.test.tsx,entries/menubar.tsx}`、`gallery/src/demos/menubar.tsx`、`gallery/src/shots/menubar.tsx`、`docs-site/src/content/api/menubar.{zh,en}.md`、`docs/screenshots/menubar/{light,dark}.png` | V-047：ToneMenubar（应用菜单栏，标题条/下拉菜单/悬停与方向键；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 191 文件 0 违规） |
+| pagination | 2026-12-24 | `packages/tone/src/ui/pagination.tsx`、`packages/tone/src/looks/pagination.ts`、`tests/components/{pagination.test.tsx,entries/pagination.tsx}`、`gallery/src/{demos,shots}/pagination.tsx`、`docs-site/src/content/api/pagination.{zh,en}.md`、`docs/screenshots/pagination/{light,dark}.png`、D-048 | TonePagination：总行数/每页选择器 + compact 计数 + 首页/上一页/页码（智能省略号）/下一页/末页；32pt/44pt 圆胶囊、当前页 bg-selected+ink/600；受控页码夹取、siblingCount、disabled；4/4 测试、3/3 画廊、audit 195 文件 0 违规 |
 
 ## 进行中
 
-- `pagination`（TonePagination，2026-12-24 起）：P1 原子，bucket A Pagination；下一步基于基座 Pagination 实现分页控件（上一页/页码/省略号/下一页、受控页码、无障碍标签与尺寸变体）+ 测试 + demo/截图/双语文档
+- `collapsible`（ToneCollapsible，2026-12-24 起）：P1 原子，bucket A Collapsible；下一步实现折叠容器（收起/展开、受控 open、触发按钮/内容、禁用与动效）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -95,6 +96,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #49：`pagination`（TonePagination）
+
+- 实现：新 look `packages/tone/src/looks/pagination.ts`（`paginationLook({disabled,style})`：`navStyle` row wrap/space-between/gap 12/禁用 0.6、`infoStyle`/`infoTextStyle` 13pt tabular、`pageSizeRowStyle`/`pageSizeWrapStyle` minWidth 80、`pagerStyle` gap 4、`pagesStyle` gap 2 + margin 2/paddingV 2、`counterStyle` 13/500、`ellipsisStyle` 28×控件高/`ellipsisTextStyle` 14 ink-faint、`arrowLook()`/`pageLook({current})` 桌面 32pt/触屏 44pt、圆角 9999、当前页 `tone-bg-selected`+ink/600 其余 ink-secondary/500、hover/active/focusRing/45% 禁用）；新 UI `packages/tone/src/ui/pagination.tsx`（受控 `page`/`pageCount` 夹取 + `onPageChange`，自建 `role="navigation"` 而非基座 `Pagination`（缺首页/末页/compact 计数/总行数/每页选择器），基座 `Button` + `ToneSelect size="sm"`，Tone 页码范围算法 `siblings*2+5`/首尾恒显/左右省略号，字形 `« ‹ › »`，`variant=compact` 或 `showPageNumbers=false` 计数、`totalItems` → `N rows`、`siblingCount`、`disabled`，`current="page"` 与省略号读屏隐藏，派生值全部在响应式表达式内读取）；导出 `TonePagination`/`TonePaginationProps`/`TonePaginationVariant`。
+- 测试：`tests/components/pagination.test.tsx` 4/4（入口 `entries/pagination.tsx`，浅/深 900×700 桌面 Linux）：主条几何/token（导航 860×36、按钮 32×32、圆角 9999、当前 `#09090b0f`+`#09090bff`/600、其他 `#323236ff`/500、省略号 28×32、`«`/`…` 色）；Next/页码/Last/First 受控更新、边界禁用、当前页幂等、第 6 页范围 `1 … 5 6 7 … 12`、每页选 25；compact `6 / 12`→`7 / 12`→末页/上一页/首页、`showPageNumbers=false`、`siblingCount=0` 的 1…6…100、越界 99/5 夹取 5、禁用条 60% 且全部项拒绝按压；深色切换与恢复。
+- Demo/截图：`gallery/src/demos/pagination.tsx` 位于新 **Navigation 卡片**（Disclosure 之后）：状态行 `demo-pagination-status`、主分页（12 页/238 行/每页 10·25·50，切换每页回第 1 页）与 compact 示例（状态行 `demo-pagination-compact-status`）；`shots/pagination.tsx` 初始第 6 页；`gallery/App.test.tsx` 3/3（触屏 Next→2、点 4→4、compact Next→`7 / 12`）；headless 6450→6720、Web 1100×6200→1100×6440；`docs/screenshots/pagination/{light,dark}.png` 760×300 + gallery 双色重拍目检。
+- 文档：`docs-site/src/content/api/pagination.{zh,en}.md`（order 49；特性/用法/Props/实测 token 与布局/无障碍与键盘/审计与验证，并记录与 Tone 的差异：文本字形、纯色当前胶囊、无滚动动画/本地化/页码输入/roving 方向键）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 195 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（60/222）；TSV `audit=pass`；决策 D-048；下一项 `collapsible` 已置 in_progress。
+
 
 ### 2026-12-24 · P1 组件 #48：`menubar`（ToneMenubar）
 

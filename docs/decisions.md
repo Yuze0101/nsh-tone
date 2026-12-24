@@ -352,6 +352,15 @@
 
 ---
 
+### D-048 Pagination（P1 `pagination`，2026-12-24）
+- **决定**：
+  - 新 look `packages/tone/src/looks/pagination.ts`：`paginationLook({ disabled, style })` 返回导航条（row wrap、space-between、gap 12、禁用 60% 不透明度）、左侧信息组（row gap 10、13pt tabular 文字、每页行 gap 6、选择器包装 minWidth 80）、右侧分页器（row wrap gap 4）、页码容器（gap 2、水平 margin 2、垂直 padding 2）、compact 计数（13/500 tabular、paddingH 6）、省略号位（28pt 宽 × 控件高、14pt ink-faint `…`）与 `arrowLook()` / `pageLook({ current })`：箭头与页码圆胶囊 `borderRadius: 9999`、透明底、桌面 32pt（`controlHSm`）/触屏 44pt（`TOUCH_TARGET`）、页码 13pt（当前 600 `tone-ink` + `tone-bg-selected`，其余 500 `tone-ink-secondary`）、悬停 `tone-bg-hover`、按下 `tone-bg-active`、焦点 `focusRing()` 双环、单项禁用 45%。延续 solid-first（当前页为纯色 `tone-bg-selected` 而非 Tone 玻璃胶囊）；look 内无颜色字面量，`looks/index.ts` 导出。
+  - 新 UI `packages/tone/src/ui/pagination.tsx`：`TonePagination` 受控 `page` / `pageCount`（夹取 `1..pageCount`，至少 1），`onPageChange`；基于基座 `Button` 自建 `role="navigation"`（默认名 `Pagination`，`accessibilityLabel` 可覆盖）而不是基座 `Pagination`——因为基座缺少首页/末页、compact 计数、总行数与每页选择器，自建可保留 `current="page"` 与 landmark。页码范围 `buildPageRange` 复刻 Tone 算法（`siblings*2+5` 槽位、首尾恒显、左右邻页、左右省略号，`siblingCount` 默认 1）。箭头字形用文本 `« ‹ › »`（图标子集无上下翻页箭头）；页码按钮可访问名 `Page N`，箭头 `First/Previous/Next/Last page`，省略号 `accessibilityElementsHidden`；`variant="compact"` 或 `showPageNumbers={false}` 显示 `page / pageCount` 计数；`totalItems` 显示 `N rows`；每页选择器仅在 `pageSize` + `pageSizeOptions` + `onPageSizeChange` 同时提供时渲染，复用 `ToneSelect size="sm"`（可访问名 `Rows per page`）。所有派生值写成函数并在 JSX/响应式表达式内读取，保证受控 `page`/`pageSize` 变更时立即重绘。导出 `TonePagination`（默认同名）、`TonePaginationProps`、`TonePaginationVariant`，`ui/index.ts` 导出。
+- **验证**：`tests/components/pagination.test.tsx` 4/4（入口 `entries/pagination.tsx`，浅/深 900×700 桌面 Linux）：主分页 `238 rows`/`Rows 10`/1..5…12、当前页 `current="page"` 背景 `#09090b0f` 文字 `#09090bff`/600、未选中 `#323236ff`/500、按钮 32×32 圆角 9999、省略号 28×32、`«` `#323236ff`/`…` `#64646bff`；Next/页码/Last/First 受控更新与边界禁用、当前页幂等、6 页范围 `1 … 5 6 7 … 12`、每页选 25；compact `6 / 12` → `7 / 12` → 12/11/1、`showPageNumbers=false`、`siblingCount=0` 的 1…6…100、越界 99/5 夹取 5、禁用条 60% 且全部项拒绝按压；深色 token 切换与恢复。画廊 `gallery/src/demos/pagination.tsx` 位于新 **Navigation 卡片**，`gallery/App.test.tsx` 3/3；headless 高度 6450→6720、Web 1100×6200→1100×6440；截图 760×300 light/dark 与 gallery 重拍目检。
+- **证据**：`packages/tone/src/{ui/pagination.tsx,looks/pagination.ts}`、`packages/tone/src/{ui,looks}/index.ts`、`tests/components/{pagination.test.tsx,entries/pagination.tsx}`、`gallery/src/{demos,shots}/pagination.tsx`、`gallery/{App.tsx,App.test.tsx,.shots/Screenshots.test.tsx}`、`scripts/screenshot.ts`、`tests/gallery.test.ts`、`docs/screenshots/pagination/{light,dark}.png`、`docs/screenshots/gallery/{light,dark}.png`、`docs-site/src/content/api/pagination.{zh,en}.md`、`docs/registry/components.tsv`。守卫：look-guard 3/3；`node scripts/tone.mjs audit` 195 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（60/222）。
+
+---
+
 ## Pending（待确认 / 待验证）
 
 | 编号 | 事项 | 影响 | 什么时候定 |
