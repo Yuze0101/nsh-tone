@@ -163,6 +163,15 @@
 - **样板 `button`（ToneButton）**：默认 `variant="primary"`、`size="md"`；6 变体（primary/accent/secondary/ghost/destructive/link）、8 尺寸（xs/sm/md/lg + icon*）；`loading`/`busy` 同义（旋转指示器 + `aria-busy` + 拒绝按压但不变暗）；`disabled` 45% 不透明度；`selected`；前后图标 + `accessibilityLabel`；桌面高度控制高 −4、触摸取全高，触摸 44pt hitSlop；`fullWidth`。验证：`tests/components` `nsh check` 通过、`nsh test` 4/4；look-guard 等 node 测试 6 文件全过；`tests/gallery.test.ts` 校验 760×480 PNG light/dark 存在且不同；harness `ALL PASS 15/15`。
 - **证据**：`packages/tone/src/ui/button.tsx`、`tests/components/{button.test.tsx,entries/button.tsx}`、`gallery/src/demos/button.tsx`、`gallery/src/shots/button.tsx`、`docs-site/src/content/api/button.{zh,en}.md`、`docs/screenshots/button/{light,dark}.png`。
 
+### D-024 审计 CLI v1（W-10，2026-12-24）
+- **决定**：
+  - 位置 `scripts/tone.mjs`（零依赖、Node 18+、ESM；库内不引入 npm 依赖）；子命令 `audit / principles / tokens --slice / api / recipe / scaffold / plan / handoff`，全部支持 `--json` 或机器可读输出；退出码 1 于用法错误与审计失败（默认 MUST 失败，`--strict` 含 SHOULD）。
+  - `audit`：24 条静态规则 `TONE-001..024`（16 MUST / 8 SHOULD），在剥离注释后的 TSX/TS 上检查类名/`style`/源码结构；默认扫描 `packages/tone/src` + `gallery`，跳过测试、`.d.ts`、隐藏/构建/生成/字体目录与 docs/docs-site。颜色/CSS 变量规则豁免主题引擎 `theme.ts`/`color.ts`/`finishes.ts`；`TONE-009`（12pt 下限）与 `TONE-014`（DOM 原语）只扫 `.tsx`。规则清单按 `docs/tonenote-to-nsh-analysis.md` §4.7 已知红线 + NSH 约束重写；16 条运行时视觉 TONE-VIS 与 12 条动效 TONE-MOT 不在 W-10 范围（后续用 `nsh test`/截图/动画值断言替代 CDP）。
+  - `principles`：11 条原则（P0-01..P1-11）中英标题/说明；`tokens --slice`：362 token 名单 + `tone.theme.json` 的 light/dark 值，支持子串/通配/正则/limit；`api`：`components.tsv` + `docs-site/src/content/api/<id>.{en,zh}.md` 元数据与 Usage 代码块（`--full` 整篇）；`recipe`：5 个基于当前组件 API 的可复制 TSX 配方；`scaffold`：5 个可运行入口（page/form/settings/dialog/toast），默认打印、`--out` 写文件，均零审计违规并通过临时 NSH 应用 `nsh check`；`plan`/`handoff`：调用 `progress.mjs --json --strict` + `STATUS.md` 快照 + git 分支/提交生成接力简报。
+  - 首次对仓库运行发现并修复真实违规：`packages/tone/src/ui/toaster.tsx` 的 `transition-all` → `transition`（TONE-001）。
+- **验证**：`node scripts/tone.mjs audit` → 104 文件 24 规则 0 MUST 0 SHOULD；`node --test tests/audit-cli.test.ts` 7/7；`node scripts/run-tests.ts` ALL PASS 15/15；5 个 scaffold 在临时应用 `nsh check` 全通过。
+- **证据**：`scripts/tone.mjs`、`tests/audit-cli.test.ts`、`docs/tone-cli.md`。
+
 ---
 
 ## Pending（待确认 / 待验证）

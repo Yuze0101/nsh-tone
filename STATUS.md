@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 26/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 35/222 条目
-- **上一个完成**：`skeleton`（ToneSkeleton）—— `View` 组合 + `looks/skeleton.ts` `skeletonLook`：`tone-bg-muted` 块 + 105° `tone-skeleton-shimmer` 微光渐层、text（1–12 行，末行 60%）/ rect / rounded / circle 四形状、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、`animate-pulse`（`reduceMotion` 移除）与 `animation="none"`、装饰性默认或 `accessibilityLabel` 暴露 busy progressbar；test 2/2、demo、双语文档、760×290 light/dark 截图、audit pass
-- **下一个**：`W-10`（审计 CLI：NSH 版 tone.mjs 24 条静态规则 + 内容查询 + scaffold + handoff，P1 工作流）
+- **进度**：components 26/116 component、0/88 pattern；workstreams 10/18（W-01..W-10 已完成）；P0 完成 35/222 条目，总完成 36/222
+- **上一个完成**：`W-10`（审计 CLI v1）—— `scripts/tone.mjs` 零依赖离线 CLI：24 条静态规则 TONE-001..024（TSX 类名/style/结构，16 MUST / 8 SHOULD，注释剥离、引擎豁免、TONE-009/014 限 TSX）+ `principles`（11 原则中英）+ `tokens --slice`（362 token light/dark）+ `api`（204 条目元数据/Usage/全文）+ `recipe`（5 配方）+ `scaffold`（5 个可运行入口，均通过 `nsh check`）+ `plan`/`handoff`；对仓库 audit 0 违规并修复 toaster `transition-all`；test 7/7、全量 harness 15/15、文档 `docs/tone-cli.md`
+- **下一个**：`W-11`（nshm 打包与 init 脚手架：`nsh-tone init` 写 nsh.json 的 theme/tailwind，P1 工作流）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，35/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，36/222 done）
 
 ## 已完成
 
@@ -52,6 +52,7 @@
 | label | 2026-12-24 | `packages/tone/src/ui/label.tsx`、`packages/tone/src/looks/label.ts`、`tests/components/{label.test.tsx,entries/label.tsx}`、`gallery/src/demos/label.tsx`、`gallery/src/shots/label.tsx`、`docs-site/src/content/api/label.{zh,en}.md`、`docs/screenshots/label/{light,dark}.png` | View/Text 组合（bucket B）+ labelLook：sm/md/lg 12/13/15（500/500/600）、default/muted/invalid/disabled 墨色、必填星号 `tone-danger`、可选注释、required 优先、children、分组 accessible 名称；实测尺寸/颜色/星号/可选/禁用/非法/读屏名称/主题切换；nsh test 2/2；760×190 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | field | 2026-12-24 | `packages/tone/src/ui/field.tsx`、`tests/components/{field.test.tsx,entries/field.tsx}`、`gallery/src/demos/field.tsx`、`gallery/src/shots/field.tsx`、`docs-site/src/content/api/field.{zh,en}.md`、`docs/screenshots/field/{light,dark}.png` | View + ToneLabel 组合（bucket B）：标签行（required/optional/invalid/disabled/trailing）、控件、非空 error 的 alert 行（circle-alert 12 + fieldErrorStyle）替换描述、error=true 仅标非法、无标签回退；实测 y 次序/星号/读屏名称/错误告警与描述隐藏/禁用/尾部/主题切换；nsh test 2/2；760×270 截图 + gallery 1100×3680；harness 15/15；audit pass |
 | spinner | 2026-12-24 | `packages/tone/src/ui/spinner.tsx`、`packages/tone/src/looks/spinner.ts`、`tests/components/{spinner.test.tsx,entries/spinner.tsx}`、`gallery/src/demos/spinner.tsx`、`gallery/src/shots/spinner.tsx`、`docs-site/src/content/api/spinner.{zh,en}.md`、`docs/screenshots/spinner/{light,dark}.png` | View 组合（bucket B）+ spinnerLook：圆环直径/边框（14/18/24/显式 32；max(2,round(d/8))）、22% 轨道 + borderTopColor 实弧、八色调、animate-spin（reduceMotion 关闭）、label 右侧/下方与字号梯度、progressbar + busy + 默认 Loading；实测尺寸/边框/标签布局/读屏/色调/主题切换；nsh test 2/2；760×230 截图 + gallery 1100×3680；harness 15/15；audit pass |
+| W-10 | 2026-12-24 | `scripts/tone.mjs`、`tests/audit-cli.test.ts`、`docs/tone-cli.md`、D-024 | 零依赖离线 CLI：24 条静态规则 TONE-001..024（16 MUST/8 SHOULD，TSX 类/style/结构，引擎豁免）+ principles/tokens --slice/api/recipe/scaffold/plan/handoff；仓库 audit 0 违规（104 文件）并修复 toaster transition-all；test 7/7；5 scaffold nsh check 通过；harness 15/15 |
 | skeleton | 2026-12-24 | `packages/tone/src/ui/skeleton.tsx`、`packages/tone/src/looks/skeleton.ts`、`tests/components/{skeleton.test.tsx,entries/skeleton.tsx}`、`gallery/src/demos/skeleton.tsx`、`gallery/src/shots/skeleton.tsx`、`docs-site/src/content/api/skeleton.{zh,en}.md`、`docs/screenshots/skeleton/{light,dark}.png` | View 占位块（bucket B，无基座）+ skeletonLook：tone-bg-muted 填充 + 105° tone-skeleton-shimmer 微光、text（1–12 行末行 60%）/rect/rounded/circle、尺寸/行高/间距/圆角（sm/md/lg/pill 或点数）、animate-pulse（reduceMotion 移除）、animation=none、装饰性默认/accessibilityLabel 为 busy progressbar；实测布局/圆角/颜色/切主题；nsh test 2/2；760×290 截图 + gallery 1100×3680；harness 15/15；audit pass |
 
 ## 进行中
@@ -71,6 +72,16 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 W-10：审计 CLI v1（`tone.mjs`）
+
+- 实现 `scripts/tone.mjs`（零依赖 ESM CLI）+ 文档 `docs/tone-cli.md` + 测试 `tests/audit-cli.test.ts`：
+  - `audit [paths...]`：24 条静态规则 TONE-001..024（16 MUST / 8 SHOULD）在剥离注释后的 TSX/TS 上检查类名、`style`、源码结构（TONE-020 嵌套卡片解析箭头属性/自闭合子件、TONE-018 动画减弱动效守卫、TONE-022 0<opacity<0.45、TONE-024 库分层）；默认扫描 `packages/tone/src` + `gallery`，跳过测试/生成/字体/隐藏/构建目录；颜色与 `var(--tone-*)` 规则豁免 `theme.ts`/`color.ts`/`finishes.ts`；`TONE-009`（12pt 下限）与 `TONE-014`（DOM 原语）限 `.tsx`；支持 `--json`、`--strict`、`--rule`、`--quiet`、`--list-rules`
+  - 内容查询：`principles`（11 原则 P0-01..P1-11 中英）；`tokens --slice`（362 token + light/dark，子串/通配/正则/limit）；`api`（204 条目元数据、zh/en 文档路径、Usage 代码块、`--full`）；`recipe`（form/dialog/toast/settings/empty 5 个 TSX 配方）
+  - `scaffold`（page/form/settings/dialog/toast 5 个可运行入口，`--out` 写文件）；`plan`/`handoff`（调 `progress.mjs --json --strict` + STATUS 快照 + git 分支/提交，`--json`/`--out`）
+- 首次运行 `node scripts/tone.mjs audit` 命中真实违规 `packages/tone/src/ui/toaster.tsx:248 transition-all`（TONE-001），改为 `transition`；修复后仓库 104 文件 0 MUST 0 SHOULD；`--strict` 亦通过。修复 scaffold/recipe 的 `ToneRadioGroup onChange={setDensity}` → `(v) => density.set(v)`，5 个 scaffold 在临时 NSH 应用 `nsh check` 全通过。
+- 验证：`node --test tests/audit-cli.test.ts` 7/7（24 规则逐条命中 + 干净组件/注释/引擎豁免/嵌套卡片/守卫/局部 confirm 边界；仓库 audit JSON；principles/tokens/api/recipe；scaffold `--out` + 审计零违规 + `nsh check` 5/5；plan/handoff；help/错误）；`node scripts/run-tests.ts` ALL PASS 15/15（node 7 文件 + 全部 NSH 应用）；`progress.mjs --check --strict` 0 违规 36/222；workstreams TSV W-10 `done`（impl/test/doc 证据齐全，audit pass）
+- 决策：D-024（Tone 原始 24 条规则源码不在仓内，按分析 §4.7 已知红线 + NSH 约束重写；运行时 VIS/MOT 不在 W-10）
 
 ### 2026-12-24 · P0-8 组件 #26：`skeleton`（ToneSkeleton）
 
