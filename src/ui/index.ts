@@ -9,3 +9,4 @@ export * from "./slider";
 export * from "./select";
 export * from "./combobox";
 export * from "./dialog";
+export * from "./sheet";

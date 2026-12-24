@@ -128,6 +128,28 @@ export function sheetPanelStyle(side: ToneSheetSide = "bottom"): ViewStyle {
   };
 }
 
+/** The grabber's pill at the top of a bottom sheet (Tone handle). */
+export function sheetGrabberStyle(): ViewStyle {
+  return {
+    width: 36,
+    height: 5,
+    borderRadius: 3,
+    alignSelf: "center",
+    backgroundColor: toneColor("tone-border-strong"),
+  };
+}
+
+/** The grabber's touch and accessibility area around the pill. */
+export function sheetGrabberHitStyle(): ViewStyle {
+  return {
+    alignSelf: "center",
+    paddingVertical: 8,
+    paddingHorizontal: 32,
+    alignItems: "center",
+    justifyContent: "center",
+  };
+}
+
 export function toastLook(): ViewStyle {
   const axis = useLookAxis();
   const m = axis.metrics();
