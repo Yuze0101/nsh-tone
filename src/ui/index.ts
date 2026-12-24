@@ -83,3 +83,4 @@ export * from "./breadcrumb";
 export * from "./stepper";
 export * from "./sidebar-nav";
 export * from "./toc";
+export * from "./alert";
