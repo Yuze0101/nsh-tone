@@ -17,3 +17,4 @@ export * from "./spinner";
 export * from "./skeleton";
 export * from "./toggle";
 export * from "./toolbar";
+export * from "./scroll";
