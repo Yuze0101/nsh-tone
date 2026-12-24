@@ -18,10 +18,10 @@ import {
   progressLook,
   read,
   type Live,
-  type ToneMeterTone,
+  type MeterLinearTone,
 } from "../looks";
 
-export type ToneProgressTone = ToneMeterTone;
+export type ToneProgressTone = MeterLinearTone;
 export type ToneProgressSize = "sm" | "md" | "lg";
 
 const SIZE_HEIGHT: Record<ToneProgressSize, number> = { sm: 4, md: 6, lg: 10 };
@@ -71,7 +71,7 @@ export function ToneProgress(props: ToneProgressProps) {
     if (explicit !== undefined) return explicit;
     return SIZE_HEIGHT[(read(props.size, "md") ?? "md") as ToneProgressSize] ?? 6;
   };
-  const tone = () => (read(props.tone, "primary") ?? "primary") as ToneMeterTone;
+  const tone = () => (read(props.tone, "primary") ?? "primary") as MeterLinearTone;
 
   const look = () =>
     progressLook({ height: height(), tone: tone(), indeterminate: indeterminate() });
