@@ -59,7 +59,7 @@ test("gallery interactive widgets work", async () => {
   expect(app.texts().join("|")).toContain("78%");
 });
 
-test("gallery dialog demo opens, cancels and confirms", async () => {
+test("gallery dialog and sheet demos open and close", async () => {
   const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
@@ -72,4 +72,14 @@ test("gallery dialog demo opens, cancels and confirms", async () => {
   await app.press("id:demo-dialog-confirm-delete");
   await app.waitUntil(() => !app.shows("role:alertdialog[Delete note?]"));
   await app.waitFor("text:Note deleted", { timeout: 3000 });
+  await app.press("id:demo-sheet-filters-open");
+  await app.waitFor("role:dialog[Filters]", { timeout: 5000 });
+  await app.press("id:demo-sheet-filters-apply");
+  await app.waitUntil(() => !app.shows("role:dialog[Filters]"));
+  await app.waitFor("text:Applied filters", { timeout: 3000 });
+  await app.press("id:demo-sheet-details-open");
+  await app.waitFor("role:dialog[Details]", { timeout: 5000 });
+  await app.press("id:demo-sheet-details-done");
+  await app.waitUntil(() => !app.shows("role:dialog[Details]"));
+  await app.waitFor("text:Details closed", { timeout: 3000 });
 });

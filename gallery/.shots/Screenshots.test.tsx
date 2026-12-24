@@ -153,3 +153,17 @@ test("dialog dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/dialog/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("sheet light screenshot", async () => {
+  const app = await open("../src/shots/sheet.tsx", { colorScheme: "light", width: 760, height: 560 });
+  await app.waitFor("role:dialog[Filters]", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/sheet/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("sheet dark screenshot", async () => {
+  const app = await open("../src/shots/sheet.tsx", { colorScheme: "dark", width: 760, height: 560 });
+  await app.waitFor("role:dialog[Filters]", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/sheet/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

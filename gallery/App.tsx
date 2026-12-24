@@ -21,6 +21,7 @@ import { SliderDemo } from "./src/demos/slider";
 import { SelectDemo } from "./src/demos/select";
 import { ComboboxDemo } from "./src/demos/combobox";
 import { DialogDemo } from "./src/demos/dialog";
+import { SheetDemo } from "./src/demos/sheet";
 import {
   ToneApp,
   ToneInput,
@@ -300,6 +301,7 @@ function OverlaySection() {
         </View>
       </View>
       <DialogDemo />
+      <SheetDemo />
     </GalleryCard>
   );
 }
