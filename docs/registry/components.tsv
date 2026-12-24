@@ -39,7 +39,7 @@ slider	component	Slider	滑块	ToneSlider	form	form	A	Slider	P0	done	packages/to
 arc-slider	component	Arc Slider	弧形滑块	ToneArcSlider	form	form	C	Canvas + pan	P1	todo						todo	
 preset-tile	component	Preset Tile	预设卡片	TonePresetTile	form	form	B	View + Text	P1	todo						todo	
 select	component	Select	下拉选择	ToneSelect	form	form	A	Select	P0	done	packages/tone/src/ui/select.tsx	tests/components/select.test.tsx;tests/components/entries/select.tsx	gallery/src/demos/select.tsx	docs-site/src/content/api/select.zh.md;docs-site/src/content/api/select.en.md	docs/screenshots/select/light.png;docs/screenshots/select/dark.png	pass	凹槽触发器+chevron+清除、searchable/分组/描述/图标、label/error、受控/非受控、invalid/disabled；实测打开/搜索/选择/清空；nsh test 3/3；harness 15/15；截图 760×560
-combobox	component	Combobox	可检索下拉框	ToneCombobox	form	form	A	Combobox	P0	todo						todo	
+combobox	component	Combobox	可检索下拉框	ToneCombobox	form	form	A	Combobox	P0	done	packages/tone/src/ui/combobox.tsx	tests/components/combobox.test.tsx;tests/components/entries/combobox.tsx	gallery/src/demos/combobox.tsx	docs-site/src/content/api/combobox.zh.md;docs-site/src/content/api/combobox.en.md	docs/screenshots/combobox/light.png;docs/screenshots/combobox/dark.png	pass	可编辑输入过滤/单选与多选 chips 折叠/clearable/远程搜索 shouldFilter=false/分组描述图标/error；实测过滤选 Vue、清除、多选保持展开+1、远程 query、sheet back 后清除；nsh test 3/3；harness 15/15；截图 760×400 + gallery 1100×3200
 otp-input	component	OTP Input	验证码输入	ToneOtpInput	form	form	A	OtpInput	P1	todo						todo	
 tag-input	component	Tag Input	标签输入框	ToneTagInput	form	form	B	Input + View	P1	todo						todo	
 calendar	component	Calendar	日历	ToneCalendar	form	form	A	Calendar	P1	todo						todo	

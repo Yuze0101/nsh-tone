@@ -19,6 +19,7 @@ import { RadioGroupDemo } from "./src/demos/radio-group";
 import { SwitchDemo } from "./src/demos/switch";
 import { SliderDemo } from "./src/demos/slider";
 import { SelectDemo } from "./src/demos/select";
+import { ComboboxDemo } from "./src/demos/combobox";
 import {
   ToneApp,
   ToneInput,
@@ -140,10 +141,12 @@ function ButtonsSection() {
 
 function FieldsSection() {
   return (
-    <GalleryCard title="Fields 表单" hint="ToneInput · ToneSelect · error · clear">
+    <GalleryCard title="Fields 表单" hint="ToneInput · ToneSelect · ToneCombobox · error · clear">
       <InputDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <SelectDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <ComboboxDemo />
     </GalleryCard>
   );
 }

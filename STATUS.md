@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 8/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 17/222 条目
-- **上一个完成**：`select`（ToneSelect）—— `nsh/base` Select + pickerLook/listboxPopupLook/listboxSearchStyle；凹槽触发器 + 旋转 chevron + 清除按钮、可搜索/分组选项（描述/图标/选中 check）、label/description/error、受控/非受控、invalid/disabled；test 3/3、demo、双语文档、760×560 light/dark 截图、audit pass
-- **下一个**：`combobox`（ToneCombobox：`nsh/base` Combobox + comboboxLook/listbox 样式，可搜索/多选/自定义输入）
+- **进度**：components 9/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 18/222 条目
+- **上一个完成**：`combobox`（ToneCombobox）—— `nsh/base` Combobox 包装：可编辑输入过滤（含 keywords）、单选/多选 chips（`maxVisibleTags` 折叠 `+N`）、clearable、远程搜索（`shouldFilter={false}` + `onSearch/loading`）、分组/描述/图标/选中 check、label/description/error、invalid/disabled、sm/md/lg 32/36/42；修复空字符串值误判为已选；test 3/3、demo、双语文档、760×400 light/dark 截图、audit pass
+- **下一个**：`dialog`（ToneDialog：对话框，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，18/222 done）
 
 ## 已完成
 
@@ -35,6 +35,7 @@
 | switch | 2026-12-24 | `packages/tone/src/ui/switch.tsx`、`packages/tone/src/looks/choice.ts`、`tests/components/{switch.test.tsx,entries/switch.tsx}`、`gallery/src/demos/switch.tsx`、`gallery/src/shots/switch.tsx`、`docs-site/src/content/api/switch.{zh,en}.md`、`docs/screenshots/switch/{light,dark}.png` | 34×18/40×22/48×26、accent/primary 色调、translation 16/18/22、label start/end、受控/非受控、44pt hitSlop、a11y；nsh test 3/3；760×480 截图；harness 15/15；audit pass |
 | slider | 2026-12-24 | `packages/tone/src/ui/slider.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{slider.test.tsx,entries/slider.tsx}`、`gallery/src/demos/slider.tsx`、`gallery/src/shots/slider.tsx`、`docs-site/src/content/api/slider.{zh,en}.md`、`docs/screenshots/slider/{light,dark}.png` | 6pt rail、28/44pt 触控区、accent/primary/danger 填充、18pt thumb、单值/区间、label/marks/error/disabled；实测拖拽 40→60、区间 70→80；nsh test 3/3；760×620 截图；harness 15/15；audit pass |
 | select | 2026-12-24 | `packages/tone/src/ui/select.tsx`、`tests/components/{select.test.tsx,entries/select.tsx}`、`gallery/src/demos/select.tsx`、`gallery/src/shots/select.tsx`、`docs-site/src/content/api/select.{zh,en}.md`、`docs/screenshots/select/{light,dark}.png` | 凹槽触发器+chevron+清除、searchable/分组/描述/图标、label/error、受控/非受控、invalid/disabled；实测打开/搜索过滤/选择/清空；nsh test 3/3；760×560 截图；harness 15/15；audit pass |
+| combobox | 2026-12-24 | `packages/tone/src/ui/combobox.tsx`、`tests/components/{combobox.test.tsx,entries/combobox.tsx}`、`gallery/src/demos/combobox.tsx`、`gallery/src/shots/combobox.tsx`、`docs-site/src/content/api/combobox.{zh,en}.md`、`docs/screenshots/combobox/{light,dark}.png` | 可编辑过滤/keywords、单选+多选 chips `+N`、clearable、远程搜索 `shouldFilter=false`、分组/描述/图标/check、label/error、受控/非受控、invalid/disabled；实测过滤选 Vue/清除/多选保持展开/远程 query/sheet back 后清除；nsh test 3/3；760×400 + gallery 1100×3200；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -53,6 +54,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #9：`combobox`（ToneCombobox）
+
+- 实现 `packages/tone/src/ui/combobox.tsx` 包装 `nsh/base` `Combobox`：凹槽组合框（`tone-bg-input`/`tone-border-control`/`inputTrough`/radius 10/高度 32-36-42）、可编辑输入过滤 + `keywords`、多选 chips（`tone-accent-soft`、`maxVisibleTags` 折叠 `+N`）、清除按钮 + 旋转 chevron 触发器按钮、`renderItem`（描述/图标/选中 check）与 `renderGroup`、`listboxPopupLook` + 幕布、label/description/error(alert)/required/invalid/disabled、受控/非受控 value/query/open、`shouldFilter`/`onSearch`/`loading` 远程搜索、`onConfirm`、prefix/suffix/footer、`${testID}-input/-toggle`。修复 `normalizeValue("")` 误把空串当已选项导致清除按钮常驻的问题（空串规范化为 `[]`）；entry 使用 `clearable`/`shouldFilter` 命名
+- 测试：`tests/components/combobox.test.tsx` 3/3（light 文本/chips/a11y combobox value 与 expanded/alert/禁用/Clear 计数/根视图 token 与高度 36、32、42；交互：输入 `vu` 过滤选 Vue、清除恢复占位符、非受控选 Gamma、多选切换保持展开且 `+1`、禁用项、`app.back()` 关 sheet 后 Clear 清空、分组过滤 `car` 选 Carrot、远程搜索保留全部项并回报 query、禁用按压 ERR_NSH_TEST_DISABLED；dark token/标签色）；组件套件 30/30（9 文件）
+- Demo/截图：`gallery/src/demos/combobox.tsx` 追加到 Fields 卡片（Input + Select + Combobox）；`gallery/src/shots/combobox.tsx` → `docs/screenshots/combobox/{light,dark}.png`（760×400，已视觉复查）；gallery 内容增高，截图画布 1100×3000→1100×3200（`Screenshots.test.tsx`/`tests/gallery.test.ts` 同步），重新生成 gallery light/dark 并复查页脚完整
+- 文档：`docs-site/src/content/api/combobox.{zh,en}.md`（order 9）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check` 0 违规 18/222
 
 ### 2026-12-24 · P0-8 组件 #8：`select`（ToneSelect）
 

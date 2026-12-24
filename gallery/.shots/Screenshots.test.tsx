@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3000 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3200 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3000 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3200 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -123,5 +123,19 @@ test("select dark screenshot", async () => {
   const app = await open("../src/shots/select.tsx", { colorScheme: "dark", width: 760, height: 560 });
   await app.waitFor("text:ToneSelect", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/select/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("combobox light screenshot", async () => {
+  const app = await open("../src/shots/combobox.tsx", { colorScheme: "light", width: 760, height: 400 });
+  await app.waitFor("text:ToneCombobox", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/combobox/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("combobox dark screenshot", async () => {
+  const app = await open("../src/shots/combobox.tsx", { colorScheme: "dark", width: 760, height: 400 });
+  await app.waitFor("text:ToneCombobox", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/combobox/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

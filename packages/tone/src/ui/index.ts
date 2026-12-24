@@ -7,3 +7,4 @@ export * from "./radio-group";
 export * from "./switch";
 export * from "./slider";
 export * from "./select";
+export * from "./combobox";
