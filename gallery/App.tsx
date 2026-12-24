@@ -34,6 +34,7 @@ import { ConfirmDialogDemo } from "./src/demos/confirm-dialog";
 import { SheetDemo } from "./src/demos/sheet";
 import { DrawerDemo } from "./src/demos/drawer";
 import { PopoverDemo } from "./src/demos/popover";
+import { HoverCardDemo } from "./src/demos/hover-card";
 import { TooltipDemo } from "./src/demos/tooltip";
 import { TabsDemo } from "./src/demos/tabs";
 import { AccordionDemo } from "./src/demos/accordion";
@@ -277,6 +278,7 @@ function OverlaySection() {
       <SheetDemo />
       <DrawerDemo />
       <PopoverDemo />
+      <HoverCardDemo />
       <DropdownDemo />
     </GalleryCard>
   );

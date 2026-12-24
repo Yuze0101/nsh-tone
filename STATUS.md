@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 44/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 20/92 条目，总完成 55/222
-- **上一个完成**：`drawer`（ToneDrawer）—— 包装 `nsh/base` `Sheet(side="bottom")` + `looks/drawer.ts` `drawerLook` + overlay `sheetPanelStyle("bottom")`：顶部 16pt 圆角纸面、`paddingTop: 8`、默认 `maxHeight: "88%"`（数字/百分比可覆盖）；36×5 抓取条药丸（默认显示、`adjustable` 名 `Drawer handle`、16/32pt 触控扩展）；可选 36×36 中性图标块 + 17/600 标题 + 13pt 描述 + 幽灵关闭按钮；正文默认 `Scroll(scrollbar=false)` 在高度上限内滚动，`scrollable={false}` 普通 View；固定右对齐页脚行 gap 8；`closeOnSwipe` **默认 true**、Escape/遮罩默认 true、detents 透传、受控/非受控、读屏名回退 `Drawer`；实测 6/6、760×440 截图、gallery Overlays 卡片 + web 1100×5600；audit 175 文件 0 违规
-- **下一个**：`hover-card`（悬浮资料卡 ToneHoverCard，P1 原子，bucket A HoverCard；已置 in_progress）
+- **进度**：components 45/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 21/92 条目，总完成 56/222
+- **上一个完成**：`hover-card`（ToneHoverCard）—— 包装 `nsh/base` `HoverCard` + `looks/hover-card.ts` `hoverCardLook`：256pt 宽纸面卡片（16pt 圆角、1px `tone-border`、16pt padding、`shadowPopover`）、`openDelay` 160ms / `closeDelay` 140ms、默认底部 start 对齐 6pt 间距并按空间翻转；正文默认 `Scroll(scrollbar=false)` 高度上限 360pt、`scrollable={false}` 普通 View；受控/非受控、`onOpenChange({open,reason})`、`onOpen`/`onClose`/`onPosition`；触屏按压切换、卡片内按钮可用、160ms opacity+scale 动效与实时换肤；实测 4/4、760×440 截图、gallery Overlays 卡片 + web 1100×5750；audit 179 文件 0 违规
+- **下一个**：`context-menu`（右键菜单 ToneContextMenu，P1 原子，bucket A ContextMenu；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，55/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，56/222 done）
 
 ## 已完成
 
@@ -73,10 +73,11 @@
 | rich-text-editor | 2026-12-24 | `packages/tone/src/ui/rich-text-editor.tsx`、`packages/tone/src/looks/rich-text-editor.ts`、`tests/components/{rich-text-editor.test.tsx,entries/rich-text-editor.tsx}`、`gallery/src/demos/rich-text-editor.tsx`、`gallery/src/shots/rich-text-editor.tsx`、`docs-site/src/content/api/rich-text-editor.{zh,en}.md`、`docs/screenshots/rich-text-editor/{light,dark}.png` | V-041：ToneRichTextEditor（RichEditor 包装 + 格式工具栏 + 排版 + 外部会话）5/5 + gallery App.test 3/3 + audit 167 文件 0 违规 |
 | confirm-dialog | 2026-12-24 | `packages/tone/src/ui/confirm-dialog.tsx`、`packages/tone/src/looks/confirm-dialog.ts`、`tests/components/{confirm-dialog.test.tsx,entries/confirm-dialog.tsx}`、`gallery/src/demos/confirm-dialog.tsx`、`gallery/src/shots/confirm-dialog.tsx`、`docs-site/src/content/api/confirm-dialog.{zh,en}.md`、`docs/screenshots/confirm-dialog/{light,dark}.png` | V-042：ToneConfirmDialog（alertdialog 确认框 + 图标块 + Cancel/Confirm + 加载/禁用与安全默认）5/5 + gallery App.test 3/3 + audit 171 文件 0 违规 |
 | drawer | 2026-12-24 | `packages/tone/src/ui/drawer.tsx`、`packages/tone/src/looks/drawer.ts`、`tests/components/{drawer.test.tsx,entries/drawer.tsx}`、`gallery/src/demos/drawer.tsx`、`gallery/src/shots/drawer.tsx`、`docs-site/src/content/api/drawer.{zh,en}.md`、`docs/screenshots/drawer/{light,dark}.png` | V-043：ToneDrawer（底部抽屉，grabber/图标头部/滚动正文/固定页脚，默认下滑关闭；nsh test 6/6、gallery App.test 3/3、harness 17/17、audit 175 文件 0 违规） |
+| hover-card | 2026-12-24 | `packages/tone/src/ui/hover-card.tsx`、`packages/tone/src/looks/hover-card.ts`、`tests/components/{hover-card.test.tsx,entries/hover-card.tsx}`、`gallery/src/demos/hover-card.tsx`、`gallery/src/shots/hover-card.tsx`、`docs-site/src/content/api/hover-card.{zh,en}.md`、`docs/screenshots/hover-card/{light,dark}.png` | V-044：ToneHoverCard（悬浮预览卡，256pt 纸面/延迟/滚动上限/受控；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 179 文件 0 违规） |
 
 ## 进行中
 
-- `hover-card`（ToneHoverCard，2026-12-24 起）：P1 原子，bucket A HoverCard；下一步基于基座 HoverCard/锚点实现悬浮资料卡（触发器延迟/placement/受控开合、纸面卡片 + 头图/名称/描述/操作）+ 测试 + demo/截图/双语文档
+- `context-menu`（ToneContextMenu，2026-12-24 起）：P1 原子，bucket A ContextMenu；下一步基于基座 ContextMenu 实现右键菜单（声明式 items/图标/快捷键/危险/禁用、受控开合与回调）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -91,6 +92,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #45：`hover-card`（ToneHoverCard）
+
+- 实现：新 look `packages/tone/src/looks/hover-card.ts`（`hoverCardLook({width, maxHeight, style})` 返回 `cardStyle`/`bodyStyle`/`bodyContentStyle`，`looks/index.ts` 导出；256pt 宽纸面、16pt 圆角、`shadowPopover`、正文 360pt 上限）+ `packages/tone/src/ui/hover-card.tsx`（`ui/index.ts` 导出 `ToneHoverCard`/default、`ToneHoverCardProps`、`ToneHoverCardPlacement`、`ToneHoverCardAlign`；包装 `nsh/base` `HoverCard`：`openDelay` 160 / `closeDelay` 140 默认、bottom/start/6/8 定位、受控/非受控、`Scroll scrollbar={false}` 正文或 `scrollable={false}` 普通 View、`onOpenChange`/`onOpen`/`onClose`/`onPosition`、160ms opacity+scale 动效、`testID`/`accessibilityLabel`/`style`/`bodyStyle`）。
+- 测试：`tests/components/hover-card.test.tsx` 4/4（入口 `entries/hover-card.tsx`，浅/深 900×700 桌面 Linux）：资料卡悬停默认延迟/几何/圆角/颜色/排版、移入卡片保持且 Follow 计数与 Message 可用、离开关闭；280ms/180ms 延迟、Escape、外部按压与顶部 end 对齐/10pt 间距；`maxHeight={160}` 正文 ≤160pt/卡片 ≤196pt 且滚轮上移首行、受控钉住与应用关闭/悬停受控触发器；触发按压与浅/深/实时换肤 token。
+- Demo/截图：`gallery/src/demos/hover-card.tsx` 位于 **Overlays & Menus 卡片**（PopoverDemo 与 DropdownDemo 之间）：预览卡状态行 `demo-hover-status` + `@mira` 提及触发器（`role="link"`）与资料卡（头像块/姓名职位/简介/元信息/Follow/Message）；`gallery/App.test.tsx` **3/3** 通过（触屏按压打开 → Follow → `Following Mira Chen` → 再按关闭 → `Preview closed`）。`gallery/src/shots/hover-card.tsx`（760×440）打开资料卡；`docs/screenshots/hover-card/{light,dark}.png` 与 `docs/screenshots/gallery/{light,dark}.png`（1100×5750，headless 高度 5900→6000）已重拍并目视复查。
+- 文档：`docs-site/src/content/api/hover-card.{zh,en}.md`（order 45；特性/用法/Props/实测 token 与布局/无障碍与键盘/审计与验证）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 179 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（56/222）；TSV `audit=pass`；决策 D-044；下一项 `context-menu` 已置 `in_progress`。
+
 
 ### 2026-12-24 · P1 组件 #44：`drawer`（ToneDrawer）
 

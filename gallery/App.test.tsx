@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5900 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6000 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -182,7 +182,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5900 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6000 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -226,7 +226,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5900 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6000 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -291,4 +291,14 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-drawer-share-cancel");
   await app.waitUntil(() => !app.shows("role:dialog[Share note]"));
   await app.waitFor("text:Share cancelled", { timeout: 3000 });
+  // HoverCard: pressing the mention (touch) toggles the profile card; Follow works.
+  expect(app.texts("id:demo-hover-status")[0]).toBe("ToneHoverCard · profile preview");
+  await app.press("id:demo-hover-trigger");
+  await app.waitFor("id:demo-hover-card", { timeout: 5000 });
+  expect(app.texts().join("|")).toContain("Mira Chen");
+  await app.press("id:demo-hover-follow");
+  await app.waitFor("text:Following Mira Chen", { timeout: 3000 });
+  await app.press("id:demo-hover-trigger");
+  await app.waitUntil(() => !app.shows("id:demo-hover-card"), { timeout: 5000 });
+  await app.waitFor("text:Preview closed", { timeout: 3000 });
 });
