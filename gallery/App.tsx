@@ -71,6 +71,7 @@ import { DensityToggleDemo } from "./src/demos/density-toggle";
 import { FontSizeControlDemo } from "./src/demos/font-size-control";
 import { InputGroupDemo } from "./src/demos/input-group";
 import { CheckboxGroupDemo } from "./src/demos/checkbox-group";
+import { PresetTileDemo } from "./src/demos/preset-tile";
 import {
   ToneApp,
   ToneInput,
@@ -515,6 +516,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Checkbox Group 复选框组" hint="list · cards · icons · meta · horizontal · disabled · controlled">
             <CheckboxGroupDemo />
+          </GalleryCard>
+          <GalleryCard title="Preset Tile 预设卡片" hint="2–4 columns · active overlay · warm/accent/neutral tint · meta · disabled · standalone">
+            <PresetTileDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

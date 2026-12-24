@@ -1035,3 +1035,19 @@ test("checkbox-group dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/checkbox-group/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("preset-tile light screenshot", async () => {
+  const app = await open("../src/shots/preset-tile.tsx", { colorScheme: "light", width: 760, height: 470 });
+  await app.waitFor("text:TonePresetTile", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/preset-tile/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("preset-tile dark screenshot", async () => {
+  const app = await open("../src/shots/preset-tile.tsx", { colorScheme: "dark", width: 760, height: 470 });
+  await app.waitFor("text:TonePresetTile", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/preset-tile/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 67/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 43/92 条目，总完成 78/222
-- **上一个完成**：`checkbox-group`（ToneCheckboxGroup）—— 多选复选框组：list/cards 变体、vertical/horizontal、图标/描述/meta、受控与非受控值、组/项禁用、必填星号、内联 danger 错误行、zh/en 默认读屏名与 aria 别名；4/4 测试、760×570 双色截图、双语文档、画廊 Checkbox Group 卡片
-- **下一个**：`preset-tile`（预设卡片 TonePresetTile，P1 原子，bucket B View + Text；已置 in_progress）
+- **进度**：components 68/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 44/92 条目，总完成 79/222
+- **上一个完成**：`preset-tile`（TonePresetTile + TonePresetTileGroup）—— 触感预设卡片：72pt 最小居中图标/14pt/500 标题/13pt 等宽尾注、16pt 圆角强边选中叠加层 shadowXs、neutral/accent/warm 图标色调、空闲悬停、2–4 列等宽网格、RadioGroup roving 方向键、45% 禁用、zh/en 预设名与深色；4/4 测试、760×470 双色截图、双语文档、画廊 Preset Tile 卡片
+- **下一个**：`tag-input`（标签输入框 ToneTagInput，P1 原子，bucket B Input + View；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，78/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，79/222 done）
 
 ## 已完成
 
@@ -96,10 +96,11 @@
 | font-size-control | 2026-12-25 | `packages/tone/src/ui/font-size-control.tsx`、`packages/tone/src/looks/font-size-control.ts`、`tests/components/{font-size-control.test.tsx,entries/font-size-control.tsx}`、`gallery/src/{demos,shots}/font-size-control.tsx`、`docs-site/src/content/api/font-size-control.{zh,en}.md`、`docs/screenshots/font-size-control/{light,dark}.png`、D-064 | ToneFontSizeControl：ToneToggleGroup 分段 + ToneButton 步进器、受控档位/自定义 steps/zh 标签/主题字号联动；4/4 测试、3/3 画廊、audit 257 文件 0 违规 |
 | input-group | 2026-12-25 | `packages/tone/src/ui/input-group.tsx`、`packages/tone/src/ui/input.tsx`、`packages/tone/src/looks/input-group.ts`、`tests/components/{input-group.test.tsx,entries/input-group.tsx}`、`gallery/src/{demos,shots}/input-group.tsx`、`docs-site/src/content/api/input-group.{zh,en}.md`、`docs/screenshots/input-group/{light,dark}.png`、D-065 | ToneInputGroup + Addon/Text/Button：上下文框架、无边框内嵌输入、显式对齐按钮、尺寸/无效/禁用/深色；4/4 测试、3/3 画廊、audit 261 文件 0 违规 |
 | checkbox-group | 2026-12-25 | `packages/tone/src/ui/checkbox-group.tsx`、`packages/tone/src/looks/checkbox-group.ts`、`tests/components/{checkbox-group.test.tsx,entries/checkbox-group.tsx}`、`gallery/src/{demos,shots}/checkbox-group.tsx`、`docs-site/src/content/api/checkbox-group.{zh,en}.md`、`docs/screenshots/checkbox-group/{light,dark}.png`、D-066 | ToneCheckboxGroup：list/cards 多选组、图标/描述/meta、受控与非受控、组/项禁用、必填、内联错误行、zh/en 与 aria 别名、深色；4/4 测试、3/3 画廊、audit 265 文件 0 违规 |
+| preset-tile | 2026-12-25 | `packages/tone/src/ui/preset-tile.tsx`、`packages/tone/src/looks/preset-tile.ts`、`tests/components/{preset-tile.test.tsx,entries/preset-tile.tsx}`、`gallery/src/{demos,shots}/preset-tile.tsx`、`docs-site/src/content/api/preset-tile.{zh,en}.md`、`docs/screenshots/preset-tile/{light,dark}.png`、D-067 | TonePresetTile + Group：72pt 卡片、选中表面叠加层 shadowXs、tone 图标、悬停、2–4 列等宽网格、RadioGroup roving 方向键、禁用、zh/en 与深色；4/4 测试、3/3 画廊、audit 269 文件 0 违规 |
 
 ## 进行中
 
-- `preset-tile`（TonePresetTile，2026-12-25 起）：P1 原子，bucket B View + Text；下一步实现预设卡片（TonePresetTile）+ 测试 + demo/截图/双语文档
+- `tag-input`（ToneTagInput，2026-12-25 起）：P1 原子，bucket B Input + View；下一步实现标签输入框（ToneTagInput）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -114,6 +115,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #68：`preset-tile`（TonePresetTile + TonePresetTileGroup）
+
+- 实现：新 look `packages/tone/src/looks/preset-tile.ts`（`PresetTileTone`；`presetTileLook`：relative/minHeight 72/overflow hidden/列居中 gap 6/padding 10-12/radius 16/1pt 边/`tone-bg-subtle`、grow flexGrow 1、checkedStyle `tone-border-strong`、hoverStyle 空闲 `tone-border-hover`+`tone-bg-surface`、active scale .99、focusRing、disabled .45、overlayStyle 绝对填充 `tone-bg-surface`+`shadowXs` opacity 1/0 + 全动效 tactile 弹簧/空闲 120ms exit/减少仅 opacity/instant 0ms、motionReduced、iconStyle pulse 缩放 + 220ms out、iconTint 按 tone/悬停/空闲、labelStyle 14/500/行高 17.08/单行/ink 或 ink-secondary、metaStyle 13/等宽/muted/单行；`presetTileGroupLook`：grid/row/cell/触控 select-none）。新 UI `packages/tone/src/ui/preset-tile.tsx`（`TonePresetTile`：图标名 16pt 或 JSX、label/meta、active/tone/disabled/style Live；hovered signal + onMouseEnter/Leave 驱动图标/标题色；effect 监测 active 变化触发脉冲（reduced 跳过）并 cleanup 定时器；role radio 时基于 nsh/base `Radio`（checkedStyle/hoverStyle/activeStyle/focusRing/disabledStyle），否则基于 `Button`（role button、accessibilityState pressed、style 合并 active 态、onPress/onClick）；叠加层/图标/标题/尾注与 `-overlay`/`-icon`/`-label`/`-meta` testID；haptic/sound 仅接受；class/className；`TonePresetTileGroup`：受控 value/onValueChange、`options{value,label,icon,meta?,disabled?,testID?}`、columns 2/3/4 Live、tone Live、RadioGroup + 分块等宽行 + 末行占位格、默认读屏名 Presets/预设/显式覆盖、`${testID}-item-${value}` 推导；别名/类型/默认导出；`ui/index.ts`、`looks/index.ts` 导出）。
+- 测试：`tests/components/preset-tile.test.tsx` 4/4（入口 `entries/preset-tile.tsx`，900×1200，`platform:"linux"`）：radiogroup 读屏名 Presets/预设/Quick scenes、radio checked/disabled、独立 role button pressed/disabled；选中卡 bg `#fafafaff`/边 `#d4d4d8ff`/圆角 16/边框宽 1/高 72、空闲边 `#e8e8ebff`、叠加层 `#ffffffff`/opacity 1 或 0/圆角 16/阴影 `{0,1,2,0,#09090b0a}`/内缩 1pt、图标 16×16、自定义 14×14；标题 14/500/行高 17.08、选中 `#09090bff` 空闲 `#323236ff`、尾注 13/`#505056ff`；色调预览 neutral/accent `#09090bff`、warm `#da702cff`、idle `#505056ff`、hover `#09090bff`；4 列 209×72 x 20/237/454/671 右缘 880、2 列 426 x 20/454 第二行 Boost 426 对齐、3 列 281/282/281 x 20/309/599 同 y；点击 Focus/Dusk/Boost/Calm 更新 checked、强边、叠加层、标签色与日志；禁用项 `ERR_NSH_TEST_DISABLED` 且计数 0；独立卡 pressed false↔true、叠加层 0↔1；悬停空闲卡边框 `#717176ff`/底 `#ffffffff`/标签 `#09090bff`，移开恢复、禁用与选中卡悬停不变；键盘 Tab 进入当前选中、Right/Left 切换、跳过禁用 Calm→Boost、Down 回绕、场景组 Left 回绕 Reading→Coding；深色 active `#121213ff`/`#3f3f44ff`、idle `#121213ff`/`#262629ff`、overlay `#171719ff`/阴影 `#00000047`、标签 `#fafafaff`/`#d4d4d8ff`、尾注 `#b4b4baff`、色调 neutral/accent `#fafafaff`/warm `#da702cff`/idle `#b4b4baff`/hover `#fafafaff`、hover 边框 `#86868dff`/底 `#171719ff`/标签 `#fafafaff`。
+- Demo/截图：`gallery/src/demos/preset-tile.tsx` + `gallery/src/shots/preset-tile.tsx` 新 **Preset Tile 预设卡片 卡片**（Checkbox Group 之后，末尾）：4 列 warm Room presets、3 列 accent Session length（含禁用 + meta）、独立 Reading/Locked 卡片与状态行 `demo-pt-status`；`gallery/App.test.tsx` 3/3（初始结构与叠加层、切换 Room Focus / Length Boost、独立卡 on/off 计数 0→4）；新增 `docs/screenshots/preset-tile/{light,dark}.png` 760×470 并重拍 gallery 双色；headless 12010 与 Web 11350 画廊高度不变（footer 底部 11987/11322，右侧新卡 355/357 未超过同行 Checkbox Group 506）。
+- 文档：`docs-site/src/content/api/preset-tile.{zh,en}.md`（order 68；两组件 API、选项与 look 导出、几何/层叠/浅深 token/悬停/交互/键盘/深色实测、与 Tone 差异：无 layoutId 共享位移而用常驻叠加层 opacity+scale 过渡、脉冲用定时器近似、control-thumb-shadow 用 shadowXs、显式等宽行代替响应式 CSS Grid、ToneIcon 名称或 JSX 代替 ReactNode、RadioGroup 无 Home/End 且已选重按不重复回调、haptic/sound 仅接受、NSH 扩展）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 269 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（79/222）；TSV `audit=pass`；决策 D-067；下一项 `tag-input` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #67：`checkbox-group`（ToneCheckboxGroup）
 
