@@ -737,6 +737,29 @@ export function toneColor(name: string): string {
   return typeof v === "string" ? v : "#00000000";
 }
 
+let darkVarsConfig: ToneThemeConfig | null = null;
+let darkVarsCache: Record<string, string | number> | null = null;
+
+/**
+ * Reads a token resolved for the dark scheme without changing the app's
+ * appearance (for always-dark surfaces such as the lightbox). Reactive to
+ * the global theme config; the derived dark map is cached per config.
+ */
+export function toneDarkToken(name: string): string | number {
+  const cfg = toneThemeConfig();
+  if (cfg !== darkVarsConfig || !darkVarsCache) {
+    darkVarsConfig = cfg;
+    darkVarsCache = composeToneTheme(cfg).cssVars.dark;
+  }
+  return darkVarsCache[name] ?? "";
+}
+
+/** Reads a dark-scheme colour token as a CSS colour string. */
+export function toneDarkColor(name: string): string {
+  const v = toneDarkToken(name);
+  return typeof v === "string" && v ? v : toneColor(name);
+}
+
 /** Resolved numeric metrics for the current axis settings (used by looks and scopes). */
 export interface ToneMetrics {
   density: ToneDensity;
