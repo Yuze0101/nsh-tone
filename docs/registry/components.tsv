@@ -47,7 +47,7 @@ date-picker	component	Date Picker	日期选择器	ToneDatePicker	form	form	A	Dat
 date-range-picker	pattern	Date Range Picker	日期范围选择	ToneDateRangePicker	form	form	-	-	P3	todo						todo	
 file-dropzone	component	File Dropzone	文件拖拽上传	ToneFileDropzone	form	form	B	DragAndDrop	P1	todo						todo	
 form	component	Form	表单	ToneForm	form	form	B	signals + Field	P1	todo						todo	
-field	component	Field	表单项	ToneField	form	form	B	View + Label + Input	P0	todo						todo	
+field	component	Field	表单项	ToneField	form	form	B	View + Label + Input	P0	done	packages/tone/src/ui/field.tsx	tests/components/field.test.tsx;tests/components/entries/field.tsx	gallery/src/demos/field.tsx	docs-site/src/content/api/field.zh.md;docs-site/src/content/api/field.en.md	docs/screenshots/field/light.png;docs/screenshots/field/dark.png	pass	View + ToneLabel 组合（bucket B）：标签行（required 星号/optional 注释/非法 danger 墨色/禁用/尾部 trailing）、children 控件、非空 error 的 role=alert 行（circle-alert 12 + fieldErrorStyle）或 fieldDescriptionStyle 描述、error=true 仅标非法、无 label 回退；实测布局顺序/告警/帮助替换/禁用/尾部/主题切换；nsh test 2/2；截图 760×270 + gallery 1100×3680
 field-group	pattern	Field Group	表单项分组	ToneFieldGroup	form	form	-	-	P3	todo						todo	
 filter-bar	pattern	Filter Bar	条件筛选条	ToneFilterBar	form	form	-	-	P3	todo						todo	
 time-picker	component	Time Picker	时间选择器	ToneTimePicker	form	form	A	TimeField	P1	todo						todo	

@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3520 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3520 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -239,7 +239,7 @@ test("accordion dark screenshot", async () => {
 });
 
 test("toaster light screenshot", async () => {
-  const app = await open("../src/shots/toaster.tsx", { colorScheme: "light", width: 760, height: 300 });
+  const app = await open("../src/shots/toaster.tsx", { colorScheme: "light", width: 760, height: 270 });
   await app.waitFor("text:Saved", { timeout: 10000 });
   await app.wait(500);
   await app.hover("id:tone-toaster-toast-saved");
@@ -249,7 +249,7 @@ test("toaster light screenshot", async () => {
 });
 
 test("toaster dark screenshot", async () => {
-  const app = await open("../src/shots/toaster.tsx", { colorScheme: "dark", width: 760, height: 300 });
+  const app = await open("../src/shots/toaster.tsx", { colorScheme: "dark", width: 760, height: 270 });
   await app.waitFor("text:Saved", { timeout: 10000 });
   await app.wait(500);
   await app.hover("id:tone-toaster-toast-saved");
@@ -339,5 +339,19 @@ test("label dark screenshot", async () => {
   const app = await open("../src/shots/label.tsx", { colorScheme: "dark", width: 760, height: 190 });
   await app.waitFor("text:ToneLabel", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/label/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("field light screenshot", async () => {
+  const app = await open("../src/shots/field.tsx", { colorScheme: "light", width: 760, height: 270 });
+  await app.waitFor("text:ToneField", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/field/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("field dark screenshot", async () => {
+  const app = await open("../src/shots/field.tsx", { colorScheme: "dark", width: 760, height: 270 });
+  await app.waitFor("text:ToneField", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/field/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

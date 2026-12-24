@@ -22,3 +22,4 @@ export * from "./card";
 export * from "./separator";
 export * from "./kbd";
 export * from "./label";
+export * from "./field";

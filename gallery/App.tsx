@@ -26,6 +26,7 @@ import { CardDemo } from "./src/demos/card";
 import { SeparatorDemo } from "./src/demos/separator";
 import { KbdDemo } from "./src/demos/kbd";
 import { LabelDemo } from "./src/demos/label";
+import { FieldDemo } from "./src/demos/field";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import {
   ToneApp,
@@ -133,7 +134,9 @@ function ButtonsSection() {
 
 function FieldsSection() {
   return (
-    <GalleryCard title="Fields 表单" hint="ToneInput · ToneSelect · ToneCombobox · error · clear">
+    <GalleryCard title="Fields 表单" hint="ToneField · ToneInput · ToneSelect · ToneCombobox · error · clear">
+      <FieldDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <InputDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <SelectDemo />

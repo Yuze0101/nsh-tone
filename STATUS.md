@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 23/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 32/222 条目
-- **上一个完成**：`label`（ToneLabel）—— `View`/`Text` 组合 + `looks/label.ts` `labelLook`：`sm`/`md`/`lg` 12/13/15pt（500/500/600）、default/muted/invalid/disabled 墨色、必填 `tone-danger` 星号（禁用变暗）、可本地化可选注释、required 优先、`children` 自定义、分组读屏名称（"Label required"/"Label Optional"/覆盖）；test 2/2、demo、双语文档、760×190 light/dark 截图、audit pass
-- **下一个**：`field`（ToneField：表单项，待做）
+- **进度**：components 24/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 33/222 条目
+- **上一个完成**：`field`（ToneField）—— `View` + ToneLabel 组合：标签行（required 星号/optional 注释/非法 danger/禁用/尾部 `trailing`）、控件 children、非空 `error` 的 `role=alert` 行（circle-alert 12 + `fieldErrorStyle`）替换描述、`error={true}` 仅标非法、无标签回退；test 2/2、demo、双语文档、760×270 light/dark 截图、gallery 画布 3680、audit pass
+- **下一个**：`spinner`（ToneSpinner：加载指示器，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，32/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，33/222 done）
 
 ## 已完成
 
@@ -50,6 +50,7 @@
 | separator | 2026-12-24 | `packages/tone/src/ui/separator.tsx`、`packages/tone/src/looks/surface.ts`、`tests/components/{separator.test.tsx,entries/separator.tsx}`、`gallery/src/demos/separator.tsx`、`gallery/src/shots/separator.tsx`、`docs-site/src/content/api/separator.{zh,en}.md`、`docs/screenshots/separator/{light,dark}.png` | View 组合（bucket B）+ separatorLook：subtle/default/strong 三权重、thickness 可调+style 覆盖、水平/居中标签两侧等宽线/垂直 100% 填充；实测宽度/高度/厚度/标签居中/垂直拉伸/主题切换；nsh test 2/2；760×240 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | kbd | 2026-12-24 | `packages/tone/src/ui/kbd.tsx`、`packages/tone/src/looks/kbd.ts`、`tests/components/{kbd.test.tsx,entries/kbd.tsx}`、`gallery/src/demos/kbd.tsx`、`gallery/src/shots/kbd.tsx`、`docs-site/src/content/api/kbd.{zh,en}.md`、`docs/screenshots/kbd/{light,dark}.png` | View/Text 组合（bucket B）+ kbdLook：keycap/outline/flat 三变体、sm/md/lg 18/22/26pt、font-kbd 字体、500 等宽数字、keys 多键帽+separator、label/children、分组 accessible 标签；实测键帽色/边框/圆角/阴影/字体/布局/分隔符/读屏标签/变体/尺寸/主题切换；nsh test 2/2；760×180 截图 + gallery 1100×3520；harness 15/15；audit pass |
 | label | 2026-12-24 | `packages/tone/src/ui/label.tsx`、`packages/tone/src/looks/label.ts`、`tests/components/{label.test.tsx,entries/label.tsx}`、`gallery/src/demos/label.tsx`、`gallery/src/shots/label.tsx`、`docs-site/src/content/api/label.{zh,en}.md`、`docs/screenshots/label/{light,dark}.png` | View/Text 组合（bucket B）+ labelLook：sm/md/lg 12/13/15（500/500/600）、default/muted/invalid/disabled 墨色、必填星号 `tone-danger`、可选注释、required 优先、children、分组 accessible 名称；实测尺寸/颜色/星号/可选/禁用/非法/读屏名称/主题切换；nsh test 2/2；760×190 截图 + gallery 1100×3520；harness 15/15；audit pass |
+| field | 2026-12-24 | `packages/tone/src/ui/field.tsx`、`tests/components/{field.test.tsx,entries/field.tsx}`、`gallery/src/demos/field.tsx`、`gallery/src/shots/field.tsx`、`docs-site/src/content/api/field.{zh,en}.md`、`docs/screenshots/field/{light,dark}.png` | View + ToneLabel 组合（bucket B）：标签行（required/optional/invalid/disabled/trailing）、控件、非空 error 的 alert 行（circle-alert 12 + fieldErrorStyle）替换描述、error=true 仅标非法、无标签回退；实测 y 次序/星号/读屏名称/错误告警与描述隐藏/禁用/尾部/主题切换；nsh test 2/2；760×270 截图 + gallery 1100×3680；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -68,6 +69,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #24：`field`（ToneField）
+
+- 实现 `packages/tone/src/ui/field.tsx`（复用 `looks/field.ts` 的 `fieldDescriptionStyle`/`fieldErrorStyle`、`ToneLabel`、`ToneIcon`）：`View` + ToneLabel 组合（bucket B，无基座 Field）；根列 `alignSelf: stretch`、gap 6；标签行（有 label 或 trailing 时渲染，行居中对齐 space-between gap 8）：ToneLabel（md 13/500；`invalid` 派生自 props.invalid / `error===true` / 非空 error 字符串；`required`/`optional`/`optionalLabel`/`disabled` 透传）+ 尾部 `trailing`（`flexShrink: 0`，无 label 时前置 `flexGrow` 占位）；children 控件；非空字符串 error 显示 `role="alert"` 行（gap 6，`circle-alert` 12pt 着 `tone-danger-ink` + `fieldErrorStyle` xs danger-ink），否则有 description 时显示 `fieldDescriptionStyle` xs muted；`error=true` 无错误行仅标非法、描述保留；无 label/trailing 不渲染标签行；`testID` 派生 `-label-row`/`-label`/`-error`/`-description`；`style`/`class`；文档说明 NSH 无 label/for 关联，控件保留自身可访问名称，ToneField 不重复分组
+- 测试：`tests/components/field.test.tsx` 2/2（Email `#09090bff` 13/500、描述 `#505056ff` 12、y 次序 label<input<desc；星号 `#ce2d32ff` + `label:API key required`；错误行在输入下方、`role:alert[Enter a valid email]`、消息 `#bf2328ff`、Email 标签非法 `#bf2328ff`、描述隐藏；`error={true}` Name `#bf2328ff` 无错误行且描述保留；可选 `可选` `#505056ff` + `label:Website 可选`；禁用 Locked 与星号 `#a1a1aaff`；trailing 位于标签右侧；无标签字段无标签行；主题切换 label `#fafafaff`、desc `#b4b4baff`、error `#ff9592ff`、disabled `#52525bff`、star `#cb3c41ff`）；组件套件 71/71（24 文件）
+- Demo/截图：新增 `gallery/src/demos/field.tsx`（Work email required + Help + 描述；API key required + error 替换描述）接入 `gallery/App.tsx` Fields 区段顶部并更新 hint，`gallery/App.test.tsx` 断言 `demo-field-email-input`；Fields 增高使 gallery 内容超过 3600：截图画布 3520→3680（`Screenshots.test.tsx`/`tests/gallery.test.ts` 同步）、`App.test.tsx` 视口 3600→3680 并重拍 gallery 截图（1100×3680，页脚完整）；`gallery/src/shots/field.tsx`（required/描述/尾部、error、optional、disabled）→ `docs/screenshots/field/{light,dark}.png`（760×270，已视觉复查并从 300 收紧）；gallery 测试 3/3
+- 文档：`docs-site/src/content/api/field.{zh,en}.md`（order 24）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check --strict` 0 违规 33/222；TSV `audit=pass`
 
 ### 2026-12-24 · P0-8 组件 #23：`label`（ToneLabel）
 

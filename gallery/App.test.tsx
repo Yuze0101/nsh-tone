@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3600 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -26,6 +26,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   expect(app.shows("id:demo-sep-default")).toBe(true);
   expect(app.shows("id:demo-kbd-cmd-cap-0")).toBe(true);
   expect(app.shows("id:demo-label-email")).toBe(true);
+  expect(app.shows("id:demo-field-email-input")).toBe(true);
 
   // Canvas cycles neutral -> sand.
   await app.press("id:gallery-canvas");
@@ -48,7 +49,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3600 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -75,7 +76,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3600 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
