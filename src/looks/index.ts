@@ -53,3 +53,4 @@ export * from "./preset-tile";
 export * from "./tag-input";
 export * from "./file-dropzone";
 export * from "./form";
+export * from "./tree-select";
