@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8770 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9380 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -15,6 +15,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Table 数据表格",
     "Data Table 数据表格",
     "Code Block 代码块",
+    "Prose 排版正文",
     "Disclosure 披露",
     "Navigation 导航",
     "Overlays & Menus 浮层与菜单",
@@ -187,7 +188,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8770 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9380 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -231,7 +232,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8770 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 9380 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -421,4 +422,15 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-code-collapse-collapse");
   await app.waitUntil(() => !app.shows("id:demo-code-collapse-line-4"), { timeout: 5000 });
   expect(app.texts().join("|")).toContain("Show all 12 lines");
+  // Prose: size buttons change body scale and link presses report in the status line.
+  expect(app.texts("id:demo-prose-status")[0]).toBe("base · link none");
+  expect(app.spanStyle("id:demo-prose >> text:Completed")!.fontSize).toBe(15);
+  await app.press("id:demo-prose >> text:migration guide");
+  await app.waitFor("text:base · link https://tone.example/migrate", { timeout: 5000 });
+  await app.press("id:demo-prose-lg");
+  await app.waitUntil(() => app.texts("id:demo-prose-status")[0]!.startsWith("lg · link"), { timeout: 5000 });
+  await app.waitUntil(() => app.spanStyle("id:demo-prose >> text:Completed")!.fontSize === 17, { timeout: 5000 });
+  await app.press("id:demo-prose-sm");
+  await app.waitUntil(() => app.texts("id:demo-prose-status")[0]!.startsWith("sm · link"), { timeout: 5000 });
+  await app.waitUntil(() => app.spanStyle("id:demo-prose >> text:Completed")!.fontSize === 14, { timeout: 5000 });
 });

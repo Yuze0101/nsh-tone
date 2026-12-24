@@ -112,7 +112,7 @@ rolling-number	component	Rolling Number	滚动数字	ToneRollingNumber	data	data
 timeline	component	Timeline	时间轴	ToneTimeline	data	data	B	View/Text	P1	todo						todo	
 code-block	component	Code Block	代码块	ToneCodeBlock	data	data	A	TextView (code)	P1	done	packages/tone/src/ui/code-block.tsx;packages/tone/src/ui/code-block-tokens.ts;packages/tone/src/looks/code-block.ts	tests/components/code-block.test.tsx;tests/components/entries/code-block.tsx	gallery/src/demos/code-block.tsx	docs-site/src/content/api/code-block.zh.md;docs-site/src/content/api/code-block.en.md	docs/screenshots/code-block/light.png;docs/screenshots/code-block/dark.png	pass	View/Text/Scroll 自建代码查看器 + looks/code-block.ts codeBlockLook + 轻量 tokenizer（16 语言族、逐行重建校验）：subtle 纸面 22pt 连续圆角、语言标签/胶囊标签页 roving tablist（Arrow/Home/End）、换行切换、复制当前标签源码、行号与显示行号对齐高亮/增删行（2pt 色条 + soft 填充）、diff 沟槽、语法配色映射 tone-*-ink、48pt 渐隐 + 折叠栏、maxHeight 双向滚动、zh/en 标签；无 Shiki/ToneTransitionPanel 滑动；5/5 测试、760×780 双色截图、双语文档；audit 219 文件 0 违规
 qr-code	component	QR Code	矢量二维码	ToneQrCode	data	data	C	TS encoder + Canvas	P1	todo						todo	
-prose	component	Prose	排版正文	ToneProse	data	data	A	TextView (markdown)	P1	in_progress						todo	
+prose	component	Prose	排版正文	ToneProse	data	data	A	TextView (markdown)	P1	done	packages/tone/src/ui/prose.tsx;packages/tone/src/looks/prose.ts	tests/components/prose.test.tsx;tests/components/entries/prose.tsx	gallery/src/demos/prose.tsx	docs-site/src/content/api/prose.zh.md;docs-site/src/content/api/prose.en.md	docs/screenshots/prose/light.png;docs/screenshots/prose/dark.png	pass	NSH nsh/base TextView 包装 + looks/prose.ts proseLook：Tone .tone-prose 排版映射到 TextView 部件（65ch/40ic 近似 measure、sm/base/lg 14/15/17、行高 1.75/中文 1.82、H1–H6 字号/行高/字距/边距/底边、strong/em/del/underline/mark/code/kbd/link、引用与语义告警、列表 gap 0 + 项距 6、代码块、表格、分割线、图片、脚注），markdown/html/document、lang/locale zh、as→role、TextView 链接/任务/选择/流式等透传；与 Tone 差异（无 CSS 选择器/ch/ic/首末去边距/悬停链接/TextView 内置语法高亮）；2/2 测试、760×840 双色截图、双语文档；audit 223 文件 0 违规
 line-area-chart	pattern	Line & Area Chart	折线面积图	ToneLineAreaChart	data	data	-	-	P2	todo						todo	
 bar-chart	pattern	Bar Chart	柱状图	ToneBarChart	data	data	-	-	P2	todo						todo	
 donut-chart	pattern	Donut Chart	环形图	ToneDonutChart	data	data	-	-	P2	todo						todo	
@@ -173,7 +173,7 @@ swipe-row	pattern	Swipe Row	滑动操作行	ToneSwipeRow	navigation	fluid-mobile
 pull-refresh	pattern	Pull Refresh	下拉刷新	TonePullRefresh	navigation	fluid-mobile	-	-	P2	todo						todo	
 desktop-titlebar	pattern	Desktop Titlebar	桌面端标题栏	ToneDesktopTitlebar	navigation	fluid-mobile	-	-	P2	todo						todo	
 wheel-picker	component	Wheel Picker	滚轮选择器	ToneWheelPicker	form	fluid-mobile	C	Scroll/List + scrollValue	P1	todo						todo	
-mobile-nav-stack	component	Mobile Nav Stack	移动端导航栈	ToneMobileNavStack	navigation	fluid-mobile	A	NavStack/NavPage	P1	todo						todo	
+mobile-nav-stack	component	Mobile Nav Stack	移动端导航栈	ToneMobileNavStack	navigation	fluid-mobile	A	NavStack/NavPage	P1	in_progress						todo	
 mobile-search-bar	component	Mobile Search Bar	移动端搜索栏	ToneMobileSearchBar	form	fluid-mobile	B	Input + Button	P1	todo						todo	
 index-bar	component	Index Bar	字母索引栏	ToneIndexBar	navigation	fluid-mobile	B	View/Text + Scroll	P1	todo						todo	
 infinite-scroll	component	Infinite Scroll	触底无限加载	ToneInfiniteScroll	data	fluid-mobile	B	List/Scroll onScroll	P1	todo						todo	

@@ -59,6 +59,7 @@ import { MeterDemo } from "./src/demos/meter";
 import { TableDemo } from "./src/demos/table";
 import { DataTableDemo } from "./src/demos/data-table";
 import { CodeBlockDemo } from "./src/demos/code-block";
+import { ProseDemo } from "./src/demos/prose";
 import {
   ToneApp,
   ToneInput,
@@ -467,6 +468,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Sound 微声效" hint="ToneSoundProvider · synthesized palette · mute + volume">
             <SoundDemo />
+          </GalleryCard>
+          <GalleryCard title="Prose 排版正文" hint="markdown · headings · quotes · lists · code · tables · CJK scale">
+            <ProseDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

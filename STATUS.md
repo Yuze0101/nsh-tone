@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 55/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 31/92 条目，总完成 66/222
-- **上一个完成**：`code-block`（ToneCodeBlock）—— 以 NSH View/Text/Scroll 自建的语法高亮代码块 + `looks/code-block.ts` `codeBlockLook` + 零依赖 tokenizer（16 语言族、逐行重建校验）：subtle 纸面 22pt 连续圆角、语言标签/胶囊标签页 roving tablist（Arrow/Home/End）、换行切换与复制当前标签源码、行号与显示行号对齐的 highlight/added/removed 行（2pt 色条 + soft 填充）、diff 沟槽、tone-*-ink 语法配色、48pt 渐隐 + 折叠栏、maxHeight 双向滚动、zh/en 标签；5/5 测试、760×780 双色截图、双语文档、画廊 Code Block 卡片
-- **下一个**：`prose`（排版正文 ToneProse，P1 原子，bucket A TextView (markdown)；已置 in_progress）
+- **进度**：components 56/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 32/92 条目，总完成 67/222
+- **上一个完成**：`prose`（ToneProse）—— `nsh/base` TextView 包装 + `looks/prose.ts` `proseLook`：Tone `.tone-prose` 阅读排版映射到 TextView 部件（65ch/40ic 近似 measure、sm/base/lg 14/15/17、1.75/中文 1.82 行高、H1–H6 字号/行高/字距/边距/底边、strong/em/del/underline/mark/code/kbd/link、引用与语义告警、列表、代码块、表格、分割线、图片、脚注），markdown/html/document、lang/locale zh、as→无障碍角色、TextView 链接/任务/选择/流式等透传；2/2 测试、760×840 双色截图、双语文档、画廊 Prose 卡片
+- **下一个**：`mobile-nav-stack`（移动端导航栈 ToneMobileNavStack，P1 原子，bucket A NavStack/NavPage；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，66/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，67/222 done）
 
 ## 已完成
 
@@ -84,10 +84,11 @@
 | table | 2026-12-24 | `packages/tone/src/ui/table.tsx`、`packages/tone/src/looks/table.ts`、`tests/components/{table.test.tsx,entries/table.tsx}`、`gallery/src/{demos,shots}/table.tsx`、`docs-site/src/content/api/table.{zh,en}.md`、`docs/screenshots/table/{light,dark}.png`、D-052 | ToneTable：纸卡/表面、横向 + maxHeight 纵向滚动、stickyHeader、三档密度、等宽弹性列、选中行/悬停、↑/⇅ 可排序表头、24pt 渐变边缘渐隐、rowgroup/row/columnheader/cell 语义；4/4 测试、3/3 画廊、audit 210 文件 0 违规 |
 | data-table | 2026-12-24 | `packages/tone/src/ui/data-table.tsx`、`packages/tone/src/looks/data-table.ts`、`packages/tone/src/ui/checkbox.tsx`、`tests/components/{data-table.test.tsx,entries/data-table.tsx}`、`gallery/src/{demos,shots}/data-table.tsx`、`docs-site/src/content/api/data-table.{zh,en}.md`、`docs/screenshots/data-table/{light,dark}.png`、D-053 | ToneDataTable：NSH DataTable 包装、搜索/facet 工具栏、排序、复选框多选 + 批量条、列显隐、本地/manual 分页、骨架/错误/空态、卡片视图、hideBelowMd、边缘渐隐、密度行高；6/6 测试、3/3 画廊、audit 214 文件 0 违规 |
 | code-block | 2026-12-25 | `packages/tone/src/ui/code-block.tsx`、`packages/tone/src/ui/code-block-tokens.ts`、`packages/tone/src/looks/code-block.ts`、`tests/components/{code-block.test.tsx,entries/code-block.tsx}`、`gallery/src/{demos,shots}/code-block.tsx`、`docs-site/src/content/api/code-block.{zh,en}.md`、`docs/screenshots/code-block/{light,dark}.png`、D-054 | ToneCodeBlock：View/Text/Scroll 自建代码面板、轻量 tokenizer 语法配色、语言标签/胶囊标签页键盘、换行切换、复制当前标签源码、行号/高亮/增删 diff 行与沟槽、48pt 渐隐折叠栏、maxHeight 双向滚动；5/5 测试、3/3 画廊、audit 219 文件 0 违规 |
+| prose | 2026-12-25 | `packages/tone/src/ui/prose.tsx`、`packages/tone/src/looks/prose.ts`、`tests/components/{prose.test.tsx,entries/prose.tsx}`、`gallery/src/{demos,shots}/prose.tsx`、`docs-site/src/content/api/prose.{zh,en}.md`、`docs/screenshots/prose/{light,dark}.png`、D-055 | ToneProse：TextView 包装 + proseLook 排版映射、65ch/40ic measure、H1–H6 与行内样式、引用/告警/列表/代码块/表格、zh 行高字距、as 角色、TextView 能力透传；2/2 测试、3/3 画廊、audit 223 文件 0 违规 |
 
 ## 进行中
 
-- `prose`（ToneProse，2026-12-25 起）：P1 原子，bucket A TextView (markdown)；下一步实现排版正文（ToneProse）+ 测试 + demo/截图/双语文档
+- `mobile-nav-stack`（ToneMobileNavStack，2026-12-25 起）：P1 原子，bucket A NavStack/NavPage；下一步实现移动端导航栈（ToneMobileNavStack）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -102,6 +103,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #56：`prose`（ToneProse）
+
+- 实现：新 look `packages/tone/src/looks/prose.ts`（`proseLook`：`rootStyle` 100% 宽 + 近似 measure（65ch×0.55em×字号 = 536.25@15；中文 40ic×字号 = 600）、`classes` 字体角色（font-sans/display/mono/kbd）、`styles: TextViewStyles`：正文 15/26.25/400 ink（sm 14/24.5、lg 17/29.75；zh 1.82 行高 + 0.012em 字距 + 标题 -0.005em）、段落 mb 12、H1–H6 25/21/17/15/14/13 + 1.22/1.38 行高 + 字距 + 边距 + H2 1pt border-subtle 底边与 H5/H6 次级色、blockquote（左 2pt border-strong、bg-recessed、右圆角 md、p8/16、ink-secondary）、五类告警语义 soft 底 + 语义左边、list gap 0 + mb12 + listItem mb6 + marker ink-faint、行内 code `max(13,.875em)` mono bg-muted border-subtle 圆角 6、kbd font-kbd 底边框 bevel、strong/em/del/underline/mark、link accent-ink 下划线 38% alpha 1pt 偏移 .22em 110ms 过渡、codeBlock mt/mb16 p12/16 bg-subtle 22pt 圆角 mono 13/21.45、table 14/23.1 等宽数字 + tableHead bg-recessed + cell p8/12 底边 + header 500 ink-secondary border-strong、rule mt/mb24、image 圆角 lg + 边框、summary/footnote 样式；全部颜色用 `toneColor`，无颜色字面量）。新 UI `packages/tone/src/ui/prose.tsx`（`ToneProse` 渲染 `nsh/base` TextView：markdown/html/document；size/measure/lang/locale；`as` → role（article group、section/main region、div 无）；透传 selectable/links/onLinkPress/options/extensions/searchMatches/currentSearchMatch/streamingCaret/codeBlock*/tableScrollbar/codeBlockActions/render*/onTaskPress/onSelectionChange/contextMenu/onContextMenuSelect；根 class 合并 font-sans + class/className，style 响应式合并；导出 ToneProse（+Prose 别名/默认）、ToneProseProps/ProseProps、ToneProseSize、TextViewDocument）。`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/prose.test.tsx` 2/2（入口 `entries/prose.tsx`，800×6400 桌面 Linux，浅/深切换）：measure 536.25/500.5/607.75/off 720/zh 600；正文 15/26.25/400 `#09090bff` sans、H1 25/30.5/-0.7 display 600、H2 21/25.62/-0.38 + 底边 `[0,0,1,0]` `#09090b0e`、H3 17/23.46/-0.31、H4 15/20.7/0、H5 `#323236ff`、H6 `#505056ff`；strong 600、emphasis italic、行内 code 13.13 等宽底 `#09090b0b`、link 下划线、strikethrough `#505056ff`；引用 `#323236ff`、告警、表头 14/500、表体 14/400、引用内缩 18、表格内缩 13、列表节奏、代码块 13/21.45 等宽；HTML mark `#fcf8e3ff`、kbd 字体、article→group、document 文本、main→region；深色 `#fafafaff`/`#d4d4d8ff`/`#b4b4baff`/`#ffffff13` 恢复；中文 15/27.3/0.18、H1 -0.12、H2 -0.105；sm 14/24.5、lg 17/29.75；链接按压 URL、任务框 `task:1:true`；动态 size/measure 响应。
+- Demo/截图：`gallery/src/demos/prose.tsx` 新 **Prose 排版正文 卡片**（Sound 之后，末尾）：Markdown 文章（H3/H4、段落、行内 code、链接、引用、列表）+ Small/Base/Large 按钮 + 链接状态行 `demo-prose-status`；`gallery/src/shots/prose.tsx`；`gallery/App.test.tsx` 3/3（区段扫描、链接按压状态、lg/sm 正文 15→17→14）；`gallery/.shots/Screenshots.test.tsx` 新增 prose light/dark（760×840）与 gallery 1100×8860；headless 8770→9380（footer 底部 9347）、Web 8260→8860（footer 底部 8831）；`docs/screenshots/prose/{light,dark}.png` 目检；列表间距通过 look 覆盖 `list.gap=0` 从 48 修正到约 44pt；kbd 盒阴影改底边框避免 TONE-004；链接下划线装饰色使用 38% alpha 并重拍。
+- 文档：`docs-site/src/content/api/prose.{zh,en}.md`（order 56；内容源/尺寸/measure/标题表/行内样式/引用告警/列表/代码块/表格/规则/无障碍与 as/与 Tone 差异：无 CSS 选择器与任意 children、ch/ic 近似、无首末去边距/text-wrap/autospace/光学尺寸/OpenType cv 特性、中文斜体不关闭、链接悬停与焦点环不可挂接、嵌套列表共用 mb、代码块 TextView 内置 syntect 高亮与 renderCodeBlock 覆盖、表格 TextView 网格、measure 布尔、as 映射 NSH 角色）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 223 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（67/222）；TSV `audit=pass`；决策 D-055；下一项 `mobile-nav-stack` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #55：`code-block`（ToneCodeBlock）
 
