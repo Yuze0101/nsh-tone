@@ -65,6 +65,7 @@ import { ButtonGroupDemo } from "./src/demos/button-group";
 import { AspectRatioDemo } from "./src/demos/aspect-ratio";
 import { InlineEditDemo } from "./src/demos/inline-edit";
 import { RatingDemo } from "./src/demos/rating";
+import { MarkDemo } from "./src/demos/mark";
 import {
   ToneApp,
   ToneInput,
@@ -491,6 +492,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Rating 评分" hint="star / circle glyphs · half steps · clearable · tones · sizes · readOnly · disabled · error">
             <RatingDemo />
+          </GalleryCard>
+          <GalleryCard title="Brand Mark 品牌标识" hint="Monolith T · surface/mono · seal dots · tones · sizes · pulse · ring · status label">
+            <MarkDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

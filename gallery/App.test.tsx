@@ -514,4 +514,22 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.texts("id:demo-rating-status")[0]!.includes("half 3.0"), { timeout: 5000 });
   expect(app.texts("id:demo-rating-error-error").join("")).toBe("Please rate the service");
   expect(app.accessibility("id:demo-rating-readonly-group")!.label).toBe("Rated 4.5 out of 5");
+  // Brand mark: variant/size pickers resize the live emblem; pulse/ring toggles and status label work.
+  expect(app.texts("id:demo-mark-status")[0]).toBe("surface · 40pt · pulse on · ring off");
+  expect(app.layout("id:demo-mark-main")).toMatchObject({ width: 40, height: 40 });
+  await app.press("id:demo-mark-variant-mono");
+  await app.waitUntil(() => app.texts("id:demo-mark-status")[0]!.startsWith("mono"), { timeout: 5000 });
+  await app.press("id:demo-mark-size-56");
+  await app.waitUntil(() => app.texts("id:demo-mark-status")[0]!.includes("56pt"), { timeout: 5000 });
+  expect(app.layout("id:demo-mark-main")).toMatchObject({ width: 56, height: 56 });
+  expect(app.layout("id:demo-mark-live-pulse")).toMatchObject({ width: 8, height: 8 });
+  await app.press("id:demo-mark-pulse-toggle");
+  await app.waitUntil(() => app.texts("id:demo-mark-status")[0]!.includes("pulse off"), { timeout: 5000 });
+  expect(app.layout("id:demo-mark-live-pulse")).toBeNull();
+  expect(app.viewStyle("id:demo-mark-ring-seal-dot")!.boxShadow).toBeUndefined();
+  await app.press("id:demo-mark-ring-toggle");
+  await app.waitUntil(() => app.texts("id:demo-mark-status")[0]!.includes("ring on"), { timeout: 5000 });
+  expect(app.viewStyle("id:demo-mark-ring-seal-dot")!.boxShadow?.[0]).toMatchObject({ spread: 2 });
+  expect(app.accessibility("id:demo-mark-status-dot")!.role).toBe("status");
+  expect(app.accessibility("id:demo-mark-status-dot")!.label).toBe("System healthy");
 });

@@ -939,3 +939,19 @@ test("rating dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/rating/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("mark light screenshot", async () => {
+  const app = await open("../src/shots/mark.tsx", { colorScheme: "light", width: 760, height: 280 });
+  await app.waitFor("text:ToneMark · ToneSealDot", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/mark/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("mark dark screenshot", async () => {
+  const app = await open("../src/shots/mark.tsx", { colorScheme: "dark", width: 760, height: 280 });
+  await app.waitFor("text:ToneMark · ToneSealDot", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/mark/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

@@ -114,6 +114,7 @@ test("component screenshots are real light/dark PNGs", () => {
   ["aspect-ratio", 760, 440],
   ["inline-edit", 760, 320],
   ["rating", 760, 380],
+  ["mark", 760, 280],
   ] as const) {
     for (const name of ["light", "dark"]) {
       const file = join(ROOT, "docs/screenshots", id, `${name}.png`);
