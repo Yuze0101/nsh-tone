@@ -81,6 +81,7 @@ import { LightboxDemo } from "./src/demos/lightbox";
 import { SegmentedControlDemo } from "./src/demos/segmented-control";
 import { LocaleSwitcherDemo } from "./src/demos/locale-switcher";
 import { FloatingBarDemo } from "./src/demos/floating-bar";
+import { BreadcrumbDemo } from "./src/demos/breadcrumb";
 import {
   ToneApp,
   ToneInput,
@@ -555,6 +556,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Floating Bar 悬浮操作条" hint="selection dock · count pill · clear · fixed / inline · Esc">
             <FloatingBarDemo />
+          </GalleryCard>
+          <GalleryCard title="Breadcrumb 面包屑" hint="trail · links · current · ellipsis menu · custom separator">
+            <BreadcrumbDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

@@ -1215,3 +1215,19 @@ test("floating-bar dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/floating-bar/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("breadcrumb light screenshot", async () => {
+  const app = await open("../src/shots/breadcrumb.tsx", { colorScheme: "light", width: 760, height: 230 });
+  await app.waitFor("text:ToneBreadcrumb", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/breadcrumb/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("breadcrumb dark screenshot", async () => {
+  const app = await open("../src/shots/breadcrumb.tsx", { colorScheme: "dark", width: 760, height: 230 });
+  await app.waitFor("text:ToneBreadcrumb", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/breadcrumb/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

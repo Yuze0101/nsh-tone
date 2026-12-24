@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 77/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 53/92 条目，总完成 88/222
-- **上一个完成**：`floating-bar`（ToneFloatingBar）—— 悬浮操作条：floating 玻璃药丸、主色计数药丸 + 文案、24pt 幽灵清除钮、可换行操作行、snappy 弹簧入场 / 120ms 出场、计数变更原生 LayoutAnimation、inline 收缩贴合 / Overlay 底部居中停靠（安全区 + 软键盘）、可选 Escape 清除、中文文案、深色 token；4/4 测试、760×280 双色截图、双语文档、画廊 Floating Bar 卡片
-- **下一个**：`breadcrumb`（面包屑 ToneBreadcrumb，P1 原子，bucket B View + Link；已置 in_progress）
+- **进度**：components 78/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 54/92 条目，总完成 89/222
+- **上一个完成**：`breadcrumb`（ToneBreadcrumb）—— 面包屑：navigation 地标、13/14pt 换行路径、13pt chevron（RTL 镜像）、`sanitizeBreadcrumbHref`、base Link / Button / 静态文本 / 当前页 `aria-current`、悬停/按压/焦点环/45% 禁用、内置与 JSX 图标、`maxItems` 省略号三点 + ToneDropdownMenu（onClick / href + onNavigate / openUrl）、中文文案、深色 token；4/4 测试、760×230 双色截图、双语文档、画廊 Breadcrumb 卡片
+- **下一个**：`stepper`（步骤条 ToneStepper，P1 原子，bucket B View/Text；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，88/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，89/222 done）
 
 ## 已完成
 
@@ -106,10 +106,11 @@
 | segmented-control | 2026-12-25 | `packages/tone/src/ui/segmented-control.tsx`、`packages/tone/src/looks/segmented-control.ts`、`tests/components/{segmented-control.test.tsx,entries/segmented-control.tsx}`、`gallery/src/{demos,shots}/segmented-control.tsx`、`docs-site/src/content/api/segmented-control.{zh,en}.md`、`docs/screenshots/segmented-control/{light,dark}.png`、D-074 | ToneSegmentedControl：radiogroup/radio + sharedElement 胶囊、floating/track、sm/md/lg、图标、fullWidth、键盘环绕跳过禁用、原生渐隐溢出、禁用、zh/en；5/5 测试、3/3 画廊、audit 298 文件 0 违规 |
 | locale-switcher | 2026-12-25 | `packages/tone/src/ui/locale-switcher.tsx`、`packages/tone/src/looks/locale-switcher.ts`、`tests/components/{locale-switcher.test.tsx,entries/locale-switcher.tsx,entries/locale-switcher-narrow.tsx}`、`gallery/src/{demos,shots}/locale-switcher.tsx`、`docs-site/src/content/api/locale-switcher.{zh,en}.md`、`docs/screenshots/locale-switcher/{light,dark}.png`、D-075 | ToneLocaleSwitcher：6 形态 × dialog/popover/menu、瓦片网格 + 字形键帽、搜索、segmented 溢出、mobileSheet、nsh/i18n setLocale 同步、zh/en、深色；6/6 测试、3/3 画廊、audit 302 文件 0 违规 |
 | floating-bar | 2026-12-25 | `packages/tone/src/ui/floating-bar.tsx`、`packages/tone/src/looks/floating-bar.ts`、`tests/components/{floating-bar.test.tsx,entries/floating-bar.tsx,entries/floating-bar-narrow.tsx}`、`gallery/src/{demos,shots}/floating-bar.tsx`、`docs-site/src/content/api/floating-bar.{zh,en}.md`、`docs/screenshots/floating-bar/{light,dark}.png`、D-076 | ToneFloatingBar：浮动玻璃药丸、计数药丸 + 文案、操作行、24pt 清除钮、snappy 进出场、LayoutAnimation 计数、Overlay 固定停靠、Esc opt-in、zh/en、深色；4/4 测试、3/3 画廊、audit 306 文件 0 违规 |
+| breadcrumb | 2026-12-25 | `packages/tone/src/ui/breadcrumb.tsx`、`packages/tone/src/looks/breadcrumb.ts`、`tests/components/{breadcrumb.test.tsx,entries/breadcrumb.tsx,entries/breadcrumb-narrow.tsx}`、`gallery/src/{demos,shots}/breadcrumb.tsx`、`docs-site/src/content/api/breadcrumb.{zh,en}.md`、`docs/screenshots/breadcrumb/{light,dark}.png`、D-077 | ToneBreadcrumb：navigation 地标、安全 href Link / Button / 静态 / 当前页、chevron（RTL 镜像）、图标、maxItems 省略号菜单 + onNavigate、禁用、zh/en、深色；4/4 测试、3/3 画廊、audit 310 文件 0 违规 |
 
 ## 进行中
 
-- `breadcrumb`（ToneBreadcrumb，2026-12-25 起）：P1 原子，bucket B View + Link；下一步实现面包屑 + 测试 + demo/截图/双语文档
+- `stepper`（ToneStepper，2026-12-25 起）：P1 原子，bucket B View/Text；下一步实现步骤条 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -123,6 +124,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #78：`breadcrumb`（ToneBreadcrumb）
+- 实现：新 look `packages/tone/src/looks/breadcrumb.ts`（`breadcrumbLook`：路径/当前页/静态/交互条目/悬停/焦点/禁用/触控 hitSlop/图标容器/分隔符 RTL 镜像/省略号触发钮与圆点）。新 UI `packages/tone/src/ui/breadcrumb.tsx`（`ToneBreadcrumb` + `ToneBreadcrumbItem` + `sanitizeBreadcrumbHref`：navigation 地标、安全 href → base Link、onClick → base Button、静态/当前页、自定义分隔符、`maxItems>=3` 折叠为 ToneDropdownMenu、onNavigate/openUrl、中文文案、RTL 基础语言判断）。`ToneMenuItem.icon` 扩展为 `ToneIconName | JSX.Element` 并同步 DropdownMenu/ContextMenu/Menubar 渲染。`looks/index.ts`、`ui/index.ts` 导出。
+- 测试：`tests/components/breadcrumb.test.tsx` 4/4（入口 `entries/breadcrumb.tsx` 900×1200 linux 与 `entries/breadcrumb-narrow.tsx` 390×400 linux）：地标/分隔符 13×13/链接与 JSX 图标/静态/当前页 current/排版与色值/按压回调/悬停切换/不安全 href 回退/自定义分隔符/md 尺寸/ariaLabel/禁用拒绝/RTL；折叠 6→4 布局、省略号 24×24 与中文名称、菜单顺序与 onClick/onNavigate/openUrl 三路、maxItems 3/2 边界、隐藏 JSX 图标；窄屏换行与当前页 234×18 截断；深色 token 与悬停、切回。修复：`CrumbInteractive` 对象展开冻结 hover 样式改为逐属性显式传递。
+- Demo/截图：`gallery/src/demos/breadcrumb.tsx`（交互深度裁剪 + Restore + md + 中文六项折叠 + 状态行）、`gallery/src/shots/breadcrumb.tsx`（760×230，sm 带图标 / md / 折叠 / 自定义 `/` 分隔四行）、`gallery/App.tsx` 新增 **Breadcrumb 面包屑** 卡片（与 Floating Bar 同行右列，画廊高度不变 headless 14410 / web 13740）；`gallery/App.test.tsx` 3/3（Components→depth2、Restore→3、Workspace→1、Restore、折叠菜单选指南 `nav /guides 指南`）；`docs/screenshots/breadcrumb/{light,dark}.png` 已目检；gallery 双色重拍并目检底部新卡片与 footer；`Screenshots.test.tsx`、`tests/gallery.test.ts`、`scripts/screenshot.ts` 同步。
+- 文档：`docs-site/src/content/api/breadcrumb.{zh,en}.md`（order 78 group core；类型、API 全表、look 导出、地标/安全链接/打开方式/折叠菜单/图标/RTL/禁用/窄屏行为、浅色/折叠/窄屏/深色实测、与 Tone 差异）。
+- 审计/门禁：`node scripts/tone.mjs audit` 310 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test breadcrumb.test.tsx` 4/4；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 通过；`progress.mjs --check --strict` 0 违规（89/222）；TSV `audit=pass`；决策 D-077；下一项 `stepper` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #77：`floating-bar`（ToneFloatingBar）
 - 实现：新 look `packages/tone/src/looks/floating-bar.ts`（`floatingBarLook`：`glassSurfaceLook("floating")` + `fit-content` 药丸、换行/间距、计数药丸/文案/内容行/清除钮样式、Overlay 停靠层样式、四相位 `motionStyle` 与进入/退出时长；`FLOATING_BAR_FIXED` 与 `isFixed` 避开 TONE-021 字面量）。新 UI `packages/tone/src/ui/floating-bar.tsx`（`ToneFloatingBar` + 类型：受控 open 状态机 mounted/phase 入场 16ms 切 shown、120ms 出场卸载；`Overlay` 固定停靠；Escape `keymap` opt-in 绑定；计数变化 `LayoutAnimation.configureNext` 物理弹簧后更新显示；ToneButton ghost 24pt 清除钮；zh/en 文案回退 `locale()`；完整 testID 派生）。`looks/index.ts`、`ui/index.ts` 导出。

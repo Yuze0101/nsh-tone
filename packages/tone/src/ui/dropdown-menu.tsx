@@ -39,8 +39,8 @@ export interface ToneMenuItem {
   type?: ToneMenuItemKind;
   /** Row text (for `"label"` rows this is the section title). */
   label?: string;
-  /** Leading icon (item/checkbox/radio). */
-  icon?: ToneIconName;
+  /** Leading icon (item/checkbox/radio): a bundled icon name or custom JSX. */
+  icon?: ToneIconName | JSX.Element;
   /** Trailing shortcut or note, e.g. `"⌘N"`. */
   shortcut?: string;
   disabled?: boolean;
@@ -148,11 +148,15 @@ export function ToneDropdownMenu(props: ToneDropdownMenuProps) {
         {...rowLook}
       >
         {item.icon ? (
-          <ToneIcon
-            name={item.icon}
-            size={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).size}
-            tint={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).tint}
-          />
+          typeof item.icon === "string" ? (
+            <ToneIcon
+              name={item.icon as ToneIconName}
+              size={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).size}
+              tint={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).tint}
+            />
+          ) : (
+            item.icon
+          )
         ) : null}
         <Text style={menuItemLabel({ destructive: () => !!item.destructive, disabled: () => !!item.disabled })}>
           {item.label ?? ""}

@@ -943,4 +943,23 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.viewStyle("id:demo-fb")?.opacity === 1, { timeout: 5000 });
   await app.keyboard.press("escape");
   await app.waitUntil(() => app.texts("id:demo-fb-status")[0] === "selected 0 · last clear", { timeout: 5000 });
+  // Breadcrumb: interactive trail depth, restore, and the collapsed ellipsis menu.
+  expect(app.texts("id:demo-bc-status")[0]).toBe("depth 3 · last none");
+  expect(app.accessibility("id:demo-bc")!.role).toBe("navigation");
+  await app.press("id:demo-bc-link-1");
+  await app.waitUntil(() => app.texts("id:demo-bc-status")[0] === "depth 2 · last Components", { timeout: 5000 });
+  expect(app.texts("id:demo-bc-label-1")).toEqual(["Components"]);
+  await app.waitFor("id:demo-bc-restore", { timeout: 3000 });
+  await app.press("id:demo-bc-restore");
+  await app.waitUntil(() => app.texts("id:demo-bc-status")[0] === "depth 3 · last Restore", { timeout: 5000 });
+  expect(app.shows("id:demo-bc-restore")).toBe(false);
+  await app.press("id:demo-bc-link-0");
+  await app.waitUntil(() => app.texts("id:demo-bc-status")[0] === "depth 1 · last Workspace", { timeout: 5000 });
+  expect(app.texts("id:demo-bc-label-0")).toEqual(["Workspace"]);
+  await app.press("id:demo-bc-restore");
+  await app.waitUntil(() => app.texts("id:demo-bc-status")[0] === "depth 3 · last Restore", { timeout: 5000 });
+  await app.press("id:demo-bc-collapsed-ellipsis");
+  await app.waitFor("id:demo-bc-collapsed-menu-crumb-1", { timeout: 5000 });
+  await app.press("id:demo-bc-collapsed-menu-crumb-1");
+  await app.waitUntil(() => app.texts("id:demo-bc-status")[0] === "depth 3 · last nav /guides 指南", { timeout: 5000 });
 });
