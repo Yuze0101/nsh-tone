@@ -2,7 +2,6 @@ import { mount, signal, Text, View, token, colorScheme, setColorScheme, type Tex
 import { Window } from "nsh/desktop";
 import {
   Button,
-  Checkbox,
   Switch,
   Tabs,
   Tab,
@@ -16,6 +15,7 @@ import "nsh-tone/fonts/misans";
 import { ButtonDemo } from "./src/demos/button";
 import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
+import { CheckboxDemo } from "./src/demos/checkbox";
 import {
   ToneApp,
   ToneInput,
@@ -30,9 +30,6 @@ import {
   TONE_MOTION_MODES,
   buttonLook,
   buttonLabel,
-  checkboxLook,
-  checkboxMarkStyle,
-  choiceLabelStyle,
   switchLook,
   tabsListStyle,
   tabsIndicatorStyle,
@@ -156,26 +153,11 @@ function TextareaSection() {
 }
 
 function SelectionSection() {
-  const checked = signal(true);
   const on = signal(true);
   return (
     <GalleryCard title="Selection 选择" hint="checkbox · switch">
-      <View style={{ flexDirection: "row", gap: 20, flexWrap: "wrap" }}>
-        <Checkbox
-          checked={checked()}
-          onChange={(e) => checked.set(e.checked)}
-          {...checkboxLook({ checked: () => checked() })}
-          indicator={<View style={checkboxMarkStyle({ indeterminate: false })} />}
-        >
-          <Text style={choiceLabelStyle()}>Notifications</Text>
-        </Checkbox>
-        <Checkbox checked={false} {...checkboxLook({ checked: () => false })} indicator={<View style={checkboxMarkStyle({ indeterminate: true })} />}>
-          <Text style={choiceLabelStyle()}>Mixed state</Text>
-        </Checkbox>
-        <Checkbox checked disabled {...checkboxLook({ checked: () => true, disabled: () => true })} indicator={<View style={checkboxMarkStyle()} />}>
-          <Text style={choiceLabelStyle({ disabled: () => true })}>Disabled</Text>
-        </Checkbox>
-      </View>
+      <CheckboxDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <View style={{ flexDirection: "row", gap: 24, alignItems: "center" }}>
         <Switch testID="gallery-switch" checked={on()} onChange={(e) => on.set(e.checked)} {...switchLook(() => on())} />
         <Switch checked={false} onChange={() => {}} {...switchLook(() => false)} />
