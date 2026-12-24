@@ -57,3 +57,4 @@ export * from "./tree-select";
 export * from "./transfer";
 export * from "./lightbox";
 export * from "./segmented-control";
+export * from "./locale-switcher";
