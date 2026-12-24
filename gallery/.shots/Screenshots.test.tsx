@@ -471,3 +471,19 @@ test("scroll-area dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/scroll-area/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("split-button light screenshot", async () => {
+  const app = await open("../src/shots/split-button.tsx", { colorScheme: "light", width: 760, height: 320 });
+  await app.waitFor("text:ToneSplitButton", { timeout: 10000 });
+  await app.waitFor("id:shot-sb-open-menu-save", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/split-button/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("split-button dark screenshot", async () => {
+  const app = await open("../src/shots/split-button.tsx", { colorScheme: "dark", width: 760, height: 320 });
+  await app.waitFor("text:ToneSplitButton", { timeout: 10000 });
+  await app.waitFor("id:shot-sb-open-menu-save", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/split-button/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

@@ -48,6 +48,18 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   expect(app.texts("id:demo-scroll-status")[0]).toContain("Inbox ");
   await app.wheel("id:demo-scroll-recent-viewport", { x: 120 });
   await app.waitUntil(() => !app.texts("id:demo-scroll-status")[0]!.endsWith("Recent 0"), { timeout: 2000 });
+  expect(app.shows("id:demo-split-save")).toBe(true);
+  await app.press("id:demo-split-save-action");
+  await app.waitFor("text:Pressed: Save changes", { timeout: 2000 });
+  await app.press("id:demo-split-save-trigger");
+  await app.waitFor("id:demo-split-save-menu-save", { timeout: 2000 });
+  await app.press("id:demo-split-save-menu-save");
+  await app.waitFor("text:Menu: Save", { timeout: 2000 });
+  expect(app.accessibility("id:demo-split-save-trigger")!.expanded).toBe(false);
+  await app.press("id:demo-split-save-trigger");
+  await app.waitFor("id:demo-split-save-menu-delete", { timeout: 2000 });
+  await app.press("id:demo-split-save-menu-delete");
+  await app.waitFor("text:Menu: Delete draft", { timeout: 2000 });
   await app.press("id:demo-tg-align-item-right");
   await app.waitFor("text:Align right · Format bold+italic · Emphasis bold · Pinned none", { timeout: 2000 });
   await app.press("id:demo-tg-bookmark");

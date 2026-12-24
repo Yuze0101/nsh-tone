@@ -11,6 +11,7 @@ import { ToggleDemo } from "./src/demos/toggle";
 import { ToggleGroupDemo } from "./src/demos/toggle-group";
 import { ToolbarDemo } from "./src/demos/toolbar";
 import { ScrollAreaDemo } from "./src/demos/scroll-area";
+import { SplitButtonDemo } from "./src/demos/split-button";
 import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
@@ -134,7 +135,7 @@ function GalleryCard(props: { title: string; hint?: string; children?: any; widt
 
 function ButtonsSection() {
   return (
-    <GalleryCard title="Buttons 按钮" hint="Copy · Stateful · Toggle · Toolbar · Scroll">
+    <GalleryCard title="Buttons 按钮" hint="Toggle · Toolbar · Scroll · Split">
       <ButtonDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <CopyButtonDemo />
@@ -148,6 +149,8 @@ function ButtonsSection() {
       <ToolbarDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <ScrollAreaDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <SplitButtonDemo />
     </GalleryCard>
   );
 }

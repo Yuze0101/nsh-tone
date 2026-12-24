@@ -228,6 +228,13 @@
 - **验证**：`tests/components/scroll-area.test.tsx` 2/2（表面/轨道几何与 token、8pt/12pt padding、纵向滚轮 120 与横向 150 偏移及事件、`scrollbar=false`、深色 token 与实时亮暗切换）；look-guard 通过；audit 128 文件 0 违规（修复 gallery 11pt 字号与原始字体栈）；harness ALL PASS 17/17；截图 760×260（`docs/screenshots/scroll-area/{light,dark}.png`）；gallery 3/3（1100×3860）。
 - **证据**：`packages/tone/src/{ui/scroll-area.tsx,looks/scroll.ts}`、`tests/components/{scroll-area.test.tsx,entries/scroll-area.tsx}`、`gallery/src/{demos,shots}/scroll-area.tsx`、`docs-site/src/content/api/scroll-area.{zh,en}.md`、`docs/screenshots/scroll-area/{light,dark}.png`。
 
+### D-032 Split Button（P1 `split-button`，2026-12-24）
+- **决定**：
+  - 新 look `packages/tone/src/looks/split-button.ts`：`splitButtonLook`（根 row/`alignSelf`/`fullWidth`；主按钮右圆角 0 且 fullWidth 时 `flexGrow:1`；触发器左圆角 0 + `marginLeft:-1`；chevron `rotate(0/180deg)` + `transitionStyle(axis,"transform",{durationMs:160})`）与 `splitButtonIconSize` 尺寸映射；`ToneSplitButtonVariant = primary|accent|secondary|ghost|destructive`（排除 link）。
+  - `packages/tone/src/ui/split-button.tsx` 由两个 `ToneButton` + 复用 `ToneDropdownMenu`（`nsh/base` `Menu`）组成：`onPress`/`onSelect`/`items`、`loading`（仅锁主按钮，菜单保持可用）、`disabled`（两半 45%）、`menuDisabled`（仅锁触发器）、受控 `open`/`defaultOpen`/`onOpenChange`；菜单默认 `placement="bottom"`、`align="end"`、`offset=4`、`margin=8`、`presentation="auto"`；`testID` 派生 `-action`/`-trigger`/`-chevron`、菜单 `-menu` 且行 `-menu-<id>`；触发器默认读屏名 `<主名> options`，暴露 `menuAccessibilityLabel`；chevron 旋转由内部 open 信号/受控 prop 驱动。
+- **验证**：`tests/components/split-button.test.tsx` 2/2（几何接缝/圆角/尺寸、主按钮与菜单动作、危险/Escape/禁用/加载/checkbox+radio/受控、深色 token）；look-guard 通过；audit 132 文件 0 违规；harness ALL PASS 17/17；截图 760×320（`docs/screenshots/split-button/{light,dark}.png`）；gallery 3/3（1100×3860）。
+- **证据**：`packages/tone/src/{ui/split-button.tsx,looks/split-button.ts}`、`tests/components/{split-button.test.tsx,entries/split-button.tsx}`、`gallery/src/{demos,shots}/split-button.tsx`、`docs-site/src/content/api/split-button.{zh,en}.md`、`docs/screenshots/split-button/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

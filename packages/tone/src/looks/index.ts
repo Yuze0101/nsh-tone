@@ -18,3 +18,4 @@ export * from "./skeleton";
 export * from "./toggle";
 export * from "./toolbar";
 export * from "./scroll";
+export * from "./split-button";

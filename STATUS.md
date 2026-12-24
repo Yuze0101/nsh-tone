@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 32/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 38/222 条目，总完成 43/222
-- **上一个完成**：`scroll-area`（ToneScrollArea）—— `nsh` `Scroll` + `nsh/base` `Scrollbar` + `looks/scroll.ts`：plain/outline/raised/subtle 表面与圆角裁剪、内容 padding；Tone 覆盖滚动条 12pt `tone-rail` 轨道（内缩 4pt、padding 3、圆角 6）+ 6pt muted 55% 滑块，垂直/水平；`mode` scrolling/hover/always、`motion` 默认 `TONE_SCROLLBAR_MOTION`（reduceMotion 即时）、`minThumbLength` 36；`scrollbar=false` 隐藏；原生滚轮/拖动/吸附/滚动事件透传；实测纵向与横向滚轮偏移、轨道几何、浅深色及实时主题切换；test 2/2、demo、双语文档、760×260 light/dark 截图、audit pass
-- **下一个**：`split-button`（分段下拉按钮 ToneSplitButton，P1 原子，bucket A Button + Menu）
+- **进度**：components 33/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 39/222 条目，总完成 44/222
+- **上一个完成**：`split-button`（ToneSplitButton）—— 两个相连的 `ToneButton`（主操作 + chevron 触发器）+ `ToneDropdownMenu` / `nsh/base` `Menu` + `looks/split-button.ts`：主按钮右侧圆角 0、触发器左侧圆角 0 且 `marginLeft: -1` 覆盖 1pt 接缝；primary/accent/secondary/ghost/destructive × xs/sm/md/lg（触发器映射 icon 尺寸同高方形）；打开 chevron 旋转 180° 160ms（reduceMotion 即时）；`onPress`/`onSelect`/`items`、默认 bottom+end+offset4、`presentation="auto"`、受控 `open`/`defaultOpen`/`onOpenChange`；`disabled` 锁两半 45%、`menuDisabled` 仅锁触发器、`loading` 仅锁主按钮且菜单可用；实测点击/菜单选择/危险/Escape/变体尺寸/加载/checkbox+radio/受控/深色；test 2/2、demo、双语文档、760×320 light/dark 截图、audit pass
+- **下一个**：`carousel`（轮播画廊 ToneCarousel，P1 原子，bucket A Carousel）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，43/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，44/222 done）
 
 ## 已完成
 
@@ -61,10 +61,11 @@
 | toggle-group | 2026-12-24 | `packages/tone/src/ui/toggle-group.tsx`、`packages/tone/src/looks/toggle.ts`、`tests/components/{toggle-group.test.tsx,entries/toggle-group.tsx}`、`gallery/src/demos/toggle-group.tsx`、`gallery/src/shots/toggle-group.tsx`、`docs-site/src/content/api/toggle-group.{zh,en}.md`、`docs/screenshots/toggle-group/{light,dark}.png` | nsh/base ToggleGroup + toggleGroupLook/ToneToggle：items 声明式、single（默认，collapsible 清空 ""）/multiple、受控 value/非受控 defaultValue、onChange({value})+onValueChange、ghost 凹槽轨（tone-bg-muted+tone-border、圆角 10、padding 3、gap 2）/outline（无轨 gap 4）、variant/size 透传、orientation 水平/垂直、整组/单项禁用 45%、toolbar 角色与方向键、项 testID；实测单选/清空/多选/受控/固定受控/禁用/图标/尺寸/垂直/深色/指针；nsh test 2/2；760×190 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | toolbar | 2026-12-24 | `packages/tone/src/ui/toolbar.tsx`、`packages/tone/src/looks/toolbar.ts`、`tests/components/{toolbar.test.tsx,entries/toolbar.tsx}`、`gallery/src/demos/toolbar.tsx`、`gallery/src/shots/toolbar.tsx`、`docs-site/src/content/api/toolbar.{zh,en}.md`、`docs/screenshots/toolbar/{light,dark}.png` | nsh/base Toolbar/ToolbarGroup/ToolbarSeparator + toolbarLook/toolbarGroupLook/toolbarSeparatorLook：raised/outline/ghost、圆角 10、sm/md/lg 内边距 3/4/6 与间距 2/4/6、竖线 16/20/24、水平/垂直、fullWidth/wrap、命名分组、整栏/分组禁用 45%、toolbar 角色与键盘漫游；实测点击/禁用/垂直/换行/桌面键盘/深色；nsh test 2/2；760×200 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | scroll-area | 2026-12-24 | `packages/tone/src/ui/scroll-area.tsx`、`packages/tone/src/looks/scroll.ts`、`tests/components/{scroll-area.test.tsx,entries/scroll-area.tsx}`、`gallery/src/demos/scroll-area.tsx`、`gallery/src/shots/scroll-area.tsx`、`docs-site/src/content/api/scroll-area.{zh,en}.md`、`docs/screenshots/scroll-area/{light,dark}.png` | nsh Scroll + nsh/base Scrollbar + scrollAreaLook：plain/outline/raised/subtle、内容 padding；覆盖滚动条 12pt tone-rail 轨道（内缩 4/padding 3/圆角 6）+ 6pt muted 55% 滑块、垂直/水平；mode scrolling/hover/always、motion 默认（reduceMotion 即时）、minThumbLength 36、scrollbar=false；原生滚轮/吸附/事件透传；实测纵向 120/横向 150 偏移、轨道几何、浅深色与实时切换；nsh test 2/2；760×260 截图 + gallery 1100×3860；harness 17/17；audit pass |
+| split-button | 2026-12-24 | `packages/tone/src/ui/split-button.tsx`、`packages/tone/src/looks/split-button.ts`、`tests/components/{split-button.test.tsx,entries/split-button.tsx}`、`gallery/src/demos/split-button.tsx`、`gallery/src/shots/split-button.tsx`、`docs-site/src/content/api/split-button.{zh,en}.md`、`docs/screenshots/split-button/{light,dark}.png` | 双 ToneButton 拼接 + ToneDropdownMenu/nsh/base Menu + splitButtonLook：主右/触发器左圆角 0 + -1pt 重叠；5 变体（无 link）× xs/sm/md/lg（触发器 icon 尺寸同高方形）；chevron 旋转 180° 160ms；onPress/onSelect/items、bottom+end、auto/popover/sheet、受控 open/onOpenChange；disabled 两半 45%、menuDisabled、loading 主按钮忙碌且菜单可用；实测点击/选择/危险/禁用/Escape/加载/checkbox+radio/受控/深色；nsh test 2/2；760×320 截图；gallery 1100×3860；audit pass |
 
 ## 进行中
 
-- `split-button`（ToneSplitButton，2026-12-24 起）：P1 原子，bucket A Button + Menu；读档后基于 nsh/base Menu 实现主按钮 + 下拉分区按钮 + 测试 + demo/截图/双语文档
+- `carousel`（ToneCarousel，2026-12-24 起）：P1 原子，bucket A Carousel；读档后基于 nsh/base Carousel 实现轮播画廊（帧/指示器/自动播放/滑动） + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -79,6 +80,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #33：`split-button`（ToneSplitButton）
+
+- 实现：新 look `packages/tone/src/looks/split-button.ts`（`splitButtonLook` + `splitButtonIconSize`，`looks/index.ts` 导出）+ `packages/tone/src/ui/split-button.tsx`（`ui/index.ts` 导出）。主操作/触发器为两个 `ToneButton`，菜单复用 `ToneDropdownMenu`（`nsh/base` `Menu`）：主按钮右圆角 0、触发器左圆角 0 + `marginLeft:-1` 覆盖 1pt 接缝；变体 primary（默认）/accent/secondary/ghost/destructive × 尺寸 xs/sm/md/lg（触发器映射 icon-xs/icon-sm/icon/icon-lg 同高方形）；`loading` 主按钮 busy 拒绝按压但触发器仍可开菜单；`disabled` 锁两半 45%，`menuDisabled` 仅锁触发器；`open`/`defaultOpen`/`onOpenChange` 受控与内部信号同步 chevron 旋转（`transform: rotate(180deg)` + `transitionStyle` 160ms）；菜单默认 `bottom`/`align="end"`/`offset 4`/`margin 8`，`presentation` 透传；`onPress`/`onSelect`/`items`/`menuStyle` 等；`testID` 派生 `-action`/`-trigger`/`-chevron`/`-menu` 行 `-menu-<id>`；触发器读屏名默认 `<主导航名> options`（`menuAccessibilityLabel` 可覆盖）
+- 测试：`tests/components/split-button.test.tsx` 2/2（浅色 linux：md 高 32、触发器 32×32、`trigger.x=action.x+width-1`、根宽=两半宽−1、圆角 `[6,0,0,6]`/`[0,6,6,0]`、primary `#09090bff`/标签 `#ffffffff`；主按钮 press；触发器名 "Save changes options"、expanded false→true，菜单行/分隔/危险 `#bf2328ff`/禁用 Archive；选 Save 关闭并记录 `open:true:triggerPress|select:save|open:false:select`；Delete 选中关闭；Escape `open:false:cancel`；secondary sm 28×28 `#ffffffff`/边 `#d4d4d8ff`、accent lg 38 圆角 `[10,0,0,10]`、ghost xs 无底、destructive `#ce2d32ff` 且主按钮事件 export/publish/more/delete；loading 主按钮 busy+disabled 触发器选 Retry deploy；disabled 两半 45% 均抛 `ERR_NSH_TEST_DISABLED`；menuDisabled 主按钮 action、触发器抛错；View 菜单 checkbox 切换 Sidebar false 保持展开、radio 选 Date modified 关闭并 `Sidebar false Sort date`；受控 open 经外部按钮打开、选 Alpha 记 `false:select` 关闭；深色 linux：primary `#fafafaff`/标签 `#0a0a0bff`、secondary `#171719ff`/边 `#3f3f44ff`、destructive `#c6292eff`、菜单 `#fafafaff`/`#ff9592ff`/`#52525bff`、选 Download 后 expanded false、禁用 45%）；look-guard 通过
+- Demo/截图：`gallery/src/demos/split-button.tsx`（Save changes 主/次 Publish 分段按钮 + 状态文字）接入 Buttons 卡片与 `gallery/App.test.tsx` 断言（`Pressed: Save changes`、选 Save 得 `Menu: Save`、选 Delete draft 得 `Menu: Delete draft` 且关闭）；`gallery/src/shots/split-button.tsx`（左侧 `defaultOpen` 浮层菜单 + 旋转 chevron，右侧变体/尺寸/禁用/加载）→ `docs/screenshots/split-button/{light,dark}.png`（760×320，视觉复查并裁高）；gallery light/dark 重拍（1100×3860）；gallery 3/3
+- 文档：`docs-site/src/content/api/split-button.{zh,en}.md`（order 33）
+- 审计/门禁：`node scripts/tone.mjs audit` 132 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 44/222；TSV `audit=pass`；决策 D-032
 
 ### 2026-12-24 · P1 组件 #32：`scroll-area`（ToneScrollArea）
 
