@@ -38,3 +38,4 @@ export * from "./number-field";
 export * from "./otp-input";
 export * from "./calendar";
 export * from "./date-picker";
+export * from "./time-picker";

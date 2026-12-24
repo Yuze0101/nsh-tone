@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 4740 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 4860 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 4740 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 4860 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -577,5 +577,23 @@ test("date-picker dark screenshot", async () => {
   await app.press("role:combobox[Schedule]");
   await app.waitFor("role:button[This week]", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/date-picker/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("time-picker light screenshot", async () => {
+  const app = await open("../src/shots/time-picker.tsx", { colorScheme: "light", width: 760, height: 350 });
+  await app.waitFor("text:ToneTimePicker", { timeout: 10000 });
+  await app.press("id:shot-time-main-segment-hour");
+  await app.waitUntil(() => app.spanStyle("id:shot-time-main-segment-hour >> text:09")?.color === "#ffffffff", { timeout: 2000 });
+  const png = await app.screenshot("docs/screenshots/time-picker/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("time-picker dark screenshot", async () => {
+  const app = await open("../src/shots/time-picker.tsx", { colorScheme: "dark", width: 760, height: 350 });
+  await app.waitFor("text:ToneTimePicker", { timeout: 10000 });
+  await app.press("id:shot-time-main-segment-hour");
+  await app.waitUntil(() => app.spanStyle("id:shot-time-main-segment-hour >> text:09")?.color === "#0a0a0bff", { timeout: 2000 });
+  const png = await app.screenshot("docs/screenshots/time-picker/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5060 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -125,6 +125,15 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await app.waitUntil(() => app.texts("id:demo-dp-status")[0]!.includes("Trip 2026-10-20 → …"), { timeout: 2000 });
   await app.press("label:2026-10-23");
   await app.waitUntil(() => app.texts("id:demo-dp-status")[0]!.includes("Trip 2026-10-20 → 2026-10-23"), { timeout: 2000 });
+  expect(app.texts("id:demo-time-status")[0]).toBe("Meeting start 09:30 · Daily cutoff 17:45");
+  await app.press("id:demo-time-start-segment-hour");
+  await new Promise((r) => setTimeout(r, 100));
+  await app.type("label:Meeting start", "10");
+  await app.waitUntil(() => app.texts("id:demo-time-status")[0]!.startsWith("Meeting start 10:30"), { timeout: 2000 });
+  await app.press("id:demo-time-cutoff-segment-period");
+  await new Promise((r) => setTimeout(r, 100));
+  await app.keyboard.press("a");
+  await app.waitUntil(() => app.texts("id:demo-time-status")[0]!.includes("Daily cutoff 05:45"), { timeout: 2000 });
   await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 5000 });
   await app.press("id:demo-sound-click");
   await app.waitFor("text:Played: click", { timeout: 2000 });
@@ -160,7 +169,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5060 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -187,7 +196,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5060 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
