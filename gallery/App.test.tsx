@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8020 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -13,6 +13,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Tabs · Progress · Slider 标签、进度与滑块",
     "Meter 用量仪表条",
     "Table 数据表格",
+    "Data Table 数据表格",
     "Disclosure 披露",
     "Navigation 导航",
     "Overlays & Menus 浮层与菜单",
@@ -185,7 +186,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8020 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -229,7 +230,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8020 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7680 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -387,4 +388,21 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-table-density-compact");
   await app.waitFor("text:sort asc · models · compact", { timeout: 5000 });
   expect(app.layout("id:demo-table-row-models")!.height).toBeLessThan(38);
+  // Data table: sort, selection, pagination, row click and search update the status line.
+  expect(app.texts("id:demo-dtable-status")[0]).toBe("1 selected · sort none · page 1 · ready");
+  await app.press("id:sort:name");
+  await app.waitFor("text:1 selected · sort name:asc · page 1 · sort", { timeout: 5000 });
+  await app.press("id:demo-dtable-check-ben");
+  await app.waitFor("text:2 selected · sort name:asc · page 1 · select", { timeout: 5000 });
+  await app.press("id:demo-dtable-pagination-next");
+  await app.waitUntil(() => app.texts("id:demo-dtable-status")[0]!.includes("page 2"), { timeout: 5000 });
+  await app.waitUntil(() => app.shows("id:demo-dtable-cell-eva-name"), { timeout: 5000 });
+  await app.press("id:demo-dtable-cell-eva-name");
+  await app.waitFor("text:2 selected · sort name:asc · page 2 · open:eva", { timeout: 5000 });
+  await app.type("id:demo-dtable-search", "design");
+  await app.waitUntil(() => app.texts("id:demo-dtable-status")[0]!.includes("page 1"), { timeout: 5000 });
+  await app.waitUntil(() => app.shows("id:demo-dtable-cell-ben-name") && app.shows("id:demo-dtable-cell-eva-name"), { timeout: 5000 });
+  expect(app.shows("id:demo-dtable-cell-ada-name")).toBe(false);
+  await app.press("id:demo-dtable-search-clear");
+  await app.waitUntil(() => app.shows("id:demo-dtable-cell-ada-name"), { timeout: 5000 });
 });

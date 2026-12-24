@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 53/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 29/92 条目，总完成 64/222
-- **上一个完成**：`table`（ToneTable）—— nsh/base Table* 包装 + `looks/table.ts` `tableLook`：纸卡/surface、横向 Scroll + maxHeight 内层纵向 Scroll、stickyHeader、context 下发 compact/default/spacious 密度、等宽弹性列与字符串包 Text、选中行与 hover/active、↑/⇅ 可排序表头按钮与 desc 旋转、24pt 渐变边缘渐隐、rowgroup/row/columnheader/cell 语义；4/4 测试、760×500 双色截图、双语文档、画廊 Table 卡片
-- **下一个**：`data-table`（数据表格 ToneDataTable，P1 原子，bucket A DataTable；已置 in_progress）
+- **进度**：components 54/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 30/92 条目，总完成 65/222
+- **上一个完成**：`data-table`（ToneDataTable）—— NSH `nsh/base` DataTable 包装 + `looks/data-table.ts` `dataTableLook`：纸卡表面、搜索 + facet 多选组合框工具栏、13pt/500 表头与 14pt 等宽单元格、排序 asc/desc/null、复选框多选/全选本页/内联批量条、列显隐浮层、本地/manual 排序筛选分页、TonePagination、骨架/错误/空态、容器 <540 卡片视图、hideBelowMd <768、24pt 边缘渐隐、密度表头/行高 32/32·36/40·44/48；6/6 测试、760×590 双色截图、双语文档、画廊 Data Table 卡片
+- **下一个**：`code-block`（代码块 ToneCodeBlock，P1 原子，bucket A TextView (code)；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，64/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，65/222 done）
 
 ## 已完成
 
@@ -82,10 +82,11 @@
 | tree-view | 2026-12-24 | `packages/tone/src/ui/tree-view.tsx`、`packages/tone/src/looks/tree-view.ts`、`tests/components/{tree-view.test.tsx,entries/tree-view.tsx}`、`gallery/src/{demos,shots}/tree-view.tsx`、`docs-site/src/content/api/tree-view.{zh,en}.md`、`docs/screenshots/tree-view/{light,dark}.png`、D-050 | ToneTreeView：层级行/旋转箭头/缩进引导线、files 等宽变体与图标/徽标、受控选择/展开、checkable 级联 mixed、键盘与 typeahead、360pt Scroll；5/5 测试、3/3 画廊、audit 203 文件 0 违规 |
 | meter | 2026-12-24 | `packages/tone/src/ui/meter.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{meter.test.tsx,entries/meter.tsx}`、`gallery/src/{demos,shots}/meter.tsx`、`docs-site/src/content/api/meter.{zh,en}.md`、`docs/screenshots/meter/{light,dark}.png`、D-051 | ToneMeter：标量仪表（usage/completion 语义色、sm/md/lg、分段缺口、阈值刻度与图例、format/formatValue、progressbar 值）；3/3 测试、3/3 画廊、audit 206 文件 0 违规 |
 | table | 2026-12-24 | `packages/tone/src/ui/table.tsx`、`packages/tone/src/looks/table.ts`、`tests/components/{table.test.tsx,entries/table.tsx}`、`gallery/src/{demos,shots}/table.tsx`、`docs-site/src/content/api/table.{zh,en}.md`、`docs/screenshots/table/{light,dark}.png`、D-052 | ToneTable：纸卡/表面、横向 + maxHeight 纵向滚动、stickyHeader、三档密度、等宽弹性列、选中行/悬停、↑/⇅ 可排序表头、24pt 渐变边缘渐隐、rowgroup/row/columnheader/cell 语义；4/4 测试、3/3 画廊、audit 210 文件 0 违规 |
+| data-table | 2026-12-24 | `packages/tone/src/ui/data-table.tsx`、`packages/tone/src/looks/data-table.ts`、`packages/tone/src/ui/checkbox.tsx`、`tests/components/{data-table.test.tsx,entries/data-table.tsx}`、`gallery/src/{demos,shots}/data-table.tsx`、`docs-site/src/content/api/data-table.{zh,en}.md`、`docs/screenshots/data-table/{light,dark}.png`、D-053 | ToneDataTable：NSH DataTable 包装、搜索/facet 工具栏、排序、复选框多选 + 批量条、列显隐、本地/manual 分页、骨架/错误/空态、卡片视图、hideBelowMd、边缘渐隐、密度行高；6/6 测试、3/3 画廊、audit 214 文件 0 违规 |
 
 ## 进行中
 
-- `data-table`（ToneDataTable，2026-12-24 起）：P1 原子，bucket A DataTable；下一步实现数据表格（ToneDataTable）+ 测试 + demo/截图/双语文档
+- `code-block`（ToneCodeBlock，2026-12-24 起）：P1 原子，bucket A TextView (code)；下一步实现代码块（ToneCodeBlock）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -100,6 +101,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #54：`data-table`（ToneDataTable）
+
+- 实现：新 look `packages/tone/src/looks/data-table.ts`（`dataTableLook`：根/纸卡表面/工具栏/搜索 200 与 facet 176/选择条/卡片/错误/空态/骨架/标题与单元格文字样式，`DATA_TABLE_ROW_HEIGHTS` 32/40/48、`DATA_TABLE_HEADER_HEIGHTS` 32/36/44、`DATA_TABLE_ROW_PAD` 6/10/14，`tableClasses` 全主题 token Tailwind 类含 `bg-tone-bg-selected`/`border-tone-border-subtle`/`selected:opacity-100` 等，24pt `fadeStyle`）；新 UI `packages/tone/src/ui/data-table.tsx`（`ToneDataTable<T>` 包装 `nsh/base` DataTable：64→44pt 选择列与行/表头 `ToneCheckbox`（新增 checkbox 可选 `focusable` 透传）；自绘 `renderHeaderCell`/`renderCell` 13pt/500 与 14pt/400 token 文字与列对齐；关闭 NSH 原生列拖拽/缩放/选择与 `selection:null`，多选行经 `rowClasses` 加 `bg-tone-bg-selected`；排序 asc/desc/null（受控/内部）、搜索子串、facet `ToneCombobox multiple`、与 Tone 相同分页显隐/页大小选项与 `TonePagination`、manual 模式、列显隐 `TonePopover`、内联选择条 + `bulkActions`、错误 `role=alert` + 重试、空态、骨架表头/行/卡片、卡片视图（forceMobileView/非桌面/容器 <540，`mobileView="scroll"` 强制表格）、`hideBelowMd` 按 `windowSize().width < 768`、边缘渐隐由 onScroll 驱动；修复 density 传值不响应：`density: () => read(props.density)`）。`ui/index.ts`/`looks/index.ts` 导出；`checkbox.tsx` 新增 `focusable?`。
+- 测试：`tests/components/data-table.test.tsx` 6/6（入口 `entries/data-table.tsx`，浅/深 900×3200 或 700×3200 桌面 Linux）：纸卡表面 token/圆角/边框/阴影、718×236 表格（36+5×40）、44pt 选择列、x=77 内边距、20×20 排序按钮、13pt/500 表头与 14pt/400 单元格 token、P95 右对齐、深色切换恢复；700pt 隐藏 Region + 列显隐浮层隐藏/禁用最后可见/重置；分页、排序 asc/desc/none、facet GET 过滤 7 行、facet 内搜索/清除/重置 12 行；复选框选择/计数/批量 Export/清除/全选本页 5 id/清空、行点击 `row:models`、单元格内动作 `open:chat` 不冒泡；骨架表头/2 行 40pt、错误 alert/重试/中文默认文案、空态动作、卡片全选本页/复选框/动作隔离/卡片点击；受控 page/selection/search/sort、manual 第 2 页/12 行、密度表高 96/116/140。
+- Demo/截图：`gallery/src/demos/data-table.tsx` 新增 **Data Table 卡片**（Table 之后）：团队目录（搜索、Team facet、可排序 Name/Commits、受控选择 Ada + Export 批量条、列显隐、分页、状态行 `demo-dtable-status`）；`gallery/App.test.tsx` 3/3（排序 asc、选 Ben、下一页、点击 Eva `open:eva`、搜索 design、清除）；`shots/data-table.tsx`；新增卡片改变 flex-wrap：headless 8020→7680、Web 1100×7530→1100×7330；`docs/screenshots/data-table/{light,dark}.png` 760×590 目检与 gallery 重拍。
+- 文档：`docs-site/src/content/api/data-table.{zh,en}.md`（order 54；特性/用法/Props/实测 token 与布局/验证，记录与 Tone 差异：NSH 虚拟化 grid 而非 TanStack 表格、固定行高、复选框选择而非行 tabIndex/键盘激活、无列缩放移动、无 facet 计数、内联批量条替代 FloatingBar、内联空态/错误、骨架静态表头、分页英文、无 IME 草稿防护、hover part 可叠加选中行、`getRowId` 可选、`className` 映射）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 214 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（65/222）；TSV `audit=pass`；决策 D-053；下一项 `code-block` 已置 in_progress。
+
 
 ### 2026-12-24 · P1 组件 #53：`table`（ToneTable）
 

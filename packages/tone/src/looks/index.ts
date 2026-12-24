@@ -37,3 +37,4 @@ export * from "./pagination";
 export * from "./collapsible";
 export * from "./tree-view";
 export * from "./table";
+export * from "./data-table";
