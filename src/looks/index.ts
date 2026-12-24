@@ -11,3 +11,4 @@ export * from "./tabs";
 export * from "./meter";
 export * from "./disclosure";
 export * from "./badge";
+export * from "./kbd";
