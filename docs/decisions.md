@@ -235,6 +235,13 @@
 - **验证**：`tests/components/split-button.test.tsx` 2/2（几何接缝/圆角/尺寸、主按钮与菜单动作、危险/Escape/禁用/加载/checkbox+radio/受控、深色 token）；look-guard 通过；audit 132 文件 0 违规；harness ALL PASS 17/17；截图 760×320（`docs/screenshots/split-button/{light,dark}.png`）；gallery 3/3（1100×3860）。
 - **证据**：`packages/tone/src/{ui/split-button.tsx,looks/split-button.ts}`、`tests/components/{split-button.test.tsx,entries/split-button.tsx}`、`gallery/src/{demos,shots}/split-button.tsx`、`docs-site/src/content/api/split-button.{zh,en}.md`、`docs/screenshots/split-button/{light,dark}.png`。
 
+### D-033 Carousel（P1 `carousel`，2026-12-24）
+- **决定**：
+  - 新 look `packages/tone/src/looks/carousel.ts`：`carouselLook` 提供根 gap/alignSelf、`focusRing` 根焦点、视口 height（默认 180）、幻灯片 `subtle`/`surface`/`plain` 框（半径 `radii.md` 10、subtle/surface 边 1 `tone-border`、non-plain padding 16）、28/32pt raised 圆形箭头及其 hover/active(0.96)/focus/disabled(45%) 状态、20/28pt 分页项命中区、6pt `tone-border-strong` 圆点、12×6pt `tone-ink` 药丸 `indicatorStyle` 与左右旋转/`chevron-*` 图标尺寸（14/16）。
+  - `packages/tone/src/ui/carousel.tsx` 的 `ToneCarousel` 包装 `nsh/base` 全套 Carousel 部件：声明式 `slides`、受控 `index`/`defaultIndex`、`onChange({index})` + `onIndexChange(index)`、`orientation`/`looping`（创建时固定）、`controls`/`pagination`、`height`、`slideVariant`/`slideStyle`、可访问名称覆盖（默认幻灯片 `<n> of <count>: <label>`、分页项 `label` 或 `Slide <n>`）；`autoPlay` 默认 false、`autoPlayInterval` 默认 4000 最小 300，到点前进并回卷，悬停/聚焦/拖动时暂停，卸载清理计时器；`testID` 派生整套子项 id（含 `-frame`）。
+- **验证**：`tests/components/carousel.test.tsx` 3/3（触摸几何/状态/控件/点/滑动/循环/垂直/受控/plain；深色指针 token 与键盘 Right/End/Home/Left；手动时钟自动播放 4000ms 回卷与悬停暂停）；look-guard 通过；audit 136 文件 0 违规；harness ALL PASS 17/17；截图 760×350（`docs/screenshots/carousel/{light,dark}.png`）；gallery 3/3（web 截图 1100×3970，headless App 布局 4340）。
+- **证据**：`packages/tone/src/{ui/carousel.tsx,looks/carousel.ts}`、`tests/components/{carousel.test.tsx,entries/carousel.tsx}`、`gallery/src/{demos,shots}/carousel.tsx`、`docs-site/src/content/api/carousel.{zh,en}.md`、`docs/screenshots/carousel/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

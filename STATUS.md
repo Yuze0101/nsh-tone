@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 33/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 39/222 条目，总完成 44/222
-- **上一个完成**：`split-button`（ToneSplitButton）—— 两个相连的 `ToneButton`（主操作 + chevron 触发器）+ `ToneDropdownMenu` / `nsh/base` `Menu` + `looks/split-button.ts`：主按钮右侧圆角 0、触发器左侧圆角 0 且 `marginLeft: -1` 覆盖 1pt 接缝；primary/accent/secondary/ghost/destructive × xs/sm/md/lg（触发器映射 icon 尺寸同高方形）；打开 chevron 旋转 180° 160ms（reduceMotion 即时）；`onPress`/`onSelect`/`items`、默认 bottom+end+offset4、`presentation="auto"`、受控 `open`/`defaultOpen`/`onOpenChange`；`disabled` 锁两半 45%、`menuDisabled` 仅锁触发器、`loading` 仅锁主按钮且菜单可用；实测点击/菜单选择/危险/Escape/变体尺寸/加载/checkbox+radio/受控/深色；test 2/2、demo、双语文档、760×320 light/dark 截图、audit pass
-- **下一个**：`carousel`（轮播画廊 ToneCarousel，P1 原子，bucket A Carousel）
+- **进度**：components 34/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 40/222 条目，总完成 45/222
+- **上一个完成**：`carousel`（ToneCarousel）—— `nsh/base` `Carousel` 全家族（Content/Item/Previous/Next/Pagination/PaginationItem）+ `looks/carousel.ts`：声明式 `slides`、subtle/surface/plain 幻灯片框（圆角 10、padding 16）、raised 圆形箭头 28/32pt（`tone-bg-surface`/`tone-border-strong`/`shadowXs`、hover/active 0.96/焦点双环/禁用 45%）、分页点 20/28pt 命中区 + 6pt 点 + 12×6pt `tone-ink` 滑动药丸指示器；水平/垂直、`looping`、受控 `index`/`defaultIndex`、`onChange`+`onIndexChange`；原生滑动/滚轮/方向键/Home/End 与边界禁用；`autoPlay`（4000ms 最小 300ms，末尾回卷，悬停/聚焦/拖动暂停）；实测 3/3（触摸、深色指针与键盘、手动时钟自动播放）；test 3/3、demo、双语文档、760×350 light/dark 截图、audit pass
+- **下一个**：`sound`（微声效反馈 ToneSoundProvider，P1 原子，bucket A Sound/AudioPlayer）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，44/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，45/222 done）
 
 ## 已完成
 
@@ -62,10 +62,11 @@
 | toolbar | 2026-12-24 | `packages/tone/src/ui/toolbar.tsx`、`packages/tone/src/looks/toolbar.ts`、`tests/components/{toolbar.test.tsx,entries/toolbar.tsx}`、`gallery/src/demos/toolbar.tsx`、`gallery/src/shots/toolbar.tsx`、`docs-site/src/content/api/toolbar.{zh,en}.md`、`docs/screenshots/toolbar/{light,dark}.png` | nsh/base Toolbar/ToolbarGroup/ToolbarSeparator + toolbarLook/toolbarGroupLook/toolbarSeparatorLook：raised/outline/ghost、圆角 10、sm/md/lg 内边距 3/4/6 与间距 2/4/6、竖线 16/20/24、水平/垂直、fullWidth/wrap、命名分组、整栏/分组禁用 45%、toolbar 角色与键盘漫游；实测点击/禁用/垂直/换行/桌面键盘/深色；nsh test 2/2；760×200 截图 + gallery 1100×3680；harness 17/17；audit pass |
 | scroll-area | 2026-12-24 | `packages/tone/src/ui/scroll-area.tsx`、`packages/tone/src/looks/scroll.ts`、`tests/components/{scroll-area.test.tsx,entries/scroll-area.tsx}`、`gallery/src/demos/scroll-area.tsx`、`gallery/src/shots/scroll-area.tsx`、`docs-site/src/content/api/scroll-area.{zh,en}.md`、`docs/screenshots/scroll-area/{light,dark}.png` | nsh Scroll + nsh/base Scrollbar + scrollAreaLook：plain/outline/raised/subtle、内容 padding；覆盖滚动条 12pt tone-rail 轨道（内缩 4/padding 3/圆角 6）+ 6pt muted 55% 滑块、垂直/水平；mode scrolling/hover/always、motion 默认（reduceMotion 即时）、minThumbLength 36、scrollbar=false；原生滚轮/吸附/事件透传；实测纵向 120/横向 150 偏移、轨道几何、浅深色与实时切换；nsh test 2/2；760×260 截图 + gallery 1100×3860；harness 17/17；audit pass |
 | split-button | 2026-12-24 | `packages/tone/src/ui/split-button.tsx`、`packages/tone/src/looks/split-button.ts`、`tests/components/{split-button.test.tsx,entries/split-button.tsx}`、`gallery/src/demos/split-button.tsx`、`gallery/src/shots/split-button.tsx`、`docs-site/src/content/api/split-button.{zh,en}.md`、`docs/screenshots/split-button/{light,dark}.png` | 双 ToneButton 拼接 + ToneDropdownMenu/nsh/base Menu + splitButtonLook：主右/触发器左圆角 0 + -1pt 重叠；5 变体（无 link）× xs/sm/md/lg（触发器 icon 尺寸同高方形）；chevron 旋转 180° 160ms；onPress/onSelect/items、bottom+end、auto/popover/sheet、受控 open/onOpenChange；disabled 两半 45%、menuDisabled、loading 主按钮忙碌且菜单可用；实测点击/选择/危险/禁用/Escape/加载/checkbox+radio/受控/深色；nsh test 2/2；760×320 截图；gallery 1100×3860；audit pass |
+| carousel | 2026-12-24 | `packages/tone/src/ui/carousel.tsx`、`packages/tone/src/looks/carousel.ts`、`tests/components/{carousel.test.tsx,entries/carousel.tsx}`、`gallery/src/demos/carousel.tsx`、`gallery/src/shots/carousel.tsx`、`docs-site/src/content/api/carousel.{zh,en}.md`、`docs/screenshots/carousel/{light,dark}.png` | nsh/base Carousel 全家族 + carouselLook：slides 声明式、subtle/surface/plain 框、raised 圆形箭头 28/32pt、分页点 20/28pt 命中区 + 6pt 点 + 12×6pt 药丸指示器；horizontal/vertical、looping、受控 index、onChange+onIndexChange；原生滑动/滚轮/键盘/边界禁用；autoPlay（4000ms、回卷、悬停暂停）；实测 3/3；760×350 截图 + gallery 1100×3970；harness 17/17；audit pass |
 
 ## 进行中
 
-- `carousel`（ToneCarousel，2026-12-24 起）：P1 原子，bucket A Carousel；读档后基于 nsh/base Carousel 实现轮播画廊（帧/指示器/自动播放/滑动） + 测试 + demo/截图/双语文档
+- `sound`（ToneSoundProvider，2026-12-24 起）：P1 原子，bucket A Sound/AudioPlayer；读档后基于 nsh Sound/AudioPlayer/音频能力实现微声效反馈（音效注册/播放/开关/降级） + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -80,6 +81,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #34：`carousel`（ToneCarousel）
+
+- 实现：新 look `packages/tone/src/looks/carousel.ts`（`carouselLook`，`looks/index.ts` 导出）+ `packages/tone/src/ui/carousel.tsx`（`ui/index.ts` 导出）。包装 `nsh/base` `Carousel`/`CarouselContent`/`CarouselItem`/`CarouselPrevious`/`CarouselNext`/`CarouselPagination`/`CarouselPaginationItem`：`slides` 声明式（id/label/accessibilityLabel/content/testID）；subtle（`tone-bg-subtle`+`tone-border`）/surface（`tone-bg-surface`+`tone-border`）/plain 幻灯片框（圆角 10、padding 16）；raised 圆形箭头 28/32pt（`tone-bg-surface`+`tone-border-strong`+`shadowXs`，hover `tone-bg-hover`/`tone-border-hover`，active `tone-bg-active`+scale 0.96，focus 双环，disabled 45%，图标 14/16 水平 `chevron-right`（上一张旋转 180°）/垂直 `chevron-down`）；分页项 20/28pt 命中区 + 6pt `tone-border-strong` 圆点 + 12×6pt `tone-ink` 药丸指示器（`indicatorStyle` 原生滑动）；`orientation` 水平/垂直、`looping`、`height`（默认 180）、`controls`/`pagination` 开关、受控 `index`/`defaultIndex`、`onChange({index})`+`onIndexChange`、可访问名称覆盖；`autoPlay`（默认关闭，间隔默认 4000 最小 300，末尾回卷，悬停/聚焦/拖动暂停，卸载 cleanup）；`testID` 派生 `-content`/`-prev`/`-next`/`-dots`/`-slide-i`/`-slide-i-frame`/`-dot-<id|i>`
+- 测试：`tests/components/carousel.test.tsx` 3/3（浅色触摸：region/"Featured slides" 与 7 个子项顺序、320×150 视口、subtle 框 `#fafafaff`/`#e8e8ebff`/边 1/圆角 10/标题 x=框+17、32×32 箭头 `prev.x=content.x` 与 `next` 右对齐/`#ffffffff`/`#d4d4d8ff`/圆角 16/阴影/禁用 45%、分页组与四项 selected/28×28 命中区；Next→basic:1、dot-theme 选中、slide1 x=content.x、Prev→0 事件 `basic:1|basic:0`、点 Gallery→2/Tokens→3 后 Next 禁用 45% 且抛 `ERR_NSH_TEST_DISABLED`、滑动回 2 再滑 3；looping 2→0→2 箭头始终可用；垂直 260×150 slide1.y=content.y+150/slide2 clipped/Next 后 vertical:1 且 slide1 到 content.y；minimal 隐藏箭头分页、plain 框无底无边、滑动得 minimal:1；受控 c-ctl Next 记 `ctl:1`+`ctlIndex:1`、外部 Go 2 后 `ctl:2`/dot-c 选中/Next 禁用/surface 框 `#ffffffff`；深色 linux：箭头 28×28 圆角 14/点 20×20、subtle `#121213ff`/`#262629ff`、surface `#171719ff`/`#262629ff`、箭头 `#171719ff`/`#3f3f44ff`/阴影/禁用 45%、Tab×2 后 Right→1/End→3/Home→0/Left 停 0；手动时钟+linux 自动播放：auto:2 过 3900ms 不动、4000ms 回卷 auto:0 并记录、再 4100ms 到 1、悬停内容 9000ms 保持 1、移到外部 4100ms 到 2）；look-guard 通过
+- Demo/截图：`gallery/src/demos/carousel.tsx`（独立 Carousel 卡片：4 张 Tone 特性幻灯片 + looping + 状态行）与 `gallery/App.test.tsx` 断言（region/"Tone features"、初始 `Slide 1 / 4 · Design tokens`、Next `Slide 2 / 4 · Theme pipeline`、点 Gallery `Slide 4 / 4 · Gallery shell`、再 Next 回 `Slide 1 / 4 · Design tokens`）；`gallery/src/shots/carousel.tsx`（默认第 2 页、四点上第二项墨色药丸、左右 raised 箭头）→ `docs/screenshots/carousel/{light,dark}.png`（760×350，视觉复查）；gallery web 截图高度调为 **1100×3970**（headless App 测试布局 4340 确保全部卡片可见；两者分别写入 `gallery/.shots/Screenshots.test.tsx`、`tests/gallery.test.ts` 与 `gallery/App.test.tsx`）；gallery light/dark 重拍；gallery 3/3
+- 文档：`docs-site/src/content/api/carousel.{zh,en}.md`（order 34）
+- 审计/门禁：`node scripts/tone.mjs audit` 136 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 45/222；TSV `audit=pass`；决策 D-033
 
 ### 2026-12-24 · P1 组件 #33：`split-button`（ToneSplitButton）
 

@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3860 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4340 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -13,6 +13,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Tabs · Progress · Slider 标签、进度与滑块",
     "Disclosure 披露",
     "Overlays & Menus 浮层与菜单",
+    "Carousel 轮播画廊",
     "Surfaces & Scope 表面与作用域",
     "Status & Icons 图标集",
   ]) {
@@ -60,6 +61,15 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await app.waitFor("id:demo-split-save-menu-delete", { timeout: 2000 });
   await app.press("id:demo-split-save-menu-delete");
   await app.waitFor("text:Menu: Delete draft", { timeout: 2000 });
+  expect(app.accessibility("id:demo-carousel-slides")!.role).toBe("region");
+  expect(app.accessibility("id:demo-carousel-slides")!.label).toBe("Tone features");
+  expect(app.texts("id:demo-carousel-status")[0]).toBe("Slide 1 / 4 · Design tokens");
+  await app.press("id:demo-carousel-slides-next");
+  await app.waitFor("text:Slide 2 / 4 · Theme pipeline", { timeout: 2000 });
+  await app.press("id:demo-carousel-slides-dot-gallery");
+  await app.waitFor("text:Slide 4 / 4 · Gallery shell", { timeout: 2000 });
+  await app.press("id:demo-carousel-slides-next");
+  await app.waitFor("text:Slide 1 / 4 · Design tokens", { timeout: 2000 });
   await app.press("id:demo-tg-align-item-right");
   await app.waitFor("text:Align right · Format bold+italic · Emphasis bold · Pinned none", { timeout: 2000 });
   await app.press("id:demo-tg-bookmark");
@@ -86,7 +96,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3860 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4340 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -113,7 +123,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3860 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4340 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });

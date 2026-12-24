@@ -12,6 +12,7 @@ import { ToggleGroupDemo } from "./src/demos/toggle-group";
 import { ToolbarDemo } from "./src/demos/toolbar";
 import { ScrollAreaDemo } from "./src/demos/scroll-area";
 import { SplitButtonDemo } from "./src/demos/split-button";
+import { CarouselDemo } from "./src/demos/carousel";
 import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
@@ -370,6 +371,9 @@ function App() {
             <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
               <View style={{ ...toastLook(), paddingVertical: 8, paddingHorizontal: 10 }}><Text style={toastText()}>Shadow card: {toneFinishes().elevation.shadowCard.slice(0, 26)}…</Text></View>
             </View>
+          </GalleryCard>
+          <GalleryCard title="Carousel 轮播画廊" hint="ToneCarousel · framed slides · looping · swipe + keys">
+            <CarouselDemo />
           </GalleryCard>
         </View>
         <Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text>
