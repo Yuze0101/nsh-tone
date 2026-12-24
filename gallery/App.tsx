@@ -15,6 +15,7 @@ import { SplitButtonDemo } from "./src/demos/split-button";
 import { CarouselDemo } from "./src/demos/carousel";
 import { SoundDemo } from "./src/demos/sound";
 import { InputDemo } from "./src/demos/input";
+import { NumberFieldDemo } from "./src/demos/number-field";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
 import { RadioGroupDemo } from "./src/demos/radio-group";
@@ -159,10 +160,12 @@ function ButtonsSection() {
 
 function FieldsSection() {
   return (
-    <GalleryCard title="Fields 表单" hint="ToneField · ToneInput · ToneSelect · ToneCombobox · error · clear">
+    <GalleryCard title="Fields 表单" hint="NumberField · ToneField · ToneInput · ToneSelect · ToneCombobox · error · clear">
       <FieldDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <InputDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <NumberFieldDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
       <SelectDemo />
       <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />

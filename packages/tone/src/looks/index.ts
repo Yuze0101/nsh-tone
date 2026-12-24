@@ -20,3 +20,4 @@ export * from "./toolbar";
 export * from "./scroll";
 export * from "./split-button";
 export * from "./carousel";
+export * from "./number-field";

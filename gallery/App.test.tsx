@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4340 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4460 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -71,6 +71,21 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await app.waitFor("text:Slide 4 / 4 · Gallery shell", { timeout: 2000 });
   await app.press("id:demo-carousel-slides-next");
   await app.waitFor("text:Slide 1 / 4 · Design tokens", { timeout: 2000 });
+  const nfTexts = app.texts().join("|");
+  expect(nfTexts).toContain("Must be at least 1");
+  expect(app.accessibility("role:spinbutton[Tickets]")!.value).toBe("2");
+  expect(app.accessibility("role:spinbutton[Price]")!.value).toBe("19.95");
+  expect(app.texts("id:demo-nf-status")[0]).toBe("Tickets 2 · Price 19.95 · Temp empty · Qty 0");
+  await app.press("id:demo-nf-tickets-increment");
+  await app.waitFor("text:Tickets 3 · Price 19.95 · Temp empty · Qty 0", { timeout: 2000 });
+  await app.press("id:demo-nf-price-increment");
+  await app.waitFor("text:Tickets 3 · Price 20 · Temp empty · Qty 0", { timeout: 2000 });
+  await app.press("id:demo-nf-temp-increment");
+  await app.waitFor("text:Tickets 3 · Price 20 · Temp 0.5 · Qty 0", { timeout: 2000 });
+  await app.press("id:demo-nf-quantity-increment");
+  await app.waitFor("text:Tickets 3 · Price 20 · Temp 0.5 · Qty 1", { timeout: 2000 });
+  expect(app.shows("text:Must be at least 1")).toBe(false);
+  expect(app.shows("text:Whole units only")).toBe(true);
   await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 5000 });
   await app.press("id:demo-sound-click");
   await app.waitFor("text:Played: click", { timeout: 2000 });
@@ -106,7 +121,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4340 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4460 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -133,7 +148,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4340 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4460 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });

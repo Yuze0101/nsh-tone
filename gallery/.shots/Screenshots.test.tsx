@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 3970 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 4160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 3970 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 4160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -515,5 +515,19 @@ test("sound dark screenshot", async () => {
   await app.waitFor("text:ToneSoundProvider", { timeout: 10000 });
   await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/sound/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("number-field light screenshot", async () => {
+  const app = await open("../src/shots/number-field.tsx", { colorScheme: "light", width: 760, height: 290 });
+  await app.waitFor("text:ToneNumberField", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/number-field/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("number-field dark screenshot", async () => {
+  const app = await open("../src/shots/number-field.tsx", { colorScheme: "dark", width: 760, height: 290 });
+  await app.waitFor("text:ToneNumberField", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/number-field/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

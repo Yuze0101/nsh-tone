@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 35/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 11/92 条目，总完成 46/222
-- **上一个完成**：`sound`（ToneSoundProvider）—— 无界面 NSH `Sound` 提供者 + 共享 `toneSound` 控制器：运行时内存合成六种语义音效（click/toggle/open/close/success/error，22.05 kHz 16-bit 单声道 WAV，零二进制资源）；`preload` 默认并行加载 / `preload={false}` 首次播放惰性加载并在解码后按当时选项排队播放一次；主音量与单次 `volume`（0–1 相乘）和 `rate`（0.5–2）钳制、`onPlay` 报告生效值；`enabled=false` 停止全部已解码音效；`Sound.available()` false 降级、解码失败仅记录 `{name,code,message}` 并将该音效本次生命周期标为失败不再重试，其余照常；卸载 `dispose` 全部并复位配置；实测 3/3（`app.audio()` 验证 load/play/stop/unload、惰性队列、decode 失败隔离）；test 3/3、demo、双语文档、760×240 light/dark 截图、audit pass
-- **下一个**：`number-field`（数字步进框 ToneNumberField，P1 原子，bucket A NumberInput）
+- **进度**：components 36/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 12/92 条目，总完成 47/222
+- **上一个完成**：`number-field`（ToneNumberField）—— 包装 `nsh/base` `NumberInput` + `looks/number-field.ts`：凹槽输入井（`tone-bg-input`/`tone-border-control`/`radii.md` 10/`inputTrough`）、hover/focus-within 强调边 + 3pt 光环、invalid danger + 光环、disabled 50%；贴边 `−`/`+` 步进按钮（指针 28/32/38pt、触摸 44pt，token 状态类 hover/active/disabled 45%、减动效）、`controlsRight` 右列；`prefix`/`suffix`、`size` sm/md/lg 32/36/42 + `align`、`label`/`required`/`description`/`error`（alert 行，替换 description）/`invalid`；保留基座受控/非受控、`min`/`max`/`step`、全角与小数逗号、Up/Down/PageUp/PageDown、submit/blur 钳制与 spinbutton；实测 3/3（触摸几何/深浅 token/步进钳制/本地化输入/禁用只读、linux 键盘/焦点环/悬停/Tab 钳制）；test 3/3、demo、双语文档、760×290 截图、audit pass
+- **下一个**：`otp-input`（验证码输入 ToneOtpInput，P1 原子，bucket A OtpInput）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，46/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，47/222 done）
 
 ## 已完成
 
@@ -64,10 +64,11 @@
 | split-button | 2026-12-24 | `packages/tone/src/ui/split-button.tsx`、`packages/tone/src/looks/split-button.ts`、`tests/components/{split-button.test.tsx,entries/split-button.tsx}`、`gallery/src/demos/split-button.tsx`、`gallery/src/shots/split-button.tsx`、`docs-site/src/content/api/split-button.{zh,en}.md`、`docs/screenshots/split-button/{light,dark}.png` | 双 ToneButton 拼接 + ToneDropdownMenu/nsh/base Menu + splitButtonLook：主右/触发器左圆角 0 + -1pt 重叠；5 变体（无 link）× xs/sm/md/lg（触发器 icon 尺寸同高方形）；chevron 旋转 180° 160ms；onPress/onSelect/items、bottom+end、auto/popover/sheet、受控 open/onOpenChange；disabled 两半 45%、menuDisabled、loading 主按钮忙碌且菜单可用；实测点击/选择/危险/禁用/Escape/加载/checkbox+radio/受控/深色；nsh test 2/2；760×320 截图；gallery 1100×3860；audit pass |
 | carousel | 2026-12-24 | `packages/tone/src/ui/carousel.tsx`、`packages/tone/src/looks/carousel.ts`、`tests/components/{carousel.test.tsx,entries/carousel.tsx}`、`gallery/src/demos/carousel.tsx`、`gallery/src/shots/carousel.tsx`、`docs-site/src/content/api/carousel.{zh,en}.md`、`docs/screenshots/carousel/{light,dark}.png` | nsh/base Carousel 全家族 + carouselLook：slides 声明式、subtle/surface/plain 框、raised 圆形箭头 28/32pt、分页点 20/28pt 命中区 + 6pt 点 + 12×6pt 药丸指示器；horizontal/vertical、looping、受控 index、onChange+onIndexChange；原生滑动/滚轮/键盘/边界禁用；autoPlay（4000ms、回卷、悬停暂停）；实测 3/3；760×350 截图 + gallery 1100×3970；harness 17/17；audit pass |
 | sound | 2026-12-24 | `packages/tone/src/ui/sound.tsx`、`tests/components/{sound.test.tsx,entries/sound.tsx,entries/sound-lazy.tsx,entries/sound-error.tsx}`、`gallery/src/demos/sound.tsx`、`gallery/src/shots/sound.tsx`、`docs-site/src/content/api/sound.{zh,en}.md`、`docs/screenshots/sound/{light,dark}.png` | 无界面 ToneSoundProvider + toneSound + useToneSound：六种语义音效运行时合成 22.05kHz PCM16 单声道 WAV（零资源）；默认并行 preload / 惰性首次播放排队；主音量 × 单次 volume 钳制 0–1、rate 0.5–2、onPlay 生效值；enabled 关闭停止全部；Sound.available false 降级、单项 decode 失败隔离不重试、其余照常；卸载 dispose 全部并复位；onReady 每代一次；实测 3/3（app.audio 检查 load/play/stop/unload、惰性队列、decode 失败隔离）；760×240 截图 + gallery 卡片与 Carousel 同排（1100×3970）；harness 17/17；audit pass |
+| number-field | 2026-12-24 | `packages/tone/src/ui/number-field.tsx`、`packages/tone/src/looks/number-field.ts`、`tests/components/{number-field.test.tsx,entries/number-field.tsx}`、`gallery/src/demos/number-field.tsx`、`gallery/src/shots/number-field.tsx`、`docs-site/src/content/api/number-field.{zh,en}.md`、`docs/screenshots/number-field/{light,dark}.png` | nsh/base NumberInput + numberFieldLook：凹槽井、hover/focus 环/danger/禁用 50%、贴边 −/+ 步进（指针 28/32/38、触摸 44、状态类 + 减动效）、controlsRight 右列、prefix/suffix、sm/md/lg 32/36/42、align、label/description/error alert/invalid；保留受控/非受控、min/max/step、全角/小数逗号、键盘与 submit/blur 钳制、spinbutton；实测 3/3；760×290 截图；gallery Fields 卡片 + 1100×4160；harness 17/17；audit pass |
 
 ## 进行中
 
-- `number-field`（ToneNumberField，2026-12-24 起）：P1 原子，bucket A NumberInput；读档后基于 nsh/base NumberInput 能力实现数字步进框（数值解析/步进/边界/格式/受控与校验）+ 测试 + demo/截图/双语文档
+- `otp-input`（ToneOtpInput，2026-12-24 起）：P1 原子，bucket A OtpInput；读档后基于 nsh/base OtpInput 能力实现验证码输入（分格输入/粘贴/掩码/分组/校验/受控）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -82,6 +83,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #36：`number-field`（ToneNumberField）
+
+- 实现：新 look `packages/tone/src/looks/number-field.ts`（`numberFieldLook`、`NUMBER_FIELD_STEPPER_CLASS`，`looks/index.ts` 导出）+ `packages/tone/src/ui/number-field.tsx`（`ui/index.ts` 导出 `ToneNumberField` 与尺寸/对齐类型）。包装 `nsh/base` `NumberInput`：凹槽输入井（`tone-bg-input` + 1px `tone-border-control` + `radii.md` 10 + `inputTrough` + 过渡 + `overflow:hidden`）；hover `tone-border-hover`（禁用/出错时不生效）；focus-within/focus-visible 强调边 `tone-control-accent` + 3pt `inputFocusRing`；invalid 边 `tone-danger` + `dangerFocusRing`；disabled opacity 0.5。高度 sm/md/lg 32/36/42pt；输入 13pt（lg 15pt）`tabular-nums`、默认居中、`align` start/center/end；贴边 `−`/`+` 按钮宽度指针 28/32/38、触摸 44pt，符号 14/16/18pt/500 `tone-ink-muted`，状态类 `enabled:hover:bg-tone-bg-hover active:bg-tone-bg-active disabled:opacity-45 transition-colors motion-reduce:transition-none`（已用 web hover 截图确认 hover 背景生效）；`controlsRight` 右列同宽、上加下减；`prefix`/`suffix` 字符串 13pt 静音墨 + 8pt 内边距、JSX 原样；`label`/`required` `*`/`description`/`error`（非空显示 `role="alert"` 行 + circle-alert，替换 description；`true` 仅标红）/`invalid`；`testID` 落 NumberInput 根并派生 `-label`/`-decrement`/`-increment`/`-error`/`-description`；`accessibilityLabel` 回退 label→placeholder，invalid 传 `accessibilityState`。基座保留全部数字行为（全角/句号/逗号、Up/Down、PageUp/Down、Home/End、按钮不夺焦点、失焦/回车钳制、spinbutton）；`controlsRight` 同基座创建时固定；未加 clear 按钮/自定义精度
+- 测试：`tests/components/number-field.test.tsx` 3/3（触摸 1000×760：标签/说明/错误文本与 `Price|−|$|USD|+|Temperature|°C|+|−` 顺序；spinbutton 名称/值（Tickets 2、Price 19.95、Disabled 5 且 disabled、Locked 7、Quantity 0）；32/36/42 高度、触摸 44pt 按钮中心和控件右列几何；浅色 `#ffffffff`/`#8c8c91ff`/圆角 10/内阴影、符号 16/500、sm14 lg18、前后缀 13pt `#505056ff`、禁用 opacity .5、只读 1；错误 `#ce2d32ff` + alert + 描述切换、error=true；深色边 `#6d6d73ff`/错边 `#cb3c41ff`/符号前后缀 `#b4b4baff`。交互：− 2→1、到 min 按钮禁用且 `ERR_NSH_TEST_DISABLED`、+ 回 2；外部 Set 42→42，聚焦后 submit 钳制 10（changes 以 basic:1|basic:2|basic:10 开头，submits=basic:10，max 时 + 禁用抛错），外部 null 清空；Price + 19.95→20.00（读数 20）、clear→null、输入 `2,5`→2.5 后 +→2.55、全角 `－１２。５`→-12.5 后 submit→0（submits 含 price:0）；非受控 Free clear 后 `1.25` 逐级上报 `free:null|free:1|free:1.2|free:1.25`，`2,5` 显示 `2,5` 后 + 得 `3,0`（`free:2|free:2.5|free:3`）；controlsRight 空值 +→0.5、−→0.0；Small 0→1、Large 10→20、外部 Price 5.5；禁用/只读 type 报 `not editable` 且值保持，步进按钮禁用抛 `ERR_NSH_TEST_DISABLED`。linux 浅色 1000×760：指针几何 sm/md/lg（中心 28/32/38 宽），空 type 聚焦 `basic:focus`、边框 `#09090bff` + 3pt 光环；Up/Down/PageUp/PageDown 3→2→10→1；输入 9 得 19 越界，Tab 后钳制 10、事件 `basic:focus|basic:blur`、边框回 `#8c8c91ff` 光晕消失；hover `#717176ff`、禁用不 hover；invalid 聚焦 `#ce2d32ff` + 3pt 危险光环）；`nsh check` 通过
+- Demo/截图：`gallery/src/demos/number-field.tsx` 放入 Fields 卡片（Input 与 Select 之间，hint 加 `NumberField`；Tickets 必填+说明、Price `$`/`USD`、Temp `°C`+controlsRight、Quantity 初值 0 显示 `Must be at least 1`、Locked 禁用、状态行）；`gallery/App.test.tsx` 断言初始错误与 `Tickets 2 · Price 19.95 · Temp empty · Qty 0`，依次按 + 得 `Tickets 3 · Price 20 · Temp 0.5 · Qty 1`、错误消失出现 `Whole units only`；`gallery/src/shots/number-field.tsx`（760×290，7 个字段两行，宽 130/180/200/130 令第二行不换行；截图视觉复查）；`docs/screenshots/number-field/{light,dark}.png`；gallery headless 高度 4340→4460，web 截图 3970→4160；重拍 gallery light/dark；gallery 3/3
+- 文档：`docs-site/src/content/api/number-field.{zh,en}.md`（order 36）
+- 审计/门禁：look-guard 3/3；audit 143 文件 0 违规；harness ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 47/222；TSV `audit=pass`；决策 D-035
 
 ### 2026-12-24 · P1 组件 #35：`sound`（ToneSoundProvider）
 
