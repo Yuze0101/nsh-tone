@@ -134,6 +134,16 @@
 - **验证**：`tests/fonts-check` `nsh check` ✅、`nsh test` 2/2 ✅（全部 4 feature 注册并等待 ready：Inter Variable/Instrument Sans/IBM Plex Mono/MiSans VF/HarmonyOS Sans SC/OPPO Sans 4.0 全部注册；`spanStyle` 家族栈、weight 600、布局尺寸、`SystemOnly.tsx` 仅系统入口 29KB bundle 不含任何字体）；`node --test tests/fonts.test.ts` 4/4（hash/WOFF2/模块隔离/许可）；`build-fonts --check` 通过；既有 runtime/looks/icons 测试仍绿。
 - **证据**：`packages/tone/fonts/`、`packages/tone/src/fonts/`、`packages/tone/src/generated/fonts/`、`scripts/build-fonts.ts`、`tests/fonts-check/`、`tests/fonts.test.ts`。
 
+### D-021 fork 补效果初版：`cornerExponent`（W-08，2026-12-24）
+- **决定**：
+  - 首个 fork 补丁落在 `vendor/nsh` 分支 `nsh-tone` 提交 `5b5c995`：新增 view style key `cornerExponent`（number，夹 0.5–4.0，null 清除）与 Rust `Styled::corner_exponent(impl IntoReactive<f32>)`。
+  - **Web**：`ViewStyle` 挂载项在 continuous 四角半径后追加第 5 值 exponent（0=默认 1.7）；`nsh.js` `op_s` 存入 `_cornerExponent`，`placeCorners` 输出 `corner-shape: superellipse(K)`，从而精确表达 Tone G² 默认 1.75、胶囊 1.06 与预设 1.5/1.9/2（支持 `corner-shape` 的 Chromium；半径不足时仍 pill 回退）。
+  - **Native**：暂保持 continuous 0.6 平滑（已覆盖 Tone 默认 G² 矩形 / Tone JS squircle 同算法），`cornerExponent` 不改变 native 绘制；精确 native 指数列入 backlog（P1）。
+  - 当前仓库测试仍用已安装 `nsh 0.11.0` CLI（其 `.nsh/types` 无 `cornerExponent`），looks 暂不写入该属性；改用 fork CLI 构建后为 card/button/field 等圆形表面接入 1.75 / 胶囊 1.06（记入假设）。
+  - Backlog（按需，不阻塞 P0）：native 精确指数、nshm 资产导入（替换字体 base64，P1）、公开 Listbox、GPUI/Windows 渐变文字、无 backdrop 平台渐进模糊真模糊。清单与验证见 `docs/spikes/fork-effects.md`。
+- **验证**：`cargo test -p nsh-core --lib corner_exponent` 1/1；`cargo test -p nsh-core --lib style::` 93/93；`cargo check -p nsh-platform-web --lib` 通过；`node --check vendor/nsh/crates/nsh-platform-web/web/nsh.js` 通过。
+- **证据**：`vendor/nsh@5b5c995`（4 文件）、`docs/spikes/fork-effects.md`。
+
 ---
 
 ## Pending（待确认 / 待验证）

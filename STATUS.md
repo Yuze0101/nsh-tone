@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 7/18（W-01..W-07 已完成）
-- **上一个完成**：W-07（P0-5）字体包与 feature 组织：Latin 默认内置（7 WOFF2），CJK 四套按 `nsh-tone/fonts/{misans,harmony,oppo,system}` feature 可选；base64 嵌入 + `registerFont`；授权附齐；`nsh test` 2/2、node test 4/4
-- **下一个**：W-08（P0-9）fork 补效果（自定义 superellipse 指数 1.75/1.06、渐进模糊、渐变文字跨端等；含候选 nshm 资产导入）
+- **进度**：components 0/116 component、0/88 pattern；workstreams 8/18（W-01..W-08 已完成）
+- **上一个完成**：W-08（P0-9）fork 补效果初版：`vendor/nsh@5b5c995` 新增 `cornerExponent`（core style + web `corner-shape:superellipse(K)` + Rust builder）；backlog 清单 `docs/spikes/fork-effects.md`；cargo 测试 93+1、web check、JS syntax 通过
+- **下一个**：W-09（P0-7）gallery 应用 + NSH 测试 harness + 截图脚本
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -25,6 +25,7 @@
 | W-05 | 2026-12-24 | `packages/tone/src/looks/`（11 文件）、`tests/look-guard.test.ts`、`tests/looks-check/`、D-018 | 10 look 家族；守卫禁色字面量；`nsh check` ✅、looks `nsh test` 3/3、node test 16/16 |
 | W-06 | 2026-12-24 | `theme/icons/`、`scripts/build-icons.ts`、`packages/tone/src/icons.tsx`、`tests/icons-check/`、`tests/icons.test.ts`、D-019 | 41 Lucide SVG（ISC）+ 42 native key；25 个 ToneIcon 导出；尺寸 12/14/16/20/24；nsh test 3/3、node test 5/5 |
 | W-07 | 2026-12-24 | `packages/tone/src/fonts/`、`packages/tone/fonts/{manifest.json,licenses,README.md}`、`packages/tone/src/generated/fonts/`、`scripts/build-fonts.ts`、`tests/fonts-check/`、`tests/fonts.test.ts`、D-020 | Latin 3 默认；CJK 4 套 feature 子路径可增减；13 字体嵌入 WOFF2+registerFont；授权附齐；nsh test 2/2、node test 4/4 |
+| W-08 | 2026-12-24 | `vendor/nsh@5b5c995`（`crates/nsh-core/src/style.rs`、`element/style.rs`、`crates/nsh-platform-web/src/encode.rs`、`web/nsh.js`）、`docs/spikes/fork-effects.md`、D-021 | `cornerExponent` 0.5–4 + web `superellipse(K)` 精确渲染；native 0.6 近似；backlog 列明；cargo test 94/94、web check、JS check |
 
 ## 进行中
 
@@ -43,6 +44,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · W-08（P0-9）fork 补效果初版
+
+- `vendor/nsh` 分支 `nsh-tone` 提交 `5b5c995`（基于 `855df3a`）：`cornerExponent` style key（clamp 0.5–4，`OptNumber` + `Number` 应用路径）、`Styled::corner_exponent`、web encode 追加第 5 个角值、`nsh.js` `placeCorners` 用 `superellipse(K)`；core 单测 `corner_exponent_parses_clamps_and_applies`
+- 验证：`cargo test -p nsh-core --lib corner_exponent` 通过；`cargo test -p nsh-core --lib style::` 93/93；`cargo check -p nsh-platform-web --lib` 通过；`node --check .../nsh.js` 通过
+- 记录：`docs/spikes/fork-effects.md`（补丁位置、web/native 语义边界、backlog 表：native 精确指数、nshm 资产导入、公开 Listbox、GPUI/Windows 渐变文字、无 backdrop 渐进模糊）
+- 备注：仓库测试用系统 `nsh 0.11.0`，类型无 `cornerExponent`，looks 暂未写入；换 fork CLI 后给圆角接 1.75 / 胶囊 1.06（假设表）
+- 下一大项：W-09 gallery + 测试 harness + 截图脚本（随后 P0 26 原子组件）
 
 ### 2026-12-24 · W-07（P0-5）字体包与 feature 组织
 
@@ -123,6 +132,7 @@
 | 2026-12-24 | 「6 个强调色」取 Tone `TONE_ACCENT_PRESETS` 前六个（obsidian/terracotta/cobalt/forest/indigo/crimson）；其余精选与 6 个 palette 家族 P1 扩展 | PLAN 写 6 强调，Tone 全集 70+ | P1 扩展主题库时确认 |
 | 2026-12-24 | 自定义 hex accent 的 OKLCH 派生与 status 重校准移植自 Tone `theme-engine.ts`；非精选家族的 status 种子用 Radix 家族 | 与 Tone 自定义 hex 行为一致 | 若需全家族逐项对照，P1 补 |
 | 2026-12-24 | 字体以 base64 嵌进生成 TS + 运行时 `registerFont`（替代 import .woff2），因 NSH 拒绝 app 目录外资产导入；原始 WOFF2 仅保存在 gitignored `theme/fonts/source/` 供重建 | NSH `plugin.rs ship()` 限制；nshm 无资产导入机制 | fork 支持 nshm 资产后改回文件导入（W-08/P1） |
+| 2026-12-24 | `cornerExponent` 的 native 渲染保持 continuous 0.6 近似；精确 native 指数后置 backlog。TSX looks 暂不设置 `cornerExponent`（当前测试用系统 `nsh 0.11.0` 类型无此键），换 fork CLI 后接入 1.75 / 胶囊 1.06 | W-08 fork 初版范围 | P0 组件验收前若用 fork CLI 构建则补上 |
 
 ## 已知偏差 / 待复核
 
