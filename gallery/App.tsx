@@ -79,6 +79,7 @@ import { TreeSelectDemo } from "./src/demos/tree-select";
 import { TransferDemo } from "./src/demos/transfer";
 import { LightboxDemo } from "./src/demos/lightbox";
 import { SegmentedControlDemo } from "./src/demos/segmented-control";
+import { LocaleSwitcherDemo } from "./src/demos/locale-switcher";
 import {
   ToneApp,
   ToneInput,
@@ -547,6 +548,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Segmented Control 分段控制器" hint="pill switcher · sizes · floating / track · full width">
             <SegmentedControlDemo />
+          </GalleryCard>
+          <GalleryCard title="Locale Switcher 语言切换器" hint="6 forms · dialog / popover / menu · i18n">
+            <LocaleSwitcherDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

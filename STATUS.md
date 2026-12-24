@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 75/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 51/92 条目，总完成 86/222
-- **上一个完成**：`segmented-control`（ToneSegmentedControl）—— 胶囊分段切换器：`role=radiogroup` + `role=radio` + 共享元素物理弹簧激活胶囊、floating/track 变体、sm/md/lg 32/36/42pt、图标 + 字符串标签、隐藏 600 粗体占位防行宽跳动、指针/触控内边距与 44pt hitSlop、45% 单选项/整组禁用、双环焦点、fullWidth 等分、横向 Scroll + 原生 12pt 渐隐边、Tab roving/方向键/Home/End 环绕跳过禁用并选中聚焦、Space/Enter、中英文分组读屏名；5/5 测试、760×300 双色截图、双语文档、画廊 Segmented Control 卡片
-- **下一个**：`locale-switcher`（语言切换器 ToneLocaleSwitcher，P1 原子，bucket B Menu/Select + nsh/i18n；已置 in_progress）
+- **进度**：components 76/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 52/92 条目，总完成 87/222
+- **上一个完成**：`locale-switcher`（ToneLocaleSwitcher）—— 语言切换器：outline / ghost / icon / glyph / segmented / inline 六形态、dialog / popover / menu 三浮层、10 个常用 locale 原生名称 + 单色文字字形键帽 + 副标题、1–3 列网格方向键/Home/End 环绕跳过禁用、searchable 搜索、segmented 溢出、<768pt mobileSheet 底部 Sheet、禁用 45%、双环焦点、直连 NSH `setLocale`/`locale()` 同步与中文 UI 文案、深色 token；6/6 测试、760×260 双色截图、双语文档、画廊 Locale Switcher 卡片
+- **下一个**：`floating-bar`（悬浮操作条 ToneFloatingBar，P1 原子，bucket B View + LayoutAnimation；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，86/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，87/222 done）
 
 ## 已完成
 
@@ -104,10 +104,11 @@
 | transfer | 2026-12-25 | `packages/tone/src/ui/transfer.tsx`、`packages/tone/src/looks/transfer.ts`、`tests/components/{transfer.test.tsx,entries/transfer.tsx,entries/transfer-keyboard.tsx}`、`gallery/src/{demos,shots}/transfer.tsx`、`docs-site/src/content/api/transfer.{zh,en}.md`、`docs/screenshots/transfer/{light,dark}.png`、D-072 | ToneTransfer：双栏 listbox、复选指示 + 全选/半选、独立搜索、可见勾选移动、随宽度 420pt 切双栏/堆叠、旋转 chevron、键盘循环/Enter-Space、表单 name、深色；6/6 测试、3/3 画廊、audit 290 文件 0 违规 |
 | lightbox | 2026-12-25 | `packages/tone/src/ui/lightbox.tsx`、`packages/tone/src/looks/lightbox.ts`、`packages/tone/src/theme.ts`、`tests/components/{lightbox.test.tsx,entries/lightbox.tsx}`、`gallery/src/{demos,shots}/lightbox.tsx`、`gallery/src/assets/lightbox-{1,2,3,4}.png`、`docs-site/src/content/api/lightbox.{zh,en}.md`、`docs/screenshots/lightbox/{light,dark}.png`、D-073 | ToneLightbox：常暗全屏 Dialog + Image、缩放/旋转/平移、滚轮/双击/拖拽、缩略图轨、加载/错误、zh/en、主题独立；6/6 测试、3/3 画廊、audit 294 文件 0 违规 |
 | segmented-control | 2026-12-25 | `packages/tone/src/ui/segmented-control.tsx`、`packages/tone/src/looks/segmented-control.ts`、`tests/components/{segmented-control.test.tsx,entries/segmented-control.tsx}`、`gallery/src/{demos,shots}/segmented-control.tsx`、`docs-site/src/content/api/segmented-control.{zh,en}.md`、`docs/screenshots/segmented-control/{light,dark}.png`、D-074 | ToneSegmentedControl：radiogroup/radio + sharedElement 胶囊、floating/track、sm/md/lg、图标、fullWidth、键盘环绕跳过禁用、原生渐隐溢出、禁用、zh/en；5/5 测试、3/3 画廊、audit 298 文件 0 违规 |
+| locale-switcher | 2026-12-25 | `packages/tone/src/ui/locale-switcher.tsx`、`packages/tone/src/looks/locale-switcher.ts`、`tests/components/{locale-switcher.test.tsx,entries/locale-switcher.tsx,entries/locale-switcher-narrow.tsx}`、`gallery/src/{demos,shots}/locale-switcher.tsx`、`docs-site/src/content/api/locale-switcher.{zh,en}.md`、`docs/screenshots/locale-switcher/{light,dark}.png`、D-075 | ToneLocaleSwitcher：6 形态 × dialog/popover/menu、瓦片网格 + 字形键帽、搜索、segmented 溢出、mobileSheet、nsh/i18n setLocale 同步、zh/en、深色；6/6 测试、3/3 画廊、audit 302 文件 0 违规 |
 
 ## 进行中
 
-- `locale-switcher`（ToneLocaleSwitcher，2026-12-25 起）：P1 原子，bucket B Menu/Select + nsh/i18n；下一步实现语言切换器 + 测试 + demo/截图/双语文档
+- `floating-bar`（ToneFloatingBar，2026-12-25 起）：P1 原子，bucket B View + LayoutAnimation；下一步实现悬浮操作条 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -121,6 +122,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #76：`locale-switcher`（ToneLocaleSwitcher）
+- 实现：新 look `packages/tone/src/looks/locale-switcher.ts`（触发六形态几何与状态、描边地球、24/30pt 键帽、CSS grid 瓦片、solid-first 浮层、segmented 药丸/滑块/更多钮、菜单行样式、`resolveLocaleDirection`）。新 UI `packages/tone/src/ui/locale-switcher.tsx`（`ToneLocaleSwitcher` + `TONE_COMMON_LOCALES` + 类型：outline/ghost/icon/glyph/segmented/inline 六形态，dialog/popover/menu 三浮层，ToneDialog/ToneSheet/TonePopover/base Menu 组合，搜索实时过滤且输入框隔离重建，网格方向键/Home/End 环绕跳过禁用，segmented roving + 溢出弹层，直连 `nsh/i18n` 的 `setLocale` 与 `locale()` 匹配、中文 UI 文案回退，`syncLocale` 扩展，禁用根不渲染浮层，完整 `testID` 派生）。`looks/index.ts`、`ui/index.ts` 导出。
+- 测试：`tests/components/locale-switcher.test.tsx` 6/6（入口 `entries/locale-switcher.tsx` 900×2400 linux 与 `entries/locale-switcher-narrow.tsx` 430×700）：浅色六形态触发/分段短代码与三 locale 名称/inline 2 列与 3 列/check/副标题/禁用根；dialog 默认无搜索、选中 ja 同步 `locale()`、重开选中、中文文案与 `jap`/`zzzz` 搜索、关闭钮、禁用选项拒绝；glyph popover 搜索 `deut`/副标题/Escape/受控 value/open；ghost menu 10 行 menuitemradio、搜索菜单 Deutsch、inline 点击聚焦 + 方向键/Home/End/Space/跳过禁用；segmented 点击与 roving、Home/End、溢出选择 ja 后行变化、三 locale 溢出；窄屏 mobileSheet、syncLocale=false、深色 token 与切回。
+- Demo/截图：`gallery/src/demos/locale-switcher.tsx`（受控 locale 串联 outline+search、glyph popover、ghost menu、icon dialog、segmented、4 locale inline + i18n 状态行）、`gallery/src/shots/locale-switcher.tsx`（760×260，触发行 + segmented + 3 列 inline 带副标题）、`gallery/App.tsx` 新增 **Locale Switcher 语言切换器** 卡片；`gallery/App.test.tsx` 3/3（dialog 搜 chin 选 zh、glyph popover 选 ja、ghost menu 选 en、segmented 选 zh、inline 选 en 状态与 i18n 同步）；`docs/screenshots/locale-switcher/{light,dark}.png` 已目检；gallery 双色重拍并目检底部新卡片与 footer（hint 缩短为 `6 forms · dialog / popover / menu · i18n` 防溢出）；画廊高度 headless 14170→14210、web 13490→13540，更新 `gallery/App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处、`tests/gallery.test.ts` 与 `scripts/screenshot.ts`。
+- 文档：`docs-site/src/content/api/locale-switcher.{zh,en}.md`（order 76 group core；类型、API 全表、look 导出、六形态/浮层/网格键盘/菜单/搜索/禁用/NSH i18n 行为、浅色/中文/弹层/菜单/inline 键盘/segmented/窄屏/syncLocale/深色实测、与 Tone 差异）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 302 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test locale-switcher.test.tsx` 6/6；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 4/4；`progress.mjs --check --strict` 0 违规（87/222）；TSV `audit=pass`；决策 D-075；下一项 `floating-bar` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #75：`segmented-control`（ToneSegmentedControl）
 - 实现：新 look `packages/tone/src/looks/segmented-control.ts`（`segmentedControlLook`：floating/track 宿主与行样式、分段 32/36/42 高与指针 12/16/20、触控 10/12/16 内边距、fullWidth 等分、单选项/整组 45% 禁用、hover、双环焦点、`tone-bg-elevated` + `tone-border`/深色 `tone-border-strong` + `shadowXs` 纸面胶囊、单列 grid 隐藏 600 粗体占位、图标 14/15/16、触控上下 hitSlop、`SEGMENTED_PILL_SPRING`）。新 UI `packages/tone/src/ui/segmented-control.tsx`（`ToneSegmentedControl` 泛型 + 别名：横向 `Scroll` `role=radiogroup`，`fadingEdgeLength={12}`/`scrollbar={false}`/`bounces={false}`；每项 `role=radio` + roving `focusable` + checked/disabled；受控 value/非受控 defaultValue + onChange/onValueChange；点击选中聚焦；Right/Down 向前、Left/Up 向后、Home/End，环绕跳过禁用并选中聚焦 + `ViewRef.reveal(nearest, animated:false)`；Space/Enter；悬停信号升墨；激活胶囊以 unique `sharedElement` + 380/39 弹簧切换，reduced/instant 直接就位；haptic/sound 为 API 对齐无操作；zh 默认分组名 `分段控制`）。`looks/index.ts`、`ui/index.ts` 导出。

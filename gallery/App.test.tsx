@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14170 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14210 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14170 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14210 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14170 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14210 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -881,6 +881,42 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-seg-density-item-spacious");
   await app.waitUntil(
     () => app.texts("id:demo-seg-status")[0] === "view month · mode timeline · density spacious · changes 3",
+    { timeout: 5000 }
+  );
+  // Locale switcher: dialog + NSH i18n, glyph popover, ghost menu, segmented and inline grid.
+  expect(app.texts("id:demo-ls-status")[0]).toBe("locale en · i18n en-US · changes 0");
+  await app.press("id:demo-ls-outline-trigger");
+  await app.waitFor("role:dialog[Language]", { timeout: 5000 });
+  await app.type("id:demo-ls-outline-search", "chin");
+  await app.waitUntil(() => app.shows("id:demo-ls-outline-option-zh") === true, { timeout: 5000 });
+  await app.press("id:demo-ls-outline-option-zh");
+  await app.waitUntil(
+    () => app.texts("id:demo-ls-status")[0] === "locale zh · i18n zh · changes 1",
+    { timeout: 5000 }
+  );
+  expect(app.texts("id:demo-ls-outline-trigger-label")).toEqual(["简体中文"]);
+  await app.press("id:demo-ls-glyph-trigger");
+  await app.waitFor("id:demo-ls-glyph-panel", { timeout: 5000 });
+  await app.press("id:demo-ls-glyph-option-ja");
+  await app.waitUntil(
+    () => app.texts("id:demo-ls-status")[0] === "locale ja · i18n ja · changes 2",
+    { timeout: 5000 }
+  );
+  await app.press("id:demo-ls-menu-trigger");
+  await app.waitFor("id:demo-ls-menu-option-en", { timeout: 5000 });
+  await app.press("id:demo-ls-menu-option-en");
+  await app.waitUntil(
+    () => app.texts("id:demo-ls-status")[0] === "locale en · i18n en · changes 3",
+    { timeout: 5000 }
+  );
+  await app.press("id:demo-ls-seg-option-zh");
+  await app.waitUntil(
+    () => app.texts("id:demo-ls-status")[0] === "locale zh · i18n zh · changes 4",
+    { timeout: 5000 }
+  );
+  await app.press("id:demo-ls-inline-option-en");
+  await app.waitUntil(
+    () => app.texts("id:demo-ls-status")[0] === "locale en · i18n en · changes 5",
     { timeout: 5000 }
   );
 });
