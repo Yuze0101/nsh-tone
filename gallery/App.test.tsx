@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6150 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -182,7 +182,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6150 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -226,7 +226,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6150 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -312,4 +312,18 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-context-delete");
   await app.waitUntil(() => !app.shows("id:demo-context-delete"), { timeout: 5000 });
   await app.waitFor("text:Deleted Report.md", { timeout: 3000 });
+  // Command dialog: opens, filters grouped commands, selects one and closes from ESC.
+  expect(app.texts("id:demo-command-status")[0]).toBe("ToneCommandDialog · search · groups · keys");
+  await app.press("id:demo-command-open");
+  await app.waitFor("role:listbox[Commands]", { timeout: 5000 });
+  await app.type("text:Search commands…", "theme");
+  await app.waitFor("role:option[Dark Appearance]", { timeout: 5000 });
+  await app.press("role:option[Dark Appearance]");
+  await app.waitUntil(() => !app.shows("role:listbox[Commands]"), { timeout: 5000 });
+  await app.waitFor("text:Dark appearance selected", { timeout: 3000 });
+  await app.press("id:demo-command-open");
+  await app.waitFor("role:listbox[Commands]", { timeout: 5000 });
+  await app.press("id:demo-command-close");
+  await app.waitUntil(() => !app.shows("role:listbox[Commands]"), { timeout: 5000 });
+  await app.waitFor("text:Command dismissed", { timeout: 3000 });
 });

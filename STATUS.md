@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 46/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 22/92 条目，总完成 57/222
-- **上一个完成**：`context-menu`（ToneContextMenu）—— 包装 `nsh/base` `ContextMenu` + `looks/context-menu.ts` `contextMenuLook`：右键/长按打开、192pt 最小宽纸面卡片（16pt 圆角、6pt 内边距、hairline 边、`shadowPopover`）、360pt 上限 `Scroll` 正文与声明式 `ToneMenuItem` 行（图标/快捷键/复选/单选/keep-open/禁用/危险/分隔线/分组）；`presentation` auto/popover/sheet（触屏底部 sheet 用 `menuSheetLook` + scrim）；受控/非受控、`onOpenChange`/`onSelect`/`onPosition` 与 160ms 动效；实测 4/4、760×400 截图、gallery Overlays 卡片 + web 1100×5900；audit 183 文件 0 违规
-- **下一个**：`command-dialog`（命令面板 ToneCommandDialog，P1 原子，bucket A Command + Dialog；已置 in_progress）
+- **进度**：components 47/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 23/92 条目，总完成 58/222
+- **上一个完成**：`command-dialog`（ToneCommandDialog）—— `nsh/base` `Command` + 模态 `Dialog` + `looks/command-dialog.ts` `commandDialogLook`：512pt 宽纸面卡片（22pt 圆角、hairline 边、`shadowPopover`、桌面距顶 96pt）、搜索头（搜索图标/撑满输入/清除/ESC 关闭）、288pt 上限分组列表（36pt 行、图标/快捷键/hint/勾选/禁用）、空态 `No matching commands` 与 `↑↓ Move`/`↵ Run` + 实时计数页脚；原生过滤、方向键/Return/Escape 先清后关、受控/非受控、关闭清空查询；实测 4/4、760×520 截图、gallery Overlays 卡片 + web 1100×6050；audit 187 文件 0 违规
+- **下一个**：`menubar`（应用菜单栏 ToneMenubar，P1 原子，bucket A MenuBar；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，57/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，58/222 done）
 
 ## 已完成
 
@@ -75,10 +75,11 @@
 | drawer | 2026-12-24 | `packages/tone/src/ui/drawer.tsx`、`packages/tone/src/looks/drawer.ts`、`tests/components/{drawer.test.tsx,entries/drawer.tsx}`、`gallery/src/demos/drawer.tsx`、`gallery/src/shots/drawer.tsx`、`docs-site/src/content/api/drawer.{zh,en}.md`、`docs/screenshots/drawer/{light,dark}.png` | V-043：ToneDrawer（底部抽屉，grabber/图标头部/滚动正文/固定页脚，默认下滑关闭；nsh test 6/6、gallery App.test 3/3、harness 17/17、audit 175 文件 0 违规） |
 | hover-card | 2026-12-24 | `packages/tone/src/ui/hover-card.tsx`、`packages/tone/src/looks/hover-card.ts`、`tests/components/{hover-card.test.tsx,entries/hover-card.tsx}`、`gallery/src/demos/hover-card.tsx`、`gallery/src/shots/hover-card.tsx`、`docs-site/src/content/api/hover-card.{zh,en}.md`、`docs/screenshots/hover-card/{light,dark}.png` | V-044：ToneHoverCard（悬浮预览卡，256pt 纸面/延迟/滚动上限/受控；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 179 文件 0 违规） |
 | context-menu | 2026-12-24 | `packages/tone/src/ui/context-menu.tsx`、`packages/tone/src/looks/context-menu.ts`、`tests/components/{context-menu.test.tsx,entries/context-menu.tsx}`、`gallery/src/demos/context-menu.tsx`、`gallery/src/shots/context-menu.tsx`、`docs-site/src/content/api/context-menu.{zh,en}.md`、`docs/screenshots/context-menu/{light,dark}.png` | V-045：ToneContextMenu（右键/长按菜单，声明式 items/滚动上限/sheet；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 183 文件 0 违规） |
+| command-dialog | 2026-12-24 | `packages/tone/src/ui/command-dialog.tsx`、`packages/tone/src/looks/command-dialog.ts`、`tests/components/{command-dialog.test.tsx,entries/command-dialog.tsx}`、`gallery/src/demos/command-dialog.tsx`、`gallery/src/shots/command-dialog.tsx`、`docs-site/src/content/api/command-dialog.{zh,en}.md`、`docs/screenshots/command-dialog/{light,dark}.png` | V-046：ToneCommandDialog（搜索优先命令面板，分组/键盘/计数页脚；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 187 文件 0 违规） |
 
 ## 进行中
 
-- `command-dialog`（ToneCommandDialog，2026-12-24 起）：P1 原子，bucket A Command + Dialog；下一步基于基座 Command 与 Dialog 实现命令面板（搜索/过滤/分组列表/键盘选择/快捷键提示 + 受控开合）+ 测试 + demo/截图/双语文档
+- `menubar`（ToneMenubar，2026-12-24 起）：P1 原子，bucket A MenuBar；下一步基于基座 MenuBar/Menu 实现桌面应用菜单栏（菜单标题行、每菜单下拉项、声明式 items/快捷键/勾选/禁用/危险/分组 + 键盘左右切换与受控开合）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -93,6 +94,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #47：`command-dialog`（ToneCommandDialog）
+
+- 实现：新 look `packages/tone/src/looks/command-dialog.ts`（`commandDialogLook({width, style})` 返回 `cardStyle`/`overlayStyle`/`searchBarStyle`/`searchStyle()`/`iconTint`/`listStyle`/`itemClass`/`rowStyle`/`labelStyle`/`hintStyle`/`groupHeadingStyle`/`separatorStyle`/`emptyStyle`/`emptyTextStyle`/`footerStyle`/`footerHintStyle`/`footerCountStyle`，`looks/index.ts` 导出）+ `packages/tone/src/ui/command-dialog.tsx`（`ui/index.ts` 导出 `ToneCommandDialog`/default、`ToneCommandDialogProps`、`ToneCommandItem`；`nsh/base` `Command` + 模态 `Dialog`：受控/非受控、搜索头图标/撑满输入/清除/ESC 按钮、分组行图标/标签/hint/快捷键/勾选/禁用、空态、页脚 Move/Run 与实时 `${n} items`、查询关闭清空、select/cancel 回调、testID 分片）。
+- 测试：`tests/components/command-dialog.test.tsx` 4/4（入口 `entries/command-dialog.tsx`，浅/深 900×700 桌面 Linux，11 命令 / 3 分组）：卡片/列表/行/输入/ESC/页脚几何与 token、滚轮列表滚动、Return 运行首项；过滤计数、清除、空态、Escape 先清后关、禁用项 Return 无效；`go to` 方向键选择、按压行、ESC 按钮；深色 token。另修复初始警告：显示用 `shortcut` 不再交给基座 keymap 解析，原样用 `ToneKbd` 显示；搜索 `searchClass="flex-1 min-w-0"` 撑满并收窄搜索头条至 45pt；演示项精简为 2 组 6 项完整落在 288pt 内。
+- Demo/截图：`gallery/src/demos/command-dialog.tsx` 位于 **Overlays & Menus 卡片**（ContextMenuDemo 之后）：预览卡状态行 `demo-command-status` + `Search commands` 按钮与 `⌘ K` 键帽；面板 Go to / Commands 6 项；`gallery/App.test.tsx` **3/3** 通过（输入 `theme` → 按压 Dark Appearance → `Dark appearance selected`；再开 → ESC 按钮 → `Command dismissed`）。`gallery/src/shots/command-dialog.tsx`（760×520）受控打开；`docs/screenshots/command-dialog/{light,dark}.png` 与 `docs/screenshots/gallery/{light,dark}.png`（1100×6050，headless 高度 6150→6300）已重拍并目视复查。
+- 文档：`docs-site/src/content/api/command-dialog.{zh,en}.md`（order 47；特性/用法/Props/实测 token 与布局/无障碍与键盘/审计与验证）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 187 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（58/222）；TSV `audit=pass`；决策 D-046；下一项 `menubar` 已置 `in_progress`。
+
 
 ### 2026-12-24 · P1 组件 #46：`context-menu`（ToneContextMenu）
 

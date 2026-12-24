@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 5900 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 6050 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 5900 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 6050 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -697,5 +697,21 @@ test("context-menu dark screenshot", async () => {
   await app.waitFor("id:demo-context-open", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 220));
   const png = await app.screenshot("docs/screenshots/context-menu/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("command-dialog light screenshot", async () => {
+  const app = await open("../src/shots/command-dialog.tsx", { colorScheme: "light", width: 760, height: 520 });
+  await app.waitFor("role:listbox[Commands]", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 220));
+  const png = await app.screenshot("docs/screenshots/command-dialog/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("command-dialog dark screenshot", async () => {
+  const app = await open("../src/shots/command-dialog.tsx", { colorScheme: "dark", width: 760, height: 520 });
+  await app.waitFor("role:listbox[Commands]", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 220));
+  const png = await app.screenshot("docs/screenshots/command-dialog/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

@@ -50,6 +50,7 @@ import { SpinnerDemo } from "./src/demos/spinner";
 import { SkeletonDemo } from "./src/demos/skeleton";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
 import { ContextMenuDemo } from "./src/demos/context-menu";
+import { CommandDialogDemo } from "./src/demos/command-dialog";
 import {
   ToneApp,
   ToneInput,
@@ -282,6 +283,7 @@ function OverlaySection() {
       <HoverCardDemo />
       <DropdownDemo />
       <ContextMenuDemo />
+      <CommandDialogDemo />
     </GalleryCard>
   );
 }
