@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 11350 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 11700 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 11350 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 11700 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1049,5 +1049,21 @@ test("preset-tile dark screenshot", async () => {
   await app.waitFor("text:TonePresetTile", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/preset-tile/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("tag-input light screenshot", async () => {
+  const app = await open("../src/shots/tag-input.tsx", { colorScheme: "light", width: 760, height: 380 });
+  await app.waitFor("text:ToneTagInput", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/tag-input/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("tag-input dark screenshot", async () => {
+  const app = await open("../src/shots/tag-input.tsx", { colorScheme: "dark", width: 760, height: 380 });
+  await app.waitFor("text:ToneTagInput", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/tag-input/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 68/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 44/92 条目，总完成 79/222
-- **上一个完成**：`preset-tile`（TonePresetTile + TonePresetTileGroup）—— 触感预设卡片：72pt 最小居中图标/14pt/500 标题/13pt 等宽尾注、16pt 圆角强边选中叠加层 shadowXs、neutral/accent/warm 图标色调、空闲悬停、2–4 列等宽网格、RadioGroup roving 方向键、45% 禁用、zh/en 预设名与深色；4/4 测试、760×470 双色截图、双语文档、画廊 Preset Tile 卡片
-- **下一个**：`tag-input`（标签输入框 ToneTagInput，P1 原子，bucket B Input + View；已置 in_progress）
+- **进度**：components 69/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 45/92 条目，总完成 80/222
+- **上一个完成**：`tag-input`（ToneTagInput）—— 芯片式标签输入框：微凹输入井 sm32/md36/lg42、accent focus-within 光晕、danger invalid 环与错误行、禁用填充、10pt 同心圆角芯片与 13pt/500 文本、Backspace 警戒态、16pt 移除按钮、Enter/逗号/粘贴拆分提交、去重与空白跳过、maxTags 上限与 n/max 计数、stripHash、英文/中文实时读屏公告与占位、16pt 触控输入、深色；5/5 测试、760×380 双色截图、双语文档、画廊 Tag Input 卡片
+- **下一个**：`file-dropzone`（文件拖拽上传 ToneFileDropzone，P1 原子，bucket B DragAndDrop；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，79/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，80/222 done）
 
 ## 已完成
 
@@ -97,10 +97,11 @@
 | input-group | 2026-12-25 | `packages/tone/src/ui/input-group.tsx`、`packages/tone/src/ui/input.tsx`、`packages/tone/src/looks/input-group.ts`、`tests/components/{input-group.test.tsx,entries/input-group.tsx}`、`gallery/src/{demos,shots}/input-group.tsx`、`docs-site/src/content/api/input-group.{zh,en}.md`、`docs/screenshots/input-group/{light,dark}.png`、D-065 | ToneInputGroup + Addon/Text/Button：上下文框架、无边框内嵌输入、显式对齐按钮、尺寸/无效/禁用/深色；4/4 测试、3/3 画廊、audit 261 文件 0 违规 |
 | checkbox-group | 2026-12-25 | `packages/tone/src/ui/checkbox-group.tsx`、`packages/tone/src/looks/checkbox-group.ts`、`tests/components/{checkbox-group.test.tsx,entries/checkbox-group.tsx}`、`gallery/src/{demos,shots}/checkbox-group.tsx`、`docs-site/src/content/api/checkbox-group.{zh,en}.md`、`docs/screenshots/checkbox-group/{light,dark}.png`、D-066 | ToneCheckboxGroup：list/cards 多选组、图标/描述/meta、受控与非受控、组/项禁用、必填、内联错误行、zh/en 与 aria 别名、深色；4/4 测试、3/3 画廊、audit 265 文件 0 违规 |
 | preset-tile | 2026-12-25 | `packages/tone/src/ui/preset-tile.tsx`、`packages/tone/src/looks/preset-tile.ts`、`tests/components/{preset-tile.test.tsx,entries/preset-tile.tsx}`、`gallery/src/{demos,shots}/preset-tile.tsx`、`docs-site/src/content/api/preset-tile.{zh,en}.md`、`docs/screenshots/preset-tile/{light,dark}.png`、D-067 | TonePresetTile + Group：72pt 卡片、选中表面叠加层 shadowXs、tone 图标、悬停、2–4 列等宽网格、RadioGroup roving 方向键、禁用、zh/en 与深色；4/4 测试、3/3 画廊、audit 269 文件 0 违规 |
+| tag-input | 2026-12-25 | `packages/tone/src/ui/tag-input.tsx`、`packages/tone/src/looks/tag-input.ts`、`tests/components/{tag-input.test.tsx,entries/tag-input.tsx}`、`gallery/src/{demos,shots}/tag-input.tsx`、`docs-site/src/content/api/tag-input.{zh,en}.md`、`docs/screenshots/tag-input/{light,dark}.png`、D-068 | ToneTagInput：微凹输入井 sm/md/lg、10pt 同心芯片、Backspace 警戒移除、Enter/逗号/粘贴拆分、maxTags 计数、stripHash、实时读屏公告、错误行、zh/en、触控 16pt 与深色；5/5 测试、3/3 画廊、audit 273 文件 0 违规 |
 
 ## 进行中
 
-- `tag-input`（ToneTagInput，2026-12-25 起）：P1 原子，bucket B Input + View；下一步实现标签输入框（ToneTagInput）+ 测试 + demo/截图/双语文档
+- `file-dropzone`（ToneFileDropzone，2026-12-25 起）：P1 原子，bucket B DragAndDrop；下一步实现文件拖拽上传（ToneFileDropzone）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -115,6 +116,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #69：`tag-input`（ToneTagInput）
+
+- 实现：新 look `packages/tone/src/looks/tag-input.ts`（`ToneTagInputSize`、`TagInputLookOptions`、`tagInputLook`：满宽列、输入井行换行居中 gap 6/minHeight 32-36-42/padding 12-4/radius 10/1pt 边 `tone-border-control`（禁用 `tone-border`、无效 `tone-danger`）/`tone-bg-input`（禁用 `tone-bg-disabled`）/`inputTrough`、空闲悬停 `tone-border-hover`、focus-within 空闲 `tone-control-accent`+`inputFocusRing()`、无效 `tone-danger`+`dangerFocusRing()`、芯片 10pt 同心圆角/1pt 边/`tone-bg-subtle` 或警戒 `tone-danger-soft`+`tone-danger`、芯片文本 13pt/500/行高 18.2、移除按钮 16×16/radius 6/`inputFocusRing()`/触控 hitSlop 8、内联输入 `InputStyle` grow 1/basis 0/minWidth 88/高 20 或 24/字号 14 或 16/caret control-accent、计数 12pt 等宽右对齐、错误行 `pt-4` gap 6 + 13pt/500 行高 18.85 danger-ink、1×1 公告容器与单行文本；全 token）。新 UI `packages/tone/src/ui/tag-input.tsx`（`ToneTagInput`：受控/非受控 `value`/`defaultValue`，inputs `onChange` 拆分 `,`/`，`、`onSubmit` 提交、`onPaste` 拆分或 `InputRef.insertText`、`onKeyPress` 空草稿 Backspace 警戒/移除、`onCompositionChange` IME 守卫；`commitMany` 去空白/去重/`stripHash`/`maxTags` 截断与中英文公告；`removeTag`；`TagChip` 子组件与悬停图标色；错误行 `role="alert"` 与 description；1×1 `accessibilityLiveRegion="polite"` 公告区；输入井 `focusable=false` 点击聚焦；`accessibilityLabel`/`accessibilityHint`/`aria-*` 映射；`locale` zh/en；`testID` 派生；`ui/index.ts`、`looks/index.ts` 导出）。
+- 测试：`tests/components/tag-input.test.tsx` 5/5（入口 `entries/tag-input.tsx`，900×1300，linux 指针；zh/触控用例默认触控）：浅色输入井 420×36 bg `#ffffffff`/边 `#8c8c91ff`/圆角 10/凹槽 `{0,1,2,0,#09090b06}`，芯片高 24 y25 react 74 x33/tailwind 96 x113/base-ui 89 x215 gap6 圆角 10 边 `#e8e8ebff` 底 `#fafafaff`，内联输入 117×20 x310 y27，移除按钮 16×16 圆角 6 名称 Remove react；尺寸 32/36/42；禁用井 `#09090b0a`/`#e8e8ebff`、enabled=false、zh `移除 locked` 按压 `ERR_NSH_TEST_DISABLED`；错误边 `#ce2d32ff`、唯一 alert、错误文本 13/500/18.85/`#bf2328ff`、description 为错误文案、`aria-invalid` 危险边、`aria-label`/`aria-describedby` 映射；悬停空闲 `#717176ff`、无效/禁用保持；聚焦空闲 `#09090bff`+3pt `#09090b29`，无效 `#ce2d32ff`+3pt `#ce2d322e`；Enter/逗号/粘贴/移除：`motion`+Enter `Added motion` 占位 `Add...`，`one` 后 `,` `Added one`，移除 react `Removed react` 保持 focus-within，Backspace 删字符→警戒末芯片（`#fdf1f2ff`/`#ce2d32ff`）→移除 `Removed one`，粘贴 `Zed` 入草稿+Enter `alpha,Zed`，`red;green\nblue,red` → `red,green,blue`，点击井聚焦；上限/`stripHash`：`#design`→`design`，max2 粘 `#alpha, #beta, #gamma` 只入 design,alpha 公告 `Added alpha. Reached maximum of 2 tags` 计数 2/2 占位 `Max 2`，再粘 gamma+Enter `Maximum of 2 tags reached`，移除 alpha 计数消失；中文占位 `输入标签后回车...`、`已添加 标签`、`移除 标签`→`已移除 标签`；触控输入高 24、井 34/36/42；深色井 `#121213ff`/`#6d6d73ff` inset 凹槽 `#0000003d`、芯片 `#121213ff`/`#262629ff`、禁用 `#ffffff0b`/`#262629ff`、无效 `#cb3c41ff`/`#121213ff`、错误文案 `#ff9592ff`。
+- Demo/截图：`gallery/src/demos/tag-input.tsx` + `gallery/src/shots/tag-input.tsx` 新 **Tag Input 标签输入框 卡片**（Preset Tile 之后，末尾）：受控主输入 `demo-ti-main`、上限 3 + stripHash `demo-ti-limit`、错误 `demo-ti-error`、禁用 `demo-ti-disabled`、sm/md/lg 尺寸行与状态行 `demo-ti-status`；`gallery/App.test.tsx` 3/3（初始结构/错误/禁用/尺寸、Enter 与逗号提交、移除、上限粘贴公告与计数）；新增 `docs/screenshots/tag-input/{light,dark}.png` 760×380 并重拍 gallery 双色；headless 画廊高度 12010→12370，Web 11350→11700（footer 底部 12341/11676），shot 760×380（demo 底部 354）。
+- 文档：`docs-site/src/content/api/tag-input.{zh,en}.md`（order 69；API 全属性表、look 导出、实测几何/交互/上限/中文/深色、与 Tone 差异：无芯片 popLayout 进出动画与 scrollIntoView、无隐藏 `<input>`（`name`/`required` 仅接受）、无 ToneFieldContext、错误行无折叠动效、aria 映射到读屏名称/描述、原生 Input 事件替代外层 keydown+preventDefault、1×1 公告 View、触控 16pt 使 sm 井高 34、移除按钮 16×16 + hitSlop、NSH 扩展）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 273 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（80/222）；TSV `audit=pass`；决策 D-068；下一项 `file-dropzone` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #68：`preset-tile`（TonePresetTile + TonePresetTileGroup）
 

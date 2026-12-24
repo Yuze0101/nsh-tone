@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12010 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12370 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12010 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12370 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12010 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 12370 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -652,4 +652,32 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-pt-solo");
   await app.waitUntil(() => app.texts("id:demo-pt-status")[0] === "room focus · length boost · solo off · 4 updates", { timeout: 5000 });
   expect(app.accessibility("id:demo-pt-solo")!.pressed).toBe("false");
+  // Tag input: chips, Enter/comma commit, removal, paste cap and stripHash.
+  expect(app.texts("id:demo-ti-status")[0]).toBe("stack design,tokens · limit none · 0 updates");
+  expect(app.viewStyle("id:demo-ti-main-field")!.borderColors?.[0]).toBe("#8c8c91ff");
+  expect(app.shows("id:demo-ti-main-chip-design")).toBe(true);
+  expect(app.accessibility("id:demo-ti-main-chip-design-remove")!.label).toBe("Remove design");
+  expect(app.viewStyle("id:demo-ti-error-field")!.borderColors?.[0]).toBe("#ce2d32ff");
+  expect(app.accessibility("id:demo-ti-error-error")!.role).toBe("alert");
+  expect(app.enabled("id:demo-ti-disabled")).toBe(false);
+  expect(app.layout("id:demo-ti-sm-field")!.height).toBe(34);
+  expect(app.layout("id:demo-ti-md-field")!.height).toBe(36);
+  expect(app.layout("id:demo-ti-lg-field")!.height).toBe(42);
+  await app.type("id:demo-ti-main", "motion");
+  await app.keyboard.press("enter");
+  await app.waitUntil(() => app.texts("id:demo-ti-status")[0] === "stack design,tokens,motion · limit none · 1 updates", { timeout: 5000 });
+  expect(app.shows("id:demo-ti-main-chip-motion")).toBe(true);
+  await app.type("id:demo-ti-main", "brand");
+  await app.wait(60);
+  await app.type("id:demo-ti-main", ",");
+  await app.waitUntil(() => app.texts("id:demo-ti-status")[0] === "stack design,tokens,motion,brand · limit none · 2 updates", { timeout: 5000 });
+  await app.press("id:demo-ti-main-chip-design-remove");
+  await app.waitUntil(() => app.texts("id:demo-ti-status")[0] === "stack tokens,motion,brand · limit none · 3 updates", { timeout: 5000 });
+  await app.paste("id:demo-ti-limit", { text: "#alpha, #beta" });
+  await app.waitUntil(() => app.texts("id:demo-ti-status")[0] === "stack tokens,motion,brand · limit alpha,beta · 4 updates", { timeout: 5000 });
+  expect(app.shows("id:demo-ti-limit-chip-alpha")).toBe(true);
+  await app.paste("id:demo-ti-limit", { text: "#gamma, #delta" });
+  await app.waitUntil(() => app.texts("id:demo-ti-status")[0] === "stack tokens,motion,brand · limit alpha,beta,gamma · 5 updates", { timeout: 5000 });
+  expect(app.texts("id:demo-ti-limit-count")[0]).toBe("3/3");
+  expect(app.texts("id:demo-ti-limit-live")[0]).toBe("Added gamma. Reached maximum of 3 tags");
 });
