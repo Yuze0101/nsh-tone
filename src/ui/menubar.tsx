@@ -30,7 +30,7 @@ import {
   toneColor,
   type Live,
 } from "../looks";
-import { ToneIcon } from "../icons";
+import { ToneIcon, type ToneIconName } from "../icons";
 import type { ToneMenuItem } from "./dropdown-menu";
 
 export interface ToneMenubarMenu {
@@ -162,11 +162,15 @@ export function ToneMenubar(props: ToneMenubarProps) {
         {...rowLook}
       >
         {item.icon ? (
-          <ToneIcon
-            name={item.icon}
-            size={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).size}
-            tint={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).tint}
-          />
+          typeof item.icon === "string" ? (
+            <ToneIcon
+              name={item.icon as ToneIconName}
+              size={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).size}
+              tint={menuItemGlyph({ destructive: () => !!item.destructive, disabled: () => !!item.disabled }).tint}
+            />
+          ) : (
+            item.icon
+          )
         ) : null}
         <Text style={menuItemLabel({ destructive: () => !!item.destructive, disabled: () => !!item.disabled })}>
           {item.label ?? ""}
