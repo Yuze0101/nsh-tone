@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10280 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10760 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10280 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10760 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10280 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 10760 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -498,4 +498,20 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-ie-summary-save");
   await app.waitUntil(() => app.texts("id:demo-ie-status")[0]!.includes("3 saves · title 3 chars · summary 61 chars"), { timeout: 5000 });
   expect(app.texts().join("|")).toContain("Display");
+  // Rating: score press, shape/tone/size pickers and half-step sample update the status line.
+  expect(app.texts("id:demo-rating-status")[0]).toBe("score 3.0 · half 2.5 · star · default · md");
+  await app.press("id:demo-rating-main-item-4");
+  await app.waitUntil(() => app.texts("id:demo-rating-status")[0]!.startsWith("score 4.0"), { timeout: 5000 });
+  expect(app.texts("id:demo-rating-main-value")[0]).toBe("4");
+  expect(app.texts("id:demo-rating-main-label")[0]).toBe("Great");
+  await app.press("id:demo-rating-shape-circle");
+  await app.waitUntil(() => app.texts("id:demo-rating-status")[0]!.includes("circle"), { timeout: 5000 });
+  await app.press("id:demo-rating-tone-warning");
+  await app.waitUntil(() => app.texts("id:demo-rating-status")[0]!.includes("warning"), { timeout: 5000 });
+  await app.press("id:demo-rating-size-lg");
+  await app.waitUntil(() => app.texts("id:demo-rating-status")[0]!.includes("lg"), { timeout: 5000 });
+  await app.press("id:demo-rating-half-item-3");
+  await app.waitUntil(() => app.texts("id:demo-rating-status")[0]!.includes("half 3.0"), { timeout: 5000 });
+  expect(app.texts("id:demo-rating-error-error").join("")).toBe("Please rate the service");
+  expect(app.accessibility("id:demo-rating-readonly-group")!.label).toBe("Rated 4.5 out of 5");
 });

@@ -64,6 +64,7 @@ import { MobileNavStackDemo } from "./src/demos/mobile-nav-stack";
 import { ButtonGroupDemo } from "./src/demos/button-group";
 import { AspectRatioDemo } from "./src/demos/aspect-ratio";
 import { InlineEditDemo } from "./src/demos/inline-edit";
+import { RatingDemo } from "./src/demos/rating";
 import {
   ToneApp,
   ToneInput,
@@ -487,6 +488,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Inline Edit 行内编辑" hint="click-to-edit · validation · controls · multiline auto-grow · sizes">
             <InlineEditDemo />
+          </GalleryCard>
+          <GalleryCard title="Rating 评分" hint="star / circle glyphs · half steps · clearable · tones · sizes · readOnly · disabled · error">
+            <RatingDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

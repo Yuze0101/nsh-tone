@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 60/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 36/92 条目，总完成 71/222
-- **上一个完成**：`inline-edit`（ToneInlineEdit）—— `Button` + `Input` + signal/effect/keymap 包装 + `looks/inline-edit.ts` `inlineEditLook`：静止触发/悬停/焦点环/禁用/成功闪色、单行透明镜像定宽 + 绝对输入、多行 rows 最小高与 `onContentSizeChange` 自动增高、Tone 输入井 + danger 焦点态、sm/md/lg/display 字阶、校验/trim/allowEmpty、同步/异步 `onSave`（spinner 锁 + 错误胶囊）、Escape/取消、Enter/Cmd+Ctrl+Enter/失焦提交规则、IME 组合保护、中英 locale 与无障碍、底部控制胶囊（指针 24pt / 触控 44pt）；5/5 测试、760×320 双色截图、双语文档、画廊 Inline Edit 卡片
-- **下一个**：`rating`（评分 ToneRating，P1 原子，bucket B View/Button；已置 in_progress）
+- **进度**：components 61/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 37/92 条目，总完成 72/222
+- **上一个完成**：`rating`（ToneRating）—— NSH `View` + `Canvas`/`Path2D` 字形 + `looks/rating.ts` `ratingLook`：1.5pt 星形/圆形几何字形（空 32% alpha 描边、满填充+描边、左半裁切半星）、sm 16/md 20/lg 26、指针 32pt/触控 40pt 项、radiogroup + radio 语义（readOnly image 角色）、指针半星/可清除/悬停预览、受控/非受控、键盘方向键/Home/End/数字/Space、禁用 45% 与 danger 边 + alert 错误行、等宽读数与分档标签、zh/en 与无障碍；4/4 测试、760×380 双色截图、双语文档、画廊 Rating 卡片
+- **下一个**：`mark`（品牌标识 ToneMark，P1 原子，bucket B Text；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，71/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，72/222 done）
 
 ## 已完成
 
@@ -89,10 +89,11 @@
 | button-group | 2026-12-25 | `packages/tone/src/ui/button-group.tsx`、`packages/tone/src/ui/button.tsx`、`packages/tone/src/looks/button-group.ts`、`packages/tone/src/looks/button.ts`、`tests/components/{button-group.test.tsx,entries/button-group.tsx}`、`gallery/src/{demos,shots}/button-group.tsx`、`docs-site/src/content/api/button-group.{zh,en}.md`、`docs/screenshots/button-group/{light,dark}.png`、D-057 | ToneButtonGroup：View + context 包装、buttonGroupLook + attached 变体/尺寸、纸质宿主、hairline 分隔线激活淡出、水平/垂直、非附着 gap 6、size/disabled 传播；3/3 测试、3/3 画廊、audit 231 文件 0 违规 |
 | aspect-ratio | 2026-12-25 | `packages/tone/src/ui/aspect-ratio.tsx`、`packages/tone/src/looks/aspect-ratio.ts`、`tests/components/{aspect-ratio.test.tsx,entries/aspect-ratio.tsx}`、`gallery/src/{demos,shots}/aspect-ratio.tsx`、`docs-site/src/content/api/aspect-ratio.{zh,en}.md`、`docs/screenshots/aspect-ratio/{light,dark}.png`、D-058 | ToneAspectRatio：NSH 原生 aspectRatio 画框、ratio 默认/回退 16/9、rounded 半径梯度、style 覆盖、裁剪与绝对子项、aspectRatioFitStyle 辅助、动态响应；2/2 测试、3/3 画廊、audit 235 文件 0 违规 |
 | inline-edit | 2026-12-25 | `packages/tone/src/ui/inline-edit.tsx`、`packages/tone/src/looks/inline-edit.ts`、`tests/components/{inline-edit.test.tsx,entries/inline-edit.tsx}`、`gallery/src/{demos,shots}/inline-edit.tsx`、`docs-site/src/content/api/inline-edit.{zh,en}.md`、`docs/screenshots/inline-edit/{light,dark}.png`、D-059 | ToneInlineEdit：Button + Input + signal/keymap、inlineEditLook 字阶/输入井/控制胶囊、单行镜像/多行自动增高、校验/trim/allowEmpty、同步异步保存、Escape/Enter/mod+Enter/失焦、IME、locale/a11y、成功闪色；5/5 测试、3/3 画廊、audit 239 文件 0 违规 |
+| rating | 2026-12-25 | `packages/tone/src/ui/rating.tsx`、`packages/tone/src/looks/rating.ts`、`tests/components/{rating.test.tsx,entries/rating.tsx}`、`gallery/src/{demos,shots}/rating.tsx`、`docs-site/src/content/api/rating.{zh,en}.md`、`docs/screenshots/rating/{light,dark}.png`、D-060 | ToneRating：View + Canvas 路径星/圆字形、半星/可清除/悬停预览、radiogroup 键盘、只读/禁用/错误、zh/en/a11y；4/4 测试、3/3 画廊、audit 243 文件 0 违规 |
 
 ## 进行中
 
-- `rating`（ToneRating，2026-12-25 起）：P1 原子，bucket B View/Button；下一步实现评分（ToneRating）+ 测试 + demo/截图/双语文档
+- `mark`（ToneMark，2026-12-25 起）：P1 原子，bucket B Text；下一步实现品牌标识（ToneMark）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -107,6 +108,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #61：`rating`（ToneRating）
+
+- 实现：新 look `packages/tone/src/looks/rating.ts`（`ToneRatingSize`/`ToneRatingShape`/`ToneRatingTone`、`RATING_SIZE_PX` 16/20/26、`RATING_TONE_TOKEN` tone-ink/accent/warning、`safeRatingMax` 非有限→5 夹 1..10、`clampRatingScore` 夹 0..max 半星 0.5 否则取整、`ratingLook`：根列 alignSelf flex-start/column/gap4/minWidth0/style 最后合并、行 gap10、组 gap4/radii.sm 6/1pt 透明或 danger 边/禁用 0.45、项方块 `max(pointer?32:40, px+8)`+padding4+居中+光标+pressTransition+指针非减动效 hover 1.14/active 0.92+focusRing、只读包裹 padding2、读数 13pt 等宽 600 ink / 400 muted `/ max`、标签近似 minWidth 0.56em 与 minHeight 1.35×、13pt 500 muted 单行标签、错误行与 13pt 500 danger-ink；全 token）。新 UI `packages/tone/src/ui/rating.tsx`（`ToneRating`/`Rating`：受控/非受控、onChange/max/allowHalf/clearable/shape/tone/size/showValue/labels/readOnly/disabled/required/name/error/locale/id/aria/accessibility/class/style/testID；Canvas `scale(px/24)` 1.5pt 圆头圆角描边：星 Path2D、圆 arc r8.5；空 32% alpha、满填充+描边、半左半 `rect(0,0,12,24)` 裁切；radiogroup+radio，项标签 `x / max (tier)` / `x out of max` / 中文；readOnly role image + `Rated x out of max`/`评分 x / max`；onPress `clickCount>0 && allowHalf` 按 `e.position.x < itemSize/2` 取半星；悬停预览值/标签不改值不回调、组 onMouseLeave 清除；clearable 归 0；键盘方向键/Home/End/数字 focusByScore；Space/Enter 交原生 onPress 防双提交；错误行 role alert/nativeID `${id}-err`）。`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/rating.test.tsx` 4/4（入口 `entries/rating.tsx`，1100×700）：radiogroup/radio 语义与中英标签、checked、0 值无标签、触控 40×40 与组 218×42/圆角 6/透明边、受控按压与外部 Set 5 同步、readOnly image 角色与 24×24 包裹、disabled 45% 与 `ERR_NSH_TEST_DISABLED`、error 字符串/布尔/alert/danger 边与文字色字重、aria-label、max3/max10、circle/warning、辅助函数；指针平台 sm/md 32 lg 34、半星左 x4→2.5 / 右 x28→3.0、悬停预览与离组还原、clearable 2→0→2；键盘平台 Tab 焦点环、右 2.5→3.0、左 2.5、Home 0.0、End 5.0、数字 4/0、Space 单次提交、Down 3.5；深色读数/只读/标签/error 颜色；全部通过。
+- Demo/截图：`gallery/src/demos/rating.tsx` + `gallery/src/shots/rating.tsx` 新 **Rating 评分 卡片**（Inline Edit 之后，末尾）：形状 Star/Circle、色调 Ink/Accent/Warn、尺寸 SM/MD/LG 分段选择器，交互主评分 + allowHalf/clearable 样本，readOnly/disabled/error 行与状态行 `demo-rating-status`；`gallery/App.test.tsx` 3/3（主评分按压与外部状态、形状/色调/尺寸切换、半星样本、error 文本、只读 label）；headless 10280→10760（footer 底部 10733）、Web 9740→10150（footer 底部 10128；`gallery/.shots/Screenshots.test.tsx` 同步）；新增 `docs/screenshots/rating/{light,dark}.png` 760×380 并重拍 gallery 双色；目检星/圆字形、半星、禁用变淡与红色 error 行。
+- 文档：`docs-site/src/content/api/rating.{zh,en}.md`（order 61；API 全表/look 辅助/24 单位 Canvas 字形与裁切/语义与尺寸实测/半星清除悬停键盘/只读禁用错误/主题/与 Tone 差异：Canvas 代替 SVG、无弹簧脉冲/数字滚动/标签滑动/错误折叠、无表单上下文与 required/name 仅形态、错误 1pt 边框代替 box-shadow 环、无 RTL、标签列宽近似、无 roving tabIndex 每项可聚焦、max/readOnly 挂载时确定、无触感音效、a11y 映射）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 243 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（72/222）；TSV `audit=pass`；决策 D-060；下一项 `mark` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #60：`inline-edit`（ToneInlineEdit）
 
