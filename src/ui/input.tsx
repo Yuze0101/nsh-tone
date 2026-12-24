@@ -15,12 +15,14 @@ import {
   fieldDescriptionStyle,
   fieldErrorStyle,
   fieldLabelStyle,
+  inputGroupInputLook,
   inputLook,
   read,
   toneColor,
   type Live,
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
+import { ToneInputGroupContext } from "./input-group";
 
 export type ToneInputSize = "sm" | "md" | "lg";
 export type ToneInputSurface = "default" | "ghost";
@@ -96,10 +98,14 @@ export function ToneInput(props: ToneInputProps) {
   const uncontrolled = signal(props.defaultValue ?? "");
   const composing = signal(false);
   const shown = signal(false);
-  const size = () => props.size ?? "md";
+  const group = ToneInputGroupContext();
+  const grouped = !!group;
+  const groupedLook = group ? inputGroupInputLook({ size: () => group.size() }) : null;
+  const size = () => (group ? group.size() : props.size ?? "md");
   const surface = () => props.surface ?? "default";
-  const disabled = () => !!props.disabled;
+  const disabled = () => !!props.disabled || !!group?.disabled();
   const invalid = () => {
+    if (group?.invalid()) return true;
     if (props.invalid) return true;
     if (props.error === true) return true;
     return typeof props.error === "string" && props.error.length > 0;
@@ -152,12 +158,21 @@ export function ToneInput(props: ToneInputProps) {
   const iconColor = () => toneColor(invalid() ? "tone-danger" : "tone-ink-faint");
   const slotTop = () => (size() === "sm" ? 0 : 0);
 
+  const rootStyle = (): ViewStyle =>
+    grouped
+      ? { flexGrow: 1, flexShrink: 1, minWidth: 0, alignSelf: "stretch", justifyContent: "center", ...(read(props.wrapperStyle) ?? {}) }
+      : { gap: 6, ...(read(props.wrapperStyle) ?? {}) };
+  const fieldStyle = (): ViewStyle =>
+    grouped
+      ? { position: "relative", flexGrow: 1, flexShrink: 1, minWidth: 0, alignSelf: "stretch", justifyContent: "center" }
+      : { position: "relative", width: "100%" };
+
   return (
-    <View style={{ gap: 6, ...(read(props.wrapperStyle) ?? {}) }}>
-      {props.label !== undefined ? (
+    <View style={rootStyle()}>
+      {!grouped && props.label !== undefined ? (
         <Text style={fieldLabelStyle()}>{props.required ? `${props.label} *` : props.label}</Text>
       ) : null}
-      <View testID={props.testID ? `${props.testID}-field` : undefined} style={{ position: "relative", width: "100%" }}>
+      <View testID={props.testID ? `${props.testID}-field` : undefined} style={fieldStyle()}>
         {props.leadingIcon ? (
           <View style={{ position: "absolute", left: 10, top: slotTop(), bottom: 0, justifyContent: "center", pointerEvents: "none", zIndex: 2 }}>
             <ToneIcon name={props.leadingIcon} size={iconSizeFor(size())} tint={iconColor()} />
@@ -171,10 +186,10 @@ export function ToneInput(props: ToneInputProps) {
         <Input
           testID={props.testID}
           class={props.class}
-          style={{ ...look.style, ...(read(props.style) ?? {}) }}
-          hoverStyle={look.hoverStyle}
-          focusStyle={look.focusStyle}
-          disabledStyle={look.disabledStyle}
+          style={{ ...(grouped && groupedLook ? groupedLook.style : look.style), ...(read(props.style) ?? {}) }}
+          hoverStyle={grouped ? undefined : look.hoverStyle}
+          focusStyle={grouped ? {} : look.focusStyle}
+          disabledStyle={grouped ? undefined : look.disabledStyle}
           value={current()}
           placeholder={props.placeholder}
           onChange={handleChange}
@@ -230,12 +245,12 @@ export function ToneInput(props: ToneInputProps) {
           </View>
         ) : null}
       </View>
-      {errorMessage() ? (
+      {!grouped && errorMessage() ? (
         <View role="alert" style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <ToneIcon name="circle-alert" size={12} tint={toneColor("tone-danger-ink")} />
           <Text style={fieldErrorStyle()}>{errorMessage()}</Text>
         </View>
-      ) : props.description ? (
+      ) : !grouped && props.description ? (
         <Text style={fieldDescriptionStyle()}>{props.description}</Text>
       ) : null}
     </View>
