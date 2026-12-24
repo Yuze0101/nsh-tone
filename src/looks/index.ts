@@ -42,3 +42,4 @@ export * from "./code-block";
 export * from "./prose";
 export * from "./mobile-nav-stack";
 export * from "./button-group";
+export * from "./aspect-ratio";
