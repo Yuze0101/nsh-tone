@@ -1099,3 +1099,23 @@ test("form dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/form/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("tree-select light screenshot", async () => {
+  const app = await open("../src/shots/tree-select.tsx", { colorScheme: "light", width: 760, height: 460 });
+  await app.waitFor("text:ToneTreeSelect", { timeout: 10000 });
+  await app.press("role:combobox[Component]");
+  await app.waitFor("role:tree", { timeout: 5000 });
+  await new Promise((r) => setTimeout(r, 250));
+  const png = await app.screenshot("docs/screenshots/tree-select/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("tree-select dark screenshot", async () => {
+  const app = await open("../src/shots/tree-select.tsx", { colorScheme: "dark", width: 760, height: 460 });
+  await app.waitFor("text:ToneTreeSelect", { timeout: 10000 });
+  await app.press("role:combobox[Component]");
+  await app.waitFor("role:tree", { timeout: 5000 });
+  await new Promise((r) => setTimeout(r, 250));
+  const png = await app.screenshot("docs/screenshots/tree-select/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

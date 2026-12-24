@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 71/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 47/92 条目，总完成 82/222
-- **上一个完成**：`form`（ToneForm + ToneFieldset + ToneFormField）—— signals + 上下文的表单体系：16pt 间距满宽列与 group 读屏语义、errors 映射按 name 流入 ToneField/ToneInput/ToneTextarea、具名控件值注册 + values 合并、Enter / type="submit" 提交、onSubmit(preventDefault) 与有效时 onFormSubmit(values)、plain/card fieldset（15pt/600 legend、13pt 弱化说明、12pt 内部栈、16pt 圆角卡片、45% 禁用透传）、ToneFormField 适配 TanStack 形状 field 与 extractToneFieldError、深色；4/4 测试、760×430 双色截图、双语文档、画廊 Form 卡片
-- **下一个**：`tree-select`（树形选择器 ToneTreeSelect，P1 原子，bucket B Tree + Combobox；已置 in_progress）
+- **进度**：components 72/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 48/92 条目，总完成 83/222
+- **上一个完成**：`tree-select`（ToneTreeSelect）—— Tree + Combobox 组合的可搜索层级单选/多选选择器：凹槽字段触发框（showPath、多选芯片 +N、清除钮、旋转 chevron）、桌面 Popover 纸面弹层 / 触控 ToneSheet 底部面板、搜索过滤自动展开、role=tree/treeitem 行（20/40pt chevron、16pt 复选指示、徽标、选中/悬停/禁用）、多选底栏计数与清除、键盘方向/Home/End/Right/Left/Enter/Space 与 keymap 搜索 Down、ToneField/ToneFieldset/ToneForm 上下文、深色；6/6 测试、760×460 双色截图、双语文档、画廊 Tree Select 卡片
+- **下一个**：`transfer`（双栏穿梭框 ToneTransfer，P1 原子，bucket B Tree/List + Checkbox；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，82/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，83/222 done）
 
 ## 已完成
 
@@ -100,10 +100,11 @@
 | tag-input | 2026-12-25 | `packages/tone/src/ui/tag-input.tsx`、`packages/tone/src/looks/tag-input.ts`、`tests/components/{tag-input.test.tsx,entries/tag-input.tsx}`、`gallery/src/{demos,shots}/tag-input.tsx`、`docs-site/src/content/api/tag-input.{zh,en}.md`、`docs/screenshots/tag-input/{light,dark}.png`、D-068 | ToneTagInput：微凹输入井 sm/md/lg、10pt 同心芯片、Backspace 警戒移除、Enter/逗号/粘贴拆分、maxTags 计数、stripHash、实时读屏公告、错误行、zh/en、触控 16pt 与深色；5/5 测试、3/3 画廊、audit 273 文件 0 违规 |
 | file-dropzone | 2026-12-25 | `packages/tone/src/ui/file-dropzone.tsx`、`packages/tone/src/looks/file-dropzone.ts`、`tests/components/{file-dropzone.test.tsx,entries/file-dropzone.tsx}`、`gallery/src/{demos,shots}/file-dropzone.tsx`、`docs-site/src/content/api/file-dropzone.{zh,en}.md`、`docs/screenshots/file-dropzone/{light,dark}.png`、D-069 | ToneFileDropzone：虚线拖拽面、拖入态、Picker + onFileDrop 校验拒收、可控上传队列与预览/进度/错误行/重试移除、zh/en、触控与深色；5/5 测试、3/3 画廊、audit 277 文件 0 违规 |
 | form | 2026-12-25 | `packages/tone/src/ui/{form.tsx,form-context.ts,field.tsx,input.tsx,textarea.tsx,button.tsx,checkbox-group.tsx}`、`packages/tone/src/looks/form.ts`、`tests/components/{form.test.tsx,entries/form.tsx}`、`gallery/src/{demos,shots}/form.tsx`、`docs-site/src/content/api/form.{zh,en}.md`、`docs/screenshots/form/{light,dark}.png`、D-070 | ToneForm + ToneFieldset + ToneFormField：errors 映射、具名控件值注册与 values 合并、onSubmit/preventDefault/onFormSubmit、Enter 与 type=submit、card/plain fieldset 与禁用透传、字段上下文继承、ToneFormField 适配、深色；4/4 测试、3/3 画廊、audit 282 文件 0 违规 |
+| tree-select | 2026-12-25 | `packages/tone/src/ui/tree-select.tsx`、`packages/tone/src/looks/tree-select.ts`、`tests/components/{tree-select.test.tsx,entries/tree-select.tsx}`、`gallery/src/{demos,shots}/tree-select.tsx`、`docs-site/src/content/api/tree-select.{zh,en}.md`、`docs/screenshots/tree-select/{light,dark}.png`、D-071 | ToneTreeSelect：可搜索层级选择、Popover/Sheet、showPath、多选芯片 +N 与底栏、复选指示/徽标、键盘树导航、表单上下文、深色；6/6 测试、3/3 画廊、audit 286 文件 0 违规 |
 
 ## 进行中
 
-- `tree-select`（ToneTreeSelect，2026-12-25 起）：P1 原子，bucket B Tree + Combobox；下一步实现树形选择器 + 测试 + demo/截图/双语文档
+- `transfer`（ToneTransfer，2026-12-25 起）：P1 原子，bucket B Tree/List + Checkbox；下一步实现双栏穿梭框 + 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -118,6 +119,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #72：`tree-select`（ToneTreeSelect）
+
+- 实现：新 look `packages/tone/src/looks/tree-select.ts`（`ToneTreeSelectSize`、`TreeSelectLookOptions`、`treeSelectLook`：凹槽触发框 32/36/42、多选 minHeight + 换行芯片、打开/无效焦点环、禁用底/墨、芯片 13/500 6 圆角 + 16/24 移除钮、+N 徽标、清除钮、chevron 旋转、桌面底线/触控字段井搜索行、无边框搜索 Input、20/40pt 行 chevron 槽、14/15pt 行标签、16pt 复选指示 bevel、12pt 徽标、底栏计数与 Clear、popover 纸面 16 圆角 248 最小宽 160ms 过渡；全 token）。新 UI `packages/tone/src/ui/tree-select.tsx`（`ToneTreeSelect`/`TreeSelect`/默认导出：Tone 全 props + NSH 扩展 onValueChange/open/defaultOpen/onOpenChange/label/description/invalid/accessibility*/testID；受控/非受控单选多选、showPath、maxTagCount、defaultExpanded/defaultExpandAll、selectable=false、disabled、搜索过滤自动展开、空态、zh/en 文案；desktop Popover 宽 `max(248, 触发宽)`、touch ToneSheet；行 roving focusable + `setTimeout(0)` 焦点恢复；蛇形 keymap 绑定搜索 Down；Enter/Space 原生按压；Form/Field/Fieldset 上下文值注册、错误解析、禁用/必填/controlId、字段内抑制重复错误；`ui/index.ts`、`looks/index.ts` 导出）。
+- 测试：`tests/components/tree-select.test.tsx` 6/6（入口 `entries/tree-select.tsx`，900×1700，linux 指针与默认触控）：浅色触发 420×36、sm 200×32、lg 220×42、标签/说明/错误/禁用样式与 `ERR_NSH_TEST_DISABLED`、多选芯片 81×24 与移除/清除 16×16、读屏值 `Tokens, Primitives`、zh `工程 / 前端`、表单内无效边/环与 alert 2；桌面弹层 content 418×201（x21 y85）、搜索行 418×37、树 410×152 x25、5 顶层行、Core 410×29、展开 Tokens 410×30/L0 徽标/组 410、Primitives 选中 `#09090b0f`；搜索 `gam`→`DesignGamma ChildGamma`、清除恢复；展开 Design 禁用 Input 0.45；选 Button 关闭、清除不打开并还原占位；200 宽弹层内容 246。多选芯片移除不打开、mark 未选/已选样式、加 Button+Alpha → `PrimitivesButton+1`、底栏 `3 selectedClear`、Clear 清空树保持、Esc 关闭。键盘无搜索/可搜索：跳过禁用、展开折叠、Home/End/Right/Left、Space/Enter 原生选中、触发器 Down 重开、搜索 Down 进入树。触控 Sheet：dialog/标题/Close、行 44×858、chevron 40×40、搜索行 866×40 焦点井、Input 819×22、搜索选择关闭、返回键关闭。深色全套 token；表单选 Alpha 清错提交 `{"component":"alpha"}`。
+- Demo/截图：`gallery/src/demos/tree-select.tsx` + `gallery/src/shots/tree-select.tsx` 新 **Tree Select 树形选择器 卡片**（Form 之后，第二列末行）：单选 showPath + defaultExpandAll、多选初始 tokens+button + +N 芯片、Locked 禁用、无搜索 Region 与状态行；`gallery/App.test.tsx` 3/3（初始值、Sheet 选 Modal、多选 Gamma→+1 底栏 3 selected、底栏 Clear、无搜索 Region Gamma；用 `-tree` id 避开既有 TreeView 的 `role:tree`）；新增 `docs/screenshots/tree-select/{light,dark}.png` 760×460（已目检：搜索行/树/徽标/选中/禁用行/错误/多选 +1），重拍 gallery 双色并缩短卡片 hint 避免标题溢出（`search · showPath · chips · disabled`）；画廊高度保持 headless 13210 / web 12530（新卡片落在第二列既有行高内，footer 不变 13185/12507）；`tests/gallery.test.ts` dims 与 `scripts/screenshot.ts` EXPECTED 更新。
+- 文档：`docs-site/src/content/api/tree-select.{zh,en}.md`（order 72；类型、API 全表、look 导出、值/选择/搜索/弹层/键盘/表单上下文行为、实测几何/交互/深色、与 Tone 差异：bucket B 自建、无隐藏输入与 DOM ARIA、Popover/Sheet 替代玻璃浮层、search keymap forFocus 与原生 Enter/Space、无触感音效/进出动画、label/description 等 NSH 扩展）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 286 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（83/222）；TSV `audit=pass`；决策 D-071；下一项 `transfer` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #71：`form`（ToneForm + ToneFieldset + ToneFormField）
 

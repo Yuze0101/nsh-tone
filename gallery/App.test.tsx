@@ -754,4 +754,44 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.shows("text:Enter a valid email") === false, { timeout: 5000 });
   await app.submit("id:demo-form-email");
   await app.waitUntil(() => app.texts("id:demo-form-status")[0] === "submits 2 · raw 4 · saved alpha · ops@tone.dev", { timeout: 5000 });
+  // Tree select: sheet pick, showPath, multi chips overflow + footer clear, no-search region.
+  expect(app.texts("id:demo-ts-status")[0]).toBe("single primitives · multi tokens,button · region alpha · changes 0");
+  expect(app.accessibility("id:demo-ts-single-trigger")!.value).toBe("Core System / Primitives");
+  expect(app.texts("id:demo-ts-multi-trigger")).toEqual(["TokensButton"]);
+  expect(app.enabled("id:demo-ts-disabled-trigger")).toBe(false);
+  await app.press("id:demo-ts-single-trigger");
+  await app.waitFor("id:demo-ts-single-tree", { timeout: 5000 });
+  await app.press("id:demo-ts-single-node-modal");
+  await app.waitUntil(
+    () => app.texts("id:demo-ts-status")[0] === "single modal · multi tokens,button · region alpha · changes 1",
+    { timeout: 5000 }
+  );
+  await app.waitUntil(() => !app.shows("id:demo-ts-single-tree"));
+  expect(app.accessibility("id:demo-ts-single-trigger")!.value).toBe("Design / Modal");
+  await app.press("id:demo-ts-multi-trigger");
+  await app.waitFor("id:demo-ts-multi-tree", { timeout: 5000 });
+  await app.press("id:demo-ts-multi-node-gamma");
+  await app.waitUntil(
+    () => app.texts("id:demo-ts-status")[0] === "single modal · multi tokens,button,gamma · region alpha · changes 2",
+    { timeout: 5000 }
+  );
+  expect(app.texts("id:demo-ts-multi-trigger")).toEqual(["TokensButton+1"]);
+  expect(app.texts("id:demo-ts-multi-footer")).toEqual(["3 selectedClear"]);
+  await app.press("id:demo-ts-multi-footer-clear");
+  await app.waitUntil(
+    () => app.texts("id:demo-ts-status")[0] === "single modal · multi  · region alpha · changes 3",
+    { timeout: 5000 }
+  );
+  expect(app.texts("id:demo-ts-multi-trigger")).toEqual(["Pick layers"]);
+  await app.back();
+  await app.waitUntil(() => !app.shows("id:demo-ts-multi-tree"));
+  await app.press("id:demo-ts-region-trigger");
+  await app.waitFor("id:demo-ts-region-tree", { timeout: 5000 });
+  expect(app.shows("id:demo-ts-region-search")).toBe(false);
+  await app.press("id:demo-ts-region-node-gamma");
+  await app.waitUntil(
+    () => app.texts("id:demo-ts-status")[0] === "single modal · multi  · region gamma · changes 4",
+    { timeout: 5000 }
+  );
+  await app.waitUntil(() => !app.shows("id:demo-ts-region-tree"));
 });
