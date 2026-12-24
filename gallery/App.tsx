@@ -23,6 +23,7 @@ import { ComboboxDemo } from "./src/demos/combobox";
 import { DialogDemo } from "./src/demos/dialog";
 import { SheetDemo } from "./src/demos/sheet";
 import { PopoverDemo } from "./src/demos/popover";
+import { TooltipDemo } from "./src/demos/tooltip";
 import {
   ToneApp,
   ToneInput,
@@ -54,8 +55,6 @@ import {
   bodyTextStyle,
   mutedTextStyle,
   popoverLook,
-  tooltipLook,
-  tooltipText,
   toastLook,
   toastTitle,
   toastText,
@@ -277,9 +276,7 @@ function OverlaySection() {
           </View>
         </View>
         <View style={{ flex: 1, gap: 8, minWidth: 220 }}>
-          <View style={tooltipLook()}>
-            <Text style={tooltipText()}>Tooltip · ⌘K</Text>
-          </View>
+          <TooltipDemo />
           <View style={toastLook()}>
             <ToneIconCheck size={16} tint={String(token("tone-success-ink"))} />
             <View style={{ flex: 1, gap: 2 }}>

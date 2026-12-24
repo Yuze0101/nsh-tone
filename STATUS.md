@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 12/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 21/222 条目
-- **上一个完成**：`popover`（TonePopover）—— `nsh/base` Popover 包装：`popoverLook` 锚定纸面（10pt 圆角/1px 边/shadowPopover/padding 14·16/compact/GAP 8）、`popoverTitleStyle`/`popoverDescriptionStyle` 头部、`showClose` ghost `icon-xs` 关闭钮、footer 右对齐、placement/align/offset/margin/width、受控/`defaultOpen`、Escape/外部点击/关闭钮、`onPosition`、160ms opacity+scale(0.96) 过渡；test 3/3、demo、双语文档、760×420 light/dark 截图、audit pass
-- **下一个**：`tooltip`（ToneTooltip：文字提示，待做）
+- **进度**：components 13/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 22/222 条目
+- **上一个完成**：`tooltip`（ToneTooltip）—— `nsh/base` Tooltip 包装：收缩包装触发器（`alignSelf:flex-start`）并在其 `tooltip` 属性挂基座 Tooltip；`tooltipLook` 纸面气泡（6pt 圆角/1px 边/shadowMd/横 8 纵 4）、`label`+`shortcut` 或富 `content`、`placement/align/offset/margin/delay/disabled/rich`、受控/`defaultOpen`、键盘聚焦立即显示、`onOpenChange`、120ms opacity；test 3/3、demo、双语文档、760×220 light/dark 截图、audit pass
+- **下一个**：`dropdown-menu`（ToneDropdownMenu：下拉菜单，待做）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，21/222 done）
+- **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，22/222 done）
 
 ## 已完成
 
@@ -39,6 +39,7 @@
 | dialog | 2026-12-24 | `packages/tone/src/ui/dialog.tsx`、`tests/components/{dialog.test.tsx,entries/dialog.tsx}`、`gallery/src/demos/dialog.tsx`、`gallery/src/shots/dialog.tsx`、`docs-site/src/content/api/dialog.{zh,en}.md`、`docs/screenshots/dialog/{light,dark}.png` | 居中纸面卡片+scrim、title/description/body/footer、ghost 关闭钮、360/440/560、受控/defaultOpen、Escape/遮罩/下滑/alertdialog；修复主题切换卡片不重着色；实测关闭/取消/遮罩/禁用 Escape/主题切换；nsh test 4/4；760×560 截图；harness 15/15；audit pass |
 | sheet | 2026-12-24 | `packages/tone/src/ui/sheet.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{sheet.test.tsx,entries/sheet.tsx}`、`gallery/src/demos/sheet.tsx`、`gallery/src/shots/sheet.tsx`、`docs-site/src/content/api/sheet.{zh,en}.md`、`docs/screenshots/sheet/{light,dark}.png` | 底/顶/左/右边缘面板、纸面内圆角+scrim、grabber 药丸 adjustable、title/description/footer 固定底、ghost 关闭钮、受控/defaultOpen、Escape/遮罩/下滑、detents、侧宽 360/自定义；实测取消/右面板 320/禁用 Escape/detents large/主题切换；nsh test 3/3；760×560 截图；harness 15/15；audit pass |
 | popover | 2026-12-24 | `packages/tone/src/ui/popover.tsx`、`packages/tone/src/looks/overlay.ts`、`tests/components/{popover.test.tsx,entries/popover.tsx}`、`gallery/src/demos/popover.tsx`、`gallery/src/shots/popover.tsx`、`docs-site/src/content/api/popover.{zh,en}.md`、`docs/screenshots/popover/{light,dark}.png` | 锚定纸面卡片、title/description/showClose/footer、placement/align/offset/margin/width/compact、受控/defaultOpen、Escape/外部点击/关闭钮、onPosition、fade+scale；实测展开/定位 200pt/右侧 12pt/外部点击/主题切换；nsh test 3/3；760×420 截图 + gallery 1100×3300；harness 15/15；audit pass |
+| tooltip | 2026-12-24 | `packages/tone/src/ui/tooltip.tsx`、`tests/components/{tooltip.test.tsx,entries/tooltip.tsx}`、`gallery/src/demos/tooltip.tsx`、`gallery/src/shots/tooltip.tsx`、`docs-site/src/content/api/tooltip.{zh,en}.md`、`docs/screenshots/tooltip/{light,dark}.png` | 触发器收缩包装 + 基座 Tooltip、纸面气泡、label+shortcut/富内容、placement/offset/delay/disabled/rich、受控/非受控、悬停与键盘焦点即显、120ms opacity；实测悬停定位/富内容/禁用/焦点切换/受控/主题切换；nsh test 3/3；760×220 截图；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -57,6 +58,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #13：`tooltip`（ToneTooltip）
+
+- 实现 `packages/tone/src/ui/tooltip.tsx` 包装 `nsh/base` `Tooltip`：外层收缩视图（`alignSelf: "flex-start"`，`wrapperStyle` 可覆盖）把 `tooltip` 属性挂到基座 Tooltip；气泡 `tooltipLook({rich})`（`tone-bg-popover`/`tone-border`/radii.sm 6/1px/shadowMd/横 8 纵 4），`label`（`tooltipText`）+ `shortcut`（`tooltipNote`）或富 `content`；`placement` 默认 top、`align` center、`offset` 6、`margin` 8、`delay` 500、`disabled`、`rich`、受控 `open`/`defaultOpen`、`onOpenChange/onOpen/onClose`；基座宿主 120ms opacity 过渡与 `startingStyle/endingStyle` `opacity:0`；`${testID}-trigger` 包装、`${testID}` 气泡、`${testID}-label`
+- 测试：`tests/components/tooltip.test.tsx` 3/3（桌面 linux：悬停 `Copy` 显示 `Copy link`+`⌘C`，气泡 `#ffffffff`/`#e8e8ebff`/圆角 [6,6,6,6]，位于触发器上方；`Delete` `placement=bottom offset=10` 间距 10；`Order` 富内容两行；禁用悬停 250ms 不显示；Tab 聚焦即显并随焦点切换；受控 `toggle-pin` 与应用 `open`、悬停 `pin true/false hover`；light→dark 切换后气泡 `#1d1d20ff`/`#262629ff`/文本 `#fafafaff`）；组件套件 43/43（13 文件）
+- Demo/截图：`gallery/src/demos/tooltip.tsx`（Overlays & Menus 区段替换静态 Tooltip 预览：Hover · ⌘K 触发 + Pin tooltip + 状态）；`gallery/src/shots/tooltip.tsx` → `docs/screenshots/tooltip/{light,dark}.png`（760×220，已视觉复查）；gallery 截图 1100×3300 页脚完整、`App.test` 视口高度 3300→3600（headless 字体更高）并追加 tooltip 交互 3/3
+- 文档：`docs-site/src/content/api/tooltip.{zh,en}.md`（order 13）
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；`progress.mjs --check` 0 违规 22/222
 
 ### 2026-12-24 · P0-8 组件 #12：`popover`（TonePopover）
 

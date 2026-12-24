@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3300 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3600 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -42,7 +42,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3300 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3600 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -60,7 +60,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3300 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 3600 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -87,4 +87,10 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-popover-done");
   await app.waitUntil(() => !app.shows("id:demo-popover"));
   await app.waitFor("text:Popover closed", { timeout: 3000 });
+  await app.press("id:demo-tooltip-toggle");
+  await app.waitFor("text:Tooltip pinned", { timeout: 5000 });
+  await app.waitFor("text:Copy link", { timeout: 5000 });
+  await app.press("id:demo-tooltip-toggle");
+  await app.waitUntil(() => !app.shows("text:Copy link"));
+  await app.waitFor("text:Tooltip unpinned", { timeout: 3000 });
 });

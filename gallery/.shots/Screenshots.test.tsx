@@ -181,3 +181,17 @@ test("popover dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/popover/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("tooltip light screenshot", async () => {
+  const app = await open("../src/shots/tooltip.tsx", { colorScheme: "light", width: 760, height: 220 });
+  await app.waitFor("id:demo-tooltip", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/tooltip/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("tooltip dark screenshot", async () => {
+  const app = await open("../src/shots/tooltip.tsx", { colorScheme: "dark", width: 760, height: 220 });
+  await app.waitFor("id:demo-tooltip", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/tooltip/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
