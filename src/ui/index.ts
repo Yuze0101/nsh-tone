@@ -65,3 +65,4 @@ export * from "./motion-root";
 export * from "./density-toggle";
 export * from "./font-size-control";
 export * from "./input-group";
+export * from "./checkbox-group";
