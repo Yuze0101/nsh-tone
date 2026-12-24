@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 78/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 54/92 条目，总完成 89/222
-- **上一个完成**：`breadcrumb`（ToneBreadcrumb）—— 面包屑：navigation 地标、13/14pt 换行路径、13pt chevron（RTL 镜像）、`sanitizeBreadcrumbHref`、base Link / Button / 静态文本 / 当前页 `aria-current`、悬停/按压/焦点环/45% 禁用、内置与 JSX 图标、`maxItems` 省略号三点 + ToneDropdownMenu（onClick / href + onNavigate / openUrl）、中文文案、深色 token；4/4 测试、760×230 双色截图、双语文档、画廊 Breadcrumb 卡片
-- **下一个**：`stepper`（步骤条 ToneStepper，P1 原子，bucket B View/Text；已置 in_progress）
+- **进度**：components 79/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 55/92 条目，总完成 90/222
+- **上一个完成**：`stepper`（ToneStepper）—— 步骤条：horizontal 隐藏滚动条 Scroll / vertical 绝对导轨、done/active/pending/error 24pt 徽章（check / circle-alert / 序号、active 外环）、14pt 标签 + 13pt meta + 可选描述、1.5pt 连接线（done 全 / error 半 danger / 其余 0）、点击步骤与 onStepClick、aria-current="step"、状态化读屏名（含字符串描述）、45% 禁用、中文文案、深色 token；4/4 测试、760×380 双色截图、双语文档、画廊 Stepper 卡片
+- **下一个**：`sidebar-nav`（侧边导航 ToneSidebarNav，P1 原子，bucket B View + Scroll；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，89/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，90/222 done）
 
 ## 已完成
 
@@ -107,10 +107,11 @@
 | locale-switcher | 2026-12-25 | `packages/tone/src/ui/locale-switcher.tsx`、`packages/tone/src/looks/locale-switcher.ts`、`tests/components/{locale-switcher.test.tsx,entries/locale-switcher.tsx,entries/locale-switcher-narrow.tsx}`、`gallery/src/{demos,shots}/locale-switcher.tsx`、`docs-site/src/content/api/locale-switcher.{zh,en}.md`、`docs/screenshots/locale-switcher/{light,dark}.png`、D-075 | ToneLocaleSwitcher：6 形态 × dialog/popover/menu、瓦片网格 + 字形键帽、搜索、segmented 溢出、mobileSheet、nsh/i18n setLocale 同步、zh/en、深色；6/6 测试、3/3 画廊、audit 302 文件 0 违规 |
 | floating-bar | 2026-12-25 | `packages/tone/src/ui/floating-bar.tsx`、`packages/tone/src/looks/floating-bar.ts`、`tests/components/{floating-bar.test.tsx,entries/floating-bar.tsx,entries/floating-bar-narrow.tsx}`、`gallery/src/{demos,shots}/floating-bar.tsx`、`docs-site/src/content/api/floating-bar.{zh,en}.md`、`docs/screenshots/floating-bar/{light,dark}.png`、D-076 | ToneFloatingBar：浮动玻璃药丸、计数药丸 + 文案、操作行、24pt 清除钮、snappy 进出场、LayoutAnimation 计数、Overlay 固定停靠、Esc opt-in、zh/en、深色；4/4 测试、3/3 画廊、audit 306 文件 0 违规 |
 | breadcrumb | 2026-12-25 | `packages/tone/src/ui/breadcrumb.tsx`、`packages/tone/src/looks/breadcrumb.ts`、`tests/components/{breadcrumb.test.tsx,entries/breadcrumb.tsx,entries/breadcrumb-narrow.tsx}`、`gallery/src/{demos,shots}/breadcrumb.tsx`、`docs-site/src/content/api/breadcrumb.{zh,en}.md`、`docs/screenshots/breadcrumb/{light,dark}.png`、D-077 | ToneBreadcrumb：navigation 地标、安全 href Link / Button / 静态 / 当前页、chevron（RTL 镜像）、图标、maxItems 省略号菜单 + onNavigate、禁用、zh/en、深色；4/4 测试、3/3 画廊、audit 310 文件 0 违规 |
+| stepper | 2026-12-25 | `packages/tone/src/ui/stepper.tsx`、`packages/tone/src/looks/stepper.ts`、`tests/components/{stepper.test.tsx,entries/stepper.tsx,entries/stepper-narrow.tsx}`、`gallery/src/{demos,shots}/stepper.tsx`、`docs-site/src/content/api/stepper.{zh,en}.md`、`docs/screenshots/stepper/{light,dark}.png`、D-078 | ToneStepper：横向 Scroll / 纵向堆叠、四态徽章、连接线填充、点击步骤、状态化读屏名、禁用、zh/en、深色；4/4 测试、3/3 画廊、audit 314 文件 0 违规 |
 
 ## 进行中
 
-- `stepper`（ToneStepper，2026-12-25 起）：P1 原子，bucket B View/Text；下一步实现步骤条 + 测试 + demo/截图/双语文档
+- `sidebar-nav`（ToneSidebarNav，2026-12-25 起）：P1 原子，bucket B View + Scroll；下一步实现侧边导航 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -124,6 +125,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #79：`stepper`（ToneStepper）
+- 实现：新 look `packages/tone/src/looks/stepper.ts`（`stepperLook`：横/纵根与行、步骤包裹层、步骤按钮/焦点/hitSlop、24pt 四态徽章与 active 外环/缩放、序号与图标色、标签/元信息/描述排版、横向 flex 与纵向绝对连接轨、`scaleX/scaleY` 填充与 300ms drawer 过渡）。新 UI `packages/tone/src/ui/stepper.tsx`（`ToneStepper` + 类型：状态推导与显式覆盖、base Button 步骤、onStepClick 可点击/禁用、`accessibilityLabel` 拼合状态词/序号 + label + meta + 字符串描述、徽章隐藏读屏、横向 `Scroll` + 纵向列、完整 testID 派生、中文文案）。`looks/index.ts`、`ui/index.ts` 导出。
+- 测试：`tests/components/stepper.test.tsx` 4/4（入口 `entries/stepper.tsx` 900×1600 linux 与 `entries/stepper-narrow.tsx` 390×400 linux）：三步 done/active/pending 徽章与标签/连接线/token、点击切换 currentIndex 与读屏名重算、悬停升墨；显式状态与 error 徽章/描述/半填充、纵向堆叠与绝对轨、纵向点击；禁用/静态步骤、中文文案、ariaLabel、bounds、JSX 描述；窄屏滚动与深色 token 切回。
+- Demo/截图：`gallery/src/demos/stepper.tsx`（受控 Repo→Build→Deploy + Previous/Next + 纵向 error 描述 + 中文静态 + 状态行）、`gallery/src/shots/stepper.tsx`（760×380：基础三步 / 含 error 半红连接线四步 / 纵向描述）、`gallery/App.tsx` 新增 **Stepper 步骤条** 卡片；`gallery/App.test.tsx` 3/3（Next/Previous 边界、点击 Repo、纵向读屏名、中文 `步骤进度`）；`docs/screenshots/stepper/{light,dark}.png` 已目检；gallery 双色重拍并目检底部新卡片与 footer；画廊高度 headless 14410→14830、web 13740→14160，更新 `App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处、`tests/gallery.test.ts` 与 `scripts/screenshot.ts`。
+- 文档：`docs-site/src/content/api/stepper.{zh,en}.md`（order 79 group core；类型、API 全表、look 导出、四态/连接线/交互/键盘/读屏/禁用/窄屏行为、浅色/纵向/窄屏/深色实测、与 Tone 差异）。
+- 审计/门禁：`node scripts/tone.mjs audit` 314 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test stepper.test.tsx` 4/4；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 通过；`progress.mjs --check --strict` 0 违规（90/222）；TSV `audit=pass`；决策 D-078；下一项 `sidebar-nav` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #78：`breadcrumb`（ToneBreadcrumb）
 - 实现：新 look `packages/tone/src/looks/breadcrumb.ts`（`breadcrumbLook`：路径/当前页/静态/交互条目/悬停/焦点/禁用/触控 hitSlop/图标容器/分隔符 RTL 镜像/省略号触发钮与圆点）。新 UI `packages/tone/src/ui/breadcrumb.tsx`（`ToneBreadcrumb` + `ToneBreadcrumbItem` + `sanitizeBreadcrumbHref`：navigation 地标、安全 href → base Link、onClick → base Button、静态/当前页、自定义分隔符、`maxItems>=3` 折叠为 ToneDropdownMenu、onNavigate/openUrl、中文文案、RTL 基础语言判断）。`ToneMenuItem.icon` 扩展为 `ToneIconName | JSX.Element` 并同步 DropdownMenu/ContextMenu/Menubar 渲染。`looks/index.ts`、`ui/index.ts` 导出。

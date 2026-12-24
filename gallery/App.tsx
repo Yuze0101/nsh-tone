@@ -82,6 +82,7 @@ import { SegmentedControlDemo } from "./src/demos/segmented-control";
 import { LocaleSwitcherDemo } from "./src/demos/locale-switcher";
 import { FloatingBarDemo } from "./src/demos/floating-bar";
 import { BreadcrumbDemo } from "./src/demos/breadcrumb";
+import { StepperDemo } from "./src/demos/stepper";
 import {
   ToneApp,
   ToneInput,
@@ -559,6 +560,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Breadcrumb 面包屑" hint="trail · links · current · ellipsis menu · custom separator">
             <BreadcrumbDemo />
+          </GalleryCard>
+          <GalleryCard title="Stepper 步骤条" hint="done / active / pending / error · horizontal / vertical · clickable">
+            <StepperDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

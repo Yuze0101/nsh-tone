@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14410 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14830 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14410 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14830 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14410 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 14830 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -962,4 +962,24 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitFor("id:demo-bc-collapsed-menu-crumb-1", { timeout: 5000 });
   await app.press("id:demo-bc-collapsed-menu-crumb-1");
   await app.waitUntil(() => app.texts("id:demo-bc-status")[0] === "depth 3 · last nav /guides 指南", { timeout: 5000 });
+  // Stepper: interactive Repo → Build → Deploy with Previous/Next and step clicks.
+  expect(app.texts("id:demo-st-status")[0]).toBe("step 2/3 · last none");
+  expect(app.accessibility("id:demo-st-h")!.role).toBe("list");
+  expect(app.accessibility("id:demo-st-h")!.label).toBe("Steps");
+  expect(app.accessibility("id:demo-st-h-step-build")!.current).toBe("step");
+  expect(app.accessibility("id:demo-st-h-step-build")!.label).toBe("2 Build Vite 8");
+  await app.press("id:demo-st-next");
+  await app.waitUntil(() => app.texts("id:demo-st-status")[0] === "step 3/3 · last Next", { timeout: 5000 });
+  expect(app.accessibility("id:demo-st-h-step-deploy")!.current).toBe("step");
+  expect(app.enabled("id:demo-st-next")).toBe(false);
+  await app.press("id:demo-st-prev");
+  await app.waitUntil(() => app.texts("id:demo-st-status")[0] === "step 2/3 · last Previous", { timeout: 5000 });
+  await app.press("id:demo-st-h-step-repo");
+  await app.waitUntil(() => app.texts("id:demo-st-status")[0] === "step 1/3 · last Repo", { timeout: 5000 });
+  expect(app.enabled("id:demo-st-prev")).toBe(false);
+  expect(app.accessibility("id:demo-st-h-step-repo")!.current).toBe("step");
+  expect(app.accessibility("id:demo-st-h-step-deploy")!.label).toBe("3 Deploy Workers");
+  expect(app.accessibility("id:demo-st-v")!.role).toBe("list");
+  expect(app.accessibility("id:demo-st-v-step-deploy")!.label).toBe("Error Deploy Workers Retry the upload");
+  expect(app.accessibility("id:demo-st-zh")!.label).toBe("步骤进度");
 });

@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 13740 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 14160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 13740 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 14160 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1229,5 +1229,21 @@ test("breadcrumb dark screenshot", async () => {
   await app.waitFor("text:ToneBreadcrumb", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/breadcrumb/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("stepper light screenshot", async () => {
+  const app = await open("../src/shots/stepper.tsx", { colorScheme: "light", width: 760, height: 380 });
+  await app.waitFor("text:ToneStepper", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/stepper/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("stepper dark screenshot", async () => {
+  const app = await open("../src/shots/stepper.tsx", { colorScheme: "dark", width: 760, height: 380 });
+  await app.waitFor("text:ToneStepper", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/stepper/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

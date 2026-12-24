@@ -62,3 +62,5 @@ export * from "./locale-switcher";
 export * from "./floating-bar";
 
 export * from "./breadcrumb";
+
+export * from "./stepper";
