@@ -193,6 +193,59 @@ export function rowLook(options: { selected?: Live<boolean | undefined>; disable
   };
 }
 
+export type ToneSeparatorOrientation = "horizontal" | "vertical";
+export type ToneSeparatorTone = "subtle" | "default" | "strong";
+
+export interface SeparatorLookOptions {
+  orientation?: Live<ToneSeparatorOrientation | undefined>;
+  tone?: Live<ToneSeparatorTone | undefined>;
+  thickness?: Live<number | undefined>;
+}
+
+/** Separator look: 1px theme hairlines in three weights, standalone or between label lines. */
+export function separatorLook(options: SeparatorLookOptions = {}) {
+  const axis = useLookAxis();
+  const orientation = () => (read(options.orientation, "horizontal") ?? "horizontal") as ToneSeparatorOrientation;
+  const tone = () => (read(options.tone, "default") ?? "default") as ToneSeparatorTone;
+  const thickness = () => {
+    const raw = read(options.thickness, 1);
+    const t = raw === undefined ? 1 : raw;
+    return Number.isFinite(t) && t > 0 ? t : 1;
+  };
+  const color = () =>
+    toneColor(tone() === "subtle" ? "tone-border-subtle" : tone() === "strong" ? "tone-border-strong" : "tone-border");
+  return {
+    /** The root line when standalone (no label): thin filled View. */
+    get standaloneStyle(): ViewStyle {
+      const t = thickness();
+      const base: ViewStyle = { backgroundColor: color(), borderRadius: t / 2 };
+      return orientation() === "vertical"
+        ? { width: t, height: "100%", alignSelf: "stretch", flexShrink: 0, ...base }
+        : { height: t, alignSelf: "stretch", ...base };
+    },
+    /** Either line beside a label in the labeled row. */
+    get lineStyle(): ViewStyle {
+      const t = thickness();
+      return {
+        height: t,
+        flexGrow: 1,
+        flexShrink: 1,
+        backgroundColor: color(),
+        borderRadius: t / 2,
+      };
+    },
+    get labelStyle(): TextStyle {
+      const m = axis.metrics();
+      return {
+        fontSize: m.text.xs,
+        fontWeight: 500,
+        color: toneColor("tone-ink-muted"),
+        flexShrink: 0,
+      };
+    },
+  };
+}
+
 export function dividerStyle(): ViewStyle {
   return { height: 1, backgroundColor: toneColor("tone-border") };
 }
