@@ -27,3 +27,4 @@ export * from "./date-picker";
 export * from "./time-picker";
 export * from "./color-picker";
 export * from "./rich-text-editor";
+export * from "./confirm-dialog";
