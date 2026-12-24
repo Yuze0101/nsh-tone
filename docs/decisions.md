@@ -113,6 +113,16 @@
 - **未覆盖**：真机截图与 hover/focus 截图待 P0-7/W-09 截图脚本与 macOS 验收；`looks/ui` 组件封装在 P0-8 进行。
 - **证据**：`packages/tone/src/looks/{common,button,field,listbox,menu,overlay,surface,choice,tabs,meter,disclosure,index}.ts`、`tests/look-guard.test.ts`、`tests/looks-check/`。
 
+### D-019 图标管线（W-06，2026-12-24）
+- **决定**：
+  - 来源：Tone `TONE_NATIVE_ICON_MAP`（42 个 native key，含 SF Symbol / Material 名）→ Lucide 子集 41 个 SVG（`lucide-static@1.61.0`，与 NSH gallery 生成器同版），原样存放在 `theme/icons/lucide/`（附 ISC `LICENSE`）；`theme/icons/native-icon-map.json` 记录来源与映射（Trash2→trash、CheckCircle2→circle-check、AlertTriangle→triangle-alert、AlertCircle→circle-alert、XCircle→circle-x、Link2→link-2、Sparkles→cpu）。
+  - 生成器 `scripts/build-icons.ts` 解析 SVG 元素（path/circle/ellipse/rect/line/polyline/polygon）→ `packages/tone/src/generated/lucide-icons.ts`（`LUCIDE_ICONS` + `LucideName` + `LUCIDE_VERSION`）与 `icon-map.ts`（`TONE_NATIVE_ICON_MAP`、`TONE_NAMED_ICON_SUFFIXES`）；`--check` 校验产物不过期。nshm 自包含。
+  - `packages/tone/src/icons.tsx`：`ToneIcon` 用 NSH `<Canvas>` + `Path2D` 原生描边绘制（24×24 网格、默认 stroke 1.5、round caps/joins、不填充）；`size` 接受数字或 `xs/sm/md/lg/xl` = 12/14/16/20/24；`tint` 缺省在 `draw` 内读 `tone-ink` token（响应主题/外观切换）；`absoluteStrokeWidth` 按 Lucide 语义保持屏幕线宽；`toneIconSvgDataUri` 供原生菜单 icon 槽；`toneIconNameFor(nativeKey)`。
+  - 25 个导出：`ToneIcon` + 24 个 `ToneIcon*` 具名组件（Bell/Trash/Send/Search/Settings/Refresh/Check/Copy/Sparkles/SunMoon/Lock/Menu/Heart/Bookmark/Folder/Terminal/Download/Upload/Eye/Zap/Shield/Plus/ArrowRight/Layers），与 Tone `icons.tsx` 的 24 个具名图标一一对应。
+  - 未做（后置）：Tone 的 24 个 Lucide 动画微交互（`ToneIconBell` 铃铛摆动等 `active/hovered` 动画）P0 仅静态绘制 + 主题响应；需要时 P1 用 `createAnimatedValue` + Canvas 重绘补。
+- **验证**：`tests/icons-check` `nsh check` ✅、`nsh test` 3/3 ✅（12/14/16/20/24 与 token size 的 layout 尺寸、30 个 Lucide 名 + 24 个具名组件渲染、主题切换后重绘、dark）；`node --test tests/icons.test.ts` 5/5（产物不过期、41 图标数据有效、42 native key 解析、25 导出、尺寸/许可）；`looks-check` 3/3、`runtime-check` 4/4 仍绿。
+- **证据**：`theme/icons/`、`scripts/build-icons.ts`、`packages/tone/src/icons.tsx`、`packages/tone/src/generated/{lucide-icons,icon-map}.ts`、`tests/icons-check/`、`tests/icons.test.ts`。
+
 ---
 
 ## Pending（待确认 / 待验证）

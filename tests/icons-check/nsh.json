@@ -1,0 +1,10 @@
+{
+  "name": "NSH Tone Icons Check",
+  "id": "com.example.nsh-tone-icons-check",
+  "theme": "../../packages/tone/theme/tone.theme.json",
+  "dependencies": {
+    "nsh-tone": {
+      "path": "../../packages/tone"
+    }
+  }
+}

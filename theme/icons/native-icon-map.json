@@ -1,0 +1,215 @@
+{
+  "source": "realchendahuang/tonenote@95cdb924 registry/systems/brands/tone/modules/icons.tsx TONE_NATIVE_ICON_MAP (MIT)",
+  "map": {
+    "search": {
+      "lucide": "search",
+      "sfSymbol": "magnifyingglass",
+      "materialSymbol": "search"
+    },
+    "bell": {
+      "lucide": "bell",
+      "sfSymbol": "bell",
+      "materialSymbol": "notifications"
+    },
+    "trash": {
+      "lucide": "trash",
+      "sfSymbol": "trash",
+      "materialSymbol": "delete"
+    },
+    "send": {
+      "lucide": "send",
+      "sfSymbol": "paperplane",
+      "materialSymbol": "send"
+    },
+    "settings": {
+      "lucide": "settings",
+      "sfSymbol": "gearshape",
+      "materialSymbol": "settings"
+    },
+    "refresh": {
+      "lucide": "refresh-cw",
+      "sfSymbol": "arrow.clockwise",
+      "materialSymbol": "refresh"
+    },
+    "check": {
+      "lucide": "check",
+      "sfSymbol": "checkmark",
+      "materialSymbol": "check"
+    },
+    "copy": {
+      "lucide": "copy",
+      "sfSymbol": "doc.on.doc",
+      "materialSymbol": "content_copy"
+    },
+    "sparkles": {
+      "lucide": "cpu",
+      "sfSymbol": "cpu",
+      "materialSymbol": "memory"
+    },
+    "sun-moon": {
+      "lucide": "sun-moon",
+      "sfSymbol": "circle.lefthalf.filled",
+      "materialSymbol": "contrast"
+    },
+    "lock": {
+      "lucide": "lock",
+      "sfSymbol": "lock",
+      "materialSymbol": "lock"
+    },
+    "menu": {
+      "lucide": "menu",
+      "sfSymbol": "line.3.horizontal",
+      "materialSymbol": "menu"
+    },
+    "heart": {
+      "lucide": "heart",
+      "sfSymbol": "heart",
+      "materialSymbol": "favorite"
+    },
+    "bookmark": {
+      "lucide": "bookmark",
+      "sfSymbol": "bookmark",
+      "materialSymbol": "bookmark"
+    },
+    "folder": {
+      "lucide": "folder",
+      "sfSymbol": "folder",
+      "materialSymbol": "folder"
+    },
+    "terminal": {
+      "lucide": "terminal",
+      "sfSymbol": "terminal",
+      "materialSymbol": "terminal"
+    },
+    "download": {
+      "lucide": "download",
+      "sfSymbol": "arrow.down.to.line",
+      "materialSymbol": "download"
+    },
+    "upload": {
+      "lucide": "upload",
+      "sfSymbol": "arrow.up.to.line",
+      "materialSymbol": "upload"
+    },
+    "eye": {
+      "lucide": "eye",
+      "sfSymbol": "eye",
+      "materialSymbol": "visibility"
+    },
+    "zap": {
+      "lucide": "zap",
+      "sfSymbol": "bolt",
+      "materialSymbol": "bolt"
+    },
+    "shield": {
+      "lucide": "shield-check",
+      "sfSymbol": "checkmark.shield",
+      "materialSymbol": "verified_user"
+    },
+    "plus": {
+      "lucide": "plus",
+      "sfSymbol": "plus",
+      "materialSymbol": "add"
+    },
+    "arrow-right": {
+      "lucide": "arrow-right",
+      "sfSymbol": "arrow.right",
+      "materialSymbol": "arrow_forward"
+    },
+    "layers": {
+      "lucide": "layers",
+      "sfSymbol": "square.3.layers.3d",
+      "materialSymbol": "layers"
+    },
+    "close": {
+      "lucide": "x",
+      "sfSymbol": "xmark",
+      "materialSymbol": "close"
+    },
+    "chevron-down": {
+      "lucide": "chevron-down",
+      "sfSymbol": "chevron.down",
+      "materialSymbol": "expand_more"
+    },
+    "chevron-right": {
+      "lucide": "chevron-right",
+      "sfSymbol": "chevron.right",
+      "materialSymbol": "chevron_right"
+    },
+    "info": {
+      "lucide": "info",
+      "sfSymbol": "info.circle",
+      "materialSymbol": "info"
+    },
+    "warning": {
+      "lucide": "triangle-alert",
+      "sfSymbol": "exclamationmark.triangle",
+      "materialSymbol": "warning"
+    },
+    "error": {
+      "lucide": "circle-alert",
+      "sfSymbol": "xmark.circle",
+      "materialSymbol": "error"
+    },
+    "success": {
+      "lucide": "circle-check",
+      "sfSymbol": "checkmark.circle",
+      "materialSymbol": "check_circle"
+    },
+    "calendar": {
+      "lucide": "calendar",
+      "sfSymbol": "calendar",
+      "materialSymbol": "calendar_today"
+    },
+    "cpu": {
+      "lucide": "cpu",
+      "sfSymbol": "cpu",
+      "materialSymbol": "memory"
+    },
+    "link": {
+      "lucide": "link-2",
+      "sfSymbol": "link",
+      "materialSymbol": "link"
+    },
+    "pause": {
+      "lucide": "pause",
+      "sfSymbol": "pause",
+      "materialSymbol": "pause"
+    },
+    "clock": {
+      "lucide": "clock",
+      "sfSymbol": "clock",
+      "materialSymbol": "schedule"
+    },
+    "sliders": {
+      "lucide": "sliders-horizontal",
+      "sfSymbol": "slider.horizontal.3",
+      "materialSymbol": "tune"
+    },
+    "arrow-up-right": {
+      "lucide": "arrow-up-right",
+      "sfSymbol": "arrow.up.right",
+      "materialSymbol": "north_east"
+    },
+    "arrow-down-right": {
+      "lucide": "arrow-down-right",
+      "sfSymbol": "arrow.down.right",
+      "materialSymbol": "south_east"
+    },
+    "file-text": {
+      "lucide": "file-text",
+      "sfSymbol": "doc.text",
+      "materialSymbol": "description"
+    },
+    "plug": {
+      "lucide": "plug",
+      "sfSymbol": "powerplug",
+      "materialSymbol": "extension"
+    },
+    "x-circle": {
+      "lucide": "circle-x",
+      "sfSymbol": "xmark.circle",
+      "materialSymbol": "cancel"
+    }
+  }
+}

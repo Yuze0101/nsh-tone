@@ -4,7 +4,7 @@
 
 ## 当前状态（每次开工先看 `STATUS.md` 顶部）
 
-- **P0 进行中**：2026-12-24 用户以 `/loop` 指令要求按 PLAN 当前阶段持续推进（视为「开始 P0」授权）。W-01..W-05 已完成；下一项 W-06。
+- **P0 进行中**：2026-12-24 用户以 `/loop` 指令要求按 PLAN 当前阶段持续推进（视为「开始 P0」授权）。W-01..W-06 已完成；下一项 W-07。
 - 协议已建：`PLAN.md`、`STATUS.md`、`docs/decisions.md`、`docs/registry/{components,workstreams}.tsv`、`scripts/progress.mjs`、`docs/tonenote-to-nsh-analysis.md`；`vendor/nsh` 为 fork（上游 `855df3a`，分支 `nsh-tone`）。
 
 ## 读档顺序

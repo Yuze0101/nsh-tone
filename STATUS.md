@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 5/18（W-01..W-05 已完成）
-- **上一个完成**：W-05（P0-4）look 基础设施：`packages/tone/src/looks/` 10 个家族 + `common.ts` + 颜色字面量守卫；`nsh test` 3/3（looks-check）+ 4/4（runtime-check）、node test 16/16
-- **下一个**：W-06（P0-4）图标管线（ToneIcon + Lucide 子集 SVG/路径生成，25 个 ToneIcon*）
+- **进度**：components 0/116 component、0/88 pattern；workstreams 6/18（W-01..W-06 已完成）
+- **上一个完成**：W-06（P0-4）图标管线：`theme/icons/`（41 Lucide SVG + 42 native key map）→ `scripts/build-icons.ts` → `packages/tone/src/icons.tsx`（`ToneIcon` + 24 具名 = 25 导出）；`nsh test` 3/3、node test 5/5
+- **下一个**：W-07（P0-5）字体包与 feature 组织（拉丁三套 + CJK 四套按 feature 增减；见 Pending P-004）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -23,6 +23,7 @@
 | W-03（P0-2） | 2026-12-24 | `theme/schema/`、`scripts/build-theme.ts`、`packages/tone/theme/`、`tests/theme.test.ts`、`tests/theme-check/`、D-016 | 362/362 Tone token 归类（149 色/140 数/4 字体/25 tailwind/44 排除）；52/52 WCAG+APCA 通过；node test 7/7、`nsh check` PASS、`nsh test` 2/2 |
 | W-04（P0-3） | 2026-12-24 | `packages/tone/`（nsh.json + src + README）、`tests/runtime-check/`、`tests/color.test.ts`、D-017 | 4 画布 × 6 强调 × light/dark、OKLCH hex AA 派生、density/fontSize/radius/weight/motion 轴、`ToneThemeScope` 嵌套；nsh test 4/4、node test 13/13 |
 | W-05 | 2026-12-24 | `packages/tone/src/looks/`（11 文件）、`tests/look-guard.test.ts`、`tests/looks-check/`、D-018 | 10 look 家族；守卫禁色字面量；`nsh check` ✅、looks `nsh test` 3/3、node test 16/16 |
+| W-06 | 2026-12-24 | `theme/icons/`、`scripts/build-icons.ts`、`packages/tone/src/icons.tsx`、`tests/icons-check/`、`tests/icons.test.ts`、D-019 | 41 Lucide SVG（ISC）+ 42 native key；25 个 ToneIcon 导出；尺寸 12/14/16/20/24；nsh test 3/3、node test 5/5 |
 
 ## 进行中
 
@@ -41,6 +42,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · W-06（P0-4）图标管线
+
+- 拉取 `lucide-static@1.61.0` 41 个 SVG 到 `theme/icons/lucide/`（附 ISC LICENSE），`theme/icons/native-icon-map.json` 存 Tone 42 native key 映射（含 SF/Material 名）
+- `scripts/build-icons.ts` → `packages/tone/src/generated/{lucide-icons,icon-map}.ts`；`--check` 通过
+- `packages/tone/src/icons.tsx`：`ToneIcon`（Canvas + Path2D，stroke 1.5、tint 默认 `tone-ink` 响应式、`absoluteStrokeWidth`、`toneIconSvgDataUri`、`toneIconNameFor`）+ 24 个具名 `ToneIcon*`（共 25 导出）；尺寸 12/14/16/20/24
+- 验证：`tests/icons-check` `nsh check` ✅、`nsh test` 3/3 ✅（布局尺寸、41 图标渲染、24 具名、主题切换、dark）；`node --test tests/icons.test.ts` 5/5；runtime/looks 测试仍绿
+- 未做：Tone 的 24 个图标微交互动画（active/hovered）——P0 静态 + 主题响应，P1 可补 Canvas 动画
 
 ### 2026-12-24 · W-05 look 基础设施与 10 个 look 家族
 

@@ -12,6 +12,7 @@ theme controller, finishes, motion and scopes. Looks/UI components arrive in W-0
 | `src/finishes.ts` | `toneFinishes`, `toneFocusShadow`, `toneInputFocusShadow`, `toneDangerFocusShadow`, `toneGlassStyle`, `toneBackdropFilter` |
 | `src/motion.ts` | `TONE_DURATIONS`, `TONE_EASINGS`, `TONE_SPRINGS`, `resolveTransition`, `toneTransitionStyle`, `resolveMotion` |
 | `src/runtime.tsx` | `ToneThemeScope`, `ToneApp`, `useToneScope`, `useToneMetrics`, `useToneMotion` |
+| `src/icons.tsx` | `ToneIcon` + 24 named `ToneIcon*` components (Canvas + Path2D over 41 Lucide icons) |
 
 ## Usage
 
@@ -72,6 +73,24 @@ and return reactive getters so theme/canvas/accent/axis switches follow live.
 Tone solid-first is preserved: cards/dialogs/toasts use opaque paper; glass is
 opt-in via `glassSurfaceLook(kind)` / `toneGlassStyle` for media overlays.
 
+## Icons (`src/icons.tsx`)
+
+- `ToneIcon` draws any of 41 bundled Lucide icons (24×24 grid, stroke 1.5,
+  round caps/joins) with `Canvas` + `Path2D`; tint comes from `tint` or the
+  reactive `tone-ink` token. Sizes: number or `xs` 12 / `sm` 14 / `md` 16
+  (default) / `lg` 20 / `xl` 24; `absoluteStrokeWidth` keeps 1.5pt on screen
+  at every size. `toneIconSvgDataUri(name, opts)` returns a data URI for native
+  slots; `toneIconNameFor(nativeKey)` maps Tone's native keys.
+- 24 named components (+ generic `ToneIcon` = 25): `ToneIconBell`, `Trash`,
+  `Send`, `Search`, `Settings`, `Refresh`, `Check`, `Copy`, `Sparkles` (→ cpu),
+  `SunMoon`, `Lock`, `Menu`, `Heart`, `Bookmark`, `Folder`, `Terminal`,
+  `Download`, `Upload`, `Eye`, `Zap`, `Shield` (→ shield-check), `Plus`,
+  `ArrowRight`, `Layers`.
+- Pipeline: `theme/icons/lucide/*.svg` (Lucide v1.61.0, ISC, `LICENSE` included)
+  + `theme/icons/native-icon-map.json` (Tone `TONE_NATIVE_ICON_MAP`, 42 keys,
+  with SF Symbol / Material names) → `node scripts/build-icons.ts` →
+  `src/generated/{lucide-icons,icon-map}.ts` (`--check` verifies freshness).
+
 ## Verification
 
 ```sh
@@ -80,4 +99,6 @@ opt-in via `glassSurfaceLook(kind)` / `toneGlassStyle` for media overlays.
 node --test tests/color.test.ts                     # 6 pure color-math tests
 node --test tests/theme.test.ts                     # generated theme artifacts + coverage + contrast
 node --test tests/look-guard.test.ts                # source guard: no colour literals in looks/ui
+(cd tests/icons-check && nsh check && nsh test)     # 3 NSH tests: sizes 12/14/16/20/24, 41 icons, 25 exports
+node --test tests/icons.test.ts                     # icon pipeline freshness + data/export integrity
 ```
