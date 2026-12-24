@@ -21,6 +21,7 @@ import { CalendarDemo } from "./src/demos/calendar";
 import { DatePickerDemo } from "./src/demos/date-picker";
 import { TimePickerDemo } from "./src/demos/time-picker";
 import { ColorPickerDemo } from "./src/demos/color-picker";
+import { RichTextEditorDemo } from "./src/demos/rich-text-editor";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
 import { RadioGroupDemo } from "./src/demos/radio-group";
@@ -191,8 +192,10 @@ function FieldsSection() {
 
 function TextareaSection() {
   return (
-    <GalleryCard title="Textarea 多行输入" hint="counter · error · ghost · auto-grow">
+    <GalleryCard title="Textarea 多行输入" hint="counter · error · ghost · auto-grow · rich text">
       <TextareaDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <RichTextEditorDemo />
     </GalleryCard>
   );
 }

@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 4960 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 5260 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 4960 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 5260 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -615,5 +615,23 @@ test("color-picker dark screenshot", async () => {
   await app.waitFor("id:shot-color-main-popup", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 220));
   const png = await app.screenshot("docs/screenshots/color-picker/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("rich-text-editor light screenshot", async () => {
+  const app = await open("../src/shots/rich-text-editor.tsx", { colorScheme: "light", width: 760, height: 520 });
+  await app.waitFor("text:ToneRichTextEditor", { timeout: 10000 });
+  await app.waitFor("id:shot-rich-main-editor", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 220));
+  const png = await app.screenshot("docs/screenshots/rich-text-editor/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("rich-text-editor dark screenshot", async () => {
+  const app = await open("../src/shots/rich-text-editor.tsx", { colorScheme: "dark", width: 760, height: 520 });
+  await app.waitFor("text:ToneRichTextEditor", { timeout: 10000 });
+  await app.waitFor("id:shot-rich-main-editor", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 220));
+  const png = await app.screenshot("docs/screenshots/rich-text-editor/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

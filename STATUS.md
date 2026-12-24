@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 41/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 17/92 条目，总完成 52/222
-- **上一个完成**：`color-picker`（ToneColorPicker）—— 包装 `nsh/base` `ColorPicker` 部件族 + `looks/color-picker.ts` `colorPickerLook` + `pickerLook`：色块触发字段（sm/md/lg 32/36/42、凹槽井、打开/聚焦 accent 边+环、invalid 危险边+环、禁用 50%、色块预览与值文本裁 `ff`、combobox 读屏）；Popover 288×334 纸面面板（区域 262×160、H/A 滑条 190×26 + 数值框 46×26、整色行 32 预览 + 222×32 输入 + 可选吸管、24×24 预设选中环+勾）；`format` hex/rgb/hsl/hsb/oklch、受控/非受控、受控 open、键盘 Tab/Enter/Space/ArrowDown/Escape、面板可调区域/滑轨与指针拖拽；默认色常量入 theme、gallery 词表 token 化；实测 6/6、demo、双语文档、760×520 截图、audit pass
-- **下一个**：`rich-text-editor`（富文本编辑器 ToneRichTextEditor，P1 原子，bucket A RichEditor）
+- **进度**：components 42/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 18/92 条目，总完成 53/222
+- **上一个完成**：`rich-text-editor`（ToneRichTextEditor）—— 包装 `nsh/base` `RichEditor` + `looks/rich-text-editor.ts` `richTextEditorLook`：凹槽编辑框（焦点 accent 边+3pt 环、invalid 危险边+环、禁用 50%、只读不压暗）、可换行格式工具栏（Text style / Blocks / History，B/I/U/S/</>、H1–H3/•/1./Quote/{}、Undo/Redo，pressed 随选区、can/历史控禁用）、适配 420pt 的 67pt 工具栏测高、StarterKit 默认会话与外部会话同步、标题 24/20/16 字重 600/正文 14/22/引用 muted/代码块 mono 13/20 排版、label/description/error alert/invalid、minHeight 120/maxHeight 220 内部滚动；实测 5/5、gallery App.test 3/3、760×520 截图、双语文档、audit 167 文件 0 违规
+- **下一个**：`confirm-dialog`（确认对话框 ToneConfirmDialog，P1 原子，bucket A Dialog(role=alertdialog)；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，52/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，53/222 done）
 
 ## 已完成
 
@@ -70,10 +70,11 @@
 | date-picker | 2026-12-24 | `packages/tone/src/ui/date-picker.tsx`、`packages/tone/src/looks/date-picker.ts`、`tests/components/{date-picker.test.tsx,entries/date-picker.tsx}`、`gallery/src/demos/date-picker.tsx`、`gallery/src/shots/date-picker.tsx`、`docs-site/src/content/api/date-picker.{zh,en}.md`、`docs/screenshots/date-picker/{light,dark}.png` | nsh/base DatePicker + datePickerLook/pickerLook/plain calendarLook：凹槽触发字段（日历/chevron、可见日期格式与 formatValue、sm/md/lg、label/description/error/disabled、22pt 清除钮）、popover 纸面弹层（预设 148 + 38×36 日历 278）、预设按钮、时间行（分钟/秒、h12 AM/PM 片段主色焦点）、范围 onChangeStart/onChange、受控 open/footer Apply/Cancel、共享 toneCalendarItem；实测 5/5；760×470 截图；gallery Fields 卡片 + web 4740；harness 17/17；audit pass |
 | time-picker | 2026-12-24 | `packages/tone/src/ui/time-picker.tsx`、`packages/tone/src/looks/time-picker.ts`、`tests/components/{time-picker.test.tsx,entries/time-picker.tsx}`、`gallery/src/demos/time-picker.tsx`、`gallery/src/shots/time-picker.tsx`、`docs-site/src/content/api/time-picker.{zh,en}.md`、`docs/screenshots/time-picker/{light,dark}.png` | nsh/base TimeField + timePickerLook：凹槽时间井（sm/md/lg 32/36/42、tone-bg-input/border-control/10pt/inputTrough、hover、focus 强调边框+环、invalid 危险边框+环、disabled 0.5）、clock 图标（leadingIcon 可换/null）、默认 renderSegment 显式 13/14/15·500 tabular 片段 + focus 主色药丸、label/required/description/error alert/invalid；保留受控/非受控 defaultValue 00:00、min/max、minute/second、h23/h12、数字/上下/退格/a-p、隐藏输入与读屏；实测 5/5；760×350 截图；gallery Fields 卡片 + web 4860；harness 17/17；audit pass |
 | color-picker | 2026-12-24 | `packages/tone/src/ui/color-picker.tsx`、`packages/tone/src/looks/color-picker.ts`、`packages/tone/src/theme.ts`、`tests/components/{color-picker.test.tsx,entries/color-picker.tsx}`、`gallery/src/demos/color-picker.tsx`、`gallery/src/shots/color-picker.tsx`、`docs-site/src/content/api/color-picker.{zh,en}.md`、`docs/screenshots/color-picker/{light,dark}.png` | nsh/base ColorPicker 部件族 + colorPickerLook + pickerLook：色块触发字段 32/36/42、凹槽井/accent/invalid/禁用 50%、Popover 288×334 面板（区域 262×160、H/A 滑条与 46×26 数值框、32 预览+222×32 整色框+可选吸管、24×24 预设选中环+勾）、format 五格式、受控/非受控、受控 open、键盘与指针拖拽；默认色 theme 常量 + gallery token 词表；实测 6/6；760×520 截图；gallery Fields 卡片 + web 4960；harness 17/17；audit pass |
+| rich-text-editor | 2026-12-24 | `packages/tone/src/ui/rich-text-editor.tsx`、`packages/tone/src/looks/rich-text-editor.ts`、`tests/components/{rich-text-editor.test.tsx,entries/rich-text-editor.tsx}`、`gallery/src/demos/rich-text-editor.tsx`、`gallery/src/shots/rich-text-editor.tsx`、`docs-site/src/content/api/rich-text-editor.{zh,en}.md`、`docs/screenshots/rich-text-editor/{light,dark}.png` | V-041：ToneRichTextEditor（RichEditor 包装 + 格式工具栏 + 排版 + 外部会话）5/5 + gallery App.test 3/3 + audit 167 文件 0 违规 |
 
 ## 进行中
 
-- `rich-text-editor`（ToneRichTextEditor，2026-12-24 起）：P1 原子，bucket A RichEditor；读档后基于 `nsh/base` `RichEditor` 能力实现 Tone 富文本编辑器（工具栏、格式/内容受控与非受控、键盘与读屏）+ 测试 + demo/截图/双语文档
+- `confirm-dialog`（ToneConfirmDialog，2026-12-24 起）：P1 原子，bucket A Dialog(role=alertdialog)；下一步基于 Dialog 实现确认对话框（默认/危险确认、受控开合、取消/确认回调、键盘与读屏）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -88,6 +89,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #42：`rich-text-editor`（ToneRichTextEditor）
+
+- 实现：新 look `packages/tone/src/looks/rich-text-editor.ts`（`richTextEditorLook({invalid, disabled, focused, minHeight, maxHeight, style})` 返回 `wrapperStyle`/`frameStyle`/`frameHoverStyle`/`toolbarStyle`/`editorStyles`，`looks/index.ts` 导出）+ `packages/tone/src/ui/rich-text-editor.tsx`（`ui/index.ts` 导出 `ToneRichTextEditor`/default、`TONE_RICH_TEXT_ACTIONS`、`ToneRichTextAction`、`RichTextFormat`、`ToneRichTextEditorProps`）。包装 `nsh/base` `RichEditor`：自有会话 `createRichEditor({extensions:[StarterKit.configure()], content, format, editable})` 并在销毁时 `dispose()`；外部 `editor` 共享会话、不释放并订阅 `revision`/`selectionUpdate` 刷新工具栏；工具栏复用 `ToneToolbar`/`ToneToolbarGroup`/`ToneToolbarSeparator`/`ToneToggle`/`ToneButton`（三组 B/I/U/S/</>、H1–H3/•/1./Quote/{}、Undo/Redo；`pressed` 反映 `isActive`，`can()` 控禁用；`canRun` 读 `bump()` 修复输入后 Undo 不刷新）；`toolbarStyle` 以活 getter 传入保证深色刷新；排版正文 14/22 ink、H1 24/32·H2 20/28·H3 16/24 字重 600（TONE-003）、列表缩进 22/24、引用 2pt 竖线 + paddingLeft 12 + muted、代码块 mono 13/20 + subtle 底 + 边 + 圆角、bold 600/italic/underline/strike/code/link、光标/选区/占位符/任务盒部件；字段 label/required/description/error(`role="alert"`)/invalid、placeholder 默认 `"Write something…"`/null、minHeight 120/maxHeight 滚动、editable 只读、disabled 0.5、focusIn/Out 焦点环、`editorStyles` 合并、`editorRef` 透传。
+- 测试：`tests/components/rich-text-editor.test.tsx` 5/5（入口 `entries/rich-text-editor.tsx`，浅色 1600×2600 桌面 Linux，13 fixtures）：渲染/排版/布局（420pt 框→418pt 编辑器、工具栏 67/97pt 换行、编辑器 120 最小/220 上限、引用 x=47 vs 正文 x=33、H1/H2/H3、粗斜体/下划线/删除线/行内代码/链接、代码块 mono 13/20、引用 muted、空占位符、HTML/text 种子、自定义与隐藏工具栏、错误替换描述、禁用/只读 token、读屏名称与 pressed/disabled）；交互（焦点 accent 环、粗体存储标记使输入 X 为 600、onChange 修订、undo/redo 还原值、ref blur/focus、禁用按压 `ERR_NSH_TEST_DISABLED`、只读/禁用输入不改文档）；块工具（H1/H2、无序/有序列表、引用包/解、代码块开合、已有引用/列表项 active 与升降）；外部会话（全部标记与块命令的 Markdown/状态镜像、undo/redo 深度、setContent/insertContent 同步、sel:all）；无效聚焦环 `#ce2d322e` 与深色主题 token。
+- Demo/截图：`gallery/src/demos/rich-text-editor.tsx` 置于 **Textarea 卡片**（TextareaDemo 下方分隔线，标题 hint 改为 `counter · error · ghost · auto-grow · rich text`）：Markdown 种子内容 + required 标签 + 描述 + 全量工具栏 + 修订状态行 `Draft · revision N`；`gallery/App.test.tsx` 断言 H1 24↔14pt、引用 `#505056ff`↔ink、输入 `!` 与状态修订变化，**3/3** 通过。`gallery/src/shots/rich-text-editor.tsx`（760×520）：左列自动聚焦的 `Release notes` 主编辑器（焦点环、H1 激活、三行工具栏、标题/粗斜体/行内代码/列表/引用）；右列 `Summary` 必填错误+占位符紧凑工具栏与 `Locked` 禁用态；`docs/screenshots/rich-text-editor/{light,dark}.png` 已重拍并目视复查。gallery headless 高度 5260→**5560**，Web 截图 1100×4960→**1100×5260**，light/dark 重拍并复查页脚完整；`scripts/screenshot.ts`、`tests/gallery.test.ts`、`gallery/.shots/Screenshots.test.tsx` 已登记。
+- 文档：`docs-site/src/content/api/rich-text-editor.{zh,en}.md`（order 42；特性、用法、Props、实测 token/布局、无障碍与键盘、审计与验证）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 167 文件 0 违规（2 处 700 加粗按 TONE-003 改 600）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（53/222）；TSV `audit=pass`；决策 D-041；下一项 `confirm-dialog` 已置 `in_progress`。
+
 
 ### 2026-12-24 · P1 组件 #41：`color-picker`（ToneColorPicker）
 

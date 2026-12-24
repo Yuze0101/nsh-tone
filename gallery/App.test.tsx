@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5260 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5560 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -182,7 +182,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5260 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5560 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -206,10 +206,27 @@ test("gallery interactive widgets work", async () => {
   // Card: pressing a pressable card reports.
   await app.press("id:demo-card-press");
   await app.waitFor("text:Pressable card presses: 1", { timeout: 3000 });
+  // Rich text editor: toolbar formats the focused paragraph and typing edits the note.
+  const richValue = () => String(app.accessibility("role:textbox[Release notes]")?.value ?? "");
+  expect(richValue()).toContain("A short summary with emphasis and inline code.");
+  expect(app.texts("id:demo-rich-status")[0]).toBe("Draft · revision 0");
+  await app.press("text:A short summary with emphasis and inline code.");
+  await app.press("id:demo-rich-editor-heading1");
+  await app.waitUntil(() => app.spanStyle("text:A short summary with emphasis and inline code.")?.fontSize === 24, { timeout: 2000 });
+  expect(app.accessibility("id:demo-rich-editor-heading1")!.pressed).toBe("true");
+  await app.press("id:demo-rich-editor-heading1");
+  await app.waitUntil(() => app.spanStyle("text:A short summary with emphasis and inline code.")?.fontSize === 14, { timeout: 2000 });
+  await app.press("id:demo-rich-editor-blockquote");
+  await app.waitUntil(() => app.spanStyle("text:A short summary with emphasis and inline code.")?.color === "#505056ff", { timeout: 2000 });
+  await app.press("id:demo-rich-editor-blockquote");
+  await app.waitUntil(() => app.spanStyle("text:A short summary with emphasis and inline code.")?.color === "#09090bff", { timeout: 2000 });
+  await app.type("label:Release notes", "!");
+  await app.waitUntil(() => richValue().includes("emphasis! and inline code."), { timeout: 2000 });
+  await app.waitUntil(() => app.texts("id:demo-rich-status")[0] !== "Draft · revision 0", { timeout: 2000 });
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5260 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 5560 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
