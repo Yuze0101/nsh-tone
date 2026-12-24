@@ -61,7 +61,9 @@ export function progressLook(options: MeterLookOptions = {}) {
       };
     },
     get indicatorClass(): string | undefined {
-      return read(options.indeterminate) ? "w-1/3" : undefined;
+      return read(options.indeterminate)
+        ? "w-1/3 animate-pulse motion-reduce:animate-none"
+        : undefined;
     },
   };
 }
