@@ -15,7 +15,7 @@
    - `looks-check` — 10 look families on `nsh/base` components, light/dark styles + interactions (3 tests)
    - `icons-check` — ToneIcon at 12/14/16/20/24, 41 Lucide icons, 25 exports, theme re-tint (3 tests)
    - `fonts-check` — Latin default + CJK misans/harmony/oppo/system features register & render (2 tests)
-   - `components` — component tests by id (`tests/components/<id>.test.tsx` + `entries/<id>.tsx` fixtures); `button.test.tsx` (4 tests), `input.test.tsx` (4 tests) `textarea.test.tsx` (4 tests) `checkbox.test.tsx` (3 tests) `radio-group.test.tsx` (3 tests) `switch.test.tsx` (3 tests) and `slider.test.tsx` (3 tests)
+   - `components` — component tests by id (`tests/components/<id>.test.tsx` + `entries/<id>.tsx` fixtures); `button.test.tsx` (4 tests), `input.test.tsx` (4 tests) `textarea.test.tsx` (4 tests) `checkbox.test.tsx` (3 tests) `radio-group.test.tsx` (3 tests) `switch.test.tsx` (3 tests) `slider.test.tsx` (3 tests) and `select.test.tsx` (3 tests)
    - `../gallery` — gallery skeleton sections + theme toolbar/widgets (2 tests)
    - `../gallery/.shots` — hidden from normal discovery; run explicitly by the screenshot script (2 tests)
 

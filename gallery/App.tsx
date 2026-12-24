@@ -18,6 +18,7 @@ import { CheckboxDemo } from "./src/demos/checkbox";
 import { RadioGroupDemo } from "./src/demos/radio-group";
 import { SwitchDemo } from "./src/demos/switch";
 import { SliderDemo } from "./src/demos/slider";
+import { SelectDemo } from "./src/demos/select";
 import {
   ToneApp,
   ToneInput,
@@ -139,8 +140,10 @@ function ButtonsSection() {
 
 function FieldsSection() {
   return (
-    <GalleryCard title="Fields 表单" hint="ToneInput · well · error · clear · password">
+    <GalleryCard title="Fields 表单" hint="ToneInput · ToneSelect · error · clear">
       <InputDemo />
+      <View style={{ height: 1, backgroundColor: String(token("tone-rail")) }} />
+      <SelectDemo />
     </GalleryCard>
   );
 }

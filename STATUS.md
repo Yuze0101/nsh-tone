@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 7/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 16/222 条目
-- **上一个完成**：`slider`（ToneSlider）—— `nsh/base` Slider + sliderLook（6pt rail、28/44pt 触控区、accent/primary/danger 填充、18pt thumb + hover/focus/dragging 类）；单值/双柄区间、label/格式化数值/marks、error/disabled、内部 signal 同步；test 3/3、demo、双语文档、760×620 light/dark 截图、audit pass
-- **下一个**：`select`（ToneSelect：`nsh/base` Select + pickerLook/listboxPopupLook/listboxOptionLook，options/受控值、searchable、placeholder、invalid/disabled）
+- **进度**：components 8/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 17/222 条目
+- **上一个完成**：`select`（ToneSelect）—— `nsh/base` Select + pickerLook/listboxPopupLook/listboxSearchStyle；凹槽触发器 + 旋转 chevron + 清除按钮、可搜索/分组选项（描述/图标/选中 check）、label/description/error、受控/非受控、invalid/disabled；test 3/3、demo、双语文档、760×560 light/dark 截图、audit pass
+- **下一个**：`combobox`（ToneCombobox：`nsh/base` Combobox + comboboxLook/listbox 样式，可搜索/多选/自定义输入）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -34,6 +34,7 @@
 | radio-group | 2026-12-24 | `packages/tone/src/ui/radio-group.tsx`、`tests/components/{radio-group.test.tsx,entries/radio-group.tsx}`、`gallery/src/demos/radio-group.tsx`、`gallery/src/shots/radio-group.tsx`、`docs-site/src/content/api/radio-group.{zh,en}.md`、`docs/screenshots/radio-group/{light,dark}.png` | ToneRadio + ToneRadioGroup；accent 环/点、invalid、list/cards/horizontal、受控/非受控、meta/icon、44pt、a11y；nsh test 3/3；760×620 截图；harness 15/15；audit pass |
 | switch | 2026-12-24 | `packages/tone/src/ui/switch.tsx`、`packages/tone/src/looks/choice.ts`、`tests/components/{switch.test.tsx,entries/switch.tsx}`、`gallery/src/demos/switch.tsx`、`gallery/src/shots/switch.tsx`、`docs-site/src/content/api/switch.{zh,en}.md`、`docs/screenshots/switch/{light,dark}.png` | 34×18/40×22/48×26、accent/primary 色调、translation 16/18/22、label start/end、受控/非受控、44pt hitSlop、a11y；nsh test 3/3；760×480 截图；harness 15/15；audit pass |
 | slider | 2026-12-24 | `packages/tone/src/ui/slider.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{slider.test.tsx,entries/slider.tsx}`、`gallery/src/demos/slider.tsx`、`gallery/src/shots/slider.tsx`、`docs-site/src/content/api/slider.{zh,en}.md`、`docs/screenshots/slider/{light,dark}.png` | 6pt rail、28/44pt 触控区、accent/primary/danger 填充、18pt thumb、单值/区间、label/marks/error/disabled；实测拖拽 40→60、区间 70→80；nsh test 3/3；760×620 截图；harness 15/15；audit pass |
+| select | 2026-12-24 | `packages/tone/src/ui/select.tsx`、`tests/components/{select.test.tsx,entries/select.tsx}`、`gallery/src/demos/select.tsx`、`gallery/src/shots/select.tsx`、`docs-site/src/content/api/select.{zh,en}.md`、`docs/screenshots/select/{light,dark}.png` | 凹槽触发器+chevron+清除、searchable/分组/描述/图标、label/error、受控/非受控、invalid/disabled；实测打开/搜索过滤/选择/清空；nsh test 3/3；760×560 截图；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -52,6 +53,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #8：`select`（ToneSelect）
+
+- 实现 `packages/tone/src/ui/select.tsx` 包装 `nsh/base` `Select`：自定义触发器（`pickerLook` 凹槽面 + 选中 label/placeholder + 前置图标 + 旋转 chevron + `cleanable` 清除按钮绝对定位）、`listboxPopupLook` 弹层 + `listboxSearchStyle` 搜索框 + `renderItem`（label/description/icon/选中 check）+ `renderGroup`（分组标题）+ `itemClass`（focus/selected/disabled token 类）；label/description/error（alert 行）/required/invalid/disabled；受控/非受控 value（内部 signal）；size sm/md/lg 32/36/42；`open`/`onOpenChange`、`presentation/placement/align/offset/margin`；`searchTestID`、`${testID}-trigger/-label/-search`
+- 测试：`tests/components/select.test.tsx` 3/3（light 文本/触发器 token/高度/a11y combobox 角色与 value/expanded/alert/Clear/Locked；交互：打开 Plan 选 Basic、非受控选 Beta、搜索输入 `car` 过滤选 Carrot、Clear 清空为 null 恢复占位符、禁用按压 ERR_NSH_TEST_DISABLED；dark 触发器底/边/标签色）；`tests/components` 共 27/27
+- Demo/截图：`gallery/src/demos/select.tsx` 追加到 Fields 卡片（InputDemo + SelectDemo）；`gallery/src/shots/select.tsx` → `docs/screenshots/select/{light,dark}.png`（760×560，已视觉复查）；gallery 视口 1100×3000 完整显示，App.test 2/2
+- 文档：`docs-site/src/content/api/select.{zh,en}.md`
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；gallery.test 校验 18 张 PNG（含 select）
 
 ### 2026-12-24 · P0-8 组件 #7：`slider`（ToneSlider）
 
