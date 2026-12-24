@@ -875,3 +875,19 @@ test("mobile-nav-stack dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/mobile-nav-stack/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("button-group light screenshot", async () => {
+  const app = await open("../src/shots/button-group.tsx", { colorScheme: "light", width: 760, height: 440 });
+  await app.waitFor("text:ToneButtonGroup", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/button-group/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("button-group dark screenshot", async () => {
+  const app = await open("../src/shots/button-group.tsx", { colorScheme: "dark", width: 760, height: 440 });
+  await app.waitFor("text:ToneButtonGroup", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 300));
+  const png = await app.screenshot("docs/screenshots/button-group/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

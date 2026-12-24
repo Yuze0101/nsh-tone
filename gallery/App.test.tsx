@@ -450,4 +450,17 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-mnav-back-detail");
   await app.waitUntil(() => app.shows("id:demo-mnav-route-camp"), { timeout: 5000 });
   expect(app.texts("id:demo-mnav-status")[0]).toBe("Explore · pops 0");
+  // Button group: selection moves the active pill and toggles hairlines; actions count presses.
+  expect(app.texts("id:demo-button-group-status")[0]).toBe("Range day · View list · Actions 0");
+  expect(app.viewStyle("id:demo-bg-range-divider-1")!.opacity ?? 1).toBe(0);
+  expect(app.viewStyle("id:demo-bg-range-divider-2")!.opacity ?? 1).toBe(1);
+  await app.press("id:demo-bg-range-week");
+  await app.waitFor("text:Range week · View list · Actions 0", { timeout: 5000 });
+  expect(app.viewStyle("id:demo-bg-range-divider-1")!.opacity ?? 1).toBe(0);
+  expect(app.viewStyle("id:demo-bg-range-divider-2")!.opacity ?? 1).toBe(0);
+  await app.press("id:demo-bg-view-board");
+  await app.waitFor("text:Range week · View board · Actions 0", { timeout: 5000 });
+  await app.press("id:demo-bg-save");
+  await app.press("id:demo-bg-publish");
+  await app.waitFor("text:Range week · View board · Actions 2", { timeout: 5000 });
 });

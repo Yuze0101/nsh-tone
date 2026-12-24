@@ -41,3 +41,4 @@ export * from "./data-table";
 export * from "./code-block";
 export * from "./prose";
 export * from "./mobile-nav-stack";
+export * from "./button-group";

@@ -61,6 +61,7 @@ import { DataTableDemo } from "./src/demos/data-table";
 import { CodeBlockDemo } from "./src/demos/code-block";
 import { ProseDemo } from "./src/demos/prose";
 import { MobileNavStackDemo } from "./src/demos/mobile-nav-stack";
+import { ButtonGroupDemo } from "./src/demos/button-group";
 import {
   ToneApp,
   ToneInput,
@@ -475,6 +476,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Mobile Nav Stack 移动端导航栈" hint="stack · push · pop · back · elevated page · bounded preview">
             <MobileNavStackDemo />
+          </GalleryCard>
+          <GalleryCard title="Button Group 按钮组" hint="attached paper host · hairlines · variants · sizes · vertical · detached · disabled">
+            <ButtonGroupDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

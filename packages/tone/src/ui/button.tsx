@@ -20,6 +20,7 @@ import {
   type ToneButtonVariant,
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
+import { ToneButtonGroupContext } from "./button-group";
 
 export interface ToneButtonProps {
   /** Visible label. Icons contrast with no label use `accessibilityLabel`. */
@@ -81,20 +82,26 @@ function ButtonSpinner(props: { size: number; tint: string }) {
  * press and double-ring focus halo, implemented over `nsh/base`'s `Button`.
  */
 export function ToneButton(props: ToneButtonProps) {
+  const group = ToneButtonGroupContext();
   const variant = () => read(props.variant, "primary") as ToneButtonVariant;
-  const size = () => read(props.size, "md") as ToneButtonSize;
+  const size = () => (read(props.size) ?? group.size() ?? "md") as ToneButtonSize;
   const loading = () => !!read(props.loading, false) || !!read(props.busy, false);
-  const disabled = () => !!read(props.disabled, false);
+  const disabled = () => !!read(props.disabled, false) || group.disabled();
   const selected = () => !!read(props.selected, false);
+  const attached = () => group.attached();
+  group.register({
+    active: () => selected() || variant() === "primary" || variant() === "accent",
+  });
 
   const look = buttonLook(variant, {
     size,
     selected,
     disabled: () => disabled() || loading(),
     busy: loading,
+    attached,
     style: props.style,
   });
-  const glyphOpts = { size, selected, disabled: () => !!props.disabled, busy: loading };
+  const glyphOpts = { size, selected, disabled: () => disabled() || loading(), busy: loading, attached };
   const glyph = buttonGlyph(variant, glyphOpts);
   const labelStyle = buttonLabel(variant, glyphOpts);
   // A loading button refuses presses like a disabled one but keeps its
@@ -125,7 +132,7 @@ export function ToneButton(props: ToneButtonProps) {
       hitSlop={look.hitSlop}
     >
       {props.children ?? (
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: look.contentGap }}>
           {loading() ? (
             <ButtonSpinner size={glyph.size} tint={glyph.tint} />
           ) : props.icon ? (

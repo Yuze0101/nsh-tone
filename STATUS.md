@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 57/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 33/92 条目，总完成 68/222
-- **上一个完成**：`mobile-nav-stack`（ToneMobileNavStack）—— NSH `createNavStack`/`NavStack`/`NavPage` 包装 + `looks/mobile-nav-stack.ts` `mobileNavStackLook`：受控 stack 条目（key/title/render，按 key 复用路由保活）、属性同步不触发 onPop、原生返回键/浏览器返回/系统侧滑返回回调 onPop、slide 过渡、前台页 shadowLg 抬升、tone-bg 根/页面、contained 100% 或 flex+窗口最小高、locale 标签、空栈占位；2/2 测试（4 入口）、760×530 双色截图、双语文档、画廊 Mobile Nav Stack 卡片
-- **下一个**：`button-group`（按钮组 ToneButtonGroup，P1 原子，bucket B Button + View；已置 in_progress）
+- **进度**：components 58/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 34/92 条目，总完成 69/222
+- **上一个完成**：`button-group`（ToneButtonGroup）—— View + context 包装 + `looks/button-group.ts` `buttonGroupLook` 与 `looks/button.ts` attached 分支：纸质宿主（tone-bg-card、1pt tone-border、10pt 连续圆角、4pt 内边距、shadowXs）、按钮间 hairline 分隔线（tone-border-strong，相邻激活按钮 110ms 淡出，ToneButton context 注册检测）、水平/垂直、非附着 gap 6、组 size/disabled 传播、attached 变体与紧凑尺寸（28/28/32/38 全平台）；3/3 测试、760×440 双色截图、双语文档、画廊 Button Group 卡片
+- **下一个**：`aspect-ratio`（宽高比容器 ToneAspectRatio，P1 原子，bucket B View (style)；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，68/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，69/222 done）
 
 ## 已完成
 
@@ -86,10 +86,11 @@
 | code-block | 2026-12-25 | `packages/tone/src/ui/code-block.tsx`、`packages/tone/src/ui/code-block-tokens.ts`、`packages/tone/src/looks/code-block.ts`、`tests/components/{code-block.test.tsx,entries/code-block.tsx}`、`gallery/src/{demos,shots}/code-block.tsx`、`docs-site/src/content/api/code-block.{zh,en}.md`、`docs/screenshots/code-block/{light,dark}.png`、D-054 | ToneCodeBlock：View/Text/Scroll 自建代码面板、轻量 tokenizer 语法配色、语言标签/胶囊标签页键盘、换行切换、复制当前标签源码、行号/高亮/增删 diff 行与沟槽、48pt 渐隐折叠栏、maxHeight 双向滚动；5/5 测试、3/3 画廊、audit 219 文件 0 违规 |
 | prose | 2026-12-25 | `packages/tone/src/ui/prose.tsx`、`packages/tone/src/looks/prose.ts`、`tests/components/{prose.test.tsx,entries/prose.tsx}`、`gallery/src/{demos,shots}/prose.tsx`、`docs-site/src/content/api/prose.{zh,en}.md`、`docs/screenshots/prose/{light,dark}.png`、D-055 | ToneProse：TextView 包装 + proseLook 排版映射、65ch/40ic measure、H1–H6 与行内样式、引用/告警/列表/代码块/表格、zh 行高字距、as 角色、TextView 能力透传；2/2 测试、3/3 画廊、audit 223 文件 0 违规 |
 | mobile-nav-stack | 2026-12-25 | `packages/tone/src/ui/mobile-nav-stack.tsx`、`packages/tone/src/looks/mobile-nav-stack.ts`、`tests/components/{mobile-nav-stack.test.tsx,entries/mobile-nav-stack*.tsx}`、`gallery/src/{demos,shots}/mobile-nav-stack.tsx`、`docs-site/src/content/api/mobile-nav-stack.{zh,en}.md`、`docs/screenshots/mobile-nav-stack/{light,dark}.png`、D-056 | ToneMobileNavStack：NavStack/NavPage 包装、受控 stack 同步/保活、onPop、原生返回/slide、阴影抬升、contained、locale 标签；2/2 测试（4 入口）、3/3 画廊、audit 227 文件 0 违规 |
+| button-group | 2026-12-25 | `packages/tone/src/ui/button-group.tsx`、`packages/tone/src/ui/button.tsx`、`packages/tone/src/looks/button-group.ts`、`packages/tone/src/looks/button.ts`、`tests/components/{button-group.test.tsx,entries/button-group.tsx}`、`gallery/src/{demos,shots}/button-group.tsx`、`docs-site/src/content/api/button-group.{zh,en}.md`、`docs/screenshots/button-group/{light,dark}.png`、D-057 | ToneButtonGroup：View + context 包装、buttonGroupLook + attached 变体/尺寸、纸质宿主、hairline 分隔线激活淡出、水平/垂直、非附着 gap 6、size/disabled 传播；3/3 测试、3/3 画廊、audit 231 文件 0 违规 |
 
 ## 进行中
 
-- `button-group`（ToneButtonGroup，2026-12-25 起）：P1 原子，bucket B Button + View；下一步实现按钮组（ToneButtonGroup）+ 测试 + demo/截图/双语文档
+- `aspect-ratio`（ToneAspectRatio，2026-12-25 起）：P1 原子，bucket B View (style)；下一步实现宽高比容器（ToneAspectRatio）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -104,6 +105,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #58：`button-group`（ToneButtonGroup）
+
+- 实现：新 look `packages/tone/src/looks/button-group.ts`（`buttonGroupLook({ attached?, orientation?, style? })`：`groupStyle` 附着纸质宿主 `padding: 4`、1pt `tone-border`、`radii.md` 10 连续圆角、`tone-bg-card`、`shadowXs`、`alignSelf: flex-start`、`overflow: visible`、row/center 或 column/stretch；非附着 `gap: 6` 无 chrome；`dividerStyle(orientation, hidden)` 横向 1×16 marginH 2、纵向高 1 stretch marginV 2 marginH 8，色 `tone-border-strong`，`flexShrink: 0`、`pointerEvents: none`、`opacity` + 110ms 过渡；无颜色字面量）。扩展 `looks/button.ts`（`ButtonLookOptions.attached`：attached 统一触控高 - 4 = 28/28/32/38、pad 10/12/14/18、gap 4/6/6/8、lg 圆角 radii.md、图标方形；attached 变体 primary/accent 实心透明边框、ghost/secondary 选中 `tone-bg-selected` + 文字 `tone-ink`、destructive `tone-danger-soft`、link `tone-accent-ink`；悬停/按压/选中组内表面，无 bevel；暴露 `contentGap`）。新 UI `packages/tone/src/ui/button-group.tsx`（`ToneButtonGroup` + `ToneButtonGroupContext`：Provider 直接包 `GroupBody`，在上下文内读 `children` 让子 `ToneButton` 注册 `active = selected || primary || accent`，按子项插入 `${testID}-divider-${i}` 并相邻激活隐藏、注册数不匹配降级常显；根 `role="group"`/`accessibilityLabel`/`class`/`style`/`testID`；导出 `ToneButtonGroupContextValue`、`ToneButtonGroupProps`、`ToneButtonGroup`/`ButtonGroup`/默认）。`ui/button.tsx` 接入 context：size 自身 → 组 → md、disabled = 自身 || 组、attached 传入 look/glyph/label、注册 active、内容 gap 用 `look.contentGap`；`ui/index.ts`、`looks/index.ts` 导出。
+- 测试：`tests/components/button-group.test.tsx` 3/3（入口 `entries/button-group.tsx`）：宿主 42pt（32+8+2）+ 浅 `#ffffffff`/边框 `#e8e8ebff`/圆角 `[10,10,10,10]`/shadowXs + role group/标签；primary/accent 实心 `#09090bff`/透明边框、ghost/secondary/destructive/link 透明与标签色/字重；xs/sm 28、md 32、lg 38、组 sm 子 xs 更窄、图标 28×28、lg 字号 15；横向分隔线 1×16 `#d4d4d8ff`、Day/Week/Month 切换时 0/1→0/0→1/0、variants primary/accent 隐 1/2；纵向分隔线高 1、y 间距 2、x 缩进 13、宽 = 子宽 - 16；自定义 style padding 8→宿主 50；非附着无背景/边框/分隔线、横纵 gap 6；组禁用全部禁用 + opacity 0.45 + 按压 `ERR_NSH_TEST_DISABLED`，自身 disabled 仅自身；深色 `#171719ff`/`#262629ff`/`#3f3f44ff`/`#fafafaff`/`#0a0a0bff`/`#ff9592ff`/`#ffffff1a`；desktop attached 高度不变、非附着 sm 28/md 32。回归 `button.test.tsx` 4/4。
+- Demo/截图：`gallery/src/demos/button-group.tsx` + `gallery/src/shots/button-group.tsx` 新 **Button Group 按钮组 卡片**（Mobile Nav Stack 之后，末尾）：分段 Day/Week/Month + List/Board、动作 Save/Publish/Preview/Copy/Delete/Help、sm/lg/图标组、垂直组、非附着组、禁用组、状态行 `demo-button-group-status`（显式 `tone-ink-muted` 修复深色可见性）；`gallery/App.test.tsx` 3/3（含选择切换分隔线与动作计数）；headless 9890（footer 底部 9863 不变）、Web 9350（footer 底部 9328 不变，新卡片在 Mobile Nav 同排右侧不增行高）；新增 760×440 light/dark 截图并重拍 gallery 双色。
+- 文档：`docs-site/src/content/api/button-group.{zh,en}.md`（order 58；API/look 尺寸/分隔线/attached 变体表/尺寸表/size+disabled 传播/与 Tone 差异：无 motion LayoutGroup 滑动胶囊与悬停 layoutId、context 注册替代 DOM aria 检测、bg-selected 替代毛玻璃 backdrop blur、无 hover 文字变色与 hoveredId、无 DOM data 属性）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 231 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（69/222）；TSV `audit=pass`；决策 D-057；下一项 `aspect-ratio` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #57：`mobile-nav-stack`（ToneMobileNavStack）
 
