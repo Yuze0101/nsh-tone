@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 1/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 10/222 条目
-- **上一个完成**：`button`（ToneButton）—— `ui/button.tsx` 包装 `nsh/base` Button + look；6 变体/8 尺寸/loading/selected/disabled/图标/a11y；test 4/4、demo、双语文档、light/dark 760×480 截图、audit pass
-- **下一个**：`input`（ToneInput：包装 `nsh/base` Input + `inputLook`，含 label/description/error、invalid/disabled 态）
+- **进度**：components 2/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 11/222 条目
+- **上一个完成**：`input`（ToneInput）—— `ui/input.tsx` 包装 `nsh/base` Input + `inputLook`（扩展 ghost surface / startPad/endPad）；label/description/error、clear、password toggle、图标、IME 组合守卫、sm/md/lg；test 4/4、demo、双语文档、760×620 light/dark 截图、audit pass
+- **下一个**：`textarea`（ToneTextarea：多行 `Input` + `fieldText`/`inputLook({multiline})`，label/description/error、clear 等）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -28,6 +28,7 @@
 | W-08 | 2026-12-24 | `vendor/nsh@5b5c995`（`crates/nsh-core/src/style.rs`、`element/style.rs`、`crates/nsh-platform-web/src/encode.rs`、`web/nsh.js`）、`docs/spikes/fork-effects.md`、D-021 | `cornerExponent` 0.5–4 + web `superellipse(K)` 精确渲染；native 0.6 近似；backlog 列明；cargo test 94/94、web check、JS check |
 | W-09 | 2026-12-24 | `gallery/`（App.tsx + tests + README + .shots）、`scripts/run-tests.ts`、`scripts/screenshot.ts`、`tests/README.md`、`tests/gallery.test.ts`、`docs/screenshots/gallery/{light,dark}.png`、D-022 | gallery 8 区段 + 实时主题工具条；harness ALL PASS 13/13；web 截图 light/dark 1100×1500 实测；gallery test 2/2 |
 | button | 2026-12-24 | `packages/tone/src/ui/button.tsx`、`tests/components/{button.test.tsx,entries/button.tsx}`、`gallery/src/demos/button.tsx`、`gallery/src/shots/button.tsx`、`docs-site/src/content/api/button.{zh,en}.md`、`docs/screenshots/button/{light,dark}.png`、D-023 | 6 变体 × 8 尺寸，loading/selected/disabled/icon/a11y；nsh test 4/4；截图 760×480 light/dark；harness 15/15；audit pass |
+| input | 2026-12-24 | `packages/tone/src/ui/input.tsx`、`packages/tone/src/looks/field.ts`、`tests/components/{input.test.tsx,entries/input.tsx}`、`gallery/src/demos/input.tsx`、`gallery/src/shots/input.tsx`、`docs-site/src/content/api/input.{zh,en}.md`、`docs/screenshots/input/{light,dark}.png` | 凹槽/ghost、label/desc/error、clear、password toggle、图标/装饰、IME 守卫、sm/md/lg；nsh test 4/4；760×620 截图；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -46,6 +47,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #2：`input`（ToneInput）
+
+- 实现 `packages/tone/src/ui/input.tsx`：包装 `nsh/base` `Input`；`inputLook` 扩展 `surface: default|ghost`、`startPad/endPad`、`InputLookOptions`；受控/非受控 signal、label/description/error（role=alert + circle-alert + danger-ink）、required 星号、leading/trailing 图标与装饰、clear（调用 onClear 否则 onChange("")；非受控自行清空）、togglePassword（Show/Hide password，eye 图标；masked 单独可用）、disabled/readonly、透传键盘/自动填充/长度/只读/autoFocus 等 base props、accessibilityLabel/Hint/Description/invalid state、IME `onCompositionChange` 跟踪 + `onSubmit` 组合期间守卫
+- 测试：`tests/components/input.test.tsx` 4/4（含 `app.compose` 组合流 true:teng → false: → submit 1）；既有 button 4/4；`tests/components` 共 8/8
+- Demo/截图：`gallery/src/demos/input.tsx` 接入 Fields 区段（替换原 base Input 示例）；`gallery/src/shots/input.tsx` → `docs/screenshots/input/{light,dark}.png`（760×620，33KB，已视觉复查）；screenshot 脚本 6 张全出；gallery 测试更新选择器后 2/2
+- 文档：`docs-site/src/content/api/input.zh.md` + `input.en.md`
+- 审计：look-guard 扫描 `src/ui/input.tsx` 无色字面量（audit=pass）；`node scripts/run-tests.ts` ALL PASS 15/15
+- 备注：headless `app.type` 对 disabled Input 仍写入文本（驱动行为），改测 `enabled()`/a11y disabled + 值不变；`app.compose` 的 `submit` 会先结束组合，IME 守卫按真实组合流（compose 非空→空→submit）验证
 
 ### 2026-12-24 · P0-8 组件 #1：`button`（ToneButton）
 

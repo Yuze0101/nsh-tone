@@ -51,17 +51,22 @@ test("gallery light/dark screenshots are real PNGs with expected size", () => {
   assert.notDeepEqual(light, dark);
 });
 
-test("component screenshots (button) are real light/dark PNGs", () => {
-  for (const name of ["light", "dark"]) {
-    const file = join(ROOT, "docs/screenshots/button", `${name}.png`);
-    assert.ok(existsSync(file), `missing button/${name}.png`);
-    const data = readFileSync(file);
-    assert.ok(statSync(file).size > 5_000, `button/${name}.png too small`);
-    assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
-    assert.equal(data.readUInt32BE(16), 760);
-    assert.equal(data.readUInt32BE(20), 480);
+test("component screenshots are real light/dark PNGs", () => {
+  for (const [id, w, h] of [
+    ["button", 760, 480],
+    ["input", 760, 620],
+  ] as const) {
+    for (const name of ["light", "dark"]) {
+      const file = join(ROOT, "docs/screenshots", id, `${name}.png`);
+      assert.ok(existsSync(file), `missing ${id}/${name}.png`);
+      const data = readFileSync(file);
+      assert.ok(statSync(file).size > 5_000, `${id}/${name}.png too small`);
+      assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+      assert.equal(data.readUInt32BE(16), w);
+      assert.equal(data.readUInt32BE(20), h);
+    }
+    const light = readFileSync(join(ROOT, "docs/screenshots", id, "light.png"));
+    const dark = readFileSync(join(ROOT, "docs/screenshots", id, "dark.png"));
+    assert.notDeepEqual(light, dark);
   }
-  const light = readFileSync(join(ROOT, "docs/screenshots/button/light.png"));
-  const dark = readFileSync(join(ROOT, "docs/screenshots/button/dark.png"));
-  assert.notDeepEqual(light, dark);
 });

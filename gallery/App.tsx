@@ -2,7 +2,6 @@ import { mount, signal, Text, View, token, colorScheme, setColorScheme, type Tex
 import { Window } from "nsh/desktop";
 import {
   Button,
-  Input,
   Checkbox,
   Switch,
   Tabs,
@@ -15,8 +14,10 @@ import {
 } from "nsh/base";
 import "nsh-tone/fonts/misans";
 import { ButtonDemo } from "./src/demos/button";
+import { InputDemo } from "./src/demos/input";
 import {
   ToneApp,
+  ToneInput,
   ToneThemeController,
   ToneThemeScope,
   TONE_CANVAS_IDS,
@@ -28,10 +29,6 @@ import {
   TONE_MOTION_MODES,
   buttonLook,
   buttonLabel,
-  inputLook,
-  fieldLook,
-  fieldText,
-  fieldLabelStyle,
   checkboxLook,
   checkboxMarkStyle,
   choiceLabelStyle,
@@ -142,17 +139,9 @@ function ButtonsSection() {
 }
 
 function FieldsSection() {
-  const value = signal("Tone UI 排版");
-  const invalid = signal("bad@email");
   return (
-    <GalleryCard title="Fields 表单" hint="recessed well · accent focus">
-      <View {...fieldLook()}>
-        <Text style={fieldLabelStyle()}>Display name</Text>
-        <Input style={fieldText()} value={value()} onChange={(e) => value.set(e.value)} />
-      </View>
-      <Input testID="gallery-input" {...inputLook()} value={value()} onChange={(e) => value.set(e.value)} />
-      <Input {...inputLook({ invalid: true })} value={invalid()} onChange={(e) => invalid.set(e.value)} />
-      <Input {...inputLook({ disabled: true, size: "sm" })} value="Disabled field" />
+    <GalleryCard title="Fields 表单" hint="ToneInput · well · error · clear · password">
+      <InputDemo />
     </GalleryCard>
   );
 }
@@ -344,7 +333,7 @@ function SurfaceScopeSection() {
           <View style={{ ...cardStyle({ padding: 12 }), flex: 1, gap: 8 }}>
             <Text style={fontSans("tone-text-xs", 500)}>Compact scope · 紧凑作用域</Text>
             <Button {...buttonLook("secondary", { size: "sm" })}><Text style={buttonLabel("secondary", { size: "sm" })}>28pt control</Text></Button>
-            <Input {...inputLook({ size: "sm" })} value="13px text" />
+            <ToneInput size="sm" value="13px text" />
             <View style={{ flexDirection: "row", gap: 6, alignItems: "center" }}>
               <ToneIconLayers size={14} tint={inkMuted()} />
               <Text style={fontSans("tone-text-xs")}>Scope inherits via context</Text>

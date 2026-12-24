@@ -27,3 +27,17 @@ test("button dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/button/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("input light screenshot", async () => {
+  const app = await open("../src/shots/input.tsx", { colorScheme: "light", width: 760, height: 620 });
+  await app.waitFor("text:ToneInput", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/input/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("input dark screenshot", async () => {
+  const app = await open("../src/shots/input.tsx", { colorScheme: "dark", width: 760, height: 620 });
+  await app.waitFor("text:ToneInput", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/input/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

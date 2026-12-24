@@ -134,41 +134,72 @@ export function fieldText(options: FieldLookOptions = {}): InputStyle {
   } as InputStyle;
 }
 
+export interface InputLookOptions extends FieldLookOptions {
+  /** `default`: the recessed Tone well; `ghost`: transparent until hover/focus (borderless inline input). */
+  surface?: Live<"default" | "ghost" | undefined>;
+  /** Start/end content padding overrides (points), for leading/trailing adornments. */
+  startPad?: Live<number | undefined>;
+  endPad?: Live<number | undefined>;
+}
+
 /**
  * A lone `nsh/base` `Input` / `Textarea` styled as a Tone field: same well,
  * padding, text style, focusStyle with accent edge + 3pt halo, hover edge,
- * invalid danger halo, disabled 50% opacity. Spread on `<Input {...inputLook()}>`.
+ * invalid danger halo, disabled 50% opacity. `surface="ghost"` is transparent
+ * until hover/focus. Spread on `<Input {...inputLook()}>`.
  */
-export function inputLook(options: FieldLookOptions = {}) {
+export function inputLook(options: InputLookOptions = {}) {
   const axis = useLookAxis();
   const size = () => read(options.size, "md") as ToneFieldSize;
   const invalid = () => !!read(options.invalid);
+  const ghost = () => read(options.surface, "default") === "ghost";
   return {
     get style(): InputStyle {
       const d = dimensions(axis, size());
       const multiline = !!options.multiline;
-      return {
-        ...wellStyle(axis, { size: size(), invalid: invalid(), multiline }),
+      const well: ViewStyle = ghost()
+        ? {
+            borderRadius: d.radius,
+            borderWidth: 1,
+            borderCurve: "continuous",
+            borderColor: "transparent",
+            backgroundColor: "transparent",
+          }
+        : wellStyle(axis, { size: size(), invalid: invalid(), multiline });
+      const startPad = read(options.startPad) ?? d.padX;
+      const endPad = read(options.endPad) ?? d.padX;
+      const out: InputStyle = {
+        ...well,
         ...(multiline
-          ? { minHeight: d.height, paddingVertical: d.padY }
+          ? { minHeight: d.height, paddingTop: d.padY, paddingBottom: d.padY }
           : { height: d.height }),
-        paddingHorizontal: d.padX,
+        paddingStart: startPad,
+        paddingEnd: endPad,
         fontSize: d.font,
         color: toneColor("tone-ink"),
         placeholderColor: toneColor("tone-ink-faint"),
         caretColor: toneColor("tone-control-accent"),
+        ...transitionStyle(axis, "border-color, box-shadow, background-color"),
       };
+      return out;
     },
     get hoverStyle(): ViewStyle | undefined {
       if (read(options.disabled) || invalid()) return undefined;
+      if (ghost()) return { backgroundColor: toneColor("tone-bg-hover") };
       return { borderColor: toneColor("tone-border-hover") };
     },
     get focusStyle(): ViewStyle {
-      return invalid()
-        ? { borderColor: toneColor("tone-danger"), boxShadow: dangerFocusRing() }
-        : { borderColor: toneColor("tone-control-accent"), boxShadow: inputFocusRing() };
+      if (invalid()) {
+        return { borderColor: toneColor("tone-danger"), boxShadow: dangerFocusRing() };
+      }
+      return {
+        borderColor: toneColor("tone-control-accent"),
+        ...(ghost() ? { backgroundColor: toneColor("tone-bg-surface") } : {}),
+        boxShadow: inputFocusRing(),
+      };
     },
     get disabledStyle(): ViewStyle {
+      if (ghost()) return { opacity: 0.45 };
       return {
         backgroundColor: toneColor("tone-bg-disabled"),
         borderColor: toneColor("tone-border"),

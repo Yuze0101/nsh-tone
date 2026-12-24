@@ -17,7 +17,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     expect(texts).toContain(section);
   }
   expect(app.viewStyle("id:gallery-root")!.backgroundColor).toBe("#ffffffff");
-  expect(app.spanStyle("text:Display name").fontFamily).toContain("MiSans VF");
+  expect(app.spanStyle("text:Email").fontFamily).toContain("MiSans VF");
 
   // Canvas cycles neutral -> sand.
   await app.press("id:gallery-canvas");
