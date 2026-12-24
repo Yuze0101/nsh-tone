@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8770 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -14,6 +14,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Meter 用量仪表条",
     "Table 数据表格",
     "Data Table 数据表格",
+    "Code Block 代码块",
     "Disclosure 披露",
     "Navigation 导航",
     "Overlays & Menus 浮层与菜单",
@@ -186,7 +187,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8770 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -230,7 +231,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 7680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 8770 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -405,4 +406,19 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.shows("id:demo-dtable-cell-ada-name")).toBe(false);
   await app.press("id:demo-dtable-search-clear");
   await app.waitUntil(() => app.shows("id:demo-dtable-cell-ada-name"), { timeout: 5000 });
+  // Code block: tabs switch snippets; the collapsed long snippet expands and collapses again.
+  expect(app.accessibility("id:demo-code-tabs-tab-tsx")!.selected).toBe(true);
+  expect(app.texts("id:demo-code-tabs-code-0").join("")).toBe('import { useState } from "react";');
+  await app.press("id:demo-code-tabs-tab-css");
+  await app.waitUntil(() => app.texts("id:demo-code-tabs-code-0").join("") === "/* Tone tokens */", { timeout: 5000 });
+  expect(app.accessibility("id:demo-code-tabs-tab-css")!.selected).toBe(true);
+  expect(app.shows("id:demo-code-collapse-line-4")).toBe(false);
+  expect(app.shows("id:demo-code-collapse-scrim")).toBe(true);
+  await app.press("id:demo-code-collapse-collapse");
+  await app.waitUntil(() => app.shows("id:demo-code-collapse-line-11"), { timeout: 5000 });
+  expect(app.shows("id:demo-code-collapse-scrim")).toBe(false);
+  expect(app.texts().join("|")).toContain("Collapse code");
+  await app.press("id:demo-code-collapse-collapse");
+  await app.waitUntil(() => !app.shows("id:demo-code-collapse-line-4"), { timeout: 5000 });
+  expect(app.texts().join("|")).toContain("Show all 12 lines");
 });

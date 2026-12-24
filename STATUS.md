@@ -2,15 +2,15 @@
 
 > 每次循环结束必须更新本文件顶部「快照」与「本轮记录」。机器可读进度以 `node scripts/progress.mjs` 为准。
 
-## 快照（更新于 2026-12-24）
+## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 54/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 30/92 条目，总完成 65/222
-- **上一个完成**：`data-table`（ToneDataTable）—— NSH `nsh/base` DataTable 包装 + `looks/data-table.ts` `dataTableLook`：纸卡表面、搜索 + facet 多选组合框工具栏、13pt/500 表头与 14pt 等宽单元格、排序 asc/desc/null、复选框多选/全选本页/内联批量条、列显隐浮层、本地/manual 排序筛选分页、TonePagination、骨架/错误/空态、容器 <540 卡片视图、hideBelowMd <768、24pt 边缘渐隐、密度表头/行高 32/32·36/40·44/48；6/6 测试、760×590 双色截图、双语文档、画廊 Data Table 卡片
-- **下一个**：`code-block`（代码块 ToneCodeBlock，P1 原子，bucket A TextView (code)；已置 in_progress）
+- **进度**：components 55/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 31/92 条目，总完成 66/222
+- **上一个完成**：`code-block`（ToneCodeBlock）—— 以 NSH View/Text/Scroll 自建的语法高亮代码块 + `looks/code-block.ts` `codeBlockLook` + 零依赖 tokenizer（16 语言族、逐行重建校验）：subtle 纸面 22pt 连续圆角、语言标签/胶囊标签页 roving tablist（Arrow/Home/End）、换行切换与复制当前标签源码、行号与显示行号对齐的 highlight/added/removed 行（2pt 色条 + soft 填充）、diff 沟槽、tone-*-ink 语法配色、48pt 渐隐 + 折叠栏、maxHeight 双向滚动、zh/en 标签；5/5 测试、760×780 双色截图、双语文档、画廊 Code Block 卡片
+- **下一个**：`prose`（排版正文 ToneProse，P1 原子，bucket A TextView (markdown)；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，65/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，66/222 done）
 
 ## 已完成
 
@@ -83,10 +83,11 @@
 | meter | 2026-12-24 | `packages/tone/src/ui/meter.tsx`、`packages/tone/src/looks/meter.ts`、`tests/components/{meter.test.tsx,entries/meter.tsx}`、`gallery/src/{demos,shots}/meter.tsx`、`docs-site/src/content/api/meter.{zh,en}.md`、`docs/screenshots/meter/{light,dark}.png`、D-051 | ToneMeter：标量仪表（usage/completion 语义色、sm/md/lg、分段缺口、阈值刻度与图例、format/formatValue、progressbar 值）；3/3 测试、3/3 画廊、audit 206 文件 0 违规 |
 | table | 2026-12-24 | `packages/tone/src/ui/table.tsx`、`packages/tone/src/looks/table.ts`、`tests/components/{table.test.tsx,entries/table.tsx}`、`gallery/src/{demos,shots}/table.tsx`、`docs-site/src/content/api/table.{zh,en}.md`、`docs/screenshots/table/{light,dark}.png`、D-052 | ToneTable：纸卡/表面、横向 + maxHeight 纵向滚动、stickyHeader、三档密度、等宽弹性列、选中行/悬停、↑/⇅ 可排序表头、24pt 渐变边缘渐隐、rowgroup/row/columnheader/cell 语义；4/4 测试、3/3 画廊、audit 210 文件 0 违规 |
 | data-table | 2026-12-24 | `packages/tone/src/ui/data-table.tsx`、`packages/tone/src/looks/data-table.ts`、`packages/tone/src/ui/checkbox.tsx`、`tests/components/{data-table.test.tsx,entries/data-table.tsx}`、`gallery/src/{demos,shots}/data-table.tsx`、`docs-site/src/content/api/data-table.{zh,en}.md`、`docs/screenshots/data-table/{light,dark}.png`、D-053 | ToneDataTable：NSH DataTable 包装、搜索/facet 工具栏、排序、复选框多选 + 批量条、列显隐、本地/manual 分页、骨架/错误/空态、卡片视图、hideBelowMd、边缘渐隐、密度行高；6/6 测试、3/3 画廊、audit 214 文件 0 违规 |
+| code-block | 2026-12-25 | `packages/tone/src/ui/code-block.tsx`、`packages/tone/src/ui/code-block-tokens.ts`、`packages/tone/src/looks/code-block.ts`、`tests/components/{code-block.test.tsx,entries/code-block.tsx}`、`gallery/src/{demos,shots}/code-block.tsx`、`docs-site/src/content/api/code-block.{zh,en}.md`、`docs/screenshots/code-block/{light,dark}.png`、D-054 | ToneCodeBlock：View/Text/Scroll 自建代码面板、轻量 tokenizer 语法配色、语言标签/胶囊标签页键盘、换行切换、复制当前标签源码、行号/高亮/增删 diff 行与沟槽、48pt 渐隐折叠栏、maxHeight 双向滚动；5/5 测试、3/3 画廊、audit 219 文件 0 违规 |
 
 ## 进行中
 
-- `code-block`（ToneCodeBlock，2026-12-24 起）：P1 原子，bucket A TextView (code)；下一步实现代码块（ToneCodeBlock）+ 测试 + demo/截图/双语文档
+- `prose`（ToneProse，2026-12-25 起）：P1 原子，bucket A TextView (markdown)；下一步实现排版正文（ToneProse）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -101,6 +102,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #55：`code-block`（ToneCodeBlock）
+
+- 实现：新 look `packages/tone/src/looks/code-block.ts`（`codeBlockLook`：纸面 `tone-bg-subtle`/1pt `tone-border`/22pt continuous、header、语言标签与胶囊标签页 28/44pt 触屏 44pt、换行/复制动作组、行样式（普通左 14；高亮/增删左 12 + 2pt 左边界 + accent/success/danger soft 填充）、行号 12pt 等宽数字按行类型着色、diff 沟槽 +/−、代码 13pt/22 行高 mono、`tokenStyle` 映射 keyword/meta ai-ink、string/add success-ink、comment ink-faint italic、number/constant warning-ink、function/type/tag/property info-ink、attribute/parameter/remove danger-ink、punctuation/operator ink-muted、link accent-ink；48pt scrim、收起栏 36/44pt 与 chevron 110ms 旋转；无颜色字面量）。新 `packages/tone/src/ui/code-block-tokens.ts`（`ToneCodeLanguage`/`ToneCodeToken`/`ToneCodeTab`、`inferCodeLanguage`、`tokenizeCodeLines`：tsx/ts/jsx/js、css、html、json、yaml、markdown、bash、python、sql、go、rust、swift、kotlin、diff、text；注释跨行状态、JSX/HTML 标签属性、CSS 属性/变量/函数、Markdown、diff 元信息；逐行字符重建校验回退 plain）。新 `packages/tone/src/ui/code-block.tsx`（`ToneCodeBlock` 以 View/Scroll/Text 自建：单片段/`tabs`、`highlightLines`/`addedLines`/`removedLines` 按显示行号（与 `startingLineNumber` 对齐，标签级优先）、`diff` 自动增删行、`showLineNumbers`/`startingLineNumber`、`defaultWrap` 与 Wrap `ToneButton selected`、`ToneCopyButton` 复制当前标签源码、`collapsible`/`maxVisibleLines`（默认 16）折叠只挂载前 N 行 + scrim + 展开全部 N 行/收起代码、`maxHeight` 外包纵向 Scroll + 内层横向 Scroll、`highlight={false}` 整行 plain、`showWrapToggle`/`copyable`、`locale` zh/en 标签、`class`/`className`/`style`/`testID`；标签 `role=tablist/tab/tabpanel` + `accessibilityState.selected` + refs/setTimeout 恢复焦点；键盘 ArrowRight/Left/Home/End；切换标签重置折叠）。`ui/index.ts`、`looks/index.ts` 导出；重导出 tokenizer 辅助函数。
+- 测试：`tests/components/code-block.test.tsx` 5/5（入口 `entries/code-block.tsx`，760×3000 桌面 Linux，浅/深切换）：表面 `#fafafaff`/深 `#121213ff`、边框、圆角 22、宽 680；tablist/tab 角色与选中、行号 12pt `#64646bff`、源行拼接还原、keyword/number/function/string/punctuation/comment/plain 配色、高亮 `#f4f4f5ff` + 左边 `#09090bff`、增行 `#eef8f3ff`/`#1a7e64ff`、删行 `#fdf1f2ff`/`#ce2d32ff`、diff glyph、深色 `#b1a9ffff`/`#fafafa1a` 并恢复；标签切 CSS/JSON、CSS 自定义属性与数字配色、复制按钮剪贴板随标签更新、Home/End/ArrowRight/ArrowLeft；startingLineNumber 10–12 与显示行号高亮、行内增删高亮、diff meta/`-`/`+`、纯文本模式；默认换行与切换行高/行宽；折叠 6 行 + scrim + `Show all 20 lines`/`Collapse code` + 展开第 20 行再收起、maxHeight vscroll 132、中文标签。
+- Demo/截图：`gallery/src/demos/code-block.tsx` 新增 **Code Block 卡片**（Data Table 之后）：`demo-code-tabs` 三标签 TSX/CSS/JSON（第 4 行高亮、8/9 行增删）+ `demo-code-collapse` 折叠 `motion.ts`（12 行、maxVisibleLines 4）；`gallery/src/shots/code-block.tsx`；`gallery/App.test.tsx` 3/3（区段扫描、CSS 标签切换、折叠展开/收起）；`gallery/.shots/Screenshots.test.tsx` 新增 code-block light/dark（760×780）并更新 gallery 1100×8260；新增卡片改变 flex-wrap：headless 7680→8770（footer 底部 8748）、Web 1100×7330→1100×8260（footer 底部 8239，确认真实 footer 可见）；`docs/screenshots/code-block/{light,dark}.png` 目检。
+- 文档：`docs-site/src/content/api/code-block.{zh,en}.md`（order 55；纸面/头部/标签页/代码行/行号与 diff 沟槽/高亮增删样式/语法配色浅深表/tokenizer 语言与推断/折叠展开/maxHeight/无障碍与 testID/与 Tone 差异：无 Shiki 近似配色、无 ToneTransitionPanel 滑动、换行用文字按钮而非 wrap-text 图标、折叠离散切换、无 `<pre><code>` 与伪元素、maxHeight 仅数字或数字 px 字符串）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 219 文件 0 违规（0 MUST · 0 SHOULD；修正样例代码字符串触发 TONE-014/TONE-015/TONE-002，改用 View/Text 与 `var(--ink)`）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（66/222）；TSV `audit=pass`；决策 D-054；下一项 `prose` 已置 in_progress。
 
 ### 2026-12-24 · P1 组件 #54：`data-table`（ToneDataTable）
 

@@ -110,9 +110,9 @@ descriptions	component	Descriptions	键值描述列表	ToneDescriptions	data	dat
 kpi-card	component	KPI Card	指标卡片	ToneKpiCard	data	data	B	View/Text	P1	todo						todo	
 rolling-number	component	Rolling Number	滚动数字	ToneRollingNumber	data	data	C	animated values	P1	todo						todo	
 timeline	component	Timeline	时间轴	ToneTimeline	data	data	B	View/Text	P1	todo						todo	
-code-block	component	Code Block	代码块	ToneCodeBlock	data	data	A	TextView (code)	P1	in_progress						todo	
+code-block	component	Code Block	代码块	ToneCodeBlock	data	data	A	TextView (code)	P1	done	packages/tone/src/ui/code-block.tsx;packages/tone/src/ui/code-block-tokens.ts;packages/tone/src/looks/code-block.ts	tests/components/code-block.test.tsx;tests/components/entries/code-block.tsx	gallery/src/demos/code-block.tsx	docs-site/src/content/api/code-block.zh.md;docs-site/src/content/api/code-block.en.md	docs/screenshots/code-block/light.png;docs/screenshots/code-block/dark.png	pass	View/Text/Scroll 自建代码查看器 + looks/code-block.ts codeBlockLook + 轻量 tokenizer（16 语言族、逐行重建校验）：subtle 纸面 22pt 连续圆角、语言标签/胶囊标签页 roving tablist（Arrow/Home/End）、换行切换、复制当前标签源码、行号与显示行号对齐高亮/增删行（2pt 色条 + soft 填充）、diff 沟槽、语法配色映射 tone-*-ink、48pt 渐隐 + 折叠栏、maxHeight 双向滚动、zh/en 标签；无 Shiki/ToneTransitionPanel 滑动；5/5 测试、760×780 双色截图、双语文档；audit 219 文件 0 违规
 qr-code	component	QR Code	矢量二维码	ToneQrCode	data	data	C	TS encoder + Canvas	P1	todo						todo	
-prose	component	Prose	排版正文	ToneProse	data	data	A	TextView (markdown)	P1	todo						todo	
+prose	component	Prose	排版正文	ToneProse	data	data	A	TextView (markdown)	P1	in_progress						todo	
 line-area-chart	pattern	Line & Area Chart	折线面积图	ToneLineAreaChart	data	data	-	-	P2	todo						todo	
 bar-chart	pattern	Bar Chart	柱状图	ToneBarChart	data	data	-	-	P2	todo						todo	
 donut-chart	pattern	Donut Chart	环形图	ToneDonutChart	data	data	-	-	P2	todo						todo	

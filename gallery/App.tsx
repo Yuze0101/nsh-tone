@@ -58,6 +58,7 @@ import { TreeViewDemo } from "./src/demos/tree-view";
 import { MeterDemo } from "./src/demos/meter";
 import { TableDemo } from "./src/demos/table";
 import { DataTableDemo } from "./src/demos/data-table";
+import { CodeBlockDemo } from "./src/demos/code-block";
 import {
   ToneApp,
   ToneInput,
@@ -265,6 +266,14 @@ function DataTableSection() {
   );
 }
 
+function CodeBlockSection() {
+  return (
+    <GalleryCard title="Code Block 代码块" hint="tabs · syntax tokens · diff lines · wrap · copy · collapse">
+      <CodeBlockDemo />
+    </GalleryCard>
+  );
+}
+
 function DisclosureSection() {
   return (
     <GalleryCard title="Disclosure 披露" hint="accordion * collapsible">
@@ -419,6 +428,7 @@ function App() {
           <MeterSection />
           <TableSection />
           <DataTableSection />
+          <CodeBlockSection />
           <DisclosureSection />
           <NavigationSection />
           <OverlaySection />
@@ -459,7 +469,7 @@ function App() {
             <SoundDemo />
           </GalleryCard>
         </View>
-        <Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text>
+        <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
       </View>
     </ToneApp>
   );
