@@ -49,6 +49,7 @@ import { FieldDemo } from "./src/demos/field";
 import { SpinnerDemo } from "./src/demos/spinner";
 import { SkeletonDemo } from "./src/demos/skeleton";
 import { DropdownDemo } from "./src/demos/dropdown-menu";
+import { ContextMenuDemo } from "./src/demos/context-menu";
 import {
   ToneApp,
   ToneInput,
@@ -280,6 +281,7 @@ function OverlaySection() {
       <PopoverDemo />
       <HoverCardDemo />
       <DropdownDemo />
+      <ContextMenuDemo />
     </GalleryCard>
   );
 }

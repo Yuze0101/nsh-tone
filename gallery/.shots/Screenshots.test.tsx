@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 5750 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 5900 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 5750 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 5900 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -681,5 +681,21 @@ test("hover-card dark screenshot", async () => {
   await app.waitFor("id:demo-hover-card", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 220));
   const png = await app.screenshot("docs/screenshots/hover-card/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("context-menu light screenshot", async () => {
+  const app = await open("../src/shots/context-menu.tsx", { colorScheme: "light", width: 760, height: 400 });
+  await app.waitFor("id:demo-context-open", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 220));
+  const png = await app.screenshot("docs/screenshots/context-menu/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("context-menu dark screenshot", async () => {
+  const app = await open("../src/shots/context-menu.tsx", { colorScheme: "dark", width: 760, height: 400 });
+  await app.waitFor("id:demo-context-open", { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 220));
+  const png = await app.screenshot("docs/screenshots/context-menu/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

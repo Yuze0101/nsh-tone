@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6000 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6150 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -182,7 +182,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6000 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6150 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -226,7 +226,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6000 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 6150 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -301,4 +301,15 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-hover-trigger");
   await app.waitUntil(() => !app.shows("id:demo-hover-card"), { timeout: 5000 });
   await app.waitFor("text:Preview closed", { timeout: 3000 });
+  // Context menu: long press opens the touch sheet; keep-open checkbox; delete closes.
+  expect(app.texts("id:demo-context-status")[0]).toBe("ToneContextMenu · right click or hold");
+  await app.longPress("id:demo-context-target");
+  await app.waitFor("id:demo-context-open", { timeout: 5000 });
+  await app.waitFor("text:Context menu open", { timeout: 3000 });
+  await app.press("id:demo-context-sidebar");
+  await app.waitFor("text:Sidebar hidden", { timeout: 3000 });
+  expect(app.shows("id:demo-context-open")).toBe(true);
+  await app.press("id:demo-context-delete");
+  await app.waitUntil(() => !app.shows("id:demo-context-delete"), { timeout: 5000 });
+  await app.waitFor("text:Deleted Report.md", { timeout: 3000 });
 });

@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 45/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 21/92 条目，总完成 56/222
-- **上一个完成**：`hover-card`（ToneHoverCard）—— 包装 `nsh/base` `HoverCard` + `looks/hover-card.ts` `hoverCardLook`：256pt 宽纸面卡片（16pt 圆角、1px `tone-border`、16pt padding、`shadowPopover`）、`openDelay` 160ms / `closeDelay` 140ms、默认底部 start 对齐 6pt 间距并按空间翻转；正文默认 `Scroll(scrollbar=false)` 高度上限 360pt、`scrollable={false}` 普通 View；受控/非受控、`onOpenChange({open,reason})`、`onOpen`/`onClose`/`onPosition`；触屏按压切换、卡片内按钮可用、160ms opacity+scale 动效与实时换肤；实测 4/4、760×440 截图、gallery Overlays 卡片 + web 1100×5750；audit 179 文件 0 违规
-- **下一个**：`context-menu`（右键菜单 ToneContextMenu，P1 原子，bucket A ContextMenu；已置 in_progress）
+- **进度**：components 46/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 22/92 条目，总完成 57/222
+- **上一个完成**：`context-menu`（ToneContextMenu）—— 包装 `nsh/base` `ContextMenu` + `looks/context-menu.ts` `contextMenuLook`：右键/长按打开、192pt 最小宽纸面卡片（16pt 圆角、6pt 内边距、hairline 边、`shadowPopover`）、360pt 上限 `Scroll` 正文与声明式 `ToneMenuItem` 行（图标/快捷键/复选/单选/keep-open/禁用/危险/分隔线/分组）；`presentation` auto/popover/sheet（触屏底部 sheet 用 `menuSheetLook` + scrim）；受控/非受控、`onOpenChange`/`onSelect`/`onPosition` 与 160ms 动效；实测 4/4、760×400 截图、gallery Overlays 卡片 + web 1100×5900；audit 183 文件 0 违规
+- **下一个**：`command-dialog`（命令面板 ToneCommandDialog，P1 原子，bucket A Command + Dialog；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，56/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，57/222 done）
 
 ## 已完成
 
@@ -74,10 +74,11 @@
 | confirm-dialog | 2026-12-24 | `packages/tone/src/ui/confirm-dialog.tsx`、`packages/tone/src/looks/confirm-dialog.ts`、`tests/components/{confirm-dialog.test.tsx,entries/confirm-dialog.tsx}`、`gallery/src/demos/confirm-dialog.tsx`、`gallery/src/shots/confirm-dialog.tsx`、`docs-site/src/content/api/confirm-dialog.{zh,en}.md`、`docs/screenshots/confirm-dialog/{light,dark}.png` | V-042：ToneConfirmDialog（alertdialog 确认框 + 图标块 + Cancel/Confirm + 加载/禁用与安全默认）5/5 + gallery App.test 3/3 + audit 171 文件 0 违规 |
 | drawer | 2026-12-24 | `packages/tone/src/ui/drawer.tsx`、`packages/tone/src/looks/drawer.ts`、`tests/components/{drawer.test.tsx,entries/drawer.tsx}`、`gallery/src/demos/drawer.tsx`、`gallery/src/shots/drawer.tsx`、`docs-site/src/content/api/drawer.{zh,en}.md`、`docs/screenshots/drawer/{light,dark}.png` | V-043：ToneDrawer（底部抽屉，grabber/图标头部/滚动正文/固定页脚，默认下滑关闭；nsh test 6/6、gallery App.test 3/3、harness 17/17、audit 175 文件 0 违规） |
 | hover-card | 2026-12-24 | `packages/tone/src/ui/hover-card.tsx`、`packages/tone/src/looks/hover-card.ts`、`tests/components/{hover-card.test.tsx,entries/hover-card.tsx}`、`gallery/src/demos/hover-card.tsx`、`gallery/src/shots/hover-card.tsx`、`docs-site/src/content/api/hover-card.{zh,en}.md`、`docs/screenshots/hover-card/{light,dark}.png` | V-044：ToneHoverCard（悬浮预览卡，256pt 纸面/延迟/滚动上限/受控；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 179 文件 0 违规） |
+| context-menu | 2026-12-24 | `packages/tone/src/ui/context-menu.tsx`、`packages/tone/src/looks/context-menu.ts`、`tests/components/{context-menu.test.tsx,entries/context-menu.tsx}`、`gallery/src/demos/context-menu.tsx`、`gallery/src/shots/context-menu.tsx`、`docs-site/src/content/api/context-menu.{zh,en}.md`、`docs/screenshots/context-menu/{light,dark}.png` | V-045：ToneContextMenu（右键/长按菜单，声明式 items/滚动上限/sheet；nsh test 4/4、gallery App.test 3/3、harness 17/17、audit 183 文件 0 违规） |
 
 ## 进行中
 
-- `context-menu`（ToneContextMenu，2026-12-24 起）：P1 原子，bucket A ContextMenu；下一步基于基座 ContextMenu 实现右键菜单（声明式 items/图标/快捷键/危险/禁用、受控开合与回调）+ 测试 + demo/截图/双语文档
+- `command-dialog`（ToneCommandDialog，2026-12-24 起）：P1 原子，bucket A Command + Dialog；下一步基于基座 Command 与 Dialog 实现命令面板（搜索/过滤/分组列表/键盘选择/快捷键提示 + 受控开合）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -92,6 +93,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #46：`context-menu`（ToneContextMenu）
+
+- 实现：新 look `packages/tone/src/looks/context-menu.ts`（`contextMenuLook({style})`/`contextMenuBodyStyle(maxHeight)`/`contextMenuContentStyle()`，`looks/index.ts` 导出；192pt 最小宽纸面卡片、16pt 圆角、padding 6、`shadowPopover`、`Scroll` 正文上限默认 360）+ `packages/tone/src/ui/context-menu.tsx`（`ui/index.ts` 导出 `ToneContextMenu`/default、`ToneContextMenuProps`、`ToneContextMenuPresentation`；包装 `nsh/base` `ContextMenu`：声明式 `ToneMenuItem` 行/图标/快捷键/复选/单选/keep-open/禁用/危险/分隔线/分组、`presentation` auto/popover/sheet、`offset` 4/`margin` 8、`maxHeight`、`onOpenChange`/`onOpen`/`onClose`/`onCancel`/`onPosition`/`onSelect`、160ms opacity+scale 动效、`testID`/`style`/`bodyStyle`/`backdropStyle`）。
+- 测试：`tests/components/context-menu.test.tsx` 4/4（入口 `entries/context-menu.tsx`，浅/深 800×600 桌面 Linux + 触屏 390×760）：右键打开/行角色与几何/纸面 token/选择 Open 与 Delete/Show sidebar keep-open 仍开/radio 关闭/Escape；禁用目标；受控右键与按钮打开/位于触发器下方/Share 选择；强制 sheet 打开选择与取消；`maxHeight={140}` 正文与滚轮、深浅与实时换肤；触屏长按打开 sheet 并选择关闭。
+- Demo/截图：`gallery/src/demos/context-menu.tsx` 位于 **Overlays & Menus 卡片**（DropdownDemo 之后）：预览卡状态行 `demo-context-status` + `Report.md` 文件行触发器（`Right-click or hold`）与菜单（Open/Duplicate 快捷键、Show sidebar 复选、Delete 危险）；`gallery/App.test.tsx` **3/3** 通过（触屏长按打开 → `Context menu open` → Show sidebar 保持打开 `Sidebar hidden` → Delete 关闭 `Deleted Report.md`）。`gallery/src/shots/context-menu.tsx`（760×400）受控打开菜单；`docs/screenshots/context-menu/{light,dark}.png` 与 `docs/screenshots/gallery/{light,dark}.png`（1100×5900，headless 高度 6000→6150）已重拍并目视复查。
+- 文档：`docs-site/src/content/api/context-menu.{zh,en}.md`（order 46；特性/用法/Props/实测 token 与布局/无障碍与键盘/审计与验证）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 183 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（57/222）；TSV `audit=pass`；决策 D-045；下一项 `command-dialog` 已置 `in_progress`。
+
 
 ### 2026-12-24 · P1 组件 #45：`hover-card`（ToneHoverCard）
 
