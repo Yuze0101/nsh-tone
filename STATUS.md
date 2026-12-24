@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 4/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 13/222 条目
-- **上一个完成**：`checkbox`（ToneCheckbox）—— `nsh/base` Checkbox + choice look（accent-solid/bevel、invalid danger、check 图标/dash、sm/md/lg 14/16/20）；受控/非受控/indeterminate、label/description、无障碍、触摸 44pt；test 3/3、demo、双语文档、760×420 light/dark 截图、audit pass
-- **下一个**：`radio-group`（ToneRadioGroup：`nsh/base` RadioGroup/Radio + `radioLook`/`radioDotStyle`，label/description、invalid、尺寸）
+- **进度**：components 5/116 component、0/88 pattern；workstreams 9/18（W-01..W-09 已完成）；P0 完成 14/222 条目
+- **上一个完成**：`radio-group`（ToneRadio/ToneRadioGroup）—— `nsh/base` RadioGroup/Radio + radioLook/radioDotStyle（accent 环/点、invalid danger、sm/md/lg 14/16/20）；list/cards、horizontal/vertical、受控/非受控、label/description/meta/icon、error、触摸 44pt；test 3/3、demo、双语文档、760×620 light/dark 截图、audit pass
+- **下一个**：`switch`（ToneSwitch：`nsh/base` Switch + `switchLook`，checked/onChange、label/description、disabled、尺寸/触摸）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -31,6 +31,7 @@
 | input | 2026-12-24 | `packages/tone/src/ui/input.tsx`、`packages/tone/src/looks/field.ts`、`tests/components/{input.test.tsx,entries/input.tsx}`、`gallery/src/demos/input.tsx`、`gallery/src/shots/input.tsx`、`docs-site/src/content/api/input.{zh,en}.md`、`docs/screenshots/input/{light,dark}.png` | 凹槽/ghost、label/desc/error、clear、password toggle、图标/装饰、IME 守卫、sm/md/lg；nsh test 4/4；760×620 截图；harness 15/15；audit pass |
 | textarea | 2026-12-24 | `packages/tone/src/ui/textarea.tsx`、`packages/tone/src/looks/field.ts`、`tests/components/{textarea.test.tsx,entries/textarea.tsx}`、`gallery/src/demos/textarea.tsx`、`gallery/src/shots/textarea.tsx`、`docs-site/src/content/api/textarea.{zh,en}.md`、`docs/screenshots/textarea/{light,dark}.png` | showCount 红/黄/灰、auto-grow 60→160 clamp、68/84/108、error/ghost、IME；nsh test 4/4；760×520 截图；harness 15/15；audit pass |
 | checkbox | 2026-12-24 | `packages/tone/src/ui/checkbox.tsx`、`packages/tone/src/looks/choice.ts`、`tests/components/{checkbox.test.tsx,entries/checkbox.tsx}`、`gallery/src/demos/checkbox.tsx`、`gallery/src/shots/checkbox.tsx`、`docs-site/src/content/api/checkbox.{zh,en}.md`、`docs/screenshots/checkbox/{light,dark}.png` | controlled/uncontrolled/indeterminate、accent-solid/bevel、invalid danger、check 图标/dash、14/16/20、44pt 行、a11y；nsh test 3/3；760×420 截图；harness 15/15；audit pass |
+| radio-group | 2026-12-24 | `packages/tone/src/ui/radio-group.tsx`、`tests/components/{radio-group.test.tsx,entries/radio-group.tsx}`、`gallery/src/demos/radio-group.tsx`、`gallery/src/shots/radio-group.tsx`、`docs-site/src/content/api/radio-group.{zh,en}.md`、`docs/screenshots/radio-group/{light,dark}.png` | ToneRadio + ToneRadioGroup；accent 环/点、invalid、list/cards/horizontal、受控/非受控、meta/icon、44pt、a11y；nsh test 3/3；760×620 截图；harness 15/15；audit pass |
 
 ## 进行中
 
@@ -49,6 +50,16 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P0-8 组件 #5：`radio-group`（ToneRadio / ToneRadioGroup）
+
+- 实现 `packages/tone/src/ui/radio-group.tsx`：
+  - `ToneRadio` 包装 `nsh/base` `Radio`（children 自绘圆环+圆点+标签列）：`radioLook` 环 14/16/20、accent-solid 选边、invalid danger、`radioDotStyle` 5/6/8、按压/禁用/焦点环；label/description/meta/icon；受控/非受控；独立触摸 `hitSlop` 14（无标签非卡片）；testID 派生 `-indicator`/`-dot`
+  - `ToneRadioGroup` 包装 `RadioGroup`（`axis` 随 orientation、`accessibilityLabel`、invalid）：`value/defaultValue` + `onChange/onValueChange`；options 数组（label/description/meta/icon/disabled/testID）；label/description/error（alert 行）/required；`variant=list|cards`（卡片 accent 边 + accent-soft 底）与 vertical/horizontal 布局；触摸行 minHeight 44
+- 测试：`tests/components/radio-group.test.tsx` 3/3（light 色值/尺寸/a11y/卡片 token、受控/非受控/卡片/独立单选交互与禁用拒绝、dark）；`tests/components` 共 18/18
+- Demo/截图：`gallery/src/demos/radio-group.tsx` 独立 Radio 区段（Gallery 改为 10 卡成对：Buttons/Fields、Textarea/Radio、Selection/Tabs、Disclosure/Overlays、Surfaces/Status）；`gallery/src/shots/radio-group.tsx` → `docs/screenshots/radio-group/{light,dark}.png`（760×620）；gallery 截图视口 1100×2400、App.test 2600，已视觉复查完整显示
+- 文档：`docs-site/src/content/api/radio-group.zh.md` + `.en.md`
+- 审计/门禁：look-guard 通过；`node scripts/run-tests.ts` ALL PASS 15/15；gallery.test 现校验 gallery + button/input/textarea/checkbox/radio-group 共 12 张 PNG
 
 ### 2026-12-24 · P0-8 组件 #4：`checkbox`（ToneCheckbox）
 

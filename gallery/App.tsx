@@ -16,6 +16,7 @@ import { ButtonDemo } from "./src/demos/button";
 import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
+import { RadioGroupDemo } from "./src/demos/radio-group";
 import {
   ToneApp,
   ToneInput,
@@ -164,6 +165,14 @@ function SelectionSection() {
         <Switch checked disabled onChange={() => {}} {...switchLook(() => true, { disabled: () => true })} />
         <Text style={fontSans("tone-text-xs")}>{on() ? "On · 开" : "Off · 关"}</Text>
       </View>
+    </GalleryCard>
+  );
+}
+
+function RadioSection() {
+  return (
+    <GalleryCard title="Radio 单选组" hint="ToneRadioGroup · list · cards · horizontal">
+      <RadioGroupDemo />
     </GalleryCard>
   );
 }
@@ -385,12 +394,13 @@ function App() {
           <ButtonsSection />
           <FieldsSection />
           <TextareaSection />
+          <RadioSection />
           <SelectionSection />
           <TabsMeterSection />
           <DisclosureSection />
           <OverlaySection />
           <SurfaceScopeSection />
-          <GalleryCard title="Status & Icons 图标集" hint="41 Lucide icons · tone-ink reactive" width={1040}>
+          <GalleryCard title="Status & Icons 图标集" hint="41 Lucide icons · tone-ink reactive">
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
               <ToneIcon name="search" size={16} tint={ink()} />
               <ToneIcon name="bell" size={16} tint={ink()} />

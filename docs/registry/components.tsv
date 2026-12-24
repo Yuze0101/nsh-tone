@@ -33,7 +33,7 @@ textarea	component	Textarea	多行文本框	ToneTextarea	form	form	A	Input (mult
 number-field	component	Number Field	数字步进框	ToneNumberField	form	form	A	NumberInput	P1	todo						todo	
 checkbox	component	Checkbox	复选框	ToneCheckbox	form	form	A	Checkbox	P0	done	packages/tone/src/ui/checkbox.tsx;packages/tone/src/looks/choice.ts	tests/components/checkbox.test.tsx;tests/components/entries/checkbox.tsx	gallery/src/demos/checkbox.tsx	docs-site/src/content/api/checkbox.zh.md;docs-site/src/content/api/checkbox.en.md	docs/screenshots/checkbox/light.png;docs/screenshots/checkbox/dark.png	pass	controlled/uncontrolled/indeterminate、accent-solid/bevel、invalid、check 图标/dash、14/16/20、44pt、a11y；nsh test 3/3；harness 15/15；截图 760×420
 checkbox-group	component	Checkbox Group	复选框组	ToneCheckboxGroup	form	form	B	Checkbox + View	P1	todo						todo	
-radio-group	component	Radio Group	单选组	ToneRadioGroup	form	form	A	RadioGroup	P0	todo						todo	
+radio-group	component	Radio Group	单选组	ToneRadioGroup	form	form	A	RadioGroup	P0	done	packages/tone/src/ui/radio-group.tsx;packages/tone/src/looks/choice.ts	tests/components/radio-group.test.tsx;tests/components/entries/radio-group.tsx	gallery/src/demos/radio-group.tsx	docs-site/src/content/api/radio-group.zh.md;docs-site/src/content/api/radio-group.en.md	docs/screenshots/radio-group/light.png;docs/screenshots/radio-group/dark.png	pass	ToneRadio+ToneRadioGroup；accent 环/点、invalid、list/cards/horizontal、meta/icon、受控/非受控、44pt、a11y；nsh test 3/3；harness 15/15；截图 760×620
 switch	component	Switch	开关	ToneSwitch	form	form	A	Switch	P0	todo						todo	
 slider	component	Slider	滑块	ToneSlider	form	form	A	Slider	P0	todo						todo	
 arc-slider	component	Arc Slider	弧形滑块	ToneArcSlider	form	form	C	Canvas + pan	P1	todo						todo	
