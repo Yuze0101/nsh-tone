@@ -3,6 +3,12 @@
   "version": "0.0.0",
   "nsh": ">=0.11",
   "exports": {
-    "nsh-tone": "src/index.tsx"
+    "nsh-tone": "src/index.tsx",
+    "nsh-tone/fonts": "src/fonts/index.ts",
+    "nsh-tone/fonts/latin": "src/fonts/latin.ts",
+    "nsh-tone/fonts/misans": "src/fonts/misans.ts",
+    "nsh-tone/fonts/harmony": "src/fonts/harmony.ts",
+    "nsh-tone/fonts/oppo": "src/fonts/oppo.ts",
+    "nsh-tone/fonts/system": "src/fonts/system.ts"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "name": "NSH Tone Fonts Check",
+  "id": "com.example.nsh-tone-fonts-check",
+  "theme": "../../packages/tone/theme/tone.theme.json",
+  "dependencies": {
+    "nsh-tone": {
+      "path": "../../packages/tone"
+    }
+  }
+}

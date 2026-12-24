@@ -123,6 +123,17 @@
 - **验证**：`tests/icons-check` `nsh check` ✅、`nsh test` 3/3 ✅（12/14/16/20/24 与 token size 的 layout 尺寸、30 个 Lucide 名 + 24 个具名组件渲染、主题切换后重绘、dark）；`node --test tests/icons.test.ts` 5/5（产物不过期、41 图标数据有效、42 native key 解析、25 导出、尺寸/许可）；`looks-check` 3/3、`runtime-check` 4/4 仍绿。
 - **证据**：`theme/icons/`、`scripts/build-icons.ts`、`packages/tone/src/icons.tsx`、`packages/tone/src/generated/{lucide-icons,icon-map}.ts`、`tests/icons-check/`、`tests/icons.test.ts`。
 
+### D-020 字体包与 feature 组织（W-07，2026-12-24；解决 P-004）
+- **发现**：NSH 绑定器拒绝 app 目录之外的资源导入（`the files an app imports ship with it, so move it inside`），TSX nshm 无法用 `import "../fonts/x.woff2"` 随包分发字体（`plugin.rs ship()` 要求路径在 `asset_root` 内）。这是 NSH 的 TSX nshm 资源缺口，记入假设与 W-08/fork 候选（长期应由 fork 支持 nshm 资源；当前不阻塞）。
+- **决定**：
+  - 字体资源：拉丁三套（Instrument Sans 变量 + 斜体、Inter Variable Latin 子集 + 斜体、IBM Plex Mono 400/500/600，共 7 文件 ~420KB，SIL OFL 1.1）；CJK 三套打包（MiSans VF 变量 150–700 11.9MB、HarmonyOS Sans SC 400/500/600/700 17.6MB、OPPO Sans 4.0 变量 100–700 13.6MB）；第四套 `system` 无文件（PingFang SC/Hiragino Sans GB/Microsoft YaHei UI/Noto Sans CJK SC）。来源与 Tone `scripts/sync-fonts.ts` 同一批（fontsource/inter-ui/@ibm/plex-mono；MiSans VF dsrkafuu/misans 官方 TTF 经 fontTools 无损转 WOFF2；HarmonyOS KincaidYang/fonts WOFF2；OPPO limon/OPPO-Sans-4.0 官方 TTF 转 WOFF2）。授权原件：`packages/tone/fonts/licenses/`（OFL×3、MiSans LICENSE+PDF、HarmonyOS、OPPO），`manifest.json` 记录每文件来源/版本/SHA-256/字节数。
+  - 打包方式：`scripts/build-fonts.ts` 把 13 个 WOFF2 编成 `packages/tone/src/generated/fonts/{latin,cjk-misans,cjk-harmony,cjk-oppo}.ts`（base64）；feature 模块 `src/fonts/{register,latin,misans,harmony,oppo,system}.ts` 在导入时 `Uint8Array.fromBase64`（QuickJS 有，17ms/12MB；回退 `atob` 循环）+ `registerFont(bytes)` 注册（实测 12MB ~0.4s），导出 `TONE_*_READY` Promise 与元数据。`--check` 解码回字节校验 SHA-256/大小，`tests/fonts.test.ts` 另验 WOFF2 签名。原始 WOFF2 存本地 `theme/fonts/source/`（gitignore，43.6MB）供重建，不重复提交。
+  - Feature 组织（TSX nshm 无 Cargo features）：`nsh.json` exports 增 `nsh-tone/fonts`（元数据/栈）、`nsh-tone/fonts/latin`、`nsh-tone/fonts/misans`、`nsh-tone/fonts/harmony`、`nsh-tone/fonts/oppo`、`nsh-tone/fonts/system`。主入口 `src/index.tsx` 仅副作用导入 `latin`（拉丁三套默认）；按需 `import "nsh-tone/fonts/<cjk>"` 才打入对应字体（CJK 三套互不牵连）。
+  - 家族栈：`toneFontFamily(preset, role)` / `TONE_FONT_STACKS` 把所选 CJK 家族排在拉丁家族之后（Inter/Instrument/Plex 先吃拉丁，缺字回落 CJK），再系统 CJK 回退与 generic；`TONE_CJK_FONT_PRESETS` 元数据（label/模块/文件/license/bytes）。
+  - 体积代价透明记录：Latin 默认 +~560KB base64；全 CJK 导入 +~58MB bundle、注册 ~1s（QuickJS）。待 fork 支持 nshm 资产后可改回文件导入并移除 base64。
+- **验证**：`tests/fonts-check` `nsh check` ✅、`nsh test` 2/2 ✅（全部 4 feature 注册并等待 ready：Inter Variable/Instrument Sans/IBM Plex Mono/MiSans VF/HarmonyOS Sans SC/OPPO Sans 4.0 全部注册；`spanStyle` 家族栈、weight 600、布局尺寸、`SystemOnly.tsx` 仅系统入口 29KB bundle 不含任何字体）；`node --test tests/fonts.test.ts` 4/4（hash/WOFF2/模块隔离/许可）；`build-fonts --check` 通过；既有 runtime/looks/icons 测试仍绿。
+- **证据**：`packages/tone/fonts/`、`packages/tone/src/fonts/`、`packages/tone/src/generated/fonts/`、`scripts/build-fonts.ts`、`tests/fonts-check/`、`tests/fonts.test.ts`。
+
 ---
 
 ## Pending（待确认 / 待验证）
@@ -132,5 +143,5 @@
 | P-001 | 精确库名 / 包名 / 仓库名（NSH 生态命名下） | 清单 `name`、exports、文档标题、`nsh-tone init` 命令名 | P0-1 之前 |
 | P-002 | `ToneThemeScope` 是否也覆盖深浅色（局部切暗色） | look 层取色方式；文档站预览框 | P0-3（W-04） |
 | P-003 | fork 补效果的具体实现层面（样式引擎 vs 平台渲染） | fork 改动面、回馈上游难度 | **已判定（D-015）**：P0 不改 fork；W-08 候选为 superellipse 指数参数（样式层 + native 形状参数化） |
-| P-004 | 四套 CJK 字体的 feature 组织与打包 | 应用体积、构建配置 | P0-5（W-07） |
+| P-004 | 四套 CJK 字体的 feature 组织与打包 | 应用体积、构建配置 | **已解决（D-020）**：Latin 默认、CJK 以 `nsh-tone/fonts/*` 子路径 feature 按需；base64 注册因 NSH nshm 资产缺口 |
 | P-005 | 缺口实测结论（IME `isComposing` 最优先）→ 哪些进 fork、哪些库内绕过 | 组件实现方案与排期 | **已解决（D-015）**：IME/渐变文字/渐进模糊/主题作用域/环形进度/Presence 均有结论 |

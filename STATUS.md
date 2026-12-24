@@ -5,9 +5,9 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 0/116 component、0/88 pattern；workstreams 6/18（W-01..W-06 已完成）
-- **上一个完成**：W-06（P0-4）图标管线：`theme/icons/`（41 Lucide SVG + 42 native key map）→ `scripts/build-icons.ts` → `packages/tone/src/icons.tsx`（`ToneIcon` + 24 具名 = 25 导出）；`nsh test` 3/3、node test 5/5
-- **下一个**：W-07（P0-5）字体包与 feature 组织（拉丁三套 + CJK 四套按 feature 增减；见 Pending P-004）
+- **进度**：components 0/116 component、0/88 pattern；workstreams 7/18（W-01..W-07 已完成）
+- **上一个完成**：W-07（P0-5）字体包与 feature 组织：Latin 默认内置（7 WOFF2），CJK 四套按 `nsh-tone/fonts/{misans,harmony,oppo,system}` feature 可选；base64 嵌入 + `registerFont`；授权附齐；`nsh test` 2/2、node test 4/4
+- **下一个**：W-08（P0-9）fork 补效果（自定义 superellipse 指数 1.75/1.06、渐进模糊、渐变文字跨端等；含候选 nshm 资产导入）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check` → PASS（0 违规，2/222 done）
@@ -24,6 +24,7 @@
 | W-04（P0-3） | 2026-12-24 | `packages/tone/`（nsh.json + src + README）、`tests/runtime-check/`、`tests/color.test.ts`、D-017 | 4 画布 × 6 强调 × light/dark、OKLCH hex AA 派生、density/fontSize/radius/weight/motion 轴、`ToneThemeScope` 嵌套；nsh test 4/4、node test 13/13 |
 | W-05 | 2026-12-24 | `packages/tone/src/looks/`（11 文件）、`tests/look-guard.test.ts`、`tests/looks-check/`、D-018 | 10 look 家族；守卫禁色字面量；`nsh check` ✅、looks `nsh test` 3/3、node test 16/16 |
 | W-06 | 2026-12-24 | `theme/icons/`、`scripts/build-icons.ts`、`packages/tone/src/icons.tsx`、`tests/icons-check/`、`tests/icons.test.ts`、D-019 | 41 Lucide SVG（ISC）+ 42 native key；25 个 ToneIcon 导出；尺寸 12/14/16/20/24；nsh test 3/3、node test 5/5 |
+| W-07 | 2026-12-24 | `packages/tone/src/fonts/`、`packages/tone/fonts/{manifest.json,licenses,README.md}`、`packages/tone/src/generated/fonts/`、`scripts/build-fonts.ts`、`tests/fonts-check/`、`tests/fonts.test.ts`、D-020 | Latin 3 默认；CJK 4 套 feature 子路径可增减；13 字体嵌入 WOFF2+registerFont；授权附齐；nsh test 2/2、node test 4/4 |
 
 ## 进行中
 
@@ -42,6 +43,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · W-07（P0-5）字体包与 feature 组织
+
+- 发现 NSH TSX nshm 资源缺口：绑定器拒绝 app 目录外资源导入（D-020/假设），改用 WOFF2 base64 嵌入 + `registerFont(Uint8Array)` 注册（`Uint8Array.fromBase64` 实测 17ms/12MB，QuickJS 注册 ~0.4s）
+- 资源：Latin 7 文件（Instrument Sans 变量+斜体、Inter Variable 子集+斜体、IBM Plex Mono 400/500/600，~420KB）；CJK MiSans VF 11.9MB、HarmonyOS Sans SC ×4 17.6MB、OPPO Sans 4.0 13.6MB（fontTools 无损转 WOFF2）；licenses/ 7 文件（OFL/MiSans txt+pdf/HarmonyOS/OPPO）；manifest.json 记录来源+SHA-256
+- 管线：`scripts/build-fonts.ts` → `packages/tone/src/generated/fonts/{latin,cjk-misans,cjk-harmony,cjk-oppo}.ts`；`--check` 解码回验 hash；原文件在 `theme/fonts/source/`（gitignore）不重复提交
+- Feature：`nsh.json` exports 增 `nsh-tone/fonts{,/latin,/misans,/harmony,/oppo,/system}`；主入口默认只带 Latin；CJK 按子路径导入互不牵连（`SystemOnly` 入口 bundle 29KB 确认）
+- 验证：`tests/fonts-check` `nsh check` ✅、`nsh test` 2/2（4 feature 全部注册 ready、`spanStyle` 家族栈、600 字重、布局、系统-only）；`node --test tests/fonts.test.ts` 4/4；既存 runtime/looks/icons 测试通过
+- 代价/未决：全 CJK 导入 +58MB bundle、注册 ~1s；fork 若支持 nshm 资产导入可改回文件导入（W-08/P1）；真机字体渲染截图待后续
 
 ### 2026-12-24 · W-06（P0-4）图标管线
 
@@ -112,6 +122,7 @@
 | 2026-12-24 | 阴影/玻璃渐变不进 `tailwind.json`（light/dark 不同），由 W-04 `finishes.ts` 提供 | NSH tailwind 扩展静态单值 | 已实现（D-017） |
 | 2026-12-24 | 「6 个强调色」取 Tone `TONE_ACCENT_PRESETS` 前六个（obsidian/terracotta/cobalt/forest/indigo/crimson）；其余精选与 6 个 palette 家族 P1 扩展 | PLAN 写 6 强调，Tone 全集 70+ | P1 扩展主题库时确认 |
 | 2026-12-24 | 自定义 hex accent 的 OKLCH 派生与 status 重校准移植自 Tone `theme-engine.ts`；非精选家族的 status 种子用 Radix 家族 | 与 Tone 自定义 hex 行为一致 | 若需全家族逐项对照，P1 补 |
+| 2026-12-24 | 字体以 base64 嵌进生成 TS + 运行时 `registerFont`（替代 import .woff2），因 NSH 拒绝 app 目录外资产导入；原始 WOFF2 仅保存在 gitignored `theme/fonts/source/` 供重建 | NSH `plugin.rs ship()` 限制；nshm 无资产导入机制 | fork 支持 nshm 资产后改回文件导入（W-08/P1） |
 
 ## 已知偏差 / 待复核
 
