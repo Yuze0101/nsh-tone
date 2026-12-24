@@ -36,3 +36,4 @@ export * from "./carousel";
 export * from "./sound";
 export * from "./number-field";
 export * from "./otp-input";
+export * from "./calendar";

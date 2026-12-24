@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-24）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 37/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 13/92 条目，总完成 48/222
-- **上一个完成**：`otp-input`（ToneOtpInput）—— 包装 `nsh/base` `OtpInput` + `looks/otp.ts`：凹槽数字格（sm 34×40 / md 40×48 / lg 48×56、圆角 10、`inputTrough`、数字 19/21/25pt 600 `tone-ink`）、格距 6/8/10 + 组距 10/12/14、`data-filled` 强化边+subtle 底、`focus` 当前格 accent 边+surface 底+2pt 轮廓光环、invalid 全格危险红边+红轮廓、disabled 根 50%、2pt 光标；`label`/`required`/`description`/`error`（alert 行替换说明）/`invalid`、`masked`、`groups`、`size`；保留基座受控/非受控、numeric/alphanumeric、全角数字归一、Backspace/粘贴替换/自动填充、`onChange`/`onComplete`、单一读屏字段与禁用拒绝；实测 3/3（分组/尺寸/深浅 token 几何、masked、错误切换、禁用、输入过滤/全角/粘贴/补全/字母数字、linux focus/blur/Tab）；test 3/3、demo、双语文档、760×310 截图、audit pass
-- **下一个**：`calendar`（日历 ToneCalendar，P1 原子，bucket A Calendar）
+- **进度**：components 38/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 14/92 条目，总完成 49/222
+- **上一个完成**：`calendar`（ToneCalendar）—— 包装 `nsh/base` `Calendar` + `looks/calendar.ts`：card/plain 外壳（纸面 16pt 圆角 + 1px 边框 + shadowCard；plain 无框）、304pt 默认盘（38×36 格、gap 2、圆角 10、双月 590pt）、单月 76pt 箭头命中区与居中月/年切换钮、选中主色胶囊（`aria-selected:` 压过 hover）、范围中间软色方块 + 首尾主色胶囊、半选预览软色带、今日 600 字重 + 4pt accent 圆点、外溢日 faint、禁用 45%、focus 轮廓、月/年视图、`weekdays`/`months`/`renderItem`、四类 `disabledMatcher`、`yearRange`、`firstDayOfWeek`、受控/非受控与 `onChangeStart`/`onChange`；保留基座翻月/翻年、范围预览、键盘与 ISO 读屏标签；实测 4/4（几何/深浅 token/今日点/标签/匹配器/选中范围预览/月年视图/键盘/深色实时）；test 4/4、demo、双语文档、760×410 截图、audit pass
+- **下一个**：`date-picker`（日期选择器 ToneDatePicker，P1 原子，bucket A DatePicker）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，48/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，49/222 done）
 
 ## 已完成
 
@@ -66,10 +66,11 @@
 | sound | 2026-12-24 | `packages/tone/src/ui/sound.tsx`、`tests/components/{sound.test.tsx,entries/sound.tsx,entries/sound-lazy.tsx,entries/sound-error.tsx}`、`gallery/src/demos/sound.tsx`、`gallery/src/shots/sound.tsx`、`docs-site/src/content/api/sound.{zh,en}.md`、`docs/screenshots/sound/{light,dark}.png` | 无界面 ToneSoundProvider + toneSound + useToneSound：六种语义音效运行时合成 22.05kHz PCM16 单声道 WAV（零资源）；默认并行 preload / 惰性首次播放排队；主音量 × 单次 volume 钳制 0–1、rate 0.5–2、onPlay 生效值；enabled 关闭停止全部；Sound.available false 降级、单项 decode 失败隔离不重试、其余照常；卸载 dispose 全部并复位；onReady 每代一次；实测 3/3（app.audio 检查 load/play/stop/unload、惰性队列、decode 失败隔离）；760×240 截图 + gallery 卡片与 Carousel 同排（1100×3970）；harness 17/17；audit pass |
 | number-field | 2026-12-24 | `packages/tone/src/ui/number-field.tsx`、`packages/tone/src/looks/number-field.ts`、`tests/components/{number-field.test.tsx,entries/number-field.tsx}`、`gallery/src/demos/number-field.tsx`、`gallery/src/shots/number-field.tsx`、`docs-site/src/content/api/number-field.{zh,en}.md`、`docs/screenshots/number-field/{light,dark}.png` | nsh/base NumberInput + numberFieldLook：凹槽井、hover/focus 环/danger/禁用 50%、贴边 −/+ 步进（指针 28/32/38、触摸 44、状态类 + 减动效）、controlsRight 右列、prefix/suffix、sm/md/lg 32/36/42、align、label/description/error alert/invalid；保留受控/非受控、min/max/step、全角/小数逗号、键盘与 submit/blur 钳制、spinbutton；实测 3/3；760×290 截图；gallery Fields 卡片 + 1100×4160；harness 17/17；audit pass |
 | otp-input | 2026-12-24 | `packages/tone/src/ui/otp-input.tsx`、`packages/tone/src/looks/otp.ts`、`tests/components/{otp-input.test.tsx,entries/otp-input.tsx}`、`gallery/src/demos/otp-input.tsx`、`gallery/src/shots/otp-input.tsx`、`docs-site/src/content/api/otp-input.{zh,en}.md`、`docs/screenshots/otp-input/{light,dark}.png` | nsh/base OtpInput + otpInputLook：凹槽格 sm/md/lg 34×40/40×48/48×56、数字 19/21/25pt 600、gap 6/8/10 组距 +4、data-filled 强化、focus accent 边+surface+2pt 轮廓、invalid 红框红轮廓、disabled 50%、2pt 光标；label/description/error alert/masked/groups；保留受控/非受控、numeric/alphanumeric、全角归一、Backspace/粘贴替换、onChange/onComplete、单一读屏字段；实测 3/3；760×310 截图；gallery Fields 卡片 + 1100×4320；harness 17/17；audit pass |
+| calendar | 2026-12-24 | `packages/tone/src/ui/calendar.tsx`、`packages/tone/src/looks/calendar.ts`、`tests/components/{calendar.test.tsx,entries/calendar.tsx,entries/calendar-keyboard.tsx}`、`gallery/src/demos/calendar.tsx`、`gallery/src/shots/calendar.tsx`、`docs-site/src/content/api/calendar.{zh,en}.md`、`docs/screenshots/calendar/{light,dark}.png` | nsh/base Calendar + calendarLook：card/plain、304pt（38×36、gap2、圆角10、双月590）、76pt 箭头命中区+居中标题、选中主色胶囊、范围软色中段/主色首尾、预览软色带、今日 600+4pt accent 点、outside faint、disabled 45%、月/年视图、weekdays/months/renderItem、四类 disabledMatcher、yearRange、firstDayOfWeek、受控/非受控、onChangeStart/onChange；实测 4/4（几何/深浅 token/今日点/标签/范围/视图/键盘/深色）；760×410 截图；gallery Fields 卡片 + web 4640；harness 17/17；audit pass |
 
 ## 进行中
 
-- `calendar`（ToneCalendar，2026-12-24 起）：P1 原子，bucket A Calendar；读档后基于 nsh/base Calendar/DatePicker 能力实现日历（月份网格/选中/上下月/受控/禁用/日期范围）+ 测试 + demo/截图/双语文档
+- `date-picker`（ToneDatePicker，2026-12-24 起）：P1 原子，bucket A DatePicker；读档后基于 `nsh/base` `DatePicker` + `ToneCalendar` 实现日期/范围选择弹层（触发按钮、日历弹层、受控/非受控、预设/清除/时间精度按基座能力）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -84,6 +85,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #38：`calendar`（ToneCalendar）
+
+- 实现：新 look `packages/tone/src/looks/calendar.ts`（`calendarLook`，`looks/index.ts` 导出）+ `packages/tone/src/ui/calendar.tsx`（`ui/index.ts` 导出 `ToneCalendar` 与类型）。包装 `nsh/base` `Calendar`：card（`tone-bg-card` + 1px `tone-border` + `radii.lg` 16 + continuous + `shadowCard` + padding 12）/ plain（去背景边圆角阴影 padding）；默认宽 `304 + 286 × (months − 1)`（双月 590）；格子 `tone-ink` 13pt/500/行高 18、圆角 10、hover/active/disabled 45%/focus-visible 2pt accent 轮廓；`aria-selected:` 主色胶囊（因 Tailwind 中 hover 晚于 selected 改用更高优先级）与范围 `data-range-middle` 软色方块、`data-range-preview-*` 预览软色（end 圆角）；`data-outside` faint；单项构造用 `aria-selected` 而非 `selected:`（见 D-037）。Tone 层：`variant`、`weekdays`/`months` 标签回退、`renderItem` 覆盖、`accessibilityLabel`、`previousAccessibilityLabel`/`nextAccessibilityLabel` 默认 "Previous month"/"Next month"、`style`/`class`/`testID`；默认绘制 ToneIcon `chevron-right` 箭头（上一月旋转 180°；单月包 68pt 内容区形成 76pt 命中区并让月/年切换居中，多月自然宽保留标题位置）、星期短名、日期数字 + 今日 4pt `tone-accent` 圆点（条件绘制 + 600 字重）、完整月名/年份。范围、视图、键盘、禁用、读屏 ISO 标签均由基座驱动。
+- 测试：`tests/components/calendar.test.tsx` 4/4（入口 `entries/calendar.tsx`、`entries/calendar-keyboard.tsx`）。结构（浅色 1100×1700）：卡 304×296 / plain 304×270 / 双月 590×296，卡 `#ffffffff`/圆角 16/1pt `#e8e8ebff`/阴影，表头 278 宽与四个 36 高子项（首尾 76pt 贴边），42 个 38×36 格首行 x 偏移 `[0,40,80,120,160,200,240]`，双月 14 columnheader + Header 标题 `["10 2026","11 2026"]`，中文标签，选中 `#09090bff` + 白字 13pt/500/行高 18，普通 `#09090bff`，外溢 `#64646bff`，星期 12pt/500/`#505056ff`，今日唯一 4×4 点在今日格下半部且数字 600，四类 disabledMatcher 状态，自定义 renderItem 的 `<M10 2026>/★` 与选中样式。交互（light linux）：点 20 日 → `single:2026-10-20`/`changes=basic:2026-10-20` 且悬停保持主色；Next/Prev 翻到 11/10 月值不变；月视图 13 个数字按钮两枚选中，选 9 月回 `September2026`；年视图 `2016..2035` 两枚选中，Next 到 `2036..2055` 仅年切换选中，Prev 回，选 2027 回 `September2027`，点 21 日 → `single:2027-09-21`；范围初始 6–14 首尾主色/中段 `#09090b0f` 无圆角/读屏 selected，点 20 开始（starts 记录、changes 不变），hover 23 预览 21/22 方 `#09090b0a`、23 圆 10 `#09090b0a`、24 无背景，点 23 完成 `range:["2026-10-20","2026-10-23"]`；点 18 重开（starts 追加、旧样式清除），点 22 完成 `range:["2026-10-18","2026-10-22"]`；禁用日四类均抛 `ERR_NSH_TEST_DISABLED` 不改值，启用日上报；自定义箭头可翻月并切换 M10/M11，点 16 日报 `render:2026-10-16`。键盘（`calendar-keyboard` linux）：5 Tab 进网格，右+Space → `2026-10-16`，PageDown 显示 `November2026`，Enter → `2026-11-16`，Home+Space → `2026-11-15`，End+Space → `2026-11-21`，Shift+PageUp → `November2025` 不改值，Shift+PageDown 返回 `November2026`。深色实时：卡片 `#171719ff`/边 `#262629ff`，选中 `#fafafaff`/字 `#0a0a0bff`，普通字 `#fafafaff`、星期 `#b4b4baff`、外溢 `#94949bff`，范围首尾 `#fafafaff`、中段 `#ffffff1a` 无圆角且字 `#fafafaff`，悬停选中保持主色。
+- Demo/截图：`gallery/src/demos/calendar.tsx` 置入 Fields 卡片（OtpInput 与 Select 之间，hint 改为 `Calendar · OTP · …`；受控单日日历 + 侧栏选中值 + Oct 15/Clear 按钮，卡片内 478×296 并排）；`gallery/App.test.tsx` 断言初始 `2026-10-15`、点 20 日 → `2026-10-20`、Clear → `No date`、Oct 15 重置、开月视图选 9 月显示 `September2026` 并选 15 日 → `2026-09-15`；`gallery/src/shots/calendar.tsx`（760×410，左单日 2026-10-15，右范围 2026-10-06～14，全页视觉复查无截断）；`docs/screenshots/calendar/{light,dark}.png`；gallery headless 高度 4640→4960、web 截图 4320→4640（Fields 卡片与页脚裁切复查通过），重拍 gallery light/dark。
+- 文档：`docs-site/src/content/api/calendar.{zh,en}.md`（order 38）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 151 文件 0 违规；harness ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（49/222）；TSV `audit=pass`；决策 D-037；下一项 `date-picker` 已置 `in_progress`。
 
 ### 2026-12-24 · P1 组件 #37：`otp-input`（ToneOtpInput）
 

@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4640 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4960 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -96,6 +96,22 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await app.press("id:demo-otp-clear");
   await app.waitFor("text:Enter the 6-digit code", { timeout: 2000 });
   expect(app.value("id:demo-otp-code")).toBe("");
+  expect(app.texts("id:demo-calendar-value")[0]).toBe("2026-10-15");
+  await app.press("id:demo-calendar-picker >> label:2026-10-20");
+  await app.waitUntil(() => app.texts("id:demo-calendar-value")[0] === "2026-10-20", { timeout: 2000 });
+  await app.press("id:demo-calendar-clear");
+  await app.waitUntil(() => app.texts("id:demo-calendar-value")[0] === "No date", { timeout: 2000 });
+  await app.press("id:demo-calendar-reset");
+  await app.waitUntil(() => app.texts("id:demo-calendar-value")[0] === "2026-10-15", { timeout: 2000 });
+  await app.press("id:demo-calendar-picker >> label:10");
+  await app.waitUntil(
+    () => app.accessibility("id:demo-calendar-picker")!.children!.some((c) => c.role === "button" && c.label === "9"),
+    { timeout: 2000 },
+  );
+  await app.press("id:demo-calendar-picker >> label:9");
+  await app.waitUntil(() => app.texts("id:demo-calendar-picker")[0]!.startsWith("September2026"), { timeout: 2000 });
+  await app.press("id:demo-calendar-picker >> label:2026-09-15");
+  await app.waitUntil(() => app.texts("id:demo-calendar-value")[0] === "2026-09-15", { timeout: 2000 });
   await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 5000 });
   await app.press("id:demo-sound-click");
   await app.waitFor("text:Played: click", { timeout: 2000 });
@@ -131,7 +147,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4640 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4960 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -158,7 +174,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4640 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 4960 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
