@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11090 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11410 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11090 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11410 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11090 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 11410 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -571,4 +571,24 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.texts("id:demo-density-status")[0]!.includes("zh compact"), { timeout: 5000 });
   expect(app.accessibility("id:demo-density-zh-item-compact")!.pressed).toBe("true");
   expect(app.texts("id:demo-density-action").length).toBe(1);
+  // Font size control: segmented/stepper share one size signal and a local text scope.
+  expect(app.texts("id:demo-fs-status")[0]).toBe("15px · 0 updates · zh 14px");
+  expect(app.texts("id:demo-fs-metrics")[0]).toBe("ui 15 · base 15 · sm 13 · caption 14");
+  expect(app.spanStyle("text:Typography scale preview")!.fontSize).toBe(15);
+  await app.press("id:demo-fs-seg-item-16");
+  await app.waitUntil(() => app.texts("id:demo-fs-status")[0]!.startsWith("16px · 1 updates"), { timeout: 5000 });
+  expect(app.texts("id:demo-fs-metrics")[0]!.startsWith("ui 16 · base 16")).toBe(true);
+  expect(app.spanStyle("text:Typography scale preview")!.fontSize).toBe(16);
+  expect(app.texts("id:demo-fs-stepper-value")[0]).toBe("16px");
+  expect(app.accessibility("id:demo-fs-stepper-inc")!.disabled).toBe(true);
+  await app.press("id:demo-fs-stepper-dec");
+  await app.waitUntil(() => app.texts("id:demo-fs-status")[0]!.startsWith("15px · 2 updates"), { timeout: 5000 });
+  expect(app.texts("id:demo-fs-stepper-value")[0]).toBe("15px");
+  expect(app.accessibility("id:demo-fs-seg-item-15")!.pressed).toBe("true");
+  expect(app.spanStyle("text:Typography scale preview")!.fontSize).toBe(15);
+  expect(app.accessibility("id:demo-fs-zh")!.label).toBe("界面字号");
+  expect(app.accessibility("id:demo-fs-zh")!.children.map((c) => c.label)).toEqual(["减小字号", "增大字号"]);
+  await app.press("id:demo-fs-zh-dec");
+  await app.waitUntil(() => app.texts("id:demo-fs-status")[0]!.includes("zh 13px"), { timeout: 5000 });
+  expect(app.accessibility("id:demo-fs-disabled-item-15")!.disabled).toBe(true);
 });

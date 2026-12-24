@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 64/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 40/92 条目，总完成 75/222
-- **上一个完成**：`density-toggle`（ToneDensityToggle）—— 基于 `ToneToggleGroup`（toolbar + pressed 按钮 ghost 轨道）的受控密度切换：compact/default/spacious、`showSpacious` 默认、旧版 `comfortable` 锁存（显示 default、回调 comfortable）、sm/md、禁用、中英标签与组名、响应式选项/语言，搭配 `ToneThemeScope density` 现状演示；4/4 测试、760×380 双色截图、双语文档、画廊 Density Toggle 卡片
-- **下一个**：`font-size-control`（字号调节 ToneFontSizeControl，P1 原子，bucket B Slider/ToggleGroup + theme；已置 in_progress）
+- **进度**：components 65/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 41/92 条目，总完成 76/222
+- **上一个完成**：`font-size-control`（ToneFontSizeControl）—— 基于 `ToneToggleGroup` 的分段 13/14/15/16px 档位 + `ToneButton` ghost 步进器（A-/Npx/A+ 胶囊，`looks/font-size-control.ts`）：受控 size、自定义 steps、controlSize sm/md、禁用、中英读屏名与按钮标签、响应式 locale、越界索引钳制、等宽读数，搭配 `ToneThemeScope fontSize` 现状演示；4/4 测试、760×360 双色截图、双语文档、画廊 Font Size Control 卡片
+- **下一个**：`input-group`（组合输入框 ToneInputGroup，P1 原子，bucket B View + Input；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，75/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，76/222 done）
 
 ## 已完成
 
@@ -93,10 +93,11 @@
 | mark | 2026-12-25 | `packages/tone/src/ui/mark.tsx`、`packages/tone/src/looks/mark.ts`、`tests/components/{mark.test.tsx,entries/mark.tsx}`、`gallery/src/{demos,shots}/mark.tsx`、`docs-site/src/content/api/mark.{zh,en}.md`、`docs/screenshots/mark/{light,dark}.png`、D-061 | ToneMark + ToneSealDot：Canvas Path2D surface/mono 徽标、七种状态色/三尺寸/脉冲/镂空环/status 标签；4/4 测试、3/3 画廊、audit 247 文件 0 违规 |
 | motion-root | 2026-12-25 | `packages/tone/src/ui/motion-root.tsx`、`tests/components/{motion-root.test.tsx,entries/motion-root.tsx}`、`gallery/src/{demos,shots}/motion-root.tsx`、`docs-site/src/content/api/motion-root.{zh,en}.md`、`docs/screenshots/motion-root/{light,dark}.png`、D-062 | ToneMotionRoot：ToneThemeScope 三态动效边界、透明布局、嵌套/作用域/系统减弱解析；4/4 测试、3/3 画廊、audit 250 文件 0 违规 |
 | density-toggle | 2026-12-25 | `packages/tone/src/ui/density-toggle.tsx`、`packages/tone/src/ui/toggle-group.tsx`、`tests/components/{density-toggle.test.tsx,entries/density-toggle.tsx}`、`gallery/src/{demos,shots}/density-toggle.tsx`、`docs-site/src/content/api/density-toggle.{zh,en}.md`、`docs/screenshots/density-toggle/{light,dark}.png`、D-063 | ToneDensityToggle：ToggleGroup 受控密度切换、showSpacious、旧版 comfortable 锁存、zh/en、主题联动；4/4 测试、3/3 画廊、audit 253 文件 0 违规 |
+| font-size-control | 2026-12-25 | `packages/tone/src/ui/font-size-control.tsx`、`packages/tone/src/looks/font-size-control.ts`、`tests/components/{font-size-control.test.tsx,entries/font-size-control.tsx}`、`gallery/src/{demos,shots}/font-size-control.tsx`、`docs-site/src/content/api/font-size-control.{zh,en}.md`、`docs/screenshots/font-size-control/{light,dark}.png`、D-064 | ToneFontSizeControl：ToneToggleGroup 分段 + ToneButton 步进器、受控档位/自定义 steps/zh 标签/主题字号联动；4/4 测试、3/3 画廊、audit 257 文件 0 违规 |
 
 ## 进行中
 
-- `font-size-control`（ToneFontSizeControl，2026-12-25 起）：P1 原子，bucket B Slider/ToggleGroup + theme；下一步实现字号调节（ToneFontSizeControl）+ 测试 + demo/截图/双语文档
+- `input-group`（ToneInputGroup，2026-12-25 起）：P1 原子，bucket B View + Input；下一步实现组合输入框（ToneInputGroup）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -111,6 +112,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #65：`font-size-control`（ToneFontSizeControl）
+
+- 实现：新 look `packages/tone/src/looks/font-size-control.ts`（`ToneFontSizeStep`/`FONT_SIZE_STEPS`/`FontSizeControlLookOptions`/`fontSizeControlLook`：stepperGroupStyle row/center/gap4/padding2/radii.md/borderCurve continuous/1pt tone-border/tone-bg-subtle；stepperButtonStyle 28×28 minWidth 28；stepperLabelStyle text.xs 12/600/tone-ink-secondary；stepperReadoutStyle minWidth 40 居中 text.sm 13/500/tone-ink/tabular-nums；全 token）。新 UI `packages/tone/src/ui/font-size-control.tsx`（泛型 `ToneFontSizeControl<T>`/`FontSizeControl`/props 别名/默认：受控 size + onChange、steps Live、controlSize sm/md、variant segmented/stepper 挂载选定、disabled Live、ariaLabel/accessibilityLabel、locale Live zh*、class/className、testID；segmented 用 ToneToggleGroup single 非 collapsible，stepper 用 View role group + ToneButton ghost icon-sm 双 28×28 按钮（自定义 Text A-/A+）+ 40pt 等宽读数，index=max(0,indexOf(size)) 与 Tone 一致；`ui/index.ts`、`looks/index.ts` 导出）。
+- 测试：`tests/components/font-size-control.test.tsx` 4/4（入口 `entries/font-size-control.tsx`，1000×1000）：segmented 轨道 218×40/`#09090b0b`/圆角 10/边 `#e8e8ebff`、项 51×32、toolbar 与四项 pressed、受控按压/重复无操作/外部同步/`ToneThemeScope fontSize` metrics `base 14 · ui 14`、md 242×44 与 57×36、自定义 steps 165×40 发出 18、disabled 报错；stepper 110×34/按钮 28×28/读数 40×16、文本 A-|14px|A+、A-/A+ 边界禁用与报错、禁用双按钮、自定义 16→12→16、离档索引钳制 15→14、aria 覆盖；zh/zh-tw 界面字号与 减小字号/增大字号、响应式 locale 保选中；浅/深 look 探针串与 21px span 字号字重颜色、深色组 `#121213ff`/`#262629ff`。
+- Demo/截图：`gallery/src/demos/font-size-control.tsx` + `gallery/src/shots/font-size-control.tsx` 新 **Font Size Control 字号调节 卡片**（Density Toggle 之后，末尾）：分段 + 步进共享 size 信号、本地 `ToneThemeScope fontSize` 字号预览（metrics/sample）、zh 步进器与禁用分段样本、状态行 `demo-fs-status`；`gallery/App.test.tsx` 3/3（初始、分段 16 更新 metrics/样本/步进禁用、步进 dec 回 15、zh 步进 13、禁用项）；headless 11090→11410（footer 底部 11389）、Web 10480→10790（footer 底部 10767）；新增 `docs/screenshots/font-size-control/{light,dark}.png` 760×360 并重拍 gallery 双色。
+- 文档：`docs-site/src/content/api/font-size-control.{zh,en}.md`（order 65；API/类型与 look 导出/分段与步进实测/语言/主题联动/与 Tone 差异：ToggleGroup 代替 SegmentedControl 的 toolbar/button 语义与无液态胶囊/触感、步进器自定义 Text 与 look、locale Live 代替上下文、variant 挂载结构、ToneFontSize 字符串映射、Live props 与别名）。
+- 审计/门禁：look-guard 3/3；`node scripts/tone.mjs audit` 257 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规（76/222）；TSV `audit=pass`；决策 D-064；下一项 `input-group` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #64：`density-toggle`（ToneDensityToggle）
 

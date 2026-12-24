@@ -68,6 +68,7 @@ import { RatingDemo } from "./src/demos/rating";
 import { MarkDemo } from "./src/demos/mark";
 import { MotionRootDemo } from "./src/demos/motion-root";
 import { DensityToggleDemo } from "./src/demos/density-toggle";
+import { FontSizeControlDemo } from "./src/demos/font-size-control";
 import {
   ToneApp,
   ToneInput,
@@ -503,6 +504,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Density Toggle 密度切换" hint="compact / default / spacious · ToggleGroup · local theme scope · legacy comfortable · zh/en">
             <DensityToggleDemo />
+          </GalleryCard>
+          <GalleryCard title="Font Size Control 字号调节" hint="segmented 13–16px · stepper A-/Npx/A+ · theme fontSize scope · zh labels">
+            <FontSizeControlDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
