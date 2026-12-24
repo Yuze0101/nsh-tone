@@ -242,6 +242,16 @@
 - **验证**：`tests/components/carousel.test.tsx` 3/3（触摸几何/状态/控件/点/滑动/循环/垂直/受控/plain；深色指针 token 与键盘 Right/End/Home/Left；手动时钟自动播放 4000ms 回卷与悬停暂停）；look-guard 通过；audit 136 文件 0 违规；harness ALL PASS 17/17；截图 760×350（`docs/screenshots/carousel/{light,dark}.png`）；gallery 3/3（web 截图 1100×3970，headless App 布局 4340）。
 - **证据**：`packages/tone/src/{ui/carousel.tsx,looks/carousel.ts}`、`tests/components/{carousel.test.tsx,entries/carousel.tsx}`、`gallery/src/{demos,shots}/carousel.tsx`、`docs-site/src/content/api/carousel.{zh,en}.md`、`docs/screenshots/carousel/{light,dark}.png`。
 
+### D-034 Sound Provider（P1 `sound`，2026-12-24）
+- **决定**：
+  - `packages/tone/src/ui/sound.tsx` 导出 `ToneSoundProvider` 与无界面共享控制器 `toneSound`（及 `useToneSound()`），无新增 look/颜色字面量。Provider 用透明 `context` provider 透传 `children`，不占布局；挂载时配置来源、回调、`enabled`/`volume` 响应式 prop，默认 `preload` 并调用 `Sound.available()` + `Sound.load`；卸载 `cleanup()` 释放全部已解码音效（`Sound.dispose` → `unload`）并复位配置（enabled=true、volume=1、回调/来源清空）。
+  - 六种语义音效 `TONE_SOUND_NAMES = click|toggle|open|close|success|error` 由 `synthesizeWav` 在运行时合成为 22.05 kHz 单声道 PCM16 WAV（3ms 起音 + 指数衰减，最大 290ms，峰值增益 0.18–0.24），**不打包二进制音频资源**；`sounds` prop 可按名称覆盖为资源路径/URL/字节。
+  - `toneSound.play(name, { volume?, rate? })`：已解码时同步播放并返回 true；未加载时启动加载并在完成后（仍开启时）按当时选项排队播放一次、同步返回 false；禁用/不可用/失败/未知名称/有效音量为 0 返回 false 且不调用 `Sound.play`。主音量默认 1，`setVolume` 与 provider `volume` 钳制 0–1（非有限忽略）；单次 `volume` 钳制 0–1 与主音量相乘（3 位小数），`rate` 钳制 0.5–2；`onPlay` 返回生效后的 `{ name, volume, rate }`。
+  - `setEnabled(false)` 停止全部已解码音效（`Sound.stop`）；`stop(name?)` 停止单个/全部；`preload()` 检查可用性并加载未加载且未失败的音效，完成后 `ready()`=true 并每次 provider 代次最多触发一次 `onReady`（含失败/不可用）；`error()` 与 `onError` 记录 `{ name?, code, message }`（NSH 错误码或 `unknown`）。`Sound.available()` false 时标记 `unavailable()`、不加载不播放、仍完成 ready；单项加载/解码失败将名称记入失败集，本代次不重试、不重复报错，其余音效照常播放；`dispose()` 可清空并允许随后 `preload()` 重试。
+  - Provider 不产生无障碍节点，不自动给其他组件挂钩播放（由调用方显式 `toneSound.play`）；附 NSH 音频能力说明（受限应用需 `capabilities.audio=true`，远程来源需 network 授权）。
+- **验证**：`tests/components/sound.test.tsx` 3/3（真实 `app.audio()` 检查：6 个 `data:audio/wav` 源预加载、各音效 1/1 播放及源映射、单次/主音量与 rate 钳制、静音/零音量/未知名称跳过、6 项 stop 与单源 stop、卸载 6 项 unload/复位；`preload=false` 惰性加载排队与 options 生效、`onReady` 不触发、卸载 3 项 unload；无效 click 字节 decode 失败隔离为 `click:decode`、loaded 5、其余正常播放且失败音效不重试）；`node --test tests/look-guard.test.ts` 3/3；`node scripts/tone.mjs audit` 139 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；gallery 3/3；截图 `docs/screenshots/sound/{light,dark}.png` 760×240；gallery web 截图仍 1100×3970（headless App 4340），sound 卡片与 Carousel 同排；`progress.mjs --check --strict` 0 违规 46/222。
+- **证据**：`packages/tone/src/ui/sound.tsx`、`tests/components/{sound.test.tsx,entries/sound.tsx,entries/sound-lazy.tsx,entries/sound-error.tsx}`、`gallery/src/{demos,shots}/sound.tsx`、`docs-site/src/content/api/sound.{zh,en}.md`、`docs/screenshots/sound/{light,dark}.png`。
+
 ---
 
 ## Pending（待确认 / 待验证）

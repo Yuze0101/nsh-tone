@@ -501,3 +501,19 @@ test("carousel dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/carousel/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("sound light screenshot", async () => {
+  const app = await open("../src/shots/sound.tsx", { colorScheme: "light", width: 760, height: 240 });
+  await app.waitFor("text:ToneSoundProvider", { timeout: 10000 });
+  await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/sound/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("sound dark screenshot", async () => {
+  const app = await open("../src/shots/sound.tsx", { colorScheme: "dark", width: 760, height: 240 });
+  await app.waitFor("text:ToneSoundProvider", { timeout: 10000 });
+  await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/sound/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

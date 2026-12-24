@@ -14,6 +14,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Disclosure 披露",
     "Overlays & Menus 浮层与菜单",
     "Carousel 轮播画廊",
+    "Sound 微声效",
     "Surfaces & Scope 表面与作用域",
     "Status & Icons 图标集",
   ]) {
@@ -70,6 +71,15 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
   await app.waitFor("text:Slide 4 / 4 · Gallery shell", { timeout: 2000 });
   await app.press("id:demo-carousel-slides-next");
   await app.waitFor("text:Slide 1 / 4 · Design tokens", { timeout: 2000 });
+  await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 5000 });
+  await app.press("id:demo-sound-click");
+  await app.waitFor("text:Played: click", { timeout: 2000 });
+  await app.press("id:demo-sound-success");
+  await app.waitFor("text:Played: success", { timeout: 2000 });
+  await app.press("id:demo-sound-enabled");
+  await app.waitFor("text:Loaded 6 / 6 · Master 70% · Muted", { timeout: 2000 });
+  await app.press("id:demo-sound-enabled");
+  await app.waitFor("text:Loaded 6 / 6 · Master 70% · On", { timeout: 2000 });
   await app.press("id:demo-tg-align-item-right");
   await app.waitFor("text:Align right · Format bold+italic · Emphasis bold · Pinned none", { timeout: 2000 });
   await app.press("id:demo-tg-bookmark");

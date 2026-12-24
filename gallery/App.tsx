@@ -13,6 +13,7 @@ import { ToolbarDemo } from "./src/demos/toolbar";
 import { ScrollAreaDemo } from "./src/demos/scroll-area";
 import { SplitButtonDemo } from "./src/demos/split-button";
 import { CarouselDemo } from "./src/demos/carousel";
+import { SoundDemo } from "./src/demos/sound";
 import { InputDemo } from "./src/demos/input";
 import { TextareaDemo } from "./src/demos/textarea";
 import { CheckboxDemo } from "./src/demos/checkbox";
@@ -374,6 +375,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Carousel 轮播画廊" hint="ToneCarousel · framed slides · looping · swipe + keys">
             <CarouselDemo />
+          </GalleryCard>
+          <GalleryCard title="Sound 微声效" hint="ToneSoundProvider · synthesized palette · mute + volume">
+            <SoundDemo />
           </GalleryCard>
         </View>
         <Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text>

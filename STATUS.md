@@ -4,13 +4,13 @@
 
 ## 快照（更新于 2026-12-24）
 
-- **当前阶段**：P0 地基 —— **进行中**（2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进，视为「开始 P0」授权；分支 `work/p0`）
-- **进度**：components 34/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 完成 40/222 条目，总完成 45/222
-- **上一个完成**：`carousel`（ToneCarousel）—— `nsh/base` `Carousel` 全家族（Content/Item/Previous/Next/Pagination/PaginationItem）+ `looks/carousel.ts`：声明式 `slides`、subtle/surface/plain 幻灯片框（圆角 10、padding 16）、raised 圆形箭头 28/32pt（`tone-bg-surface`/`tone-border-strong`/`shadowXs`、hover/active 0.96/焦点双环/禁用 45%）、分页点 20/28pt 命中区 + 6pt 点 + 12×6pt `tone-ink` 滑动药丸指示器；水平/垂直、`looping`、受控 `index`/`defaultIndex`、`onChange`+`onIndexChange`；原生滑动/滚轮/方向键/Home/End 与边界禁用；`autoPlay`（4000ms 最小 300ms，末尾回卷，悬停/聚焦/拖动暂停）；实测 3/3（触摸、深色指针与键盘、手动时钟自动播放）；test 3/3、demo、双语文档、760×350 light/dark 截图、audit pass
-- **下一个**：`sound`（微声效反馈 ToneSoundProvider，P1 原子，bucket A Sound/AudioPlayer）
+- **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
+- **进度**：components 35/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 11/92 条目，总完成 46/222
+- **上一个完成**：`sound`（ToneSoundProvider）—— 无界面 NSH `Sound` 提供者 + 共享 `toneSound` 控制器：运行时内存合成六种语义音效（click/toggle/open/close/success/error，22.05 kHz 16-bit 单声道 WAV，零二进制资源）；`preload` 默认并行加载 / `preload={false}` 首次播放惰性加载并在解码后按当时选项排队播放一次；主音量与单次 `volume`（0–1 相乘）和 `rate`（0.5–2）钳制、`onPlay` 报告生效值；`enabled=false` 停止全部已解码音效；`Sound.available()` false 降级、解码失败仅记录 `{name,code,message}` 并将该音效本次生命周期标为失败不再重试，其余照常；卸载 `dispose` 全部并复位配置；实测 3/3（`app.audio()` 验证 load/play/stop/unload、惰性队列、decode 失败隔离）；test 3/3、demo、双语文档、760×240 light/dark 截图、audit pass
+- **下一个**：`number-field`（数字步进框 ToneNumberField，P1 原子，bucket A NumberInput）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，45/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，46/222 done）
 
 ## 已完成
 
@@ -63,10 +63,11 @@
 | scroll-area | 2026-12-24 | `packages/tone/src/ui/scroll-area.tsx`、`packages/tone/src/looks/scroll.ts`、`tests/components/{scroll-area.test.tsx,entries/scroll-area.tsx}`、`gallery/src/demos/scroll-area.tsx`、`gallery/src/shots/scroll-area.tsx`、`docs-site/src/content/api/scroll-area.{zh,en}.md`、`docs/screenshots/scroll-area/{light,dark}.png` | nsh Scroll + nsh/base Scrollbar + scrollAreaLook：plain/outline/raised/subtle、内容 padding；覆盖滚动条 12pt tone-rail 轨道（内缩 4/padding 3/圆角 6）+ 6pt muted 55% 滑块、垂直/水平；mode scrolling/hover/always、motion 默认（reduceMotion 即时）、minThumbLength 36、scrollbar=false；原生滚轮/吸附/事件透传；实测纵向 120/横向 150 偏移、轨道几何、浅深色与实时切换；nsh test 2/2；760×260 截图 + gallery 1100×3860；harness 17/17；audit pass |
 | split-button | 2026-12-24 | `packages/tone/src/ui/split-button.tsx`、`packages/tone/src/looks/split-button.ts`、`tests/components/{split-button.test.tsx,entries/split-button.tsx}`、`gallery/src/demos/split-button.tsx`、`gallery/src/shots/split-button.tsx`、`docs-site/src/content/api/split-button.{zh,en}.md`、`docs/screenshots/split-button/{light,dark}.png` | 双 ToneButton 拼接 + ToneDropdownMenu/nsh/base Menu + splitButtonLook：主右/触发器左圆角 0 + -1pt 重叠；5 变体（无 link）× xs/sm/md/lg（触发器 icon 尺寸同高方形）；chevron 旋转 180° 160ms；onPress/onSelect/items、bottom+end、auto/popover/sheet、受控 open/onOpenChange；disabled 两半 45%、menuDisabled、loading 主按钮忙碌且菜单可用；实测点击/选择/危险/禁用/Escape/加载/checkbox+radio/受控/深色；nsh test 2/2；760×320 截图；gallery 1100×3860；audit pass |
 | carousel | 2026-12-24 | `packages/tone/src/ui/carousel.tsx`、`packages/tone/src/looks/carousel.ts`、`tests/components/{carousel.test.tsx,entries/carousel.tsx}`、`gallery/src/demos/carousel.tsx`、`gallery/src/shots/carousel.tsx`、`docs-site/src/content/api/carousel.{zh,en}.md`、`docs/screenshots/carousel/{light,dark}.png` | nsh/base Carousel 全家族 + carouselLook：slides 声明式、subtle/surface/plain 框、raised 圆形箭头 28/32pt、分页点 20/28pt 命中区 + 6pt 点 + 12×6pt 药丸指示器；horizontal/vertical、looping、受控 index、onChange+onIndexChange；原生滑动/滚轮/键盘/边界禁用；autoPlay（4000ms、回卷、悬停暂停）；实测 3/3；760×350 截图 + gallery 1100×3970；harness 17/17；audit pass |
+| sound | 2026-12-24 | `packages/tone/src/ui/sound.tsx`、`tests/components/{sound.test.tsx,entries/sound.tsx,entries/sound-lazy.tsx,entries/sound-error.tsx}`、`gallery/src/demos/sound.tsx`、`gallery/src/shots/sound.tsx`、`docs-site/src/content/api/sound.{zh,en}.md`、`docs/screenshots/sound/{light,dark}.png` | 无界面 ToneSoundProvider + toneSound + useToneSound：六种语义音效运行时合成 22.05kHz PCM16 单声道 WAV（零资源）；默认并行 preload / 惰性首次播放排队；主音量 × 单次 volume 钳制 0–1、rate 0.5–2、onPlay 生效值；enabled 关闭停止全部；Sound.available false 降级、单项 decode 失败隔离不重试、其余照常；卸载 dispose 全部并复位；onReady 每代一次；实测 3/3（app.audio 检查 load/play/stop/unload、惰性队列、decode 失败隔离）；760×240 截图 + gallery 卡片与 Carousel 同排（1100×3970）；harness 17/17；audit pass |
 
 ## 进行中
 
-- `sound`（ToneSoundProvider，2026-12-24 起）：P1 原子，bucket A Sound/AudioPlayer；读档后基于 nsh Sound/AudioPlayer/音频能力实现微声效反馈（音效注册/播放/开关/降级） + 测试 + demo/截图/双语文档
+- `number-field`（ToneNumberField，2026-12-24 起）：P1 原子，bucket A NumberInput；读档后基于 nsh/base NumberInput 能力实现数字步进框（数值解析/步进/边界/格式/受控与校验）+ 测试 + demo/截图/双语文档
 
 ## 下一步队列（P0 顺序）
 
@@ -81,6 +82,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-24 · P1 组件 #35：`sound`（ToneSoundProvider）
+
+- 实现：`packages/tone/src/ui/sound.tsx`（无新增 look；`ui/index.ts` 导出 `ToneSoundProvider`/`toneSound`/`useToneSound` 与类型/`TONE_SOUND_NAMES`）。无界面 `context` provider 透传 children；`toneSound` 为响应式信号控制器（`enabled`/`volume`/`ready`/`unavailable`/`loadedCount`/`error`）。六种语义音效 `click`/`toggle`/`open`/`close`/`success`/`error` 由 `synthesizeWav` 合成 22.05kHz 单声道 PCM16 WAV（时长 48/58/92/92/290/249ms、3ms 起音 + 指数衰减、峰值增益 0.18–0.24），不打包二进制资源；`sounds` 可按名称覆盖为路径/URL/字节。默认 `preload` 调用 `Sound.available()` 并并行 `Sound.load` 六种；`preload={false}` 首次 `play` 同步返回 false 启动加载并在解码后按当时选项排队播放一次；主音量与单次 `volume` 钳制 0–1 相乘（3 位小数）、`rate` 钳制 0.5–2；`onPlay` 报告生效值；`setEnabled(false)` 停止全部已解码音效；`error()`/`onError` 记录 `{name?,code,message}`，单项失败加入失败集不重试（其余可用），`Sound.available()===false` 时 `unavailable` 降级（仍完成 ready/onReady）；provider 卸载 `cleanup()` 调 `Sound.dispose` 释放全部（unload）并复位配置；`dispose()` 可手动清空以便重载重试。注意 NSH 应用若声明 `capabilities` 需 `audio: true`，独立应用默认不限；`Sound.stop` 对非播放中句柄也会调用；新增 av 调用全部通过 `app.audio()` 断言
+- 测试：`tests/components/sound.test.tsx` 3/3 + 三个入口（`entries/sound.tsx`、`sound-lazy.tsx`、`sound-error.tsx`）。主流程（light 800×640）：预加载状态与 6 个互不相同的 `data:audio/wav` 源、无 play；六按钮依次播放 6 次 play（volume 1/rate 1，源集合一致，onPlay 逐项记录）；单次 0.5/1.5、4/9→1/2、0.25/0.1→0.25/0.5；volume -1 与非法名返回 false 无音频；主音量 0.5 时 click 0.5/1、mid 0.25/1.5；provider volume 2→1、-1→0（0 时不播放），恢复 1 后 1/1；关闭开关发 6 次 stop 且静音，重新开启恢复；stop("click") 精确 1 次 stop 对应 click 源、stop() 6 次 stop；卸载 provider 6 次 unload 并复位 enabled/volume/ready/loaded；惰性（800×520，`preload={false}`）：挂载 0 音频，首次 success 返回 false 后 load+play(1/1)，再次返回 true 仅 play；toggle 带 0.4/1.25 排队播放、再次复用；click 加载播放；3 次 unload；onReady 恒 0；失败（800×480，click 覆盖无效字节）：ready true/loaded 5/onReady 1/unavailable false、`click:decode` 写入 error 与 onError、消息非空、无 play；播放失败 click 返回 false 不重试不新增音频；success 仍 1/1 正常播放且错误保持
+- Demo/截图：`gallery/src/demos/sound.tsx`（独立 `Sound 微声效` 卡片：六个带图标音效按钮、Sound feedback 开关、Master volume 滑杆、Loaded/Master/On 与 Played 状态；provider 在卡片内默认预加载）；`gallery/App.tsx` 加在 Carousel 后并排显示，不增加总高度；`gallery/App.test.tsx` 断言区块、`Loaded 6 / 6 · Master 70% · On`、Click→`Played: click`、Success→`Played: success`、开关 `Muted`/`On`；`gallery/src/shots/sound.tsx`（760×240 light/dark，视觉复查：六个音效按钮、开关、音量滑杆、状态行均完整无溢出）→ `docs/screenshots/sound/{light,dark}.png`；gallery web light/dark 重拍仍 1100×3970（headless App 4340），gallery 3/3
+- 文档：`docs-site/src/content/api/sound.{zh,en}.md`（order 35；组件 API、合成表、能力/配额、音频策略、3 项测试、截图/演示与审计）
+- 审计/门禁：`node --test tests/look-guard.test.ts` 3/3；`node scripts/tone.mjs audit` 139 文件 0 违规；`node scripts/run-tests.ts` ALL PASS 17/17；`progress.mjs --check --strict` 0 违规 46/222；TSV `audit=pass`；决策 D-034
 
 ### 2026-12-24 · P1 组件 #34：`carousel`（ToneCarousel）
 

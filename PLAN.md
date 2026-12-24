@@ -3,7 +3,7 @@
 > 目标：把 ToneNote / Tone UI v1.3（116 原子 + 88 模式/块 + GenUI + 工具链）**完整重建**为 NSH 原生组件库（NSH 生态命名，具体库名待定，MIT）。
 > 范围与决策依据：`docs/decisions.md`。进度快照：`STATUS.md`。条目级状态：`docs/registry/components.tsv`（204 行）、`docs/registry/workstreams.tsv`（18 行）。
 
-**当前状态：P0 进行中（2026-12-24 起，分支 `work/p0`）。**
+**当前状态：P1 原子全覆盖进行中（P0 地基 35/35 已完成；2026-12-24 起，分支 `work/p0`）。**
 
 ---
 
@@ -11,8 +11,8 @@
 
 | 阶段 | 目标 | 状态 | 退出标准 |
 |---|---|---|---|
-| **P0 地基** | 跑通「token schema → theme/tailwind 生成 → look → `nsh/base` 包装 → 测试 → 截图 → 文档」完整链路，交付 26 个核心原子 | todo | 26/26 P0 组件 `done`；`--check` 0 违规；macOS light/dark 截图齐全；`nsh test` 全绿；gallery 可运行；对比度校验通过 |
-| **P1 原子全覆盖** | 其余 90 个原子组件；审计 CLI v1；nshm 打包 + `nsh-tone init` 脚手架 | todo | 116/116 component `done`；每组件覆盖 default/hover/active/focus-visible/disabled/loading/invalid/dark/reduced 等适用状态 |
+| **P0 地基** | 跑通「token schema → theme/tailwind 生成 → look → `nsh/base` 包装 → 测试 → 截图 → 文档」完整链路，交付 26 个核心原子 | done | 26/26 P0 组件 `done`；`--check` 0 违规；macOS light/dark 截图齐全；`nsh test` 全绿；gallery 可运行；对比度校验通过 |
+| **P1 原子全覆盖** | 其余 90 个原子组件；审计 CLI v1；nshm 打包 + `nsh-tone init` 脚手架 | doing | 116/116 component `done`；每组件覆盖 default/hover/active/focus-visible/disabled/loading/invalid/dark/reduced 等适用状态 |
 | **P2 数据 / AI / 复杂件** | 图表 13、虚拟数据网格、AI 13、fluid-mobile 16（共 43 条）；GenUI 移植；SDK 行为对照 | todo | 43/43 pattern `done`；GenUI 引擎跑通 NSH 渲染 + 性能 trace 达标；`nsh/base` 已覆盖的 SDK behavior 去重完毕 |
 | **P3 模式与 Blocks** | editorial 13、整页 Blocks 10、patterns 9、form 5、navigation 4、overlay 2、core 1、feedback 1（共 45 条） | todo | 45/45 pattern `done`；1440×900 与 390×844 无溢出/错位 |
 | **P4 生态与交付** | 文档站（Astro + web player + Playground，zh/en）、Skill、发布（nshm tag / crates.io 存根）、多端验收 | todo | `nsh add` 30 分钟内可出 Tone 风格页面；文档站上线；strict gate 0 违规 |

@@ -33,3 +33,4 @@ export * from "./toolbar";
 export * from "./scroll-area";
 export * from "./split-button";
 export * from "./carousel";
+export * from "./sound";
