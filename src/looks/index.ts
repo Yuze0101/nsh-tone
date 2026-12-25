@@ -98,3 +98,4 @@ export * from "./navigation-menu";
 export * from "./progress-ring";
 export * from "./rolling-number";
 export * from "./qr-code";
+export * from "./transition-panel";
