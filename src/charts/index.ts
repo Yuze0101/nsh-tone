@@ -11,3 +11,5 @@ export * from "../looks/bar-chart";
 export * from "../ui/chart-sync";
 export * from "../ui/line-area-chart";
 export * from "../ui/bar-chart";
+export * from "../looks/donut-chart";
+export * from "../ui/donut-chart";
