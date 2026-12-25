@@ -7,7 +7,7 @@
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
 - **进度**：components 116/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 127/222
 - **上一个完成**：`wheel-picker`（ToneWheelPicker / ToneWheelPickerSheet，别名 WheelPicker / WheelPickerSheet）—— 滚轮选择器（bucket C Scroll/List + scrollValue）：每列原生 NSH `Scroll` 按 `itemHeight` 吸附（`snapToAlignment="start"`），上下 `floor(visibleCount/2)` 占位行使选中项居中于同心圆角选择带（左右 8pt、高 44、细线边框+selected 填充）；行按距离透明度 1/0.58/0.45、缩放 1/0.94/0.88（禁用 0.45 且不缩放，减弱/瞬时保留透明度、取消缩放）；列内容 View `onWheel` 接管滚轮并驱动 `scrollTo`（行模式/点模式≥80 且整百/120 为离散档，步数 lines round(|dy|/3) / points round(|raw|/100)，否则连续累加钳制 ±2.5 行高、100ms 落定、4pt 微推阈值，跳过禁用项）；触摸滚动 120ms 落定吸附并动画对齐；键盘捕获 up/down/pageup/pagedown/home/end，Page 步长 max(1,visibleCount−1) 均跳过禁用项；整体禁用 0.45 并阻断输入；`ToneWheelPickerSheet` 底部 `ToneSheet` 自定义 取消/标题/确定 头部（zh 取消/确定、en Cancel/Done）、草稿在 open false→true 时重置、取消/Escape/遮罩丢弃、确定解析并 `onConfirm` 后 `onClose`；look 导出常量与 16 个纯函数；4/4 组件测试（无头 4/4、web 4/4）、760×565 双色截图（目检）、双语文档、画廊 Wheel Picker 卡片（web 画廊高 21379→21549，App.test 高度 22268→22438）
-- **下一个**：`W-14` GenUI 移植（P2 工作流，in_progress：第 1 步 core runtime、第 2 步 Tone catalog、第 3a 步 **NSH 渲染器 + 核心注册表（26 组件）** 已完成并提交；下一步第 3b 步扩展 33 组件注册表、8 渠道、A2UI/AG-UI/OpenUI 适配）
+- **下一个**：`W-14` GenUI 移植（P2 工作流，in_progress：第 1 步 core runtime、第 2 步 Tone catalog、第 3a 步 NSH 渲染器 + 核心注册表、第 3b 步**扩展 33 组件注册表（`toneRegistry` 59 组件）** 已完成并提交；下一步 8 渠道编译器、A2UI/AG-UI/OpenUI 适配）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，127/222 done）
@@ -131,7 +131,7 @@
 
 ## 进行中
 
-- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：**第 1 步完成** —— `packages/tone/src/genui/core/` core runtime 移植（9 文件 6,559 行、60 导出、零 React/Zod；spec/stream/repair/validation/functions/runtime/events）；**第 2 步完成** —— 零 Zod Tone catalog（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 行；59 组件/8 动作/7 rules、`validateProps`/`validateActionParams`/`validateSpec`、compact prompt 9,725 字符、`toJsonSchema`/`toA2UICatalog`、不可变 `extend`；genui 72 导出；tests/genui-catalog 6/6）；**第 3a 步完成** —— NSH 渲染器 + 核心注册表（`registry.tsx` 918 + `renderer.tsx` 254 行；26 核心组件映射；反应式快照/绑定/表单门禁/审批/流式补丁/spec 更新；`tests/genui-check` 5/5）；**下一步第 3b 步**：扩展 33 组件注册表（`toneRegistry` 59 组件）/扩展）+ NSH 渲染器映射 + 测试/demo；随后 8 渠道编译器与 A2UI/AG-UI/OpenUI 适配
+- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：**第 1 步完成** —— `packages/tone/src/genui/core/` core runtime 移植（9 文件 6,559 行、60 导出、零 React/Zod；spec/stream/repair/validation/functions/runtime/events）；**第 2 步完成** —— 零 Zod Tone catalog（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 行；59 组件/8 动作/7 rules、`validateProps`/`validateActionParams`/`validateSpec`、compact prompt 9,725 字符、`toJsonSchema`/`toA2UICatalog`、不可变 `extend`；genui 72 导出；tests/genui-catalog 6/6）；**第 3a 步完成** —— NSH 渲染器 + 核心注册表（`registry.tsx` 918 + `renderer.tsx` 254 行；26 核心组件映射；反应式快照/绑定/表单门禁/审批/流式补丁/spec 更新；`tests/genui-check` 5/5）；**第 3b 步完成** —— 扩展 33 组件注册表（`registry-extended.tsx` 2,198 行；`toneRegistry` 59 组件；轻量 NSH 图表/overlay/AI 适配；`tests/genui-check` 9/9）；**下一步第 4 步**：8 渠道编译器（Telegram/Slack/Discord/Feishu/DingTalk/WeCom/Teams/Email）/扩展）+ NSH 渲染器映射 + 测试/demo；随后 8 渠道编译器与 A2UI/AG-UI/OpenUI 适配
 - `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
@@ -146,6 +146,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P2 W-14（第 3b 步）：扩展 33 组件 NSH 注册表（`toneRegistry` 59 组件）
+- 实现：新增 `packages/tone/src/genui/registry-extended.tsx`（2,198 行）实现 33 个扩展组件适配器；`toneRegistry = createToneRegistry(toneCatalog, {...toneCoreImplementations, ...toneExtendedImplementations})` 在 `registry.tsx` 合并导出（核心 26 + 扩展 33 = 59）
+- 映射要点：`StatusView`/`ColorPicker`/`KpiCard`/`DataTable`/`VirtualDataGrid`(复用 ToneDataTable)/`CodeBlock`/`Timeline`/`Dialog`/`Sheet`/`Drawer`/`ConfirmDialog`/`ToolTrace`/`ApprovalCard` 包装既有 Tone 组件；`Markdown` → ToneProse + 引用 chips；`Form` 用 NSH 组合 + `ctx.validateForm` 门禁 + 失败摘要 + Reset；`ChartCard` + 10 图表（Bar/LineArea/Combo/Donut/Sparkline/BreakdownBar/HeatmapGrid/MatrixHeatmap/Funnel/RadialGauge）为轻量 NSH View/Text 可视化（保留数据/图例/交互事件/绑定/主题 token）；`ReasoningPanel` → ToneCollapsible；`SourcesBar`/`DiffViewer`/`ToolCallCard`/`AgentPlanCard`/`TokenMeter`/`ContextTray` 为 NSH 轻量组合（含展开/文件切换/模式切换/accept/reject/approve/toggle/remove/compact/prune/openTray 等事件）；Overlay 统一经 `onOpenChange` 单路径去重 close/cancel/confirm 事件
+- 测试：`tests/genui-check/Extended.tsx` + `Extended.test.tsx` 新增 4 个测试（全目录 9/9：核心 5 + 扩展 4）：33 组件完整初始渲染无 violations；Form 校验门禁（空邮箱不派发/有效邮箱提交 Reset），StatusView primary/secondary、KpiCard press、Markdown 引用；图表数据点/export/select/breakActive 绑定/matrix cell/funnel stage；外部 runtime.setState 打开 Dialog/Sheet/Drawer/ConfirmDialog 并验证 close/cancel/confirm 与绑定状态，ReasoningPanel、SourcesBar、DiffViewer（decision/applyAll/Split/文件 b）、ToolCallCard 展开+approve、AgentPlanCard toggle/add/remove、TokenMeter openTray、ApprovalCard approve→approved、ContextTray toggle/remove/compact/prune
+- 入口/打包：`tests/package.test.ts` 增断言 `registry-extended.tsx` 存在；`tests/package-check` 更新 `pkg-genui` = `59,8,destructive,true,function,registry,59,ext`（验证 `toneRegistry` 59 组件可从 `nsh-tone/genui` 加载）
+- 审计/验证：修正扩展适配器中的 10 处审计问题（11/10px 字号→12pt、area/热图 opacity→≥0.45、ColorPicker 去除硬编码颜色字面量）；audit 479 文件 0 违规、audit-cli 7/7、look-guard 3/3；`genui-check` 9/9、package-check 1/1、全量 `run-tests.ts` ALL PASS 21/21、strict gate PASS（127/222）
+- 文档/进度：`docs/genui.md` 增第 3b 步映射细节/验证；`docs/packaging.md`、`packages/tone/README.md` 同步；W-14 workstreams.tsv 更新证据（仍 in_progress，待 8 渠道与协议适配），TSV 7227→7204 字节同步更新 `tests/components/file-dropzone.test.tsx`；D-119 记录
 
 ### 2026-12-25 · P2 W-14（第 3a 步）：NSH GenUI 渲染器 + 核心组件注册表
 - 实现：新增 `packages/tone/src/genui/registry.tsx`（918 行：`ToneComponentRenderContext` 反应式访问器、`createToneRegistry`、`toneCoreImplementations`、26 核心组件适配器、`toneCoreRegistry`）与 `renderer.tsx`（254 行：`ToneSpecRenderer`，单 runtime + signal 快照 + `<Each>` 键控节点行 + slot 路由 + 表单/审批门禁 + `applyPatch` 流式更新 + 响应式 `spec`/streaming/options + try/catch render 错误上报）

@@ -60,6 +60,7 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     "catalog-extended.ts",
     "schema.ts",
     "registry.tsx",
+    "registry-extended.tsx",
     "renderer.tsx",
   ]) {
     assert.ok(existsSync(join(PKG, "src/genui", genuiFile)), `missing genui ${genuiFile}`);

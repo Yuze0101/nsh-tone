@@ -240,9 +240,9 @@ test("ToneFileDropzone picker selection and accept/maxSize/maxFiles rejection", 
 test("ToneFileDropzone native drops: stat sizes, accept/maxSize/maxFiles, single and links", async () => {
   const app = await open("./entries/file-dropzone.tsx", { colorScheme: "light", width: 900, height: 2800, platform: "linux" });
 
-  // Native drop: URI names decoded, MIME from the event, real size from fs/promises stat (7227 B).
+  // Native drop: URI names decoded, MIME from the event, real size from fs/promises stat (7204 B).
   await app.dropFiles("id:fd-drop-zone", ["file:///tmp/shot%201.png", workstreamsUri]);
-  await app.waitFor("text:Drop shot 1.png:0 B,workstreams.tsv:7227 B · log start | selected shot 1.png:0:image/png:read+workstreams.tsv:7227:text/tab-separated-values:read | added shot 1.png+workstreams.tsv");
+  await app.waitFor("text:Drop shot 1.png:0 B,workstreams.tsv:7204 B · log start | selected shot 1.png:0:image/png:read+workstreams.tsv:7204:text/tab-separated-values:read | added shot 1.png+workstreams.tsv");
   expect(app.texts("id:fd-drop-item-d0-0-meta")[0]).toBe("Queued");
   expect(app.texts("id:fd-drop-item-d0-1-meta")[0]).toBe("Queued");
   expect(app.texts("id:fd-drop-item-d0-0-name")[0]).toBe("shot 1.png");
@@ -251,19 +251,19 @@ test("ToneFileDropzone native drops: stat sizes, accept/maxSize/maxFiles, single
 
   // Wrong extension dropped: accept rejection with danger alert.
   await app.dropFiles("id:fd-drop-zone", ["file:///tmp/notes.pdf"]);
-  await app.waitFor("text:Drop shot 1.png:0 B,workstreams.tsv:7227 B · log start | selected shot 1.png:0:image/png:read+workstreams.tsv:7227:text/tab-separated-values:read | added shot 1.png+workstreams.tsv | reject accept:notes.pdf");
+  await app.waitFor("text:Drop shot 1.png:0 B,workstreams.tsv:7204 B · log start | selected shot 1.png:0:image/png:read+workstreams.tsv:7204:text/tab-separated-values:read | added shot 1.png+workstreams.tsv | reject accept:notes.pdf");
   expect(app.accessibility("id:fd-drop-error")!.name).toBe("Unsupported file type: notes.pdf");
   expect(app.viewStyle("id:fd-drop-zone")!.borderColors?.[0]).toBe("#ce2d32ff");
 
   // A valid drop clears the reject alert and fills the third slot; a fourth hits maxFiles=3.
   await app.dropFiles("id:fd-drop-zone", ["file:///tmp/extra.png"]);
-  await app.waitUntil(() => app.texts("id:fd-drop-mirror")[0].includes("Drop shot 1.png:0 B,workstreams.tsv:7227 B,extra.png:0 B"));
+  await app.waitUntil(() => app.texts("id:fd-drop-mirror")[0].includes("Drop shot 1.png:0 B,workstreams.tsv:7204 B,extra.png:0 B"));
   expect(app.shows("id:fd-drop-error")).toBe(false);
   await app.dropFiles("id:fd-drop-zone", ["file:///tmp/last.png"]);
   await app.waitUntil(() => app.texts("id:fd-drop-mirror")[0].includes("reject maxFiles:last.png"));
   expect(app.accessibility("id:fd-drop-error")!.name).toBe("Maximum 3 files allowed");
 
-  // maxSizeBytes 5000 rejects the 7227-byte TSV with a formatted limit, then a small TSV clears it.
+  // maxSizeBytes 5000 rejects the 7204-byte TSV with a formatted limit, then a small TSV clears it.
   await app.dropFiles("id:fd-size-zone", [workstreamsUri]);
   await app.waitFor("text:Size 0 · log start | reject maxSize:workstreams.tsv");
   expect(app.accessibility("id:fd-size-error")!.name).toBe("workstreams.tsv exceeds 5 KB");
