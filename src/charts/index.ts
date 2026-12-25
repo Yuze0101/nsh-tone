@@ -15,3 +15,5 @@ export * from "../looks/donut-chart";
 export * from "../ui/donut-chart";
 export * from "../looks/sparkline";
 export * from "../ui/sparkline";
+export * from "../looks/heatmap-grid";
+export * from "../ui/heatmap-grid";
