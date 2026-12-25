@@ -115,6 +115,7 @@ import { TourDemo } from "./src/demos/tour";
 import { NavigationMenuDemo } from "./src/demos/navigation-menu";
 import { ProgressRingDemo } from "./src/demos/progress-ring";
 import { RollingNumberDemo } from "./src/demos/rolling-number";
+import { QrCodeDemo } from "./src/demos/qr-code";
 import {
   ToneApp,
   ToneInput,
@@ -691,6 +692,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Rolling Number 滚动数字" hint="rolling digits · currency / percent / compact · trend">
             <RollingNumberDemo />
+          </GalleryCard>
+          <GalleryCard title="QR Code 矢量二维码" hint="ISO V1–10 encoder · Canvas modules · logo cutout · SVG export">
+            <QrCodeDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
