@@ -111,3 +111,4 @@ export * from "./mention-input";
 export * from "./signature-pad";
 export * from "./tour";
 export * from "./navigation-menu";
+export * from "./progress-ring";
