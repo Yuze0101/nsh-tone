@@ -1,8 +1,15 @@
 /**
- * `nsh-tone/genui` — reserved entry for the GenUI layer (json-render port:
- * catalog, spec engine, streaming parser and channel compilers).
+ * `nsh-tone/genui` — NSH Tone GenUI engine ported from Tone's
+ * `@tone-ui/json-render` (MIT).
  *
- * Shipped in the W-11 package manifest so the subpath stays stable; GenUI
- * arrives with W-14 and will be exported from here.
+ * Current W-14 slice: the framework-agnostic core runtime (zero React / zero
+ * Zod): spec engine (`$state`, `$bindState`, `$event`, `$template`, `$cond`,
+ * `$item`, `$index`, `$fn`, RFC 6901 pointers & RFC 6902 patches), whitelisted
+ * pure functions, streaming parser & self-healing repair, security whitelist
+ * validation, renderer runtime (repeat expansion, forms, watchers, action
+ * queue, destructive approval gate) and observability event bus.
+ *
+ * Catalog, NSH renderer, channel compilers and protocol adapters follow in the
+ * remaining W-14 steps.
  */
-export {};
+export * from "./core/index.ts";
