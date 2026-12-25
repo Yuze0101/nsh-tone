@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 20615 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 20936 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 20615 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 20936 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1791,5 +1791,21 @@ test("qr-code dark screenshot", async () => {
   await app.waitFor("text:ToneQrCode", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/qr-code/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("transition-panel light screenshot", async () => {
+  const app = await open("../src/shots/transition-panel.tsx", { colorScheme: "light", width: 760, height: 394 });
+  await app.waitFor("text:ToneTransitionPanel", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/transition-panel/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("transition-panel dark screenshot", async () => {
+  const app = await open("../src/shots/transition-panel.tsx", { colorScheme: "dark", width: 760, height: 394 });
+  await app.waitFor("text:ToneTransitionPanel", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/transition-panel/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

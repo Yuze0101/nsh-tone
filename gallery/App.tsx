@@ -116,6 +116,7 @@ import { NavigationMenuDemo } from "./src/demos/navigation-menu";
 import { ProgressRingDemo } from "./src/demos/progress-ring";
 import { RollingNumberDemo } from "./src/demos/rolling-number";
 import { QrCodeDemo } from "./src/demos/qr-code";
+import { TransitionPanelDemo } from "./src/demos/transition-panel";
 import {
   ToneApp,
   ToneInput,
@@ -695,6 +696,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="QR Code 矢量二维码" hint="ISO V1–10 encoder · Canvas modules · logo cutout · SVG export">
             <QrCodeDemo />
+          </GalleryCard>
+          <GalleryCard title="Transition Panel 动效切换容器" hint="keyed directional cross-fade · popLayout exit · RTL-aware · motion scopes">
+            <TransitionPanelDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

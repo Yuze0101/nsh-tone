@@ -247,6 +247,8 @@ const EXPECTED: Array<[string, string]> = [
   ["rolling-number", "dark"],
   ["qr-code", "light"],
   ["qr-code", "dark"],
+  ["transition-panel", "light"],
+  ["transition-panel", "dark"],
 ];
 for (const [dir] of EXPECTED) mkdirSync(join(ROOT, "docs/screenshots", dir), { recursive: true });
 console.log(`capturing screenshots (target ${target}): ${EXPECTED.map(([d, n]) => `${d}/${n}.png`).join(", ")}`);

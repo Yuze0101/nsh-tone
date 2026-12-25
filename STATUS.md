@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 112/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 88/92 条目，总完成 123/222
-- **上一个完成**：`qr-code`（ToneQrCode，别名 QrCode）—— 矢量二维码：零依赖 ISO/IEC 18004 字节模式编码器（UTF-8 载荷，空串回退 Tone 站点 URL；V1–V10 自动选最小可容版本；ECC L/M/Q/H，带 logo 强制 H；GF(256) `0x11d`、Reed–Solomon 生成/校验与分块交织、定位/分隔/时序/对齐图形、`(n−8,8)` 暗模块、BCH(15,5) 格式位双份与 V7+ BCH(18,6) 版本块、之字形数据布局、八掩码 + 四条罚分选最低分；容量 V1 L/M/Q/H 17/14/11/7 至 V10 271/213/151/119；溢出返回 `{ok:false,reason:"overflow",byteLength,maxBytes,ecc}` 并渲染 `role="alert"` 本地化危险面板 + `onError`，不截断）；NSH `Canvas` 绘制定位眼（6×6 描边 1 半径 1.55 环 + 3×3 半径 0.7 核心）与 `rounded`（内缩 0.08/0.84/半径 0.28）/`dots`（r 0.39）/`square`（1×1）模块；`quietZone` 默认 4 下限 2；`logo` 徽章 `clamp(24, round(size×0.2), 64)` pt 居中 + 中心挖空 `max(2, floor(n×0.22/2))` 并升级 ECC-H；默认用新增 `toneLightColor` 将外框/徽章纸面与 Canvas 墨色固定浅色方案（深色模式仍白纸黑码），`invertOnDark` 改随当前主题；12pt 外框内边距 + 1pt 边 + lg 圆角 + shadowXs；可选 caption 行 + 紧凑导出按钮（28pt/40pt 触控，13pt 下载图形），按下 `serializeQrCodeSvg` 生成独立 SVG 字符串经 `onExport(svg, filename)` 交付，未提供则 `Clipboard.writeText`；Canvas `role="image"` 无障碍名称 `QR code for <value>`/`二维码：<value>` 可覆盖 + description；`testID` 派生 `-frame`/`-canvas`/`-logo-overlay`/`-logo`/`-caption-row`/`-caption`/`-download`/`-download-text`/`-error*`；look 导出全部常量/编码器/解析/绘制/序列化；3/3 组件测试、760×580 双色截图（目检）、双语文档、画廊 QR Code 卡片（headless footer 21144→21457 / 高 21504；web 20302→20615）
-- **下一个**：`transition-panel`（动效切换容器，P1 原子，bucket C sharedElement + presence；已置 in_progress）
+- **进度**：components 113/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 89/92 条目，总完成 124/222
+- **上一个完成**：`transition-panel`（ToneTransitionPanel，别名 TransitionPanel）—— 键控动效切换容器（bucket C sharedElement + presence）：`activeKey` 变化时把当前 `children` 快照为新场景并保留旧场景（NSH 无 React 元素保留，采用场景列表 + `Each` id 键控，旧节点保持实时响应）；方向位移 14pt（`TONE_PAGE_TRAVEL_PX`，`direction >= 0` 前进 / 负值后退），RTL 前缀（ar/he/iw/fa/ur/ps/sd/ug/yi）镜像，退出目标 `-offset × 0.65`；进入 `opacity 0→1` + `x offset→0` 用 gentle 弹簧（320/34/1）由 `createAnimatedValue.spring` 驱动；退出 `opacity→0` + `x→-offset×0.65` 110ms exit 曲线 `[0.4,0,1,1]`；退出场景 popLayout 为绝对定位覆盖层（`top/left/right 0`、`pointerEvents none`、对辅助技术隐藏），进入场景在正常流中使面板高度跟随新内容；减弱作用域 120ms 仅 opacity（两侧 out 曲线无位移），瞬时作用域停止动画并同步替换为新当前场景，首次渲染落定（`initial={false}`）；取消/过期回调不误删或误标场景，快速换键时旧进入场景转为退出；根 `position relative` + `overflow hidden` 裁剪位移；`locale` 扩展用于 RTL 判定、`testID` 派生 `-track`/`-scene-<id>`；look 导出常量与纯函数；2/2 组件测试（另在真实浏览器目标以实际动画通过）、760×394 双色截图（目检）、双语文档、画廊 Transition Panel 卡片（headless footer 21457→21778 / 高 21504→21825；web 20615→20936）
+- **下一个**：`page-transition`（页面转场容器，P1 原子，bucket C NavStack + sharedElement；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，123/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，124/222 done）
 
 ## 已完成
 
@@ -131,8 +131,8 @@
 
 ## 进行中
 
-- `transition-panel`（ToneTransitionPanel，2026-12-25 起）：P1 原子，bucket C（sharedElement + presence）；下一步读档上游 Tone transition-panel 并实现动效切换容器 + 测试 + demo/截图/双语文档
-- `qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
+- `page-transition`（TonePageTransition，2026-12-25 起）：P1 原子，bucket C（NavStack + sharedElement）；下一步读档上游 Tone page-transition 并实现页面转场容器 + 测试 + demo/截图/双语文档
+- `transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -146,6 +146,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #113：`transition-panel`（ToneTransitionPanel）
+- 实现：新 look `packages/tone/src/looks/transition-panel.ts`（类型/常量 `TRANSITION_PANEL_RTL_PREFIXES`、`TRANSITION_PANEL_TRAVEL 14`、`TRANSITION_PANEL_EXIT_RATIO 0.65`、`TRANSITION_PANEL_EXIT_MS 110`、`TRANSITION_PANEL_REDUCED_MS 120`、`TRANSITION_PANEL_GENTLE_SPRING {320,34,1}`（取 `TONE_SPRINGS.gentle`）、`TRANSITION_PANEL_OUT_EASING [0.23,1,0.32,1]`、`TRANSITION_PANEL_EXIT_EASING [0.4,0,1,1]`；纯函数 `resolveTransitionPanelDirection`、`resolveTransitionPanelOffset`、`resolveTransitionPanelExitOffset`、`resolveTransitionPanelMotion(state, direction, locale)`（full/reduced/instant 规格）、`transitionPanelLook`（rootStyle/trackStyle/sceneStyle(exiting) 等））
+- 新 UI `packages/tone/src/ui/transition-panel.tsx`：`ToneTransitionPanel`（默认导出；别名 `TransitionPanel`；类型 `ToneTransitionPanelProps`/`TransitionPanelProps`）。场景列表信号初始 `[scene 1 current opacity1 x0]`；`effect` 监听 `activeKey` 变化（`untracked` 读取 `props.children` 与 `look.motion()`）快照新场景、把非退出旧场景标为 exiting（保留 AnimatedValue 续动画）并并发启动退出/进入；`createAnimatedValue` 通道绑定 `opacity` 与 `translate: [x, 0]`；弹簧/时间动画 `.then` 落定后 `settleCurrent`（仅 entering 且存活）或 `removeScene`（按 id 幂等）；instant 停止全部旧场景并同步替换；`cleanup` 停止全部场景动画；`Each` 以 `scene.id` 键控渲染 `-scene-<id>`，退出场景 `sceneStyle(true)` 绝对覆盖 + `accessibilityElementsHidden` + `importantForAccessibility="no-hide-descendants"`；`testID` 派生 `-track`/`-scene-<id>`；look/ui barrel 导出
+- 排查记录：NSH 组件体只运行一次且无 React 元素保留，最初不确定旧 children 能否留存 → 写探针验证在组件体/effect 中读取 `props.children` 存入信号后可由 `Each` 行重新挂载，且旧场景内部读取的信号仍持续响应、切换后两场景并存；探针删除；`app.spanStyle("id:tp-title-c")` 对场景内 Text 无匹配 → 用 `id:tp-title-c >> text:Page C >> nth=0`；fixture `pageStyle` 返回对象 `width: "100%"` 被推断为 string 致 tests/components `nsh check` TS2322 → 返回类型标注 `ViewStyle`；全量测试首轮 arc-slider 单测并行抖动失败 → 单跑与复跑均通过
+- 测试：`tests/components/transition-panel.test.tsx` 2/2（入口 `tests/components/entries/transition-panel.tsx`，680×900 linux：常量/多区域方向判定/前进后退 0 NaN 位移/RTL 镜像/退出位移 ×0.65/三种动效规格与缓动副本；渲染初始落定 120pt、A→B→C→A 场景 id 2/3/4 与高度 72/96/120、旧场景文本移除、快照内计数器实时更新、后退 direction、locale ar、深色文字 token 重挂载前后、RTL 面板 280×60、减弱作用域 100→60、瞬时作用域 90→50；另在 `--target web` 真实动画下 2/2 通过）；look-guard 3/3、audit 452 文件 0 违规、全量 `node scripts/run-tests.ts` 19/19、strict gate PASS（124/222）
+- Demo/截图：`gallery/src/demos/transition-panel.tsx`（三步流程 Next/Previous 方向切换 + Full/Reduced/Instant 作用域 + RTL 切换 + 状态行）、`gallery/src/shots/transition-panel.tsx` 760×394（主面板 Step 2 场景 + 控制条 + 三张 Enter/Exit/Reduced·Instant·RTL 说明卡；web 内容 691×344 + 24 边距，双色目检）、`gallery/App.tsx` 新增 **Transition Panel 动效切换容器** 卡片（QR Code 之后）、`gallery/App.test.tsx` 新增演示用例、`gallery/.shots/Screenshots.test.tsx` 与 `scripts/screenshot.ts` EXPECTED 新增 transition-panel light/dark、`tests/gallery.test.ts` 画廊高度 20615→20936 与 `["transition-panel",760,394]`、画廊 light/dark 1100×20936 重拍并裁剪底部/卡片目检（headless footer y 21457→21778 / 高 21504→21825）
+- 文档：`docs-site/src/content/api/transition-panel.{zh,en}.md`（order 113 group core；方向与位移、动效表、场景与布局、无障碍与区域、API、testID、look 导出与纯函数、实测、与 Tone 差异——AnimatePresence→场景快照、无布局投影、overflow-x-clip→overflow hidden、瞬时同步移除、退出对辅助技术隐藏、locale/testID 扩展）
+- **理由**：Tone 依赖 `motion/react` 的 AnimatePresence（popLayout/initial=false）与 layout="position" 投影；NSH 无虚拟 DOM，故以场景快照列表 + `createAnimatedValue` 通道复现键控方向滑入/交叉淡出与 popLayout 覆盖退出，根裁剪位移；对投影与单轴 overflow 的差异如实记录在文档中。
 
 ### 2026-12-25 · P1 组件 #112：`qr-code`（ToneQrCode）
 - 实现：新 look `packages/tone/src/looks/qr-code.ts`（类型 `ToneQrCodeStyle`、`ToneQrCodeEccLevel`、`QrBlockTuple`、`QrCodeEncodeSuccess`/`QrCodeEncodeFailure`/`QrCodeEncodeResult`、`QrCodeCutout`、`QrCodePalette`、`QrCodeDrawOptions`、`QrCodeSerializeOptions`、`QrCodeLookOptions`；常量默认值/徽章/挖空/定位眼/模块/外框/下载/错误尺寸；编码器 `gfMul`、`rsGeneratorPoly`、`rsComputeEc`、`computeFormatBits`、`computeVersionBits`、`getQrMaxBytes`、`shouldFlipMask`、`matchesFinderPenaltyPattern`、`scorePenalty`、`encodeQrMatrix`、`isQrCodeFinderCell`、`qrCodeFinders` 与 `QR_ALIGN_CENTERS`、`QR_RS_BLOCKS`；解析/文案 `resolveQrCodeStyle`/`isQrCodeEccLevel`/`resolveQrCodeEcc`/`resolveQrCodeQuietZone`/`resolveQrCodeSize`/`resolveQrCodeValue`/`resolveQrCodeLogoBox`/`resolveQrCodeDownloadFilename`/`qrCodeViewBoxSize`/`qrCodeCutout`/`resolveQrCodeLabel`/`resolveQrCodeExportLabel`/`resolveQrCodeOverflowTitle`/`resolveQrCodeOverflowDetail`/`qrCodeErrorMessage`/`qrCodePalette`；绘制 `drawQrCode`、`serializeQrCodeSvg`、`qrCodeLook`）；`packages/tone/src/theme.ts` 新增 `toneLightToken`/`toneLightColor`（浅色方案 token 读取，缓存随 config 失效）
