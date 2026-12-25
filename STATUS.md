@@ -7,7 +7,7 @@
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
 - **进度**：components 116/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 127/222
 - **上一个完成**：`wheel-picker`（ToneWheelPicker / ToneWheelPickerSheet，别名 WheelPicker / WheelPickerSheet）—— 滚轮选择器（bucket C Scroll/List + scrollValue）：每列原生 NSH `Scroll` 按 `itemHeight` 吸附（`snapToAlignment="start"`），上下 `floor(visibleCount/2)` 占位行使选中项居中于同心圆角选择带（左右 8pt、高 44、细线边框+selected 填充）；行按距离透明度 1/0.58/0.45、缩放 1/0.94/0.88（禁用 0.45 且不缩放，减弱/瞬时保留透明度、取消缩放）；列内容 View `onWheel` 接管滚轮并驱动 `scrollTo`（行模式/点模式≥80 且整百/120 为离散档，步数 lines round(|dy|/3) / points round(|raw|/100)，否则连续累加钳制 ±2.5 行高、100ms 落定、4pt 微推阈值，跳过禁用项）；触摸滚动 120ms 落定吸附并动画对齐；键盘捕获 up/down/pageup/pagedown/home/end，Page 步长 max(1,visibleCount−1) 均跳过禁用项；整体禁用 0.45 并阻断输入；`ToneWheelPickerSheet` 底部 `ToneSheet` 自定义 取消/标题/确定 头部（zh 取消/确定、en Cancel/Done）、草稿在 open false→true 时重置、取消/Escape/遮罩丢弃、确定解析并 `onConfirm` 后 `onClose`；look 导出常量与 16 个纯函数；4/4 组件测试（无头 4/4、web 4/4）、760×565 双色截图（目检）、双语文档、画廊 Wheel Picker 卡片（web 画廊高 21379→21549，App.test 高度 22268→22438）
-- **下一个**：`W-14` GenUI 移植（P2 工作流：json-render catalog/spec/stream/安全白名单/channels；TSX 优先，性能热点下沉 Rust nshm；已置 in_progress）
+- **下一个**：`W-14` GenUI 移植（P2 工作流，in_progress：第 1 步 **core runtime** 已完成并提交；下一步 catalog + NSH 渲染器、8 渠道、A2UI/AG-UI/OpenUI 适配）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，127/222 done）
@@ -131,7 +131,7 @@
 
 ## 进行中
 
-- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：json-render 的 catalog/spec engine/流式解析/安全白名单/8 渠道编译器；TSX 纯 TS 优先，性能热点再下沉 Rust nshm；下一步读档并拆分首个小步
+- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：**第 1 步完成** —— `packages/tone/src/genui/core/` core runtime 移植（9 文件 6,559 行、60 导出、零 React/Zod；spec/stream/repair/validation/functions/runtime/events；`docs/genui.md`；tests/genui-core 10/10）；**下一步第 2 步**：catalog（59 组件声明/白名单/扩展）+ NSH 渲染器映射 + 测试/demo；随后 8 渠道编译器与 A2UI/AG-UI/OpenUI 适配
 - `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
@@ -146,6 +146,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P2 W-14（第 1 步）：GenUI 核心引擎移植（core runtime）
+- 移植范围：上游 `packages/json-render/src/core/` 9 个纯 TS 模块 → `packages/tone/src/genui/core/`（`types.ts` 513、`events.ts` 246、`functions.ts` 842、`spec-engine.ts` 815、`validation.ts` 748、`stream-parser.ts` 940、`stream-repair.ts` 376、`runtime.ts` 1933、`index.ts` 146；合计 6,559 行）；`packages/tone/src/genui/index.ts` 由 W-11 预留 `export {}` 改为 `export * from "./core/index.ts"`（60 导出），保留 `.ts` 相对导入以便 Node 26 直接剥离类型运行与 NSH `nsh check` 双通过
+- 能力：`ToneSpec`/`$state`/`$bindState`/`$event`/`$template`/`$cond`/`$item`/`$index`/`$fn`；RFC 6901 指针 + RFC 6902 不可变补丁；18 个白名单纯函数 + `createToneFunctionRegistry`/`extend`/`readSafeField`；原型污染过滤与 `sanitizePlainValue`；声明式校验（字段规则/线性邮箱/URL 白名单含控制字符绕过/禁用 prop 递归/表单校验/spec 文档校验）；事件总线（环形历史、统计、组件用量、token 估算）；流式解析（JSONL/补丁数组/pretty JSON/混合 Markdown 围栏、任意分块收敛、单行错误隔离、`ReadableStream` 多字节 UTF-8 + 遥测）；自愈 `TransformStream` 修复（围栏/无围栏、诊断→最小补丁校验后插回、`buildToneRepairPrompt`）；渲染运行时（不可变快照/订阅、repeat 冻结闭包、流式单调、表单注册与提交门禁、串行动作队列、destroy 审批门禁、内置 setState/toggleState/resetState/resetForm、watcher 嵌套 repeat、dirtyPaths 流式保护、`syncExternalState`、节点预算/循环/禁用 prop/未知组件动作守护）
+- 测试/验证：新增 `tests/genui-core.test.ts`（Node `node:test`，10 个测试全过：常量/守卫/sanitize、指针补丁、动态表达式与可见性、18 内置函数/registry/安全字段、校验规则/URL/邮箱/表单/spec 文档、事件总线/用量/token/流式解析收敛、修复流、渲染树/repeat/流式、表单门禁/动作/审批/slot/watcher、dirtyPaths/caps/安全守卫/内置动作）；`tests/package.test.ts` 4/4（genui 不再按预留断言，改为断言 `export * from "./core/index.ts"` 与 8 个核心文件存在）；`tests/package-check` 更新 `genui` 导出断言（`0,0,function,true`）后 `nsh check` 通过、`nsh test` 1/1；`docs/packaging.md`、`packages/tone/README.md` 同步 genui 状态；`docs/decisions.md` D-116
+- 文档：新增 `docs/genui.md`（入口与 9 模块 API 表、安全模型、第 1 步验证、与 Tone 差异、后续步骤）；workstreams.tsv W-14 填 impl/test/doc 证据并保持 in_progress；因填充 W-14 行使 `docs/registry/workstreams.tsv` 6150→6605 字节，已同步更新 `tests/components/file-dropzone.test.tsx` 的 stat 大小期望
+- 审计/全量验证：`packages/tone/src/genui/core/types.ts` 安全白名单列出禁用键名触发 TONE-010 → 将 core/types.ts 加入 `scripts/tone.mjs` `ENGINE_FILES` 豁免（TONE-010 跳过引擎文件）；最终 audit 473 文件 0 MUST/SHOULD、audit-cli 17/17、look-guard 3/3、全量 `node scripts/run-tests.ts` ALL PASS 19/19、strict gate PASS（127/222）
 
 ### 2026-12-25 · P1 组件 #116：`wheel-picker`（ToneWheelPicker / ToneWheelPickerSheet）
 - 实现：新 look `packages/tone/src/looks/wheel-picker.ts`（类型 `ToneWheelPickerOption`/`ToneWheelPickerColumn`（NSH 扩展 `width`，`widthClassName` 兼容忽略）/`ToneWheelPickerSurface`/`ToneWheelPickerVisibleCount`/`WheelPickerRowVisual`/`WheelPickerLookOptions`；常量 `WHEEL_PICKER_ITEM_HEIGHT 44`、`VISIBLE_COUNT 5`、`DRAG_THRESHOLD_PX 4`、`WHEEL_SETTLE_MS 100`、`WHEEL_NUDGE_THRESHOLD_PX 4`、`TOUCH_SETTLE_MS 120`、`MASK`、`INSET 8`、`COLUMN_GAP 4`、`HEADER_PADDING_X/Y 8/6`、`DISABLED_OPACITY 0.45`、`ROW_OPACITY {1,0.58,0.45,0.45}`、`ROW_SCALE {1,0.94,0.88}`、`CAPTURE_KEYS`；16 个纯函数：行高/可见数/表面/标签/取消/确定解析、`resolveWheelPickerValues`、`resolveWheelPickerActiveIndex`、`resolveWheelPickerEnabledIndex`（夹取，禁用先 +offset 后 −offset）、`findWheelPickerNextEnabledIndex`、`stepWheelPickerEnabledIndex`、`resolveWheelPickerWheelRawDelta`、`isWheelPickerDiscreteWheel`、`resolveWheelPickerWheelSteps`、`resolveWheelPickerKeyTarget`、`resolveWheelPickerRowVisual`；`wheelPickerLook` 根卡片/透明/禁用、表头、列单元、主体、选择带、列容器 mask、列、内容、占位、选项、文字、弹层头部/标题/按钮、焦点环）

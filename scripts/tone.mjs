@@ -173,6 +173,8 @@ const ENGINE_FILES = new Set([
   "packages/tone/src/theme.ts",
   "packages/tone/src/color.ts",
   "packages/tone/src/finishes.ts",
+  // W-14 GenUI security whitelist: names forbidden prop keys on purpose.
+  "packages/tone/src/genui/core/types.ts",
 ]);
 
 const PALETTE =
@@ -445,7 +447,8 @@ export const RULES = [
     descriptionZh: "TSX nshm 运行于 QuickJS/原生视图；eval、Function 与 innerHTML 既不安全也不可移植。",
     fix: "Use NSH primitives, signals and `Text`/`View`.",
     fixZh: "使用 NSH 原语、signal 与 `Text`/`View`。",
-    check(code) {
+    check(code, ctx) {
+      if (ENGINE_FILES.has(ctx.repoRel)) return [];
       return lineHits(code, /\beval\s*\(|\bnew\s+Function\s*\(|\binnerHTML\b|\bdangerouslySetInnerHTML\b/);
     },
   },

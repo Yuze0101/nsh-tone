@@ -20,7 +20,7 @@ function PackageCheck() {
         </View>
         <Text testID="pkg-icon-sizes">{Object.values(TONE_ICON_SIZES).join("/")}</Text>
         <Text testID="pkg-icons">{String(LUCIDE_ICON_NAMES.length)}</Text>
-        <Text testID="pkg-reserved">{`${Object.keys(blocks).length},${Object.keys(charts).length},${Object.keys(genui).length}`}</Text>
+        <Text testID="pkg-reserved">{`${Object.keys(blocks).length},${Object.keys(charts).length},${typeof genui.createToneStreamParser},${Object.keys(genui).length > 50}`}</Text>
         <Text testID="pkg-fonts">{`${Object.keys(TONE_FONT_STACKS).join(",")}|${Object.keys(TONE_CJK_FONT_PRESETS).length}|${Object.keys(TONE_LATIN_FAMILIES).length}`}</Text>
         <Text testID="pkg-token">{String(toneToken("tone-bg"))}</Text>
       </View>

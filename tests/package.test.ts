@@ -41,12 +41,27 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     assert.ok(!entry.startsWith("/") && !entry.includes(".."), `${name} entry stays inside the package`);
     assert.ok(existsSync(join(PKG, entry)), `missing entry file for ${name}: ${entry}`);
   }
-  // The reserved subpaths are honest empty modules until P2/P3/W-14 fill them.
-  for (const sub of ["blocks", "charts", "genui"]) {
+  // The remaining reserved subpaths are honest empty modules until P3/P2 fill them.
+  for (const sub of ["blocks", "charts"]) {
     const src = readFileSync(join(PKG, exports[`nsh-tone/${sub}`]!), "utf8");
     assert.match(src, /reserved entry/i, `${sub} documents that it is reserved`);
     assert.match(src, /export \{\};/, `${sub} currently exports nothing`);
     assert.doesNotMatch(src, /export (?:function|const|class|type|interface)\b/, `${sub} must not invent APIs`);
+  }
+  // W-14 fills `nsh-tone/genui` step by step: the core runtime is live now.
+  const genui = readFileSync(join(PKG, exports["nsh-tone/genui"]!), "utf8");
+  assert.match(genui, /export \* from "\.\/core\/index\.ts"/);
+  for (const coreFile of [
+    "types.ts",
+    "events.ts",
+    "functions.ts",
+    "spec-engine.ts",
+    "validation.ts",
+    "stream-parser.ts",
+    "stream-repair.ts",
+    "runtime.ts",
+  ]) {
+    assert.ok(existsSync(join(PKG, "src/genui/core", coreFile)), `missing genui core ${coreFile}`);
   }
   const icons = readFileSync(join(PKG, exports["nsh-tone/icons"]!), "utf8");
   assert.match(icons, /export function ToneIcon/);
