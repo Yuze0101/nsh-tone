@@ -79,3 +79,4 @@ export * from "./tool-trace";
 export * from "./approval-card";
 export * from "./model-switcher";
 export * from "./thinking-shimmer";
+export * from "./mobile-search-bar";
