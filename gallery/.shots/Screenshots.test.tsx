@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 18000 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 18050 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 18000 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 18050 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1537,5 +1537,21 @@ test("infinite-scroll dark screenshot", async () => {
   await app.waitFor("text:ToneInfiniteScroll", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/infinite-scroll/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("number-keyboard light screenshot", async () => {
+  const app = await open("../src/shots/number-keyboard.tsx", { colorScheme: "light", width: 760, height: 730 });
+  await app.waitFor("text:ToneNumberKeyboard", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/number-keyboard/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("number-keyboard dark screenshot", async () => {
+  const app = await open("../src/shots/number-keyboard.tsx", { colorScheme: "dark", width: 760, height: 730 });
+  await app.waitFor("text:ToneNumberKeyboard", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/number-keyboard/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

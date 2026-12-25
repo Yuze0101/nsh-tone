@@ -101,6 +101,7 @@ import { ThinkingShimmerDemo } from "./src/demos/thinking-shimmer";
 import { MobileSearchBarDemo } from "./src/demos/mobile-search-bar";
 import { IndexBarDemo } from "./src/demos/index-bar";
 import { InfiniteScrollDemo } from "./src/demos/infinite-scroll";
+import { NumberKeyboardDemo } from "./src/demos/number-keyboard";
 import {
   ToneApp,
   ToneInput,
@@ -635,6 +636,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Infinite Scroll 触底无限加载" hint="sentinel · auto load · retry · end">
             <InfiniteScrollDemo />
+          </GalleryCard>
+          <GalleryCard title="Number Keyboard 数字键盘" hint="numeric pad · sidebar confirm · shuffle · long-press delete">
+            <NumberKeyboardDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
