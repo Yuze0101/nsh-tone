@@ -102,3 +102,4 @@ export * from "./transition-panel";
 export * from "./page-transition";
 export * from "./animated-list";
 export * from "./wheel-picker";
+export * from "./avatar";
