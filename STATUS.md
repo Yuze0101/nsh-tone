@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 95/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 71/92 条目，总完成 106/222
-- **上一个完成**：`mobile-search-bar`（ToneMobileSearchBar）—— 移动端搜索栏：40pt 药丸输入域（聚焦底色/accent 描边/3pt 光环）、16px 缩放安全输入、20pt 清空 + 取消（focus/always/never）、下方 10pt 最高 240pt 浮动面板（最近/热门药丸 + 清空最近、listbox 建议 44pt 行）、keymap Down/Up 环绕、IME 安全 Enter 选择/提交、Escape 取消、中英文案与标签、深色 token；4/4 测试、760×395 双色截图、双语文档、画廊 Mobile Search Bar 卡片
-- **下一个**：`index-bar`（字母索引栏 ToneIndexBar，P1 原子，bucket B View/Text + Scroll；已置 in_progress）
+- **进度**：components 96/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 72/92 条目，总完成 107/222
+- **上一个完成**：`index-bar`（ToneIndexBar）—— 字母索引栏：固定高度卡片列表、吸顶区段标题、46pt 行（标签 + 等宽 meta）与自定义 renderItem、右侧 24pt 索引栏（当前键 accent-solid、roving 焦点、按下/拖动与 Arrow/Home/End 夹取跳转）、滚动联动（顶部 +4pt / 底部末节 / 程序化跳转保护）、56pt 玻璃指示气泡（polite、550/320ms 隐藏）、动态区段、中英文案与深浅色；4/4 测试、760×465 双色截图、双语文档、画廊 Index Bar 卡片
+- **下一个**：`infinite-scroll`（触底无限加载，P1 原子，bucket B List/Scroll onScroll；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，106/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，107/222 done）
 
 ## 已完成
 
@@ -116,6 +116,7 @@
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 | kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
+| index-bar | 2026-12-25 | `packages/tone/src/ui/index-bar.tsx`、`packages/tone/src/looks/index-bar.ts`、`tests/components/{index-bar.test.tsx,entries/index-bar.tsx}`、`gallery/src/{demos,shots}/index-bar.tsx`、`docs-site/src/content/api/index-bar.{zh,en}.md`、`docs/screenshots/index-bar/{light,dark}.png`、D-095 | ToneIndexBar：卡片列表/吸顶标题/46pt 行/renderItem、右侧索引栏与拖动/键盘/滚动联动、玻璃气泡、动态区段、中英与深色；4/4 测试、760×465 双色截图、双语文档、画廊 Index Bar 卡片、audit 383 文件 0 违规 |
 | mobile-search-bar | 2026-12-25 | `packages/tone/src/ui/mobile-search-bar.tsx`、`packages/tone/src/looks/mobile-search-bar.ts`、`tests/components/{mobile-search-bar.test.tsx,entries/mobile-search-bar.tsx}`、`gallery/src/{demos,shots}/mobile-search-bar.tsx`、`docs-site/src/content/api/mobile-search-bar.{zh,en}.md`、`docs/screenshots/mobile-search-bar/{light,dark}.png`、D-094 | ToneMobileSearchBar：药丸域聚焦光环/清空/取消、发现药丸与 listbox 建议、keymap 导航、IME 保护、中英与深色；4/4 测试、760×395 双色截图、双语文档、画廊 Mobile Search Bar 卡片、audit 379 文件 0 违规 |
 | thinking-shimmer | 2026-12-25 | `packages/tone/src/ui/thinking-shimmer.tsx`、`packages/tone/src/looks/thinking-shimmer.ts`、`tests/components/{thinking-shimmer.test.tsx,entries/thinking-shimmer.tsx}`、`gallery/src/{demos,shots}/thinking-shimmer.tsx`、`docs-site/src/content/api/thinking-shimmer.{zh,en}.md`、`docs/screenshots/thinking-shimmer/{light,dark}.png`、D-093 | ToneThinkingShimmer：脉动 muted 标签 + 可选等宽时长、单行截断、polite 状态区、响应式/深色；3/3 测试、760×291 双色截图、双语文档、画廊 Thinking Shimmer 卡片、audit 375 文件 0 违规 |
 | model-switcher | 2026-12-25 | `packages/tone/src/ui/model-switcher.tsx`、`packages/tone/src/looks/model-switcher.ts`、`tests/components/{model-switcher.test.tsx,entries/model-switcher.tsx,entries/model-switcher-mobile.tsx}`、`gallery/src/{demos,shots}/model-switcher.tsx`、`docs-site/src/content/api/model-switcher.{zh,en}.md`、`docs/screenshots/model-switcher/{light,dark}.png`、D-092 | ToneModelSwitcher：触发器/浮层/抽屉、搜索、分组列表、参数滑块与开关、键盘导航、中英文案、深色；4/4 测试、760×560 双色截图、双语文档、画廊 Model Switcher 卡片、audit 371 文件 0 违规 |
@@ -127,7 +128,7 @@
 
 ## 进行中
 
-- `index-bar`（ToneIndexBar，2026-12-25 起）：P1 原子，bucket B View/Text + Scroll；下一步读档上游 Tone IndexBar 并实现字母索引栏 + 测试 + demo/截图/双语文档
+- `infinite-scroll`（ToneInfiniteScroll，2026-12-25 起）：P1 原子，bucket B List/Scroll onScroll；下一步读档上游 Tone InfiniteScroll 并实现触底无限加载 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -141,6 +142,12 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #96：`index-bar`（ToneIndexBar）
+- 实现：新 look `packages/tone/src/looks/index-bar.ts`（`indexBarLook`：卡片根、滚动/内容预留 32pt、区段、吸顶 31pt 标题与 13/600 lh18 文本、46pt 行与分隔线/hover/focusRing、14/500 标签与 13/400 等宽 meta、右侧 24pt 索引栏与 20pt flex 键、当前 accent-solid/on-accent 12/600 文本、hover 次要→ink、56pt `glassSurfaceLook("floating")` 气泡与 22.5/600 文本；纯函数 `resolveIndexBarRailLabel`/`resolveIndexBarRailIndex`/`resolveIndexBarAtBottom`/`resolveIndexBarActiveIndex`/`resolveIndexBarKeyTarget`；`INDEX_BAR_DEFAULT_HEIGHT = 360`）。新 UI `packages/tone/src/ui/index-bar.tsx`（`ToneIndexBar` + 别名；View/Text + Scroll + `<Each>` 保持区段/行/键节点 + `<If>` 气泡：`ScrollRef` 立即跳转、`onLayout` 记录区段偏移、`role="group"/"header"/"navigation"/"button"`/current、roving focus + 立即/延迟聚焦、按下/拖动/鼠标进入移动离开/抬起与拖动清理、550/320ms 气泡隐藏、滚动顶部 +4pt 与底部末节、程序化跳转 120ms 保护、动态区段静默重置、`style`/`class`/`accessibilityLabel`/`testID`）。关键排查：数组 `.map()` 渲染的键节点在 `activeIndex` 变化时被重建导致 `onPressUp`/`onPress` 丢失与 ref 重复 mount；改用 `<Each>` 后保持节点，press 与键盘/拖动正常。
+- 测试：`tests/components/index-bar.test.tsx` 4/4（纯函数；浅色布局/排版/无障碍/悬停/自定义栏；跳转/滚动/键盘/拖动清理/动态区段/自定义行；深色 token）。全量 run-tests 17/17。
+- Demo/截图：`gallery/src/demos/index-bar.tsx`（高 300 列表 + 状态行）、`gallery/src/shots/index-bar.tsx` 760×465（主列表 + 中文城市自定义行栏；截图前按 C 展示气泡；web trim 内容底 441+24 定高并目检双色）、`gallery/App.tsx` 新增 **Index Bar 字母索引栏** 卡片（画廊高度 headless 18050→18310 / web 17380→17640、footer y=18005→18265）；gallery 双色重拍目检、Screenshots.test 新增与高度更新、`scripts/screenshot.ts` EXPECTED、`gallery/App.test.tsx`、`tests/gallery.test.ts`。
+- 文档/门禁：`docs-site/src/content/api/index-bar.{zh,en}.md`（order 96 group core；类型、API 全表、look 导出、行为/无障碍、实测、与 Tone 差异）；D-095；look-guard 3/3、audit 383 文件 0 违规、`nsh check`、gallery 测试、`progress.mjs --check --strict` PASS（107/222）；下一项 `infinite-scroll` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #95：`mobile-search-bar`（ToneMobileSearchBar）
 - 实现：新 look `packages/tone/src/looks/mobile-search-bar.ts`（`mobileSearchBarLook`：药丸域 idle/focused/disabled、15pt 图标位、16/14pt 输入、20pt 清空钮、36/44pt 取消钮、绝对定位 240pt 面板 + 扣边框滚动区、44pt 建议行与活动底色、发现标题/药丸/清空最近样式、hitSlop；纯函数 `resolveMobileSearchInputFontSize`、`isChineseLocale`、`resolveMobileSearchPlaceholder`、`resolveMobileSearchCancelLabel`、`shouldShowMobileSearchCancel`、`resolveMobileSearchPanelMode`、`nextMobileSearchSuggestionIndex`；`MOBILE_SEARCH_ZOOM_SAFE_FONT_SIZE`）。新 UI `packages/tone/src/ui/mobile-search-bar.tsx`（`ToneMobileSearchBar` + 别名；View + `nsh/base` Input + Scroll + keymap：`role="search"` 根以 `onFocusIn`/`onFocusOut` 维持焦点态与 `onFocusChange`、内部 `InputRef` blur/refocus、Down/Up keymap 环绕、IME 组合守卫、IME 安全 Enter 选择/提交、Escape 取消、清空重聚焦、清空最近 `focusable={false}` 保持面板、`row`/`option` 语义与 selected、`textbox` 输入语义、热门用 `arrow-up-right`、无 Motion 过渡、`style`/`class`/`className`/`accessibilityLabel`/`testID`）。

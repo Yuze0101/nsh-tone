@@ -99,6 +99,7 @@ import { ApprovalCardDemo } from "./src/demos/approval-card";
 import { ModelSwitcherDemo } from "./src/demos/model-switcher";
 import { ThinkingShimmerDemo } from "./src/demos/thinking-shimmer";
 import { MobileSearchBarDemo } from "./src/demos/mobile-search-bar";
+import { IndexBarDemo } from "./src/demos/index-bar";
 import {
   ToneApp,
   ToneInput,
@@ -627,6 +628,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Mobile Search Bar 移动端搜索栏" hint="pill field · discovery · suggestions">
             <MobileSearchBarDemo />
+          </GalleryCard>
+          <GalleryCard title="Index Bar 字母索引栏" hint="sticky headers · rail scrub · bubble">
+            <IndexBarDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

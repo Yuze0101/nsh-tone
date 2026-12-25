@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 17380 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 17640 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 17380 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 17640 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1503,5 +1503,23 @@ test("mobile-search-bar dark screenshot", async () => {
   await app.type("id:shot-msb-discovery-input", "");
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/mobile-search-bar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("index-bar light screenshot", async () => {
+  const app = await open("../src/shots/index-bar.tsx", { colorScheme: "light", width: 760, height: 465 });
+  await app.waitFor("text:ToneIndexBar", { timeout: 10000 });
+  await app.press("id:shot-ib-main-key-C");
+  await app.wait(80);
+  const png = await app.screenshot("docs/screenshots/index-bar/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("index-bar dark screenshot", async () => {
+  const app = await open("../src/shots/index-bar.tsx", { colorScheme: "dark", width: 760, height: 465 });
+  await app.waitFor("text:ToneIndexBar", { timeout: 10000 });
+  await app.press("id:shot-ib-main-key-C");
+  await app.wait(80);
+  const png = await app.screenshot("docs/screenshots/index-bar/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
