@@ -106,6 +106,7 @@ import { ListCellDemo } from "./src/demos/list-cell";
 import { StickyActionBarDemo } from "./src/demos/sticky-action-bar";
 import { AudioPlayerDemo } from "./src/demos/audio-player";
 import { HoverHighlightDemo } from "./src/demos/hover-highlight";
+import { MorphCardDemo } from "./src/demos/morph-card";
 import {
   ToneApp,
   ToneInput,
@@ -655,6 +656,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Hover Highlight 滑移高亮" hint="listbox · menu · tabs · spring glide · RTL · keyboard">
             <HoverHighlightDemo />
+          </GalleryCard>
+          <GalleryCard title="Morph Card 形变卡片" hint="shared bounds · aspect clip guard · floating dialog · RTL">
+            <MorphCardDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
