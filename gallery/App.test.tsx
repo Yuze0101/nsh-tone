@@ -1133,4 +1133,20 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.texts("id:demo-kc-status")[0] === "range 30d · progress 78% · opens 1", { timeout: 3000 });
   await app.press("id:demo-kc-7d");
   await app.waitUntil(() => app.texts("id:demo-kc-status")[0] === "range 7d · progress 74% · opens 1", { timeout: 3000 });
+
+  // Timeline: append hands off the connector and grows the list; reset restores the seed.
+  expect(app.texts("id:demo-tl-status")[0]).toBe("events 3");
+  expect(app.shows("id:demo-tl-item-e4")).toBe(false);
+  await app.press("id:demo-tl-append");
+  await app.waitUntil(() => app.texts("id:demo-tl-status")[0] === "events 4", { timeout: 3000 });
+  expect(app.shows("id:demo-tl-item-e4")).toBe(true);
+  expect(app.texts("id:demo-tl-item-e4-title")).toEqual(["Workspace restored from snapshot"]);
+  expect(app.shows("id:demo-tl-item-legacy-connector")).toBe(true);
+  expect(app.shows("id:demo-tl-item-e4-connector")).toBe(false);
+  await app.press("id:demo-tl-append");
+  await app.waitUntil(() => app.texts("id:demo-tl-status")[0] === "events 5", { timeout: 3000 });
+  await app.press("id:demo-tl-reset");
+  await app.waitUntil(() => app.texts("id:demo-tl-status")[0] === "events 3", { timeout: 3000 });
+  expect(app.shows("id:demo-tl-item-e4")).toBe(false);
+  expect(app.shows("id:demo-tl-item-legacy-connector")).toBe(false);
 });

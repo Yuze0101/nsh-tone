@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 87/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 63/92 条目，总完成 98/222
-- **上一个完成**：`kpi-card`（ToneKpiCard）—— 指标卡片：raised/subtle 卡片、14/500 标签 + status/icon/箭头尾部组、25/600 等宽数字（千分位/小数/前后缀/U+2212/—）或 300 hero 遥测数字（36–52pt 流式）、delta 三语义色 + 方向箭头/横杠 + comparison、96×28 Canvas 趋势图（渐变面积 + 描边端点）、目标读数 + 4pt progressbar（达标 check、120% 原文夹紧 100%）、次要行/页脚细线、加载骨架（busy status）、Button/Link 交互 + href 净化、深色 token、窄屏；5/5 测试、760×678 双色截图、双语文档、画廊 KPI Card 卡片
-- **下一个**：`timeline`（时间轴 ToneTimeline，P1 原子，bucket B View/Text；已置 in_progress）
+- **进度**：components 88/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 64/92 条目，总完成 99/222
+- **上一个完成**：`timeline`（ToneTimeline）—— 时间轴：`role="list"` 14pt 间距列、32pt 起始内边距条目、24×24 语义节点（neutral 8pt 环 / success check / info / warning 三角 / destructive+danger 圆叉 / ai cpu / 自定义图标）、每项 1pt 连接线（末项前停止且跨 14pt 间距衔接）、可换行基线表头（14/500 标题 + 徽章 + 13 等宽时间）、14 弱化详情（正文行高）、13 meta 槽、响应式 items 增删与连接线移交、深色 token、窄屏折行；4/4 测试、760×430 双色截图、双语文档、画廊 Timeline 卡片
+- **下一个**：`prompt-composer`（对话输入框 TonePromptComposer，P1 原子，bucket B Input(multiline) + Button；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，98/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，99/222 done）
 
 ## 已完成
 
@@ -116,10 +116,11 @@
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 | kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
+| timeline | 2026-12-25 | `packages/tone/src/ui/timeline.tsx`、`packages/tone/src/looks/timeline.ts`、`tests/components/{timeline.test.tsx,entries/timeline.tsx,entries/timeline-narrow.tsx}`、`gallery/src/{demos,shots}/timeline.tsx`、`docs-site/src/content/api/timeline.{zh,en}.md`、`docs/screenshots/timeline/{light,dark}.png`、D-087 | ToneTimeline：列表地标、tone 节点与 8pt 环、条目连接线、可换行表头 + 徽章/时间、详情与 meta、响应式增删连接线移交、深色/窄屏；4/4 测试、3/3 画廊、audit 351 文件 0 违规 |
 
 ## 进行中
 
-- `timeline`（ToneTimeline，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone Timeline 并实现时间轴 + 测试 + demo/截图/双语文档
+- `prompt-composer`（TonePromptComposer，2026-12-25 起）：P1 原子，bucket B Input(multiline) + Button；下一步读档上游 Tone PromptComposer 并实现对话输入框 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -134,6 +135,11 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-25 · P1 组件 #88：`timeline`（ToneTimeline）
+- 实现：新 look `packages/tone/src/looks/timeline.ts`（`timelineLook`：14pt 间距纵列、32pt 起始内边距条目、1pt 连接线 left 11.5 top 24 bottom −14、24×24 节点 + 语义边/字形着色（neutral 8pt 环 / check / info / triangle-alert / circle-x / cpu）、8pt wrap 表头 + 可收缩换行标题（flexShrink 1、minWidth 0）+ 不收缩徽章/时间、14 弱化详情（行高 22.68）、13 meta 槽；纯函数 `resolveTimelineTone`/`timelineNodeBorder`/`timelineNodeInk`/`timelineNodeIcon`/`timelineNodeIconSize`）。新 UI `packages/tone/src/ui/timeline.tsx`（`ToneTimeline`：`role="list"` 根 + 响应式子槽映射、aria-hidden 连接线/节点、末项无连接线、自定义图标/内置图标/圆环三分支、徽章/详情/meta 字符串或 JSX、完整 testID 派生）。
+- 测试：`tests/components/timeline.test.tsx` 4/4（纯函数 + 入口 `entries/timeline.tsx` 900×2600 linux 与 `entries/timeline-narrow.tsx` 390×900 linux）：tone 别名/图标/字号纯函数；列表角色/名称/标签覆盖、几何/排版/节点/连接线/七种 tone/自定义/空 detail/折行/末项无连接线；响应式 items 9↔10 连接线移交与深色切回；窄屏 390 折行与徽章贴合列右缘。
+- Demo/截图：`gallery/src/demos/timeline.tsx`（Append event / Reset、状态 `events N`、追加连接线移交）、`gallery/src/shots/timeline.tsx`（760×430；初测 600 后按 web 内容底 406+24 改 430 重拍目检双色）、`gallery/App.tsx` 新增 **Timeline 时间轴** 卡片（与 KPI Card 同排右列，画廊高度保持 headless 16800 / web 16130、footer y=16759）；`gallery/App.test.tsx` 3/3（追加 events 3→4→5、标题 `Workspace restored from snapshot`、legacy 连接线出现、e4 无连接线、Reset 回 3）；`docs/screenshots/timeline/{light,dark}.png` 已目检；gallery 双色重拍并目检；更新 `Screenshots.test.tsx` 新用例（760×430）、`scripts/screenshot.ts` EXPECTED。
+- 文档：`docs-site/src/content/api/timeline.{zh,en}.md`（order 88 group core；类型、API 全表、look 导出、tone/节点/连接线/折行/响应式行为、浅色/深色/窄屏实测、与 Tone 差异）。
 ### 2026-12-25 · P1 组件 #87：`kpi-card`（ToneKpiCard）
 - 实现：新 look `packages/tone/src/looks/kpi-card.ts`（`kpiCardLook`：cardLook 表面 + 加载 gap 12、subtle 边覆盖、14/500 标签单行截断、尾部组 gap 6、13pt 箭头 hover 轻移、25/600 展示数字或 300 hero 遥测数字（`windowSize` 36–52pt、字距 −0.04em、行高 0.96）、delta 三语义色与横杠、96×28 趋势图、目标读数/4pt 轨道/`scaleX` 填充、次要行/页脚细线、加载行；纯函数 `formatKpiNumber`/`formatKpiValue`/`kpiDeltaIcon`/`kpiSparklineGeometry`/`kpiHeroFontSize`）。新 UI `packages/tone/src/ui/kpi-card.tsx`（`ToneKpiCard`：header/status/icon/arrow、value + delta/comparison + Canvas 趋势图（面积渐变 + 折线 + 描边端点，token draw 内读取）、target progressbar（role/label/value/text）+ 达标 check + 120% 原文、secondary/footer 细线、ToneSkeleton 加载（busy status + 中英文案）、Button（onClick）/Link（安全 href，复用净化器）/普通 View 三分支、完整 testID 派生）。
 - 测试：`tests/components/kpi-card.test.tsx` 5/5（纯函数 + 入口 `entries/kpi-card.tsx` 900×5200 linux 与 `entries/kpi-card-narrow.tsx` 390×900 linux）：格式化/箭头/几何/hero 字号纯函数；主卡样式/几何/排版/文本/可读名/progressbar/格式化卡片/delta 色与图标/趋势图显隐/subtle/极简；目标四变体/加载骨架/中文本地化/hero/深色切回；点击/链接/不安全 href/悬停/JSX 槽/响应式 loading；窄屏布局与 hero 36pt。

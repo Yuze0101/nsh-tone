@@ -91,6 +91,7 @@ import { StatusViewDemo } from "./src/demos/status-view";
 import { CalloutDemo } from "./src/demos/callout";
 import { DescriptionsDemo } from "./src/demos/descriptions";
 import { KpiCardDemo } from "./src/demos/kpi-card";
+import { TimelineDemo } from "./src/demos/timeline";
 import {
   ToneApp,
   ToneInput,
@@ -595,6 +596,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="KPI Card 指标卡片" hint="metric · delta tones · sparkline · target · hero · loading">
             <KpiCardDemo />
+          </GalleryCard>
+          <GalleryCard title="Timeline 时间轴" hint="tone nodes · connectors · badges · details · meta">
+            <TimelineDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
