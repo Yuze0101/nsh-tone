@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 89/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 65/92 条目，总完成 100/222
-- **上一个完成**：`prompt-composer`（TonePromptComposer）—— 对话输入框：14pt 内边距卡片 + 聚焦/拖拽边与输入光晕、流内玻璃斜杠/引用补全列表（`/` 与 `@` 光标处实时过滤、Enter 提交、Escape 关闭/停止）、附件芯片（图片预览/文件/音频、大小、移除、picker/粘贴/拖放）、中性等宽引用徽章、自动增高多行输入（<640pt 16pt、44–200pt、Enter 发送 / Shift+Enter 换行 / IME 不发送）、页脚幽灵附件 + 模型单选菜单 + Canvas 上下文环、主发送/停止钮、中英文案、深色 token；4/4 测试、760×597 双色截图、双语文档、画廊 Prompt Composer 卡片
-- **下一个**：`chat-message`（对话气泡 ToneChatMessage，P1 原子，bucket B View + Avatar；已置 in_progress）
+- **进度**：components 90/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 66/92 条目，总完成 101/222
+- **上一个完成**：`chat-message`（ToneChatMessage）—— 对话气泡：system 居中胶囊、user 右对齐表头/头像 + 576pt 上限 22pt 圆角气泡 + 复制/操作/等宽时间页脚、assistant 表头 + meta + 15pt/1.7 正文内联流式光标（`animate-pulse`，减弱动效关闭）+ 中止徽章 + destructive 错误告警 + Retry/Regenerate + 引用 + 页脚、中英文案与复制标签、深色 token；4/4 测试、760×559 双色截图、双语文档、画廊 Chat Message 卡片
+- **下一个**：`tool-trace`（工具调用轨迹 ToneToolTrace，P1 原子，bucket B Collapsible + View；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，100/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，101/222 done）
 
 ## 已完成
 
@@ -116,12 +116,13 @@
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 | kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
+| chat-message | 2026-12-25 | `packages/tone/src/ui/chat-message.tsx`、`packages/tone/src/looks/chat-message.ts`、`tests/components/{chat-message.test.tsx,entries/chat-message.tsx}`、`gallery/src/{demos,shots}/chat-message.tsx`、`docs-site/src/content/api/chat-message.{zh,en}.md`、`docs/screenshots/chat-message/{light,dark}.png`、D-089 | ToneChatMessage：system/user/assistant 三角色、内联流式光标、中止徽章、错误告警 Retry、引用/meta 槽、复制/重新生成/操作页脚、中英文案、深色；4/4 测试、3/3 画廊、audit 359 文件 0 违规 |
 | prompt-composer | 2026-12-25 | `packages/tone/src/ui/prompt-composer.tsx`、`packages/tone/src/looks/prompt-composer.ts`、`tests/components/{prompt-composer.test.tsx,entries/prompt-composer.tsx}`、`gallery/src/{demos,shots}/prompt-composer.tsx`、`docs-site/src/content/api/prompt-composer.{zh,en}.md`、`docs/screenshots/prompt-composer/{light,dark}.png`、D-088 | TonePromptComposer：对话输入卡、聚焦/拖拽边与光晕、流内玻璃斜杠/引用补全、附件/引用芯片、自动增高输入、附件/模型/上下文环/发送停止、中英文案、深色；4/4 测试、3/3 画廊、audit 355 文件 0 违规 |
 | timeline | 2026-12-25 | `packages/tone/src/ui/timeline.tsx`、`packages/tone/src/looks/timeline.ts`、`tests/components/{timeline.test.tsx,entries/timeline.tsx,entries/timeline-narrow.tsx}`、`gallery/src/{demos,shots}/timeline.tsx`、`docs-site/src/content/api/timeline.{zh,en}.md`、`docs/screenshots/timeline/{light,dark}.png`、D-087 | ToneTimeline：列表地标、tone 节点与 8pt 环、条目连接线、可换行表头 + 徽章/时间、详情与 meta、响应式增删连接线移交、深色/窄屏；4/4 测试、3/3 画廊、audit 351 文件 0 违规 |
 
 ## 进行中
 
-- `chat-message`（ToneChatMessage，2026-12-25 起）：P1 原子，bucket B View + Avatar；下一步读档上游 Tone ChatMessage 并实现对话气泡 + 测试 + demo/截图/双语文档
+- `tool-trace`（ToneToolTrace，2026-12-25 起）：P1 原子，bucket B Collapsible + View；下一步读档上游 Tone ToolTrace 并实现工具调用轨迹 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -136,6 +137,11 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-25 · P1 组件 #90：`chat-message`（ToneChatMessage）
+- 实现：新 look `packages/tone/src/looks/chat-message.ts`（`chatMessageLook`：三角色根布局、system 胶囊、user 表头/22pt 气泡/页脚、assistant meta/正文/内联光标/引用/页脚、错误行与等宽时间；`CHAT_MESSAGE_MAX_WIDTH`、角色/状态类型）。新 UI `packages/tone/src/ui/chat-message.tsx`（`ToneChatMessage` + 完整 props 与别名；流式内联 View 光标 + `animate-pulse`、busy、aborted ToneBadge、destructive ToneAlert + Retry/Regenerate、本地化复制按钮、zh/en 文案）。
+- 测试：`tests/components/chat-message.test.tsx` 4/4（入口 `entries/chat-message.tsx` 900×3000 linux）：system/user/assistant 几何/样式/排版/无障碍名；流式光标/隐藏页脚与徽章/JSX 内容光标包装；错误默认与自定义文案、中文用户与错误、复制/重试/操作回调；深色与切回。
+- Demo/截图：`gallery/src/demos/chat-message.tsx`（线程 + Toggle streaming / State 循环 / Reset + 状态行）、`gallery/src/shots/chat-message.tsx` 760×559（按 web 内容底 535+24 定高并目检双色）、`gallery/App.tsx` 新增 **Chat Message 对话气泡** 卡片（Prompt Composer 同排；收紧两卡 hint；画廊高度 headless 17230 / web 16560、footer y=17183）；`gallery/App.test.tsx` 3/3（流式/状态/重试/重置）；gallery 双色重拍目检；`Screenshots.test.tsx`、`scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts` 同步。
+- 文档：`docs-site/src/content/api/chat-message.{zh,en}.md`（order 90 group core；类型、API 全表、look 导出、行为、浅色/流式/错误/中文/交互/深色实测、与 Tone 差异）；D-089；audit 359 文件 0 违规。
 ### 2026-12-25 · P1 组件 #89：`prompt-composer`（TonePromptComposer）
 - 实现：新 look `packages/tone/src/looks/prompt-composer.ts`（`promptComposerLook`：卡片 + 聚焦/拖拽边与光晕 + 110ms 过渡、浮动玻璃菜单与选项行、附件/引用芯片、无边框自适应输入（<640pt 16pt）、页脚/上下文环/停止方块；Canvas 回形针/音量/上下文环字形；`PROMPT_COMPOSER_MONO_FONT`、`ToneMentionKind`/`ToneAttachmentKind`）。新 UI `packages/tone/src/ui/prompt-composer.tsx`（`TonePromptComposer` + 6 个类型 + 完整 props；补全触发/过滤/插入、picker/拖放/粘贴、模型菜单、上下文 progressbar、停止/发送钮、中英文案）。
 - 测试：`tests/components/prompt-composer.test.tsx` 4/4（入口 `entries/prompt-composer.tsx` 900×2200 linux）：主卡片/引用/附件/上下文/模型/页脚几何与排版、无障碍与 progressbar；斜杠/引用菜单触发过滤、option 选择、Enter/Escape、聚焦边与光晕；picker 请求/粘贴预览/移除/模型菜单/流式 Stop/Escape/中文回调/自动增高；深色 token 与玻璃菜单。

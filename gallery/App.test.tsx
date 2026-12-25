@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17240 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17230 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17240 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17230 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17240 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17230 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1191,4 +1191,35 @@ test("gallery dialog and sheet demos open and close", async () => {
     { timeout: 3000 },
   );
   expect(app.shows("id:demo-pc-attachment-a1")).toBe(true);
+
+  // Chat message: streaming hides footer/aborted/error, state cycles, retry/regenerate count, reset restores.
+  expect(app.texts("id:demo-cm-status")[0]).toBe("retries 0 · streaming off · state normal");
+  expect(app.shows("id:demo-cm-ai-regenerate")).toBe(true);
+  expect(app.shows("id:demo-cm-ai-aborted")).toBe(false);
+  await app.press("id:demo-cm-stream");
+  await app.waitUntil(() => app.texts("id:demo-cm-status")[0] === "retries 0 · streaming on · state normal", { timeout: 3000 });
+  expect(app.shows("id:demo-cm-ai-caret")).toBe(true);
+  expect(app.shows("id:demo-cm-ai-footer")).toBe(false);
+  expect(app.accessibility("id:demo-cm-ai")!.busy).toBe(true);
+  await app.press("id:demo-cm-state");
+  await app.waitUntil(() => app.texts("id:demo-cm-state")[0] === "State: aborted", { timeout: 3000 });
+  await app.press("id:demo-cm-stream");
+  await app.waitUntil(() => app.texts("id:demo-cm-status")[0] === "retries 0 · streaming off · state aborted", { timeout: 3000 });
+  expect(app.shows("id:demo-cm-ai-aborted")).toBe(true);
+  expect(app.shows("id:demo-cm-ai-caret")).toBe(false);
+  expect(app.accessibility("id:demo-cm-ai-aborted")!.name).toBe("Generation stopped");
+  await app.press("id:demo-cm-ai-regenerate");
+  await app.waitUntil(() => app.texts("id:demo-cm-status")[0] === "retries 1 · streaming off · state aborted", { timeout: 3000 });
+  await app.press("id:demo-cm-state");
+  await app.waitUntil(() => app.texts("id:demo-cm-state")[0] === "State: error", { timeout: 3000 });
+  expect(app.shows("id:demo-cm-ai-error")).toBe(true);
+  expect(app.shows("id:demo-cm-ai-aborted")).toBe(false);
+  expect(app.shows("id:demo-cm-ai-regenerate")).toBe(false);
+  await app.press("id:demo-cm-ai-retry");
+  await app.waitUntil(() => app.texts("id:demo-cm-status")[0] === "retries 2 · streaming off · state error", { timeout: 3000 });
+  await app.press("id:demo-cm-state");
+  await app.waitUntil(() => app.texts("id:demo-cm-state")[0] === "State: normal", { timeout: 3000 });
+  await app.press("id:demo-cm-reset");
+  await app.waitUntil(() => app.texts("id:demo-cm-status")[0] === "retries 0 · streaming off · state normal", { timeout: 3000 });
+  expect(app.shows("id:demo-cm-ai-error")).toBe(false);
 });
