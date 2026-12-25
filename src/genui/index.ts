@@ -2,14 +2,29 @@
  * `nsh-tone/genui` — NSH Tone GenUI engine ported from Tone's
  * `@tone-ui/json-render` (MIT).
  *
- * Current W-14 slice: the framework-agnostic core runtime (zero React / zero
- * Zod): spec engine (`$state`, `$bindState`, `$event`, `$template`, `$cond`,
- * `$item`, `$index`, `$fn`, RFC 6901 pointers & RFC 6902 patches), whitelisted
- * pure functions, streaming parser & self-healing repair, security whitelist
- * validation, renderer runtime (repeat expansion, forms, watchers, action
- * queue, destructive approval gate) and observability event bus.
+ * Current W-14 slices: the framework-agnostic core runtime (spec engine,
+ * whitelisted functions, streaming parser/repair, validation, renderer runtime
+ * and event bus) plus the zero-Zod Tone UI catalog (59 components, 8 actions,
+ * strict prop/param/spec validation, prompt builders, JSON Schema / A2UI
+ * catalog export and immutable `extend`).
  *
- * Catalog, NSH renderer, channel compilers and protocol adapters follow in the
+ * NSH renderer, channel compilers and protocol adapters follow in the
  * remaining W-14 steps.
  */
 export * from "./core/index.ts";
+export * from "./catalog.ts";
+export {
+  Schema,
+  z,
+  schemaShape,
+  schemaKindOf,
+  schemaIsOptional,
+  schemaToJsonSchema,
+  type SchemaInit,
+  type SchemaIssue,
+  type SchemaKind,
+  type SafeParseResult,
+  type ZodObject,
+  type ZodRawShape,
+  type ZodType,
+} from "./schema.ts";
