@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20475 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20475 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20475 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1278,7 +1278,7 @@ test("gallery dialog and sheet demos open and close", async () => {
 });
 
 test("gallery signature pad demo draws a stroke, exports PNG and clears", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20475 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-sp-status")[0]).toBe("Sign above · drag to draw · exports 0");
   await app.drag("id:demo-sp-pad-canvas", { x: 60, y: 20 });
@@ -1292,7 +1292,7 @@ test("gallery signature pad demo draws a stroke, exports PNG and clears", async 
 });
 
 test("gallery tour demo navigates steps, finishes and skips", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20475 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · idle");
   await app.press("id:demo-tour-start");
@@ -1329,4 +1329,24 @@ test("gallery tour demo navigates steps, finishes and skips", async () => {
   await app.keyboard.press("escape");
   await app.waitUntil(() => !app.shows("role:dialog"), { timeout: 2000 });
   expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · closed");
+});
+
+test("gallery navigation menu demo opens panels and reports the selected entry", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
+  await app.waitFor("text:gallery-ready", { timeout: 15000 });
+  expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Tokens");
+  await app.press("id:demo-nm-trigger-0");
+  await app.waitFor("id:demo-nm-panel-0", { timeout: 3000 });
+  await app.press("id:demo-nm-panel-link-0-1");
+  await app.waitUntil(() => !app.shows("id:demo-nm-panel-0"), { timeout: 2000 });
+  expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Motion");
+  await app.press("id:demo-nm-trigger-1");
+  await app.waitFor("id:demo-nm-panel-1", { timeout: 3000 });
+  await app.press("id:demo-nm-panel-link-1-1");
+  await app.waitUntil(() => !app.shows("id:demo-nm-panel-1"), { timeout: 2000 });
+  expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Q4 Release Notes");
+  await app.press("id:demo-nm-link-2");
+  await app.waitUntil(() => app.texts("id:demo-nm-status")[0] === "Active: ToneNote v3.4.2", {
+    timeout: 2000,
+  });
 });

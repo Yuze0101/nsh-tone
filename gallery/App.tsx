@@ -112,6 +112,7 @@ import { ArcSliderDemo } from "./src/demos/arc-slider";
 import { MentionInputDemo } from "./src/demos/mention-input";
 import { SignaturePadDemo } from "./src/demos/signature-pad";
 import { TourDemo } from "./src/demos/tour";
+import { NavigationMenuDemo } from "./src/demos/navigation-menu";
 import {
   ToneApp,
   ToneInput,
@@ -679,6 +680,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Tour 功能导览" hint="spotlight coachmark · glass card · step dots · keymap">
             <TourDemo />
+          </GalleryCard>
+          <GalleryCard title="Navigation Menu 顶部导航菜单" hint="hover pill · glass panel · link grid · keyboard">
+            <NavigationMenuDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
