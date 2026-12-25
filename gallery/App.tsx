@@ -124,6 +124,7 @@ import { AvatarDemo } from "./src/demos/avatar";
 import { VirtualDataGridDemo } from "./src/demos/virtual-data-grid";
 import { LineAreaChartDemo } from "./src/demos/line-area-chart";
 import { BarChartDemo } from "./src/demos/bar-chart";
+import { DonutChartDemo } from "./src/demos/donut-chart";
 import {
   ToneApp,
   ToneInput,
@@ -727,6 +728,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Bar Chart 柱状图" hint="grouped · stacked · normalized 100% · horizontal rows · value labels · tooltip" width={760}>
             <BarChartDemo />
+          </GalleryCard>
+          <GalleryCard title="Donut Chart 环形图" hint="share ring · centre readout · arc + legend interaction · size & thickness" width={760}>
+            <DonutChartDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
