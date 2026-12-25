@@ -42,12 +42,20 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     assert.ok(!entry.startsWith("/") && !entry.includes(".."), `${name} entry stays inside the package`);
     assert.ok(existsSync(join(PKG, entry)), `missing entry file for ${name}: ${entry}`);
   }
-  // The remaining reserved subpaths are honest empty modules until P3/P2 fill them.
-  for (const sub of ["blocks", "charts"]) {
-    const src = readFileSync(join(PKG, exports[`nsh-tone/${sub}`]!), "utf8");
-    assert.match(src, /reserved entry/i, `${sub} documents that it is reserved`);
-    assert.match(src, /export \{\};/, `${sub} currently exports nothing`);
-    assert.doesNotMatch(src, /export (?:function|const|class|type|interface)\b/, `${sub} must not invent APIs`);
+  // `nsh-tone/blocks` stays an honest empty module until P3 fills it.
+  {
+    const src = readFileSync(join(PKG, exports["nsh-tone/blocks"]!), "utf8");
+    assert.match(src, /reserved entry/i, "blocks documents that it is reserved");
+    assert.match(src, /export \{\};/, "blocks currently exports nothing");
+    assert.doesNotMatch(src, /export (?:function|const|class|type|interface)\b/, "blocks must not invent APIs");
+  }
+  // P2 fills `nsh-tone/charts` progressively from the shared chart foundation.
+  {
+    const src = readFileSync(join(PKG, exports["nsh-tone/charts"]!), "utf8");
+    assert.match(src, /export \* from "\.\.\/looks\/chart"/);
+    assert.match(src, /export \* from "\.\.\/looks\/line-area-chart"/);
+    assert.match(src, /export \* from "\.\.\/ui\/chart-sync"/);
+    assert.match(src, /export \* from "\.\.\/ui\/line-area-chart"/);
   }
   // W-14 fills `nsh-tone/genui` step by step: core runtime + zero-Zod catalog are live now.
   const genui = readFileSync(join(PKG, exports["nsh-tone/genui"]!), "utf8");

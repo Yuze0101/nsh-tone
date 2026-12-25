@@ -5,18 +5,19 @@
 ## 快照（更新于 2026-12-26）
 
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
-- **进度**：entries 118/204（116/116 component、P2 pattern 2/88 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 131/222
-- **上一个完成**：`virtual-data-grid` P2 pattern「虚拟滚动网格」——`ToneVirtualDataGrid`（bucket data/—：横向 `Scroll` + NSH 原生 `List` 虚拟化 40pt 行；36pt 表头/页脚位于 List 外；42pt 选择 / 38pt 展开 / 左右固定列用相对 `left` 偏移 + `tone-border-strong` 边缘；工具栏搜索、列筛选选项/文本弹层、筛选芯片、列显示、排序 asc/desc/none、键盘/拖拽/双击列宽、固定循环；受控/非受控多选 + `ToneFloatingBar` + `bulkActions`；`renderSubRow` 可测量子行；footer 函数接收 filtered+sorted 行；骨架/空/无匹配/zh-en；`List` 移动卡片模式含 `hideOnMobile`/`mobileCardRender`/`forceMobile`/窄视口自动切换；键盘 Arrow/Home/End/Page/Enter/Space 跨虚拟化焦点）；`tests/components/virtual-data-grid.test.tsx` 8/8、audit 514 文件 0 违规、look-guard 3/3、800×553 双色截图、gallery 1100×22494、D-126
-- **下一个**：`line-area-chart`（P2 pattern「折线面积图」，bucket data/—；随后 bar-chart / donut-chart / sparkline / heatmap-grid 等 P2 pattern/图表/AI 条目）
+- **进度**：entries 119/204（116/116 component、P2 pattern 3/88 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 132/222
+- **上一个完成**：`line-area-chart` P2 pattern「折线面积图」——`ToneLineAreaChart`（bucket data/—：共享基础 `looks/chart.ts` + `looks/line-area-chart.ts`，NSH `Canvas` 绘制阈值带/网格与强零线/渐变面积/单调三次·线性·阶梯曲线/虚线序列/参考线/单点标记/悬停准线与光晕圆点，原生 Text/View 叠加 Y 刻度与抽稀 X 标签、带/参考线标签、可切换图例、玻璃浮层提示（stacked 合计行）、空状态 zh/en、1×1 polite 实时区域；指针悬停/点击 + 键盘 Arrow/Home/End/Escape/Enter/Space + `ToneChartSyncProvider`/`useToneChartSync` 同步；`nsh-tone/charts` 入口开始导出）；`tests/components/line-area-chart.test.tsx` 7/7、audit 520 文件 0 违规、look-guard 3/3、800×442 双色截图、gallery 1100×22922、D-127
+- **下一个**：`bar-chart`（P2 pattern「柱状图」，bucket data/—；随后 donut-chart / sparkline / heatmap-grid / breakdown-bar 等 P2 pattern/图表/AI 条目）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，131/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，132/222 done）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
 | virtual-data-grid | 2026-12-26 | `packages/tone/src/looks/virtual-data-grid.ts`、`packages/tone/src/ui/virtual-data-grid.tsx`、`tests/components/{virtual-data-grid.test.tsx,entries/virtual-data-grid.tsx}`、`gallery/src/{demos,shots}/virtual-data-grid.tsx`、`docs-site/src/content/api/virtual-data-grid.{zh,en}.md`、`docs/screenshots/virtual-data-grid/{light,dark}.png`、D-126 | ToneVirtualDataGrid：横向 Scroll + NSH 原生 List（40pt 行、可测量子行）+ 36pt 表头/页脚；固定列相对 left 偏移 + border-strong；工具栏搜索/列筛选选项+文本/筛选芯片/列显示/排序 asc-desc-none/键盘+拖拽+双击列宽/固定循环；受控+非受控选择 + ToneFloatingBar bulkActions；footer 函数 filtered+sorted 行；骨架/空/无匹配/zh-en；移动卡片 List（hideOnMobile、mobileCardRender、选择当前结果）；键盘跨虚拟化焦点；8/8 测试、800×553 双色截图、gallery 新卡片与交互测试（1100×22494）、audit 514 文件 0 违规 |
+| line-area-chart | 2026-12-26 | `packages/tone/src/looks/{chart.ts,line-area-chart.ts}`、`packages/tone/src/ui/{chart-sync.tsx,line-area-chart.tsx}`、`packages/tone/src/charts/index.ts`、`tests/components/{line-area-chart.test.tsx,entries/line-area-chart.tsx}`、`gallery/src/{demos,shots}/line-area-chart.tsx`、`docs-site/src/content/api/line-area-chart.{zh,en}.md`、`docs/screenshots/line-area-chart/{light,dark}.png`、D-127 | ToneLineAreaChart：Canvas 绘制（阈值带 9%、网格+强零线、0.14→0 面积 / 堆叠 0.24→0.04 渐变、单调三次/线性/阶梯曲线、2/1.75pt、`[4,4]` 虚线、4pt 单点、1.25pt 参考线、`[3,3]` 准线+8.5 光晕+4.25 环点）+ 原生 Text/View 刻度/X 标签/带与参考线标签/图例/玻璃提示（含堆叠合计）/1×1 live；指针悬停/点击 + 键盘 + `ToneChartSyncProvider` 同步；空状态 zh/en；7/7 测试、800×442 双色截图、gallery 新卡片与交互测试（1100×22922）、`nsh-tone/charts` 导出、audit 520 文件 0 违规 |
 | avatar | 2026-12-26 | `packages/tone/src/looks/avatar.ts`、`packages/tone/src/ui/avatar.tsx`、`tests/components/{avatar.test.tsx,entries/avatar.tsx}`、`gallery/src/{demos,shots}/avatar.tsx`、`docs-site/src/content/api/avatar.{zh,en}.md`、`docs/screenshots/avatar/{light,dark}.png`、D-125 | ToneAvatar/ToneAvatarGroup：FNV-1a 8 orb palettes + 双 radial-gradient 光球/38/64 环/4.4/64 点；CJK/拉丁首字母 42% hue 混 ink；xs24/sm28/md32/lg40/xl48、12/12/13/14/15pt 500；circle/squircle；照片 Image 透明加载/onError 回退；状态点 6/8/8/10/12 + 1.5pt ring + 10 语言；组默认 sm、6pt 重叠、max4、2pt 环、hover -2px、+N 药丸；role image/group；4/4 测试、760×548 双色截图、gallery 新增卡片与交互测试（1100×21930）、audit 510 文件 0 违规 |
 | 决策记录 | 2026-12-24 | `docs/decisions.md` | D-001..D-014（14 项决策）+ 遗留待确认项 |
 | 驾驶舱协议 | 2026-12-24 | `CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/registry/components.tsv`、`docs/registry/workstreams.tsv`、`scripts/progress.mjs` | 204 条目矩阵 + 18 工作流 + DoD 门禁 |
@@ -132,7 +133,7 @@
 
 ## 进行中
 
-- 当前无进行中条目；`W-14` GenUI 与 `W-15` SDK behaviors 已完成（见本轮记录）。P2 patterns/charts/AI 待按队列逐项推进；已完成条目含 `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider`、`avatar`、`virtual-data-grid`。
+- 当前无进行中条目；`W-14` GenUI 与 `W-15` SDK behaviors 已完成（见本轮记录）。P2 patterns/charts/AI 待按队列逐项推进；已完成条目含 `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider`、`avatar`、`virtual-data-grid`、`line-area-chart`。
 
 ## 下一步队列（P0 顺序）
 
@@ -147,6 +148,12 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `line-area-chart`：ToneLineAreaChart 折线面积图
+- 实现：新增共享图表基础 `packages/tone/src/looks/chart.ts`（类型/色板/格式化/nice 线性刻度/值域/堆叠边界/单调三次+线性+阶梯路径与面积路径/NaN 分段/悬停索引/图例保护/payload/读屏/提示夹取/标签抽稀）与 `packages/tone/src/looks/line-area-chart.ts`（`computeLineAreaChartLayout`、`lineAreaChartX/Y`、`lineAreaChartPalette`、`drawLineAreaChart`、`lineAreaChartLook` 全套样式）；新增 `packages/tone/src/ui/chart-sync.tsx`（`ToneChartSyncProvider` 非受控默认通道 + 受控 `activeIndex` + `onActiveIndexChange`，`useToneChartSync` 响应式访问器）与 `packages/tone/src/ui/line-area-chart.tsx`（`ToneLineAreaChart`：Canvas 绘制阈值带/网格与强零线/渐变面积/曲线/虚线/单点标记/参考线/悬停准线与光晕圆点；原生 Text/View Y 刻度、抽稀 X 标签、带/参考线标签、可切换图例、玻璃浮层提示（逐序列 + 堆叠合计行）、1×1 `accessibilityLiveRegion="polite"`、空状态 `en`/`zh*`/自定义；`onMouseMove` + `onPress` 准确索引、`onPressDown` 防聚焦跳 0、键盘 Arrow/Home/End/Escape/Enter/Space 单次激活）。
+- 导出/入口：`looks/index.ts`、`ui/index.ts`，填充 `packages/tone/src/charts/index.ts`（`nsh-tone/charts` 正式导出图表基础、`ToneLineAreaChart`、`ToneChartSyncProvider`/`useToneChartSync` 等）；`tests/package-check` 更新为断言 charts 入口可解析并导出 `ToneLineAreaChart`/`ToneChartSyncProvider` 且导出数 > 0。
+- 测试/验证：`tests/components/line-area-chart.test.tsx` **7/7** + `tests/components/entries/line-area-chart.tsx`（共享纯函数；渲染/刻度/无障碍/空状态；mock 画布绘制含堆叠/单点/隐藏序列；键盘/指针/提示锚定 152/238 与单次激活/点击 payload/单点；图例显隐/最后可见保护/堆叠合计 75 与值域重算；非受控双向 + 悬停同步、受控 Pin 04/Reset/图内 03·05；暗色 token + linear/step/grid-off）；audit 520 文件 0 MUST/SHOULD、look-guard 3/3、strict gate PASS（132/222）、全量 `node scripts/run-tests.ts` 21/21。
+- Gallery/截图/文档：新增 `gallery/src/demos/line-area-chart.tsx`（12 月收入/成本、smooth/linear/step 循环、堆叠合计 `$122k`、Sep 点击、图例、empty/reset、locale en）、`gallery/src/shots/line-area-chart.tsx`、`gallery/App.tsx` 宽 760 卡片与 `gallery/App.test.tsx` 交互测试；`docs/screenshots/line-area-chart/{light,dark}.png` 800×442 与重拍 `docs/screenshots/gallery/{light,dark}.png` 1100×22922；`scripts/screenshot.ts` EXPECTED、`gallery/.shots/Screenshots.test.tsx`、`tests/gallery.test.ts`（画廊 22922，组件条目补 virtual-data-grid 800×553 + line-area-chart 800×442）、`gallery/App.test.tsx` 高度 23383→23811；新增 `docs-site/src/content/api/line-area-chart.{zh,en}.md`（order 119, group core）；D-127；TSV 置 `done` 并填证据。
 
 ### 2026-12-26 · P2 `virtual-data-grid`：ToneVirtualDataGrid 虚拟滚动网格
 - 实现：新增 `packages/tone/src/looks/virtual-data-grid.ts`（常量/类型/21 个纯函数 + `virtualDataGridLook`，零颜色字面量）与 `packages/tone/src/ui/virtual-data-grid.tsx`（`ToneVirtualDataGrid<TData>` + `GridDesktopRow` / `GridMobileCard` / `GridHeaderCell`），经 `looks/index.ts`/`ui/index.ts` 导出组件、props 类型、纯函数与常量。
@@ -314,6 +321,12 @@
 - **理由**：Tone 的提及输入依赖原生 textarea/隐藏镜像测量、TonePortal 与 DOM keydown；NSH 没有这些 DOM 基础设施，因此用 `nsh/base` Input 的 `onCaretMove` 页面坐标作为 Overlay 锚点，按 `nsh/keymap` 焦点绑定映射键盘导航与提交，按 D-015 用 `createMotion` 通道实现 snappy/减弱/瞬时三档弹层，并以 ToneField/Form 上下文和 ToneCollapse 接续表单与错误语义；纯函数与常量单独导出便于复用与测试，不扩张到上游之外的 API。
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `line-area-chart`：ToneLineAreaChart 折线面积图
+- 实现：新增共享图表基础 `packages/tone/src/looks/chart.ts`（类型/色板/格式化/nice 线性刻度/值域/堆叠边界/单调三次+线性+阶梯路径与面积路径/NaN 分段/悬停索引/图例保护/payload/读屏/提示夹取/标签抽稀）与 `packages/tone/src/looks/line-area-chart.ts`（`computeLineAreaChartLayout`、`lineAreaChartX/Y`、`lineAreaChartPalette`、`drawLineAreaChart`、`lineAreaChartLook` 全套样式）；新增 `packages/tone/src/ui/chart-sync.tsx`（`ToneChartSyncProvider` 非受控默认通道 + 受控 `activeIndex` + `onActiveIndexChange`，`useToneChartSync` 响应式访问器）与 `packages/tone/src/ui/line-area-chart.tsx`（`ToneLineAreaChart`：Canvas 绘制阈值带/网格与强零线/渐变面积/曲线/虚线/单点标记/参考线/悬停准线与光晕圆点；原生 Text/View Y 刻度、抽稀 X 标签、带/参考线标签、可切换图例、玻璃浮层提示（逐序列 + 堆叠合计行）、1×1 `accessibilityLiveRegion="polite"`、空状态 `en`/`zh*`/自定义；`onMouseMove` + `onPress` 准确索引、`onPressDown` 防聚焦跳 0、键盘 Arrow/Home/End/Escape/Enter/Space 单次激活）。
+- 导出/入口：`looks/index.ts`、`ui/index.ts`，填充 `packages/tone/src/charts/index.ts`（`nsh-tone/charts` 正式导出图表基础、`ToneLineAreaChart`、`ToneChartSyncProvider`/`useToneChartSync` 等）；`tests/package-check` 更新为断言 charts 入口可解析并导出 `ToneLineAreaChart`/`ToneChartSyncProvider` 且导出数 > 0。
+- 测试/验证：`tests/components/line-area-chart.test.tsx` **7/7** + `tests/components/entries/line-area-chart.tsx`（共享纯函数；渲染/刻度/无障碍/空状态；mock 画布绘制含堆叠/单点/隐藏序列；键盘/指针/提示锚定 152/238 与单次激活/点击 payload/单点；图例显隐/最后可见保护/堆叠合计 75 与值域重算；非受控双向 + 悬停同步、受控 Pin 04/Reset/图内 03·05；暗色 token + linear/step/grid-off）；audit 520 文件 0 MUST/SHOULD、look-guard 3/3、strict gate PASS（132/222）、全量 `node scripts/run-tests.ts` 21/21。
+- Gallery/截图/文档：新增 `gallery/src/demos/line-area-chart.tsx`（12 月收入/成本、smooth/linear/step 循环、堆叠合计 `$122k`、Sep 点击、图例、empty/reset、locale en）、`gallery/src/shots/line-area-chart.tsx`、`gallery/App.tsx` 宽 760 卡片与 `gallery/App.test.tsx` 交互测试；`docs/screenshots/line-area-chart/{light,dark}.png` 800×442 与重拍 `docs/screenshots/gallery/{light,dark}.png` 1100×22922；`scripts/screenshot.ts` EXPECTED、`gallery/.shots/Screenshots.test.tsx`、`tests/gallery.test.ts`（画廊 22922，组件条目补 virtual-data-grid 800×553 + line-area-chart 800×442）、`gallery/App.test.tsx` 高度 23383→23811；新增 `docs-site/src/content/api/line-area-chart.{zh,en}.md`（order 119, group core）；D-127；TSV 置 `done` 并填证据。
 
 ### 2026-12-26 · P2 `virtual-data-grid`：ToneVirtualDataGrid 虚拟滚动网格
 - 实现：新增 `packages/tone/src/looks/virtual-data-grid.ts`（常量/类型/21 个纯函数 + `virtualDataGridLook`，零颜色字面量）与 `packages/tone/src/ui/virtual-data-grid.tsx`（`ToneVirtualDataGrid<TData>` + `GridDesktopRow` / `GridMobileCard` / `GridHeaderCell`），经 `looks/index.ts`/`ui/index.ts` 导出组件、props 类型、纯函数与常量。

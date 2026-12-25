@@ -122,6 +122,7 @@ import { AnimatedListDemo } from "./src/demos/animated-list";
 import { WheelPickerDemo } from "./src/demos/wheel-picker";
 import { AvatarDemo } from "./src/demos/avatar";
 import { VirtualDataGridDemo } from "./src/demos/virtual-data-grid";
+import { LineAreaChartDemo } from "./src/demos/line-area-chart";
 import {
   ToneApp,
   ToneInput,
@@ -719,6 +720,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Virtual Data Grid 虚拟滚动网格" hint="virtual rows · pinned columns · sort / filter / select / expand" width={760}>
             <VirtualDataGridDemo />
+          </GalleryCard>
+          <GalleryCard title="Line & Area Chart 折线面积图" hint="Canvas curves · gradient fills · stacked areas · reference line + band · tooltip" width={760}>
+            <LineAreaChartDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
