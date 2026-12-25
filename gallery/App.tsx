@@ -104,6 +104,7 @@ import { InfiniteScrollDemo } from "./src/demos/infinite-scroll";
 import { NumberKeyboardDemo } from "./src/demos/number-keyboard";
 import { ListCellDemo } from "./src/demos/list-cell";
 import { StickyActionBarDemo } from "./src/demos/sticky-action-bar";
+import { AudioPlayerDemo } from "./src/demos/audio-player";
 import {
   ToneApp,
   ToneInput,
@@ -647,6 +648,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Sticky Action Bar 底部吸底操作栏" hint="glass bar · 44pt icons · badges · summary · CTAs">
             <StickyActionBarDemo />
+          </GalleryCard>
+          <GalleryCard title="Audio Player 音频波形播放器" hint="md card · sm row · waveform scrub · rate · mute">
+            <AudioPlayerDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 18510 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 18810 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 18510 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 18810 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -925,7 +925,7 @@ test("inline-edit dark screenshot", async () => {
 });
 
 test("rating light screenshot", async () => {
-  const app = await open("../src/shots/rating.tsx", { colorScheme: "light", width: 760, height: 380 });
+  const app = await open("../src/shots/rating.tsx", { colorScheme: "light", width: 760, height: 366 });
   await app.waitFor("text:ToneRating", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/rating/light.png");
@@ -933,7 +933,7 @@ test("rating light screenshot", async () => {
 });
 
 test("rating dark screenshot", async () => {
-  const app = await open("../src/shots/rating.tsx", { colorScheme: "dark", width: 760, height: 380 });
+  const app = await open("../src/shots/rating.tsx", { colorScheme: "dark", width: 760, height: 366 });
   await app.waitFor("text:ToneRating", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/rating/dark.png");
@@ -973,7 +973,7 @@ test("motion-root dark screenshot", async () => {
 });
 
 test("density-toggle light screenshot", async () => {
-  const app = await open("../src/shots/density-toggle.tsx", { colorScheme: "light", width: 760, height: 380 });
+  const app = await open("../src/shots/density-toggle.tsx", { colorScheme: "light", width: 760, height: 366 });
   await app.waitFor("text:ToneDensityToggle", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/density-toggle/light.png");
@@ -981,7 +981,7 @@ test("density-toggle light screenshot", async () => {
 });
 
 test("density-toggle dark screenshot", async () => {
-  const app = await open("../src/shots/density-toggle.tsx", { colorScheme: "dark", width: 760, height: 380 });
+  const app = await open("../src/shots/density-toggle.tsx", { colorScheme: "dark", width: 760, height: 366 });
   await app.waitFor("text:ToneDensityToggle", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/density-toggle/dark.png");
@@ -1053,7 +1053,7 @@ test("preset-tile dark screenshot", async () => {
 });
 
 test("tag-input light screenshot", async () => {
-  const app = await open("../src/shots/tag-input.tsx", { colorScheme: "light", width: 760, height: 380 });
+  const app = await open("../src/shots/tag-input.tsx", { colorScheme: "light", width: 760, height: 366 });
   await app.waitFor("text:ToneTagInput", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/tag-input/light.png");
@@ -1061,7 +1061,7 @@ test("tag-input light screenshot", async () => {
 });
 
 test("tag-input dark screenshot", async () => {
-  const app = await open("../src/shots/tag-input.tsx", { colorScheme: "dark", width: 760, height: 380 });
+  const app = await open("../src/shots/tag-input.tsx", { colorScheme: "dark", width: 760, height: 366 });
   await app.waitFor("text:ToneTagInput", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/tag-input/dark.png");
@@ -1233,7 +1233,7 @@ test("breadcrumb dark screenshot", async () => {
 });
 
 test("stepper light screenshot", async () => {
-  const app = await open("../src/shots/stepper.tsx", { colorScheme: "light", width: 760, height: 380 });
+  const app = await open("../src/shots/stepper.tsx", { colorScheme: "light", width: 760, height: 366 });
   await app.waitFor("text:ToneStepper", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/stepper/light.png");
@@ -1241,7 +1241,7 @@ test("stepper light screenshot", async () => {
 });
 
 test("stepper dark screenshot", async () => {
-  const app = await open("../src/shots/stepper.tsx", { colorScheme: "dark", width: 760, height: 380 });
+  const app = await open("../src/shots/stepper.tsx", { colorScheme: "dark", width: 760, height: 366 });
   await app.waitFor("text:ToneStepper", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/stepper/dark.png");
@@ -1585,5 +1585,21 @@ test("sticky-action-bar dark screenshot", async () => {
   await app.waitFor("text:ToneStickyActionBar", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/sticky-action-bar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("audio-player light screenshot", async () => {
+  const app = await open("../src/shots/audio-player.tsx", { colorScheme: "light", width: 760, height: 366 });
+  await app.waitFor("text:ToneAudioPlayer", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/audio-player/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("audio-player dark screenshot", async () => {
+  const app = await open("../src/shots/audio-player.tsx", { colorScheme: "dark", width: 760, height: 366 });
+  await app.waitFor("text:ToneAudioPlayer", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/audio-player/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
