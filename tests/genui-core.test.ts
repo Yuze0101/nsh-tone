@@ -64,7 +64,7 @@ import {
   type ToneSpec,
   type ToneSpecPatch,
   type ToneValidationViolation,
-} from "../packages/tone/src/genui/index.ts";
+} from "../packages/tone/src/genui/core/index.ts";
 
 function chunkString(text: string, size: number): string[] {
   const chunks: string[] = [];

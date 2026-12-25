@@ -2,8 +2,8 @@
 // Run: node --test tests/genui-catalog.test.ts
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createToneRendererRuntime, type ToneSpec, type ToneValidationViolation } from "../packages/tone/src/genui/core/index.ts";
 import {
-  createToneRendererRuntime,
   defineFunction,
   defineToneCatalog,
   mapToneActionRiskToPrimitiveRisk,
@@ -11,10 +11,8 @@ import {
   toneCatalog,
   toneCoreCatalog,
   toneExtendedComponents,
-  z,
-  type ToneSpec,
-  type ToneValidationViolation,
-} from "../packages/tone/src/genui/index.ts";
+} from "../packages/tone/src/genui/catalog.ts";
+import { z } from "../packages/tone/src/genui/schema.ts";
 
 test("genui catalog structure: 59 components, 8 actions, groups and schema builder", () => {
   const allNames = Object.keys(toneCatalog.components);

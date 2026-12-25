@@ -52,11 +52,15 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
   const genui = readFileSync(join(PKG, exports["nsh-tone/genui"]!), "utf8");
   assert.match(genui, /export \* from "\.\/core\/index\.ts"/);
   assert.match(genui, /export \* from "\.\/catalog\.ts"/);
+  assert.match(genui, /export \* from "\.\/registry\.tsx"/);
+  assert.match(genui, /export \* from "\.\/renderer\.tsx"/);
   assert.match(genui, /from "\.\/schema\.ts"/);
   for (const genuiFile of [
     "catalog.ts",
     "catalog-extended.ts",
     "schema.ts",
+    "registry.tsx",
+    "renderer.tsx",
   ]) {
     assert.ok(existsSync(join(PKG, "src/genui", genuiFile)), `missing genui ${genuiFile}`);
   }

@@ -2,12 +2,12 @@
 
 Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立纯 TS 层移植：spec → 校验 → 运行时 → 渲染/渠道。W-14 分步推进，本文件记录每一步的范围与证据；每完成一步更新本页与 `STATUS.md`。
 
-- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）与第 2 步 **Tone catalog**（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,537 行）已完成，`nsh-tone/genui` 现共 72 个导出，零 React / 零 Zod。
-- **待办**：NSH 渲染器与 59 组件映射、8 个 IM/Email 渠道编译器、A2UI / AG-UI / OpenUI 适配（以及按需的 chat / devtools / WebMCP 桥）。
+- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）、第 2 步 **Tone catalog**（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,537 行）与第 3a 步 **NSH 渲染器 + 核心注册表**（`registry.tsx` 918 + `renderer.tsx` 254 = 1,172 行，26 个核心组件映射到 NSH Tone 组件）已完成；零 React / 零 Zod（NSH TSX 属于 NSH 原生运行时）。
+- **待办**：扩展 33 组件的 NSH 注册表映射（第 3b 步）、8 个 IM/Email 渠道编译器、A2UI / AG-UI / OpenUI 适配（以及按需的 chat / devtools / WebMCP 桥）。
 
 ## 入口与导出
 
-`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts` 与 `./schema.ts`（12 导出），合计 72 个导出。catalog 层模块：
+`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts`、`./schema.ts`（12 导出）、`./registry.tsx` 与 `./renderer.tsx`。纯 Node 测试直接导入 `core/index.ts` / `catalog.ts` / `schema.ts`（不经过 TSX 入口，Node 类型剥离不解析 JSX）。catalog 层模块：
 
 | 模块 | 文件 | 内容 |
 |---|---|---|
@@ -39,6 +39,28 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 | 渲染运行时 | `core/runtime.ts` | `createToneRendererRuntime({ spec, catalog, initialState?, isStreaming?, actionHandlers?, functions?, onStateChange?, onApprovalRequired?, allowDestructiveWithoutApproval?, onValidationError?, eventBus?, now? })`：不可变快照 + `subscribe`；`$repeat` 展开并固化每行 `$item`/`$index` 闭包与父级 repeat 上下文；`$bindState` 生成 `bindings`/`bindPaths`；流式未到达子节点静默跳过、落定后报告 `MISSING_ELEMENT`；表单字段注册、`validateField`/`validateForm`、`submitForm`/`Form on.submit` 提交前门禁与实时清错；串行动作队列；`destructive` 动作 fail-closed 审批门禁（未配置审批处理器则 `APPROVAL_REQUIRED`，拒绝则 `APPROVAL_REJECTED`）；内置 `setState`/`toggleState`/`resetState`/`resetForm` 动作；watcher（含嵌套 repeat，级联深度上限）；`dirtyPaths` 保护流式 `spec.state` 不覆盖用户已编辑路径（精确/父/子路径，`/form/email2` 不误伤），`resetDirtyPaths` 恢复；`syncExternalState` 外部状态同步；渲染节点预算与循环/深度/禁用 prop/未知组件/未知动作防守护 |
 | 统一导出 | `core/index.ts` | 上述全部类型、常量与函数（60 导出） |
 
+## NSH 渲染器与核心注册表（第 3a 步）
+
+| 模块 | 文件 | 内容 |
+|---|---|---|
+| 注册表与核心适配器 | `registry.tsx` | `ToneComponentRenderContext`（`node`/`props`/`bindings`/`state`/`fieldError` 反应式访问器、`emit`、`children`、`renderNodes`、`validateForm`、`clearFieldErrors`、稳定 `testID`）、`ToneComponentImplementation`、`ToneRegistry`、`createToneRegistry(catalog, implementations)`（拒绝未声明/缺失实现）、`toneCoreImplementations`（26 个核心适配器）与 `toneCoreRegistry` |
+| Spec 渲染器 | `renderer.tsx` | `ToneSpecRenderer({ spec, registry?, state?, isStreaming?, actionHandlers?, onStateChange?, onApprovalRequired?, allowDestructiveWithoutApproval?, onValidationError?, eventBus?, functions?, renderBlocked?, renderNodeError?, onRuntimeReady?, testID?, style? })`；`createToneRendererRuntime` 每 surface 一个实例，`runtime.subscribe` → NSH `signal` 快照；`<Each>` 按 `${instanceKey}:${type}` 键控复用节点行，节点 props/children 通过 Each 行信号反应式更新；支持 `$repeat`、slot 路由（Tabs）、表单字段错误显示/提交门禁、审批门禁、内置动作、RFC 6902 `applyPatch` 流式更新与 `spec` prop 反应式替换；卸载 `cleanup` 取消订阅并 `runtime.dispose()` |
+
+**26 个核心组件映射**（全部有真实 NSH 实现，不用占位空壳）：
+
+- **布局与表面**：`Card` → `ToneCard`（`default`→`raised`/`subtle`，忽略 `radius`/`interactive`）；`Stack` → NSH `View` flex 布局（方向/gap/对齐/justify/wrap）；`Text` → NSH `Text`（body/caption/heading/muted/mono 样式，heading→`role="header"`）；`Label` → `ToneLabel`；`Separator` → `ToneSeparator`；`Collapsible` → `ToneCollapsible`（`open` 可绑定，`change` 事件）。
+- **状态与反馈**：`Alert` → `ToneAlert`（dismiss→emit）；`Callout` → `ToneCallout`（collapsible/open 绑定 + message）；`Banner` → `ToneBanner`（sticky/dismiss）；`Badge` → `ToneBadge`（catalog 图标名映射到内置 Lucide 子集）；`Progress` → `ToneProgress`（tone `neutral`→`primary`、`destructive`→`danger`）；`Meter` → `ToneMeter`；`Skeleton` → `ToneSkeleton`（`rounded`→`radius`，`full`→`pill`，`default`→`text`）；`Kbd` → `ToneKbd`（`keys` 作为 label）；`Avatar` → NSH `View`/`Text`/`Image` 组合（首字母、安全 URL 图片、状态圆点、`role="image"` + `accessible` 标签）。
+- **输入与控件**：`Button` → `ToneButton`（press 事件）；`Input` → `ToneInput`（controlled `$bindState`、`type`→keyboardType/password 遮罩切换、clearable→`clear`+`change`、fieldError 映射 error）；`Textarea` → `ToneTextarea`（rows→最小高度近似、maxLength/showCount）；`Switch`/`Checkbox` → `ToneSwitch`/`ToneCheckbox`（checked 绑定、change 事件、fieldError 文本）；`Slider` → `ToneSlider`（数值/区间、marks、change 事件）；`Select` → `ToneSelect`（options、value 绑定、change 事件）；`SegmentedControl` → `ToneSegmentedControl`（options/value 绑定/change）。
+- **导航与折叠**：`Tabs` → `ToneTabs`（`value`→`id`、slot 子节点按 tab 值路由进面板、`change` 事件）；`Accordion` → `ToneAccordion`（`type`→`multiple`、items 的字符串 content 渲染为 Text、`meta`→`hint`、value 绑定）；`Breadcrumb` → `ToneBreadcrumb`（安全 href、navigate 事件）。
+
+**渲染器约定与差异（相对上游 React registry）**：
+
+- **无 React hooks / `React.memo` / 错误边界**：NSH 无虚拟 DOM，节点行由 `<Each>` 按实例键保留，props/children 通过信号更新；适配器在 `GenNode` 中同步构建时用 `try/catch` 捕获并上报 `render:error`（转到 `renderNodeError`/`onValidationError`），运行期绑定异常不会经过 React 错误边界（NSH 暂无等价物）；无每节点 `lastValidChildren` 保留。
+- **上下文形状**：`ToneComponentRenderContext` 以反应式访问器（`props()`/`bindings()`/`node()`/`fieldError()`/`state()`）替代 React 每次渲染传入的 props；`renderNodes` 用于 Tabs slot；`testID` 基于 `elementKey`（重复项追加 `-r<index>`）生成 `genui-<elementKey>`，便于 NSH 测试与调试。
+- **空/禁用 fallback**：blocked 子节点或 `renderBlocked` 未提供时渲染空 `View`；未知组件构造 `UNKNOWN_COMPONENT` 违规并走 `renderBlocked`。
+- **静态 prop 差异**：Tabs 的 `size`/`badge`、Kbd `inverted`、Card `radius`/`interactive`、Label `htmlFor`、Separator `decorative`、Switch/Checkbox `name`/`value`、Select `name`/`mobileSheet` 等 NSH Tone 组件暂无对应 prop，已在适配器中忽略或近似映射；`Textarea.rows` 通过 `minHeight` 近似而非精确行数。
+- **扩展 33 组件**（StatusView/Form/ColorPicker/KpiCard/DataTable/图表/Overlay/AI 等）在下一步 3b 补齐注册表并单独提交；当前 `toneCoreRegistry` 只绑定 `toneCoreCatalog`（包含除 Form 外的核心 26 组件），`toneCatalog` 全量注册表待 3b 完成。
+
 ## 安全模型（与上游一致）
 
 - 模型输出仅为 JSON spec；**不执行 eval/Function/模型提供的正则**：表达式只有白名单内的 `$state`/`$bindState`/`$event`/`$template`/`$cond`/`$item`/`$index`/`$fn`，`$fn` 只允许注册表白名单函数。
@@ -47,6 +69,17 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - 资源上限：spec 深度 32、渲染节点 500、watch 级联 10、数组长度 10,000、流缓冲上限 2 MiB。
 
 ## 验证
+
+### 第 3 步（NSH 渲染器核心）
+
+- `tests/genui-check`（新建 NSH 应用，`nsh check` 通过、`nsh test` **5/5** 通过）：真实 `ToneSpecRenderer` + `toneCoreRegistry` 挂载 26 核心组件展示与交互：
+  - 初始渲染：Heading/Card/Text/Badge/Button/Label/Input/Textarea/Select/SegmentedControl/Switch/Checkbox/Slider/Progress/Meter/Alert/Callout/Banner/Collapsible/Badge/Kbd/Avatar/Separator/Tabs/Accordion/Breadcrumb 与 `$repeat` 三行 `Item One #0` 等文本齐备；Tabs slot 只显示当前面板；`/open=false` 同时折叠 Collapsible 与 Callout；无 violations/actions。
+  - 绑定与表单门禁：在 Input 输入 `bad` 后 Submit → 运行时 `FORM_VALIDATION_FAILED`、ToneInput 显示内置「Please enter a valid email address.」错误、handler 未执行；补全 `@example.com` 后错误消失、Submit 送出 `submit:profile:bad@example.com`；Notify 模板解析 `notify:hello bad@example.com`；Clearable Input 清除 state；内置 `toggleState` 更新绑定 Switch；SegmentedControl 更新 state。
+  - 审批门禁：Delete 在 `onApprovalRequired` 返回 false 时记录 `APPROVAL_REJECTED` 且 handler 不执行；切换 Approve 后重试执行 `delete:deployment:dep-1`。
+  - 交互事件：Tabs 切换 slot 面板与 `/tab`；Accordion 单开切换 `/openSections`；Collapsible 触发按钮打开 `/open` 同时展开 Callout 正文并再次关闭；Alert/Banner dismiss 触发 `notify` 动作；Breadcrumb 点击 Projects 触发 `navigate:/projects`。
+  - 流式与反应式 spec：通过 `onRuntimeReady` 拿到的 runtime 执行两条 RFC 6902 `applyPatch`（新增元素 + 追加到 `page.children`）使「Streamed note」出现在树中；`spec` prop 由响应式 signal 切换后标题变为「Updated heading」。
+- `tests/package-check`（NSH 应用）：`nsh check` 通过、`nsh test` 1/1 通过（`pkg-genui` 更新为 `59,8,destructive,true,function,registry`，验证 `ToneSpecRenderer` 与 `toneCoreRegistry` 从 `nsh-tone/genui` 导出）；`tests/package.test.ts` 4/4（断言 `registry.tsx`/`renderer.tsx` 文件与入口导出）。
+- `node scripts/tone.mjs audit`：478 文件 0 MUST / 0 SHOULD；look-guard 3/3；`audit-cli` 7/7；全量 `node scripts/run-tests.ts`：**ALL PASS 21/21**（新增 `tests/genui-check` 为第 10 个 NSH 应用，10 个 node test 文件合并为 1 步 + 10 个应用 × 2 步）。GenUI node 测试 `tests/genui-core.test.ts` 10/10、`tests/genui-catalog.test.ts` 6/6 通过。
 
 ### 第 2 步（catalog）
 
@@ -64,11 +97,11 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - **零 Zod / 零 React**：上游 `core/` 已与 Zod/React 解耦；catalog 的上游 Zod 4 定义改由 `schema.ts` 手写 builder 承载，`catalog-extended.ts` 仅改 import；`defineToneCatalog` / `toA2UICatalog` / `toJsonSchema` / `prompt` / `extend` 为本地 TS 实现并保持与上游 API/语义一致（包括 prompt 过滤并集、A2UI 1.0 结构）。上游 `catalog-extended.ts` 的组件定义与 `catalog.ts` 的组件/动作/rules 声明逐字沿用，避免语义漂移。
 - **prompt 体积**：上游 compact prompt 未做 10k 约束；本地实现将组件与动作压行并缩短 `whenToUse`/`avoidWhen`，核心 catalog compact 9,725 字符（verbose 28,179，ratio 0.345），仍保留 7 条 rules 与全部动作风险提示。
 - **v1.3.0 元数据**：catalog 版本沿用上游 `1.3.0` 与 `Tone UI Generative Catalog` 名称（`docs/decisions.md` 的占位命名 P-001 不影响 catalog 版本字段）。
-- **未移植部分**（下一步）：React `renderer.tsx` / `registry.tsx` / `chat.tsx` / `devtools` / `webmcp`；NSH 版本改为 TSX 渲染器（NSH Tone 组件 + look/主题），并保留/适配 8 渠道与 A2UI/AG-UI/OpenUI 纯变换模块。
+- **未移植部分**（下一步）：上游 React `registry.tsx` 的扩展 33 组件适配、`chat.tsx` / `devtools` / `webmcp`；NSH 版本以 `renderer.tsx` + `registry.tsx` 替代 React 渲染器（核心 26 已完成，扩展 33 待第 3b 步），并保留/适配 8 渠道与 A2UI/AG-UI/OpenUI 纯变换模块。
 
 ## 下一步（W-14 拆分）
 
-1. **NSH 渲染器与组件注册表**：59 个 catalog 组件（26 核心 + 33 扩展）映射到 NSH Tone 组件/组合，spec → NSH 元素树 + 运行时快照/绑定/动作/审批/流式渲染，配套组件测试与 gallery demo；QuickJS 性能用 `nsh test --trace` 评估是否需下沉 Rust nshm。
+1. **NSH 渲染器与组件注册表（3b）**：扩展 33 个 catalog 组件（StatusView/Form/ColorPicker/KpiCard/DataTable/VirtualDataGrid/CodeBlock/Markdown/Timeline/图表/Overlay/AI 等）映射到 NSH Tone 组件/组合，补齐 `toneRegistry`（59 组件）与测试；QuickJS 性能用 `nsh test --trace` 评估是否需下沉 Rust nshm。
 2. **8 渠道编译器**：Telegram、Slack、Discord、飞书、钉钉、企业微信、Teams、Email（纯字符串/JSON 变换，附测试）。
 3. **协议适配**：A2UI 1.0、AG-UI、OpenUI 兼容桥。
 4. **收尾**：文档站 GenUI 页、决策记录、workstream 证据与 `done` 门禁。

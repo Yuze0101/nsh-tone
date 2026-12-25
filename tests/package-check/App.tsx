@@ -21,7 +21,7 @@ function PackageCheck() {
         <Text testID="pkg-icon-sizes">{Object.values(TONE_ICON_SIZES).join("/")}</Text>
         <Text testID="pkg-icons">{String(LUCIDE_ICON_NAMES.length)}</Text>
         <Text testID="pkg-reserved">{`${Object.keys(blocks).length},${Object.keys(charts).length},${typeof genui.createToneStreamParser},${Object.keys(genui).length > 50}`}</Text>
-        <Text testID="pkg-genui">{`${Object.keys(genui.toneCatalog.components).length},${Object.keys(genui.toneCatalog.actions).length},${genui.toneCatalog.getActionRisk("deleteResource")},${genui.toneCatalog.validateProps("Card", { title: "x" }).ok}`}</Text>
+        <Text testID="pkg-genui">{`${Object.keys(genui.toneCatalog.components).length},${Object.keys(genui.toneCatalog.actions).length},${genui.toneCatalog.getActionRisk("deleteResource")},${genui.toneCatalog.validateProps("Card", { title: "x" }).ok},${typeof genui.ToneSpecRenderer},${genui.toneCoreRegistry.get("Card") ? "registry" : "missing"}`}</Text>
         <Text testID="pkg-fonts">{`${Object.keys(TONE_FONT_STACKS).join(",")}|${Object.keys(TONE_CJK_FONT_PRESETS).length}|${Object.keys(TONE_LATIN_FAMILIES).length}`}</Text>
         <Text testID="pkg-token">{String(toneToken("tone-bg"))}</Text>
       </View>
