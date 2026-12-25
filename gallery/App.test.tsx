@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16800 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17240 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16800 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17240 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16800 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17240 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1149,4 +1149,46 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.waitUntil(() => app.texts("id:demo-tl-status")[0] === "events 3", { timeout: 3000 });
   expect(app.shows("id:demo-tl-item-e4")).toBe(false);
   expect(app.shows("id:demo-tl-item-legacy-connector")).toBe(false);
+
+  // Prompt composer: send clears the value, slash menu inserts, model picker switches, stop halts streaming.
+  expect(app.texts("id:demo-pc-status")[0]).toBe("sent 0 · stopped 0 · model gpt-5 · last none · chars 58");
+  expect(app.accessibility("id:demo-pc-send")!.disabled).toBe(false);
+  await app.press("id:demo-pc-send");
+  await app.waitUntil(
+    () => app.texts("id:demo-pc-status")[0] === "sent 1 · stopped 0 · model gpt-5 · last Draft the v3.4.2 release post from @handbook.md for review · chars 0",
+    { timeout: 3000 },
+  );
+  // The seed attachment keeps Send enabled even with an empty value.
+  expect(app.accessibility("id:demo-pc-send")!.disabled).toBe(false);
+  await app.type("id:demo-pc-input", "/sum");
+  await app.waitFor("id:demo-pc-menu-option-0", { timeout: 3000 });
+  expect(app.accessibility("id:demo-pc-menu-option-0")!.name).toBe("/summarize Condense the conversation");
+  await app.press("id:demo-pc-menu-option-0");
+  await app.waitUntil(() => app.texts("id:demo-pc-status")[0]!.endsWith("chars 11"), { timeout: 3000 });
+  await app.submit("id:demo-pc-input");
+  await app.waitUntil(
+    () => app.texts("id:demo-pc-status")[0] === "sent 2 · stopped 0 · model gpt-5 · last /summarize · chars 0",
+    { timeout: 3000 },
+  );
+  await app.press("id:demo-pc-model-trigger");
+  await app.waitFor("id:demo-pc-model-menu-opt-claude", { timeout: 3000 });
+  await app.press("id:demo-pc-model-menu-opt-claude");
+  await app.waitUntil(
+    () => app.texts("id:demo-pc-status")[0] === "sent 2 · stopped 0 · model claude · last /summarize · chars 0",
+    { timeout: 3000 },
+  );
+  await app.press("id:demo-pc-stream");
+  await app.waitUntil(() => app.accessibility("id:demo-pc-send")!.label === "Stop", { timeout: 3000 });
+  await app.press("id:demo-pc-send");
+  await app.waitUntil(
+    () => app.texts("id:demo-pc-status")[0] === "sent 2 · stopped 1 · model claude · last /summarize · chars 0",
+    { timeout: 3000 },
+  );
+  expect(app.accessibility("id:demo-pc-send")!.label).toBe("Send");
+  await app.press("id:demo-pc-reset");
+  await app.waitUntil(
+    () => app.texts("id:demo-pc-status")[0] === "sent 0 · stopped 0 · model gpt-5 · last none · chars 58",
+    { timeout: 3000 },
+  );
+  expect(app.shows("id:demo-pc-attachment-a1")).toBe(true);
 });
