@@ -125,3 +125,4 @@ export * from "./line-area-chart";
 export * from "./bar-chart";
 export * from "./donut-chart";
 export * from "./sparkline";
+export * from "./heatmap-grid";

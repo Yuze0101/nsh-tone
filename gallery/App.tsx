@@ -126,6 +126,7 @@ import { LineAreaChartDemo } from "./src/demos/line-area-chart";
 import { BarChartDemo } from "./src/demos/bar-chart";
 import { DonutChartDemo } from "./src/demos/donut-chart";
 import { SparklineDemo } from "./src/demos/sparkline";
+import { HeatmapGridDemo } from "./src/demos/heatmap-grid";
 import {
   ToneApp,
   ToneInput,
@@ -735,6 +736,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Sparkline 迷你趋势线" hint="area / line / bars · reference hairline · interactive crosshair + tooltip · responsive" width={760}>
             <SparklineDemo />
+          </GalleryCard>
+          <GalleryCard title="Heatmap Grid 热力矩阵图" hint="activity calendar · 5 intensity levels · hover readout · roving keyboard focus" width={760}>
+            <HeatmapGridDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
