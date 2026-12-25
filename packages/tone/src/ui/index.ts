@@ -109,3 +109,4 @@ export * from "./presence";
 export * from "./arc-slider";
 export * from "./mention-input";
 export * from "./signature-pad";
+export * from "./tour";

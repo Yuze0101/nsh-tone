@@ -1707,3 +1707,23 @@ test("signature-pad dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/signature-pad/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("tour light screenshot", async () => {
+  const app = await open("../src/shots/tour.tsx", { colorScheme: "light", width: 760, height: 460 });
+  await app.waitFor("text:ToneTour", { timeout: 10000 });
+  await app.waitFor("id:shot-tour-card", { timeout: 5000 });
+  await app.waitFor("id:shot-tour-spotlight", { timeout: 5000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/tour/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("tour dark screenshot", async () => {
+  const app = await open("../src/shots/tour.tsx", { colorScheme: "dark", width: 760, height: 460 });
+  await app.waitFor("text:ToneTour", { timeout: 10000 });
+  await app.waitFor("id:shot-tour-card", { timeout: 5000 });
+  await app.waitFor("id:shot-tour-spotlight", { timeout: 5000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/tour/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

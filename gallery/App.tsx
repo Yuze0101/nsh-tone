@@ -111,6 +111,7 @@ import { PresenceDemo } from "./src/demos/presence";
 import { ArcSliderDemo } from "./src/demos/arc-slider";
 import { MentionInputDemo } from "./src/demos/mention-input";
 import { SignaturePadDemo } from "./src/demos/signature-pad";
+import { TourDemo } from "./src/demos/tour";
 import {
   ToneApp,
   ToneInput,
@@ -675,6 +676,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Signature Pad 手写签名板" hint="canvas ink · pressure strokes · PNG export · undo / clear">
             <SignaturePadDemo />
+          </GalleryCard>
+          <GalleryCard title="Tour 功能导览" hint="spotlight coachmark · glass card · step dots · keymap">
+            <TourDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

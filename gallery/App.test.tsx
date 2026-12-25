@@ -1290,3 +1290,43 @@ test("gallery signature pad demo draws a stroke, exports PNG and clears", async 
   expect(app.layout("id:demo-sp-pad-guide")).not.toBeNull();
   expect(app.accessibility("id:demo-sp-pad-undo")!.disabled).toBe(true);
 });
+
+test("gallery tour demo navigates steps, finishes and skips", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20475 });
+  await app.waitFor("text:gallery-ready", { timeout: 15000 });
+  expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · idle");
+  await app.press("id:demo-tour-start");
+  await app.waitFor("id:demo-tour-card", { timeout: 3000 });
+  await app.waitFor("id:demo-tour-spotlight", { timeout: 3000 });
+  expect(app.accessibility("role:dialog")!.label).toBe("Your profile");
+  expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · started");
+  expect(app.texts("id:demo-tour-next-text")[0]).toBe("Next");
+
+  await app.keyboard.press("right");
+  await app.waitFor("role:dialog[Settings]", { timeout: 2000 });
+  expect(app.texts("id:demo-tour-status")[0]).toBe("step 2/3 · moved:2");
+  expect(app.texts("id:demo-tour-back-text")[0]).toBe("Back");
+
+  await app.press("id:demo-tour-next");
+  await app.waitFor("role:dialog[All set]", { timeout: 2000 });
+  expect(app.texts("id:demo-tour-status")[0]).toBe("step 3/3 · moved:3");
+  expect(app.layout("id:demo-tour-spotlight")).toBeNull();
+  expect(app.texts("id:demo-tour-next-text")[0]).toBe("Done");
+  await app.press("id:demo-tour-next");
+  await app.waitUntil(() => !app.shows("role:dialog"), { timeout: 2000 });
+  expect(app.texts("id:demo-tour-status")[0]).toBe("step 3/3 · finished");
+
+  // Reopen, then Skip closes on an early step and keeps the skipped log.
+  await app.press("id:demo-tour-start");
+  await app.waitFor("role:dialog[Your profile]", { timeout: 3000 });
+  await app.press("id:demo-tour-skip");
+  await app.waitUntil(() => !app.shows("role:dialog"), { timeout: 2000 });
+  expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · skipped");
+
+  // Escape closes and reports closed.
+  await app.press("id:demo-tour-start");
+  await app.waitFor("role:dialog[Your profile]", { timeout: 3000 });
+  await app.keyboard.press("escape");
+  await app.waitUntil(() => !app.shows("role:dialog"), { timeout: 2000 });
+  expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · closed");
+});
