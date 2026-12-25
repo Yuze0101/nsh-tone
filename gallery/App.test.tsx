@@ -1056,4 +1056,22 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-bn-undo");
   await app.waitUntil(() => app.texts("id:demo-bn-status")[0] === "info open · restored · archived", { timeout: 5000 });
   expect(app.texts("id:demo-bn-destructive-body")).toEqual(["handbook-v3 has unresolved conflicts; publishing paused."]);
+
+  // Status View: preset switches, retry bumps the trace ID, Home logs, roles follow the status.
+  expect(app.texts("id:demo-sv-status")[0]).toBe("404 · retries 0 · none");
+  expect(app.accessibility("id:demo-sv")!.role).toBe("region");
+  expect(app.accessibility("id:demo-sv")!.label).toBe("Resource not found");
+  await app.press("id:demo-sv-primary");
+  await app.waitUntil(() => app.texts("id:demo-sv-status")[0] === "404 · retries 1 · none", { timeout: 5000 });
+  expect(app.texts("id:demo-sv-trace-value")).toEqual(["req_94f2a8c · retry #1"]);
+  expect(app.accessibility("id:demo-sv-trace")!.label).toBe("Copy trace ID: req_94f2a8c · retry #1");
+  await app.press("id:demo-sv-secondary");
+  await app.waitUntil(() => app.texts("id:demo-sv-status")[0] === "404 · retries 1 · home", { timeout: 5000 });
+  await app.press("id:demo-sv-pick-500");
+  await app.waitUntil(() => app.texts("id:demo-sv-status")[0] === "500 · retries 0 · home", { timeout: 5000 });
+  expect(app.accessibility("id:demo-sv")!.role).toBe("alert");
+  expect(app.texts("id:demo-sv-title")).toEqual(["Internal service error"]);
+  expect(app.texts("id:demo-sv-code")).toEqual(["500"]);
+  await app.press("id:demo-sv-pick-offline");
+  await app.waitUntil(() => app.texts("id:demo-sv-title")[0] === "You are offline", { timeout: 5000 });
 });

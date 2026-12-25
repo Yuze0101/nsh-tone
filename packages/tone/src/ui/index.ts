@@ -85,3 +85,4 @@ export * from "./sidebar-nav";
 export * from "./toc";
 export * from "./alert";
 export * from "./banner";
+export * from "./status-view";

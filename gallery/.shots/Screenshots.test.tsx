@@ -1311,3 +1311,19 @@ test("banner dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/banner/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("status-view light screenshot", async () => {
+  const app = await open("../src/shots/status-view.tsx", { colorScheme: "light", width: 760, height: 620 });
+  await app.waitFor("text:ToneStatusView", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/status-view/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("status-view dark screenshot", async () => {
+  const app = await open("../src/shots/status-view.tsx", { colorScheme: "dark", width: 760, height: 620 });
+  await app.waitFor("text:ToneStatusView", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/status-view/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
