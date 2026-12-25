@@ -107,3 +107,4 @@ export * from "./hover-highlight";
 export * from "./morph-card";
 export * from "./presence";
 export * from "./arc-slider";
+export * from "./mention-input";

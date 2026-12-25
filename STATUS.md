@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 105/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 81/92 条目，总完成 116/222
-- **上一个完成**：`arc-slider`（ToneArcSlider，别名 ArcSlider）—— 弧形滑块：NSH Canvas 绘制 240×68 viewBox 弧线（底部微笑/顶部拱形，半径 148、扫角 76°）、外侧径向刻度（每 5 + 两端主刻度，主 1.15/72%、次 0.9/42%）、完整轨道 + 按步长吸附激活弧（primary / accent / 暖色 38→68→96% 渐变）、invalid 轨道 `tone-danger`；18pt 滑块静止为 control-thumb + thumb-border + shadowXs，拖动变为半透明玻璃（surface/elevated 78% + 2pt backdrop blur + shadowSm）；可选拖动提示气泡（`createMotion` opacity/scale/translateY + tactile 500/30/0.8 弹簧入场，110ms exit 曲线退场，减弱 120ms 淡出、瞬时 0ms）；指针点击/PanResponder 拖动（2pt 阈值）与 `onPressDown`/`onPress` 去重、键盘方向键/PageUp/PageDown/Home/End、AT increment/decrement + `accessibilityValue`（NSH `role="adjustable"`）；接入 ToneField/ToneFieldset/ToneForm 上下文与 `useToneFormValue` 表单注册；look 导出几何/吸附/映射/刻度纯函数与常量；5/5 组件测试、760×358 双色截图、双语文档、画廊 Arc Slider 卡片（新起一行）
-- **下一个**：`mention-input`（提及输入框，P1 原子，bucket C Input + Popover；已置 in_progress）
+- **进度**：components 106/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 82/92 条目，总完成 117/222
+- **上一个完成**：`mention-input`（ToneMentionInput，别名 MentionInput）—— 提及输入框：NSH `nsh/base` Input（combobox）+ `Overlay` 直接锚定 `onCaretMove` 光标页面坐标，272pt 宽（视口 −16 钳制）浮动玻璃卡片（lg 16pt 圆角、34pt 头部、列表 88..224pt、无滚动条、触控选项行 44pt）；触发检测 `@`/`#`/`/` 或自定义（词边界集合，向前扫到空白，钳制光标）、静态过滤（label/value/description/keywords，大小写无关、maxSuggestions 截断）或动态 `getItems(trigger, query)`、分组标题、空态 `No matches`/`无匹配建议`、禁用行跳过/拒绝按压；`formatInsert`、`applyMentionText` 替换 token 并恢复光标、selection `start/end` 上报；`nsh/keymap` 焦点内绑定（↓↑ 循环跳过禁用、Enter/Tab/Shift+Tab 选中并消费、Escape 关闭、mod+enter 多行提交；无候选时仅 Escape 绑定）；单行 Enter 提交、多行 Enter 换行；`createMotion` 弹层（snappy `520/38/0.9` 入场 0→1/scale 0.96→1/±5→0、110ms exit 曲线、减弱 120ms 淡出、instant 0、`popRun` 丢弃过期退出）；IME 组合输入关闭并暂停检测、结束后恢复；readOnly/disabled 传 readonly 并忽略编辑；ToneField/ToneFieldset/ToneForm 注册与 `ToneCollapse` 行内 alert 错误、field/form/aria 描述合并、placeholder 兜底无障碍名；look 导出常量/纯函数；5/5 组件测试、760×434 双色截图、双语文档、画廊 Mention Input 卡片（与 Arc Slider 同行，画廊高度不变）
+- **下一个**：`signature-pad`（手写签名板，P1 原子，bucket C Canvas + pan；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，116/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，117/222 done）
 
 ## 已完成
 
@@ -131,8 +131,8 @@
 
 ## 进行中
 
-- `mention-input`（ToneMentionInput，2026-12-25 起）：P1 原子，bucket C（Input + Popover）；下一步读档上游 Tone mention-input 并实现提及输入框 + 测试 + demo/截图/双语文档
-- `arc-slider` 已完成（见本轮记录）
+- `signature-pad`（ToneSignaturePad，2026-12-25 起）：P1 原子，bucket C（Canvas + pan）；下一步读档上游 Tone signature-pad 并实现手写签名板 + 测试 + demo/截图/双语文档
+- `mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -146,6 +146,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #106：`mention-input`（ToneMentionInput）
+- 实现：新 look `packages/tone/src/looks/mention-input.ts`（类型 `ToneMentionTrigger`、`MentionFilterItem`、`MentionActiveMatch`、`MentionInputLookOptions`，重导出 `ToneFieldSize`；常量 触发符 `["@","#","/"]`、默认 rows 3、maxSuggestions 8、卡片 272 宽/视口 gap 16/offset 6/margin 8、列表 224 max/88 min/头 34、入场 scale 0.96/退场 0.97/位移 5/3、exit 110/减弱 120ms、snappy `{520,38,0.9}`、触控行 44；纯函数 `isMentionBoundary`、`detectMentionTriggerMatch`、`filterMentionItems`、`capMentionItems`、`formatMentionInsertText`、`nextMentionCaret`、`applyMentionText`、`nextMentionActiveIndex`、`safeMentionActiveIndex`、`resolveMentionEmptyLabel`、`resolveMentionPlaceholder`、`resolveMentionHeaderLabel`、`resolveMentionListboxLabel`、`resolveMentionPopupListHeight`、`resolveMentionPopupWidth`、`mentionInputErrorTextStyle`；`mentionInputLook` 返回 wrapper/input/hover/focus/disabled/iconTint/popup/header/list/group/option/error 样式与 `popupMotion` 曲线）。新 UI `packages/tone/src/ui/mention-input.tsx`（`ToneMentionInput`，别名 `MentionInput`、默认导出；类型 `ToneMentionItem`、`ToneMentionSelection`、`ToneMentionInputProps`/`MentionInputProps`）：NSH Input(role combobox) + Overlay(anchor caret pageBounds, bottom/start, offset 6, margin 8, onPressOutside/onCancel/onPosition)、keymap 焦点内绑定 `escape`/`down`/`up`/`enter`/`tab`/`shift+tab` 与多行 `mod+enter`、`createMotion` 弹层与 `popRun`、`ToneCollapse` 行内错误、`useToneFormValue` 表单注册；导出加入两份 index。
+- 排查记录：`Each` 回调对无关信号不响应导致当前行高亮不更新，改为 JSX 中 `{displayRows().map(...)}`；无 `.invalid` 无障碍字段，改用描述与边框 token 断言；disabled Input 需同时传 `readonly` 且 onChange 守卫；`getItems` fixture 内写信号导致响应式死循环，去掉写入并按纯提供者实现、keymap 绑定只追踪 `popupOpen/focused/suggestions().length`；IME `app.submit` 在已装 nsh 0.11.0 不提交组合文本，测试改为用 `compose` 断开/恢复后键入过滤再选中；禁用的 `role=option` 按压抛错，测试捕获并断言拒绝；zh placeholder 不在 `app.texts()`，名称通过 placeholder 兜底断言；画廊 shot 调整 locale=en 并移除通用行避免列表截断、高度 434。
+- 测试：`tests/components/mention-input.test.tsx` 5/5（入口 `tests/components/entries/mention-input.tsx`，1000×1100 linux：纯函数/常量全边界；渲染/状态/布局/a11y/错误/表单错误/zh 名称；指针/分组/过滤/空态/外部按压/禁用拒绝；键盘/单行提交/多行 mod+enter/动态提供者/自定义触发符+formatInsert/表单注册/只读禁用；IME/减弱动效/深色 token 与 272 宽卡片）。look-guard 3/3、audit 423 文件 0 违规、全量 run-tests 19/19。
+- Demo/截图：`gallery/src/demos/mention-input.tsx`、`gallery/src/shots/mention-input.tsx` 760×434（web trim 712×382、内容底 409 定高 434，键入 `@` 捕获弹层，双色目检）、`gallery/App.tsx` 新增 **Mention Input 提及输入框** 卡片（与 Arc Slider 共享一行，headless 20136 / web 19273 与 footer 20089/19231 均不变）、`gallery/.shots/Screenshots.test.tsx` 新增 mention-input light/dark、`scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts` 新增 `["mention-input",760,434]`；gallery light/dark 1100×19273 重拍并裁切底部目检。
+- 文档：`docs-site/src/content/api/mention-input.{zh,en}.md`（order 106 group core；布局几何表、触发/过滤/分组/当前行、选择/键盘/IME、弹层动效表、无障碍与表单集成、完整 API、testID、look 导出与常量/纯函数、实测、与 Tone 差异——DOM textarea/portal/镜像测量 → NSH Input+Overlay 光标锚定、keymap 焦点绑定、createMotion 三档、无 scrollIntoView 自动滚动、触发符文本渲染、IME 关卡片、aria id 引用/required 无槽位、无触感音效、无 forwardRef/data-*、icon 扩展 ToneIconName、ToneCollapse 错误）。strict gate PASS（117/222）。
+- **理由**：Tone 的提及输入依赖原生 textarea/隐藏镜像测量、TonePortal 与 DOM keydown；NSH 没有这些 DOM 基础设施，因此用 `nsh/base` Input 的 `onCaretMove` 页面坐标作为 Overlay 锚点，按 `nsh/keymap` 焦点绑定映射键盘导航与提交，按 D-015 用 `createMotion` 通道实现 snappy/减弱/瞬时三档弹层，并以 ToneField/Form 上下文和 ToneCollapse 接续表单与错误语义；纯函数与常量单独导出便于复用与测试，不扩张到上游之外的 API。
 
 ## 本轮记录（最新在上）
 

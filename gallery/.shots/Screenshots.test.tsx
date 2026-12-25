@@ -563,7 +563,7 @@ test("calendar dark screenshot", async () => {
 });
 
 test("date-picker light screenshot", async () => {
-  const app = await open("../src/shots/date-picker.tsx", { colorScheme: "light", width: 760, height: 470 });
+  const app = await open("../src/shots/date-picker.tsx", { colorScheme: "light", width: 760, height: 580 });
   await app.waitFor("text:ToneDatePicker", { timeout: 10000 });
   await app.press("role:combobox[Schedule]");
   await app.waitFor("role:button[This week]", { timeout: 10000 });
@@ -572,7 +572,7 @@ test("date-picker light screenshot", async () => {
 });
 
 test("date-picker dark screenshot", async () => {
-  const app = await open("../src/shots/date-picker.tsx", { colorScheme: "dark", width: 760, height: 470 });
+  const app = await open("../src/shots/date-picker.tsx", { colorScheme: "dark", width: 760, height: 580 });
   await app.waitFor("text:ToneDatePicker", { timeout: 10000 });
   await app.press("role:combobox[Schedule]");
   await app.waitFor("role:button[This week]", { timeout: 10000 });
@@ -1037,7 +1037,7 @@ test("checkbox-group dark screenshot", async () => {
 });
 
 test("preset-tile light screenshot", async () => {
-  const app = await open("../src/shots/preset-tile.tsx", { colorScheme: "light", width: 760, height: 470 });
+  const app = await open("../src/shots/preset-tile.tsx", { colorScheme: "light", width: 760, height: 580 });
   await app.waitFor("text:TonePresetTile", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/preset-tile/light.png");
@@ -1045,7 +1045,7 @@ test("preset-tile light screenshot", async () => {
 });
 
 test("preset-tile dark screenshot", async () => {
-  const app = await open("../src/shots/preset-tile.tsx", { colorScheme: "dark", width: 760, height: 470 });
+  const app = await open("../src/shots/preset-tile.tsx", { colorScheme: "dark", width: 760, height: 580 });
   await app.waitFor("text:TonePresetTile", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 300));
   const png = await app.screenshot("docs/screenshots/preset-tile/dark.png");
@@ -1661,5 +1661,25 @@ test("arc-slider dark screenshot", async () => {
   const app = await open("../src/shots/arc-slider.tsx", { colorScheme: "dark", width: 760, height: 358 });
   await app.waitFor("text:ToneArcSlider", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/arc-slider/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("mention-input light screenshot", async () => {
+  const app = await open("../src/shots/mention-input.tsx", { colorScheme: "light", width: 760, height: 434 });
+  await app.waitFor("text:ToneMentionInput", { timeout: 10000 });
+  await app.type("id:shot-mi-main", "@");
+  await app.waitFor("id:shot-mi-main-popup", { timeout: 5000 });
+  await app.wait(450);
+  const png = await app.screenshot("docs/screenshots/mention-input/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("mention-input dark screenshot", async () => {
+  const app = await open("../src/shots/mention-input.tsx", { colorScheme: "dark", width: 760, height: 434 });
+  await app.waitFor("text:ToneMentionInput", { timeout: 10000 });
+  await app.type("id:shot-mi-main", "@");
+  await app.waitFor("id:shot-mi-main-popup", { timeout: 5000 });
+  await app.wait(450);
+  const png = await app.screenshot("docs/screenshots/mention-input/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
