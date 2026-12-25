@@ -84,3 +84,4 @@ export * from "./index-bar";
 export * from "./infinite-scroll";
 export * from "./number-keyboard";
 export * from "./list-cell";
+export * from "./sticky-action-bar";
