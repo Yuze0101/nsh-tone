@@ -89,3 +89,4 @@ export * from "./audio-player";
 export * from "./hover-highlight";
 export * from "./morph-card";
 export * from "./presence";
+export * from "./arc-slider";
