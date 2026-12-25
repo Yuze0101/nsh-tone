@@ -78,3 +78,4 @@ export * from "./chat-message";
 export * from "./tool-trace";
 export * from "./approval-card";
 export * from "./model-switcher";
+export * from "./thinking-shimmer";
