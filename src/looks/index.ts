@@ -69,3 +69,4 @@ export * from "./toc";
 export * from "./alert";
 export * from "./banner";
 export * from "./status-view";
+export * from "./callout";
