@@ -21,6 +21,7 @@ export * from "./renderer.tsx";
 export * from "./channels/index.ts";
 export * from "./a2ui/index.ts";
 export * from "./ag-ui/index.ts";
+export * from "./openui/index.ts";
 export {
   Schema,
   z,
