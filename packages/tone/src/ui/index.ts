@@ -119,3 +119,4 @@ export * from "./page-transition";
 export * from "./animated-list";
 export * from "./wheel-picker";
 export * from "./avatar";
+export * from "./virtual-data-grid";

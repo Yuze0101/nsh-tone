@@ -121,6 +121,7 @@ import { PageTransitionDemo } from "./src/demos/page-transition";
 import { AnimatedListDemo } from "./src/demos/animated-list";
 import { WheelPickerDemo } from "./src/demos/wheel-picker";
 import { AvatarDemo } from "./src/demos/avatar";
+import { VirtualDataGridDemo } from "./src/demos/virtual-data-grid";
 import {
   ToneApp,
   ToneInput,
@@ -715,6 +716,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Avatar 头像与在线状态" hint="orb palettes · CJK/Latin initials · presence · overlapping groups">
             <AvatarDemo />
+          </GalleryCard>
+          <GalleryCard title="Virtual Data Grid 虚拟滚动网格" hint="virtual rows · pinned columns · sort / filter / select / expand" width={760}>
+            <VirtualDataGridDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 21930 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 22494 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 21930 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 22494 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1871,5 +1871,21 @@ test("avatar dark screenshot", async () => {
   await app.waitFor("text:ToneAvatar", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/avatar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("virtual-data-grid light screenshot", async () => {
+  const app = await open("../src/shots/virtual-data-grid.tsx", { colorScheme: "light", width: 800, height: 553 });
+  await app.waitFor("text:ToneVirtualDataGrid", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/virtual-data-grid/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("virtual-data-grid dark screenshot", async () => {
+  const app = await open("../src/shots/virtual-data-grid.tsx", { colorScheme: "dark", width: 800, height: 553 });
+  await app.waitFor("text:ToneVirtualDataGrid", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/virtual-data-grid/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

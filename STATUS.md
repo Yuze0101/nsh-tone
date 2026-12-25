@@ -5,17 +5,18 @@
 ## 快照（更新于 2026-12-26）
 
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
-- **进度**：entries 117/204（116/116 component、P2 pattern 1/88 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 130/222
-- **上一个完成**：`avatar` P2 pattern「头像」——`ToneAvatar` + `ToneAvatarGroup`（bucket B：`View`/`Text`/`Image`、CSS radial-gradient 光球、FNV-1a 8 套 orb 调色板、CJK/拉丁首字母、五档尺寸与圆/squircle、照片 onLoad/onError 回退、4 种在线状态点 1.5pt surface 环 + 10 语言本地化、组默认 sm 6pt 重叠/max4/2pt 环/悬停上移/+N 溢出、role image/group 无障碍）；`tests/components/avatar.test.tsx` 4/4、audit 510 文件 0 违规、look-guard 3/3、760×548 双色截图、gallery 1100×21930、D-125
-- **下一个**：`virtual-data-grid`（P2 pattern「虚拟滚动网格」，bucket data/—；随后 line-area-chart / bar-chart / donut-chart 等 P2 pattern/图表/AI 条目）
+- **进度**：entries 118/204（116/116 component、P2 pattern 2/88 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 131/222
+- **上一个完成**：`virtual-data-grid` P2 pattern「虚拟滚动网格」——`ToneVirtualDataGrid`（bucket data/—：横向 `Scroll` + NSH 原生 `List` 虚拟化 40pt 行；36pt 表头/页脚位于 List 外；42pt 选择 / 38pt 展开 / 左右固定列用相对 `left` 偏移 + `tone-border-strong` 边缘；工具栏搜索、列筛选选项/文本弹层、筛选芯片、列显示、排序 asc/desc/none、键盘/拖拽/双击列宽、固定循环；受控/非受控多选 + `ToneFloatingBar` + `bulkActions`；`renderSubRow` 可测量子行；footer 函数接收 filtered+sorted 行；骨架/空/无匹配/zh-en；`List` 移动卡片模式含 `hideOnMobile`/`mobileCardRender`/`forceMobile`/窄视口自动切换；键盘 Arrow/Home/End/Page/Enter/Space 跨虚拟化焦点）；`tests/components/virtual-data-grid.test.tsx` 8/8、audit 514 文件 0 违规、look-guard 3/3、800×553 双色截图、gallery 1100×22494、D-126
+- **下一个**：`line-area-chart`（P2 pattern「折线面积图」，bucket data/—；随后 bar-chart / donut-chart / sparkline / heatmap-grid 等 P2 pattern/图表/AI 条目）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，130/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，131/222 done）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
+| virtual-data-grid | 2026-12-26 | `packages/tone/src/looks/virtual-data-grid.ts`、`packages/tone/src/ui/virtual-data-grid.tsx`、`tests/components/{virtual-data-grid.test.tsx,entries/virtual-data-grid.tsx}`、`gallery/src/{demos,shots}/virtual-data-grid.tsx`、`docs-site/src/content/api/virtual-data-grid.{zh,en}.md`、`docs/screenshots/virtual-data-grid/{light,dark}.png`、D-126 | ToneVirtualDataGrid：横向 Scroll + NSH 原生 List（40pt 行、可测量子行）+ 36pt 表头/页脚；固定列相对 left 偏移 + border-strong；工具栏搜索/列筛选选项+文本/筛选芯片/列显示/排序 asc-desc-none/键盘+拖拽+双击列宽/固定循环；受控+非受控选择 + ToneFloatingBar bulkActions；footer 函数 filtered+sorted 行；骨架/空/无匹配/zh-en；移动卡片 List（hideOnMobile、mobileCardRender、选择当前结果）；键盘跨虚拟化焦点；8/8 测试、800×553 双色截图、gallery 新卡片与交互测试（1100×22494）、audit 514 文件 0 违规 |
 | avatar | 2026-12-26 | `packages/tone/src/looks/avatar.ts`、`packages/tone/src/ui/avatar.tsx`、`tests/components/{avatar.test.tsx,entries/avatar.tsx}`、`gallery/src/{demos,shots}/avatar.tsx`、`docs-site/src/content/api/avatar.{zh,en}.md`、`docs/screenshots/avatar/{light,dark}.png`、D-125 | ToneAvatar/ToneAvatarGroup：FNV-1a 8 orb palettes + 双 radial-gradient 光球/38/64 环/4.4/64 点；CJK/拉丁首字母 42% hue 混 ink；xs24/sm28/md32/lg40/xl48、12/12/13/14/15pt 500；circle/squircle；照片 Image 透明加载/onError 回退；状态点 6/8/8/10/12 + 1.5pt ring + 10 语言；组默认 sm、6pt 重叠、max4、2pt 环、hover -2px、+N 药丸；role image/group；4/4 测试、760×548 双色截图、gallery 新增卡片与交互测试（1100×21930）、audit 510 文件 0 违规 |
 | 决策记录 | 2026-12-24 | `docs/decisions.md` | D-001..D-014（14 项决策）+ 遗留待确认项 |
 | 驾驶舱协议 | 2026-12-24 | `CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/registry/components.tsv`、`docs/registry/workstreams.tsv`、`scripts/progress.mjs` | 204 条目矩阵 + 18 工作流 + DoD 门禁 |
@@ -131,7 +132,7 @@
 
 ## 进行中
 
-- 当前无进行中条目；`W-14` GenUI 与 `W-15` SDK behaviors 已完成（见本轮记录）。P2 patterns/charts/AI 待按队列逐项推进；已完成组件含 `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider`、`avatar`。
+- 当前无进行中条目；`W-14` GenUI 与 `W-15` SDK behaviors 已完成（见本轮记录）。P2 patterns/charts/AI 待按队列逐项推进；已完成条目含 `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider`、`avatar`、`virtual-data-grid`。
 
 ## 下一步队列（P0 顺序）
 
@@ -146,6 +147,12 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `virtual-data-grid`：ToneVirtualDataGrid 虚拟滚动网格
+- 实现：新增 `packages/tone/src/looks/virtual-data-grid.ts`（常量/类型/21 个纯函数 + `virtualDataGridLook`，零颜色字面量）与 `packages/tone/src/ui/virtual-data-grid.tsx`（`ToneVirtualDataGrid<TData>` + `GridDesktopRow` / `GridMobileCard` / `GridHeaderCell`），经 `looks/index.ts`/`ui/index.ts` 导出组件、props 类型、纯函数与常量。
+- 行为：桌面端横向 `Scroll` + 36pt 表头 + 原生纵向虚拟化 `List`（40pt 行、`renderSubRow` 动态测量）+ 36pt 页脚；选择 42pt/展开 38pt 工具列与左右固定列用相对 `left` 偏移（左 `offsetX`，右 `offsetX - maxOffset`，不溢出时留在流式位置）+ `tone-border-strong` 边缘；列宽默认 150/84/520，手柄支持键盘 8pt/Shift 32pt/Home/0、双击重置与 `PanResponder` 拖拽，`GridHeaderCell` 独立组件确保手势与焦点在列宽更新时不中断；排序单列 `asc→desc→none`；搜索/列筛选选项多选+文本/筛选芯片/列显示（最后可见保护）/固定循环；受控/非受控选择 + 表头全选当前筛选结果 + `ToneFloatingBar` + `bulkActions`；页脚函数接收 filtered+sorted 行；骨架/空/无匹配/`en`/`zh*` 文案；窄视口（<768pt 或 <560pt 容器）与 `forceMobile` 切换虚拟化移动卡片（`hideOnMobile`、`mobileCardRender`、全选结果、展开详情）；行键盘导航 Arrow/Home/End/Page/Enter/Space 通过 `ListRef.scrollToIndex` + 待聚焦注册跨虚拟化；`computed` 缓存行/选中集/列宽/芯片避免 2,048 行输入卡顿。
+- 测试/验证：`tests/components/virtual-data-grid.test.tsx` **8/8** + `tests/components/entries/virtual-data-grid.tsx`（纯函数；桌面固定/页脚/子行/虚拟回收；搜索/列筛选/芯片/空状态；排序循环；键盘+拖拽列宽/固定循环/列显示保护；选择/外部清除/全量/批量/键盘跨虚拟化；骨架/空/强制移动/自定义卡片；窄视口自动移动 + 暗色 token 与切换）；`gallery/App.test.tsx` 新增 Virtual Data Grid 演示交互测试；audit 514 文件 0 MUST/SHOULD、look-guard 3/3、strict gate PASS（131/222）。
+- Gallery/截图/文档：新增 `gallery/src/demos/virtual-data-grid.tsx`（200 节点、固定 Node/Status、状态 badge、200 行、选中 node-002 + Drain、展开 node-003、loading/empty/mobile 切换、locale en）、`gallery/src/shots/virtual-data-grid.tsx`、`gallery/App.tsx` 宽 760 卡片；重拍 `docs/screenshots/virtual-data-grid/{light,dark}.png`（800×553）与 `docs/screenshots/gallery/{light,dark}.png`（1100×22494），沿用禁用 GPU 的浏览器包装器；更新 `scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts`（画廊 22494 + 组件 800×553）、`gallery/.shots/Screenshots.test.tsx` 与 `gallery/App.test.tsx` 全部高度 23383；新增 `docs-site/src/content/api/virtual-data-grid.{zh,en}.md`（order 118, group core）；D-126；TSV 置 `done` 并填证据。
 
 ### 2026-12-26 · P2 `avatar`：ToneAvatar 与 ToneAvatarGroup
 - 实现：新增 `packages/tone/src/looks/avatar.ts` 与 `packages/tone/src/ui/avatar.tsx`（bucket B：`View`/`Text`/`Image`，无 DOM Avatar/SVG）；经 `looks/index.ts`、`ui/index.ts` 导出 `ToneAvatar`（默认导出）、`ToneAvatarGroup` 与 `ToneAvatarSize`/`ToneAvatarGroupSize`/`ToneAvatarShape`/`ToneAvatarStatus`、8 套 orb token（`TONE_AVATAR_ORBS`）、五档 metrics（`TONE_AVATAR_METRICS`）、状态 token/环/组重叠/光球比例常量与纯函数（`hashToneAvatarSeed`、`resolveToneAvatarOrb`、`extractToneAvatarInitials`、`resolveAvatarStatusLabel`、`resolveAvatarGroupOverflow`、`mixToneColor`、`resolveAvatarGroupSize` 等）；`avatarLook`/`avatarGroupLook` 提供尺寸/圆角/混色/光球/状态点/照片/组样式。
@@ -307,6 +314,12 @@
 - **理由**：Tone 的提及输入依赖原生 textarea/隐藏镜像测量、TonePortal 与 DOM keydown；NSH 没有这些 DOM 基础设施，因此用 `nsh/base` Input 的 `onCaretMove` 页面坐标作为 Overlay 锚点，按 `nsh/keymap` 焦点绑定映射键盘导航与提交，按 D-015 用 `createMotion` 通道实现 snappy/减弱/瞬时三档弹层，并以 ToneField/Form 上下文和 ToneCollapse 接续表单与错误语义；纯函数与常量单独导出便于复用与测试，不扩张到上游之外的 API。
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `virtual-data-grid`：ToneVirtualDataGrid 虚拟滚动网格
+- 实现：新增 `packages/tone/src/looks/virtual-data-grid.ts`（常量/类型/21 个纯函数 + `virtualDataGridLook`，零颜色字面量）与 `packages/tone/src/ui/virtual-data-grid.tsx`（`ToneVirtualDataGrid<TData>` + `GridDesktopRow` / `GridMobileCard` / `GridHeaderCell`），经 `looks/index.ts`/`ui/index.ts` 导出组件、props 类型、纯函数与常量。
+- 行为：桌面端横向 `Scroll` + 36pt 表头 + 原生纵向虚拟化 `List`（40pt 行、`renderSubRow` 动态测量）+ 36pt 页脚；选择 42pt/展开 38pt 工具列与左右固定列用相对 `left` 偏移（左 `offsetX`，右 `offsetX - maxOffset`，不溢出时留在流式位置）+ `tone-border-strong` 边缘；列宽默认 150/84/520，手柄支持键盘 8pt/Shift 32pt/Home/0、双击重置与 `PanResponder` 拖拽，`GridHeaderCell` 独立组件确保手势与焦点在列宽更新时不中断；排序单列 `asc→desc→none`；搜索/列筛选选项多选+文本/筛选芯片/列显示（最后可见保护）/固定循环；受控/非受控选择 + 表头全选当前筛选结果 + `ToneFloatingBar` + `bulkActions`；页脚函数接收 filtered+sorted 行；骨架/空/无匹配/`en`/`zh*` 文案；窄视口（<768pt 或 <560pt 容器）与 `forceMobile` 切换虚拟化移动卡片（`hideOnMobile`、`mobileCardRender`、全选结果、展开详情）；行键盘导航 Arrow/Home/End/Page/Enter/Space 通过 `ListRef.scrollToIndex` + 待聚焦注册跨虚拟化；`computed` 缓存行/选中集/列宽/芯片避免 2,048 行输入卡顿。
+- 测试/验证：`tests/components/virtual-data-grid.test.tsx` **8/8** + `tests/components/entries/virtual-data-grid.tsx`（纯函数；桌面固定/页脚/子行/虚拟回收；搜索/列筛选/芯片/空状态；排序循环；键盘+拖拽列宽/固定循环/列显示保护；选择/外部清除/全量/批量/键盘跨虚拟化；骨架/空/强制移动/自定义卡片；窄视口自动移动 + 暗色 token 与切换）；`gallery/App.test.tsx` 新增 Virtual Data Grid 演示交互测试；audit 514 文件 0 MUST/SHOULD、look-guard 3/3、strict gate PASS（131/222）。
+- Gallery/截图/文档：新增 `gallery/src/demos/virtual-data-grid.tsx`（200 节点、固定 Node/Status、状态 badge、200 行、选中 node-002 + Drain、展开 node-003、loading/empty/mobile 切换、locale en）、`gallery/src/shots/virtual-data-grid.tsx`、`gallery/App.tsx` 宽 760 卡片；重拍 `docs/screenshots/virtual-data-grid/{light,dark}.png`（800×553）与 `docs/screenshots/gallery/{light,dark}.png`（1100×22494），沿用禁用 GPU 的浏览器包装器；更新 `scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts`（画廊 22494 + 组件 800×553）、`gallery/.shots/Screenshots.test.tsx` 与 `gallery/App.test.tsx` 全部高度 23383；新增 `docs-site/src/content/api/virtual-data-grid.{zh,en}.md`（order 118, group core）；D-126；TSV 置 `done` 并填证据。
 
 ### 2026-12-26 · P2 `avatar`：ToneAvatar 与 ToneAvatarGroup
 - 实现：新增 `packages/tone/src/looks/avatar.ts` 与 `packages/tone/src/ui/avatar.tsx`（bucket B：`View`/`Text`/`Image`，无 DOM Avatar/SVG）；经 `looks/index.ts`、`ui/index.ts` 导出 `ToneAvatar`（默认导出）、`ToneAvatarGroup` 与 `ToneAvatarSize`/`ToneAvatarGroupSize`/`ToneAvatarShape`/`ToneAvatarStatus`、8 套 orb token（`TONE_AVATAR_ORBS`）、五档 metrics（`TONE_AVATAR_METRICS`）、状态 token/环/组重叠/光球比例常量与纯函数（`hashToneAvatarSeed`、`resolveToneAvatarOrb`、`extractToneAvatarInitials`、`resolveAvatarStatusLabel`、`resolveAvatarGroupOverflow`、`mixToneColor`、`resolveAvatarGroupSize` 等）；`avatarLook`/`avatarGroupLook` 提供尺寸/圆角/混色/光球/状态点/照片/组样式。
