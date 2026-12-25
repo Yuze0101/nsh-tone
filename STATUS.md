@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-26）
 
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
-- **进度**：entries 123/204（116/116 component、P2 pattern 7/88 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 136/222
-- **上一个完成**：`heatmap-grid` P2 pattern「热力矩阵图」——`ToneHeatmapGrid`（bucket data/A：`looks/heatmap-grid.ts` 统计/阈值分级/序数色 token/UTC 星期对齐/7×N 周网格/键盘钳制/样式；`ui/heatmap-grid.tsx` 原生 View 7 行日历 + 横向 `Scroll`，12×12 单元与级别填充、活动格 ink 边框 + 静态 1.18×、头部摘要与 Less/More 5 色块图例、悬停/聚焦读数、补位格隐藏无障碍、空状态 subtle 盒 120pt、漫游焦点 Tab + Arrow 上下天/左右周 + Home/End + TextViewRef.focus 重试）；`tests/components/heatmap-grid.test.tsx` 4/4、audit 536 文件 0 违规、look-guard/gallery 7/7、800×310 双色截图、gallery 1100×24221、D-131
-- **下一个**：`breakdown-bar`（P2 pattern「占比分段条」，bucket data/—；随后 combo-chart 等 P2 pattern/图表/AI 条目）
+- **进度**：entries 124/204（116/116 component、P2 pattern 8/88 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 137/222
+- **上一个完成**：`breakdown-bar` P2 pattern「占比分段条」——`ToneBreakdownBar`（bucket data/A：`looks/breakdown-bar.ts` 归一化/统计/里程碑分母/占比格式化/环绕键盘/样式；`ui/breakdown-bar.tsx` 原生水平轨道（百分比宽度分段、首末胶囊角、32% 变暗）、头部标题 + polite 状态（活动色点/标签/数值/占比 ↔ 总值或里程碑）、点图例（选中/悬停/55% 变暗、detail 替换占比）、受控/非受控切换与 onActiveChange/onSelect、分段键盘 Arrow 环绕/Home/End/Escape 与 Enter/Space、空状态盒 68pt、rtl 镜像）；`tests/components/breakdown-bar.test.tsx` 5/5、audit 540 文件 0 违规、look-guard/gallery 7/7、800×249 双色截图、gallery 1100×24455、D-132
+- **下一个**：`combo-chart`（P2 pattern「柱线组合图」，bucket data/—；随后 matrix-heatmap 等 P2 pattern/图表/AI 条目）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，136/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，137/222 done）
 
 ## 已完成
 
@@ -22,6 +22,7 @@
 | donut-chart | 2026-12-26 | `packages/tone/src/looks/donut-chart.ts`、`packages/tone/src/ui/donut-chart.tsx`、`tests/components/{donut-chart.test.tsx,entries/donut-chart.tsx}`、`gallery/src/{demos,shots}/donut-chart.tsx`、`docs-site/src/content/api/donut-chart.{zh,en}.md`、`docs/screenshots/donut-chart/{light,dark}.png`、D-129 | ToneDonutChart：Canvas 绘 surface-muted 底环 + 从十二点顺时针弧（3pt 间隙，单段满环）+ 1.02× 活动半径/其余 35% 变暗；原生 Text/View 圆心读数（总值或 centerValue ↔ 活动段 `<label> · <pct>%`）与图例行（10pt 圆点、标签、数值、40pt 百分比、活动 hover 底）；指针环带命中点击切换、图例按下/悬停/聚焦/失焦；空状态 zh/en/自定义（minHeight 140）；640pt 纵/横断点；role=image + description、role=button pressed、1×1 polite live；7/7 测试、800×330 双色截图、gallery 新卡片与交互测试（1100×23694）、audit 528 文件 0 违规 |
 | sparkline | 2026-12-26 | `packages/tone/src/looks/sparkline.ts`、`packages/tone/src/ui/sparkline.tsx`、`tests/components/{sparkline.test.tsx,entries/sparkline.tsx}`、`gallery/src/{demos,shots}/sparkline.tsx`、`docs-site/src/content/api/sparkline.{zh,en}.md`、`docs/screenshots/sparkline/{light,dark}.png`、D-130 | ToneSparkline：Canvas 绘参考虚线、18%→0 面积/1.6pt 单调线、2.4pt 末点+surface 环、1.25pt 柱（末柱/活动柱序列色、活动时其余 40% 变暗）、活动准线+2.8pt 标记；原生 View/Text 命中层 role=image、交互玻璃提示（标签+数值）、1×1 polite live；area/line/bars、colorVar、referenceValue、labels+valueFormatter、showEndDot、responsive/w-full onLayout 测宽；空序列不渲染；指针 hover 索引解析 + 聚焦选末点 + 键盘 Arrow/Home/End/Escape；5/5 测试、800×246 双色截图、gallery 新卡片与交互测试（1100×23926）、audit 532 文件 0 违规 |
 | heatmap-grid | 2026-12-26 | `packages/tone/src/looks/heatmap-grid.ts`、`packages/tone/src/ui/heatmap-grid.tsx`、`tests/components/{heatmap-grid.test.tsx,entries/heatmap-grid.tsx}`、`gallery/src/{demos,shots}/heatmap-grid.tsx`、`docs-site/src/content/api/heatmap-grid.{zh,en}.md`、`docs/screenshots/heatmap-grid/{light,dark}.png`、D-131 | ToneHeatmapGrid：7 行（周日–周六）× 周列原生 View 日历（12×12 单元、4pt 间距、半小圆角、`surface-muted` + 细边框）、5 级序数色填充、活动格 ink 边框 + 静态 1.18×、头部总值/悬停读数（数值 单位 · 等宽日期 · 标签）与 Less/More 5 色块图例、横向 Scroll 隐藏滚动条、UTC 星期补位、漫游焦点（Tab + Arrow 上下天/左右周 + Home/End）与 selected 状态、空状态 subtle 盒 120pt；4/4 测试、800×310 双色截图、gallery 新卡片与交互测试（1100×24221）、audit 536 文件 0 违规 |
+| breakdown-bar | 2026-12-26 | `packages/tone/src/looks/breakdown-bar.ts`、`packages/tone/src/ui/breakdown-bar.tsx`、`tests/components/{breakdown-bar.test.tsx,entries/breakdown-bar.tsx}`、`gallery/src/{demos,shots}/breakdown-bar.tsx`、`docs-site/src/content/api/breakdown-bar.{zh,en}.md`、`docs/screenshots/breakdown-bar/{light,dark}.png`、D-132 | ToneBreakdownBar：原生水平轨道（百分比分段、2pt 间距、胶囊首末角、32% 变暗）；头部 caption 标题 + polite 实时状态（活动段色点/标签/数值/占比 ↔ 总值或里程碑 `sum / total (share%)`）；点图例（8pt 圆点、标签、数值、百分比或 detail，选中 selected 底、悬停 hover 底、非高亮 55% 变暗）；受控 activeId/非受控选择 + onActiveChange/onSelect；悬停/聚焦高亮、零值图例行、分段键盘 Arrow 环绕/Home/End/Escape、Enter/Space；空状态 `subtle` 盒 68pt；rtl prop 镜像方向与圆角；5/5 测试、800×249 双色截图、gallery 新卡片与交互测试（1100×24455）、audit 540 文件 0 违规 |
 | avatar | 2026-12-26 | `packages/tone/src/looks/avatar.ts`、`packages/tone/src/ui/avatar.tsx`、`tests/components/{avatar.test.tsx,entries/avatar.tsx}`、`gallery/src/{demos,shots}/avatar.tsx`、`docs-site/src/content/api/avatar.{zh,en}.md`、`docs/screenshots/avatar/{light,dark}.png`、D-125 | ToneAvatar/ToneAvatarGroup：FNV-1a 8 orb palettes + 双 radial-gradient 光球/38/64 环/4.4/64 点；CJK/拉丁首字母 42% hue 混 ink；xs24/sm28/md32/lg40/xl48、12/12/13/14/15pt 500；circle/squircle；照片 Image 透明加载/onError 回退；状态点 6/8/8/10/12 + 1.5pt ring + 10 语言；组默认 sm、6pt 重叠、max4、2pt 环、hover -2px、+N 药丸；role image/group；4/4 测试、760×548 双色截图、gallery 新增卡片与交互测试（1100×21930）、audit 510 文件 0 违规 |
 | 决策记录 | 2026-12-24 | `docs/decisions.md` | D-001..D-014（14 项决策）+ 遗留待确认项 |
 | 驾驶舱协议 | 2026-12-24 | `CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/registry/components.tsv`、`docs/registry/workstreams.tsv`、`scripts/progress.mjs` | 204 条目矩阵 + 18 工作流 + DoD 门禁 |
@@ -137,7 +138,7 @@
 
 ## 进行中
 
-- 当前无进行中条目；`W-14` GenUI 与 `W-15` SDK behaviors 已完成（见本轮记录）。P2 patterns/charts/AI 待按队列逐项推进；已完成条目含 `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider`、`avatar`、`virtual-data-grid`、`line-area-chart`、`bar-chart`、`donut-chart`、`sparkline`、`heatmap-grid`。
+- 当前无进行中条目；`W-14` GenUI 与 `W-15` SDK behaviors 已完成（见本轮记录）。P2 patterns/charts/AI 待按队列逐项推进；已完成条目含 `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider`、`avatar`、`virtual-data-grid`、`line-area-chart`、`bar-chart`、`donut-chart`、`sparkline`、`heatmap-grid`、`breakdown-bar`。
 
 ## 下一步队列（P0 顺序）
 
@@ -152,6 +153,11 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `breakdown-bar`：ToneBreakdownBar 占比分段条
+- 实现：新增 `packages/tone/src/looks/breakdown-bar.ts`（`ToneBreakdownSegment`、`BREAKDOWN_BAR_*` 常量、`resolveBreakdownHeight/Segments`、`computeBreakdownStats`、`interactiveBreakdownSegments`、`breakdownSegmentWidthPct`、`breakdownShareRatio/Decimals`、`formatBreakdownShare/Value`、`nextBreakdownIndex`、`resolveBreakdownBarCopy`、`breakdownBarLook`）与 `packages/tone/src/ui/breakdown-bar.tsx`（`ToneBreakdownBar`：原生轨道/头部状态/点图例、受控与非受控选择、点击与悬停/聚焦高亮、分段键盘步进 + Enter/Space、空状态、rtl）。导出更新 `looks/index.ts`、`ui/index.ts`、`charts/index.ts`（`nsh-tone/charts`）；`tests/package.test.ts` 补 breakdown-bar 导出断言。
+- 测试/验证：`tests/components/breakdown-bar.test.tsx` **5/5** + `tests/components/entries/breakdown-bar.tsx`（归一化/统计/里程碑/占比小数位/格式化/环绕键盘/文案；渲染 60/30/10% 分段几何、首末圆角、图例文案/aria、里程碑 `50 / 100 (50%)`、detail、无图例/无总值、自定义格式化、中文、空/零总值/负值 NaN、rtl 圆角与高度；选择/悬停/变暗/零值图例行/受控与非受控；键盘漫游 Escape 与 Enter/Space；暗色 token）；audit 540 文件 0 MUST/SHOULD、look-guard/gallery 7/7、strict gate PASS（137/222）、全量 `node scripts/run-tests.ts` 21/21（arc-slider 并行 flake 复核通过）。
+- Gallery/截图/文档：新增 `gallery/src/demos/breakdown-bar.tsx`（Search 48/Direct 26/Social 14/Referral 8/Email 4、Milestone 150、Detail、Legend、Empty、Reset、受控 activeId + 状态栏）、`gallery/src/shots/breakdown-bar.tsx`、`gallery/App.tsx` 宽 760 卡片与 `gallery/App.test.tsx` 交互测试；`docs/screenshots/breakdown-bar/{light,dark}.png` 800×249 与重拍 `docs/screenshots/gallery/{light,dark}.png` 1100×24455；`scripts/screenshot.ts` EXPECTED、`gallery/.shots/Screenshots.test.tsx`、`tests/gallery.test.ts`（画廊 24455 + 组件条目 800×249）、`gallery/App.test.tsx` 高度 25110→25344；新增 `docs-site/src/content/api/breakdown-bar.{zh,en}.md`（order 124, group core）；D-132；TSV 置 `done` 并填证据。
 
 ### 2026-12-26 · P2 `heatmap-grid`：ToneHeatmapGrid 热力矩阵图
 - 实现：新增 `packages/tone/src/looks/heatmap-grid.ts`（`ToneHeatmapCell`、`HEATMAP_*` 常量、`heatmapCellCount`、`computeHeatmapStats`、`heatmapCellLevel`、`heatmapLevelColorToken`、`heatmapLeadOffset`、`computeHeatmapWeekGrid`、`heatmapGridWidth/Height`、`nextHeatmapIndex`、`resolveHeatmapGridCopy`、`heatmapGridLook`）与 `packages/tone/src/ui/heatmap-grid.tsx`（`ToneHeatmapGrid`：原生 View 7 行日历 + 横向 `Scroll`；级别填充、活动格 ink 边框 + 1.18×、头部摘要与 Less/More 图例、悬停/聚焦读数、补位格隐藏无障碍、空状态盒、漫游焦点 + `ViewRef.focus` 重试）。导出更新 `looks/index.ts`、`ui/index.ts`、`charts/index.ts`（`nsh-tone/charts`）；`tests/package.test.ts` 补 heatmap-grid 导出断言。
@@ -345,6 +351,11 @@
 - **理由**：Tone 的提及输入依赖原生 textarea/隐藏镜像测量、TonePortal 与 DOM keydown；NSH 没有这些 DOM 基础设施，因此用 `nsh/base` Input 的 `onCaretMove` 页面坐标作为 Overlay 锚点，按 `nsh/keymap` 焦点绑定映射键盘导航与提交，按 D-015 用 `createMotion` 通道实现 snappy/减弱/瞬时三档弹层，并以 ToneField/Form 上下文和 ToneCollapse 接续表单与错误语义；纯函数与常量单独导出便于复用与测试，不扩张到上游之外的 API。
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `breakdown-bar`：ToneBreakdownBar 占比分段条
+- 实现：新增 `packages/tone/src/looks/breakdown-bar.ts`（`ToneBreakdownSegment`、`BREAKDOWN_BAR_*` 常量、`resolveBreakdownHeight/Segments`、`computeBreakdownStats`、`interactiveBreakdownSegments`、`breakdownSegmentWidthPct`、`breakdownShareRatio/Decimals`、`formatBreakdownShare/Value`、`nextBreakdownIndex`、`resolveBreakdownBarCopy`、`breakdownBarLook`）与 `packages/tone/src/ui/breakdown-bar.tsx`（`ToneBreakdownBar`：原生轨道/头部状态/点图例、受控与非受控选择、点击与悬停/聚焦高亮、分段键盘步进 + Enter/Space、空状态、rtl）。导出更新 `looks/index.ts`、`ui/index.ts`、`charts/index.ts`（`nsh-tone/charts`）；`tests/package.test.ts` 补 breakdown-bar 导出断言。
+- 测试/验证：`tests/components/breakdown-bar.test.tsx` **5/5** + `tests/components/entries/breakdown-bar.tsx`（归一化/统计/里程碑/占比小数位/格式化/环绕键盘/文案；渲染 60/30/10% 分段几何、首末圆角、图例文案/aria、里程碑 `50 / 100 (50%)`、detail、无图例/无总值、自定义格式化、中文、空/零总值/负值 NaN、rtl 圆角与高度；选择/悬停/变暗/零值图例行/受控与非受控；键盘漫游 Escape 与 Enter/Space；暗色 token）；audit 540 文件 0 MUST/SHOULD、look-guard/gallery 7/7、strict gate PASS（137/222）、全量 `node scripts/run-tests.ts` 21/21（arc-slider 并行 flake 复核通过）。
+- Gallery/截图/文档：新增 `gallery/src/demos/breakdown-bar.tsx`（Search 48/Direct 26/Social 14/Referral 8/Email 4、Milestone 150、Detail、Legend、Empty、Reset、受控 activeId + 状态栏）、`gallery/src/shots/breakdown-bar.tsx`、`gallery/App.tsx` 宽 760 卡片与 `gallery/App.test.tsx` 交互测试；`docs/screenshots/breakdown-bar/{light,dark}.png` 800×249 与重拍 `docs/screenshots/gallery/{light,dark}.png` 1100×24455；`scripts/screenshot.ts` EXPECTED、`gallery/.shots/Screenshots.test.tsx`、`tests/gallery.test.ts`（画廊 24455 + 组件条目 800×249）、`gallery/App.test.tsx` 高度 25110→25344；新增 `docs-site/src/content/api/breakdown-bar.{zh,en}.md`（order 124, group core）；D-132；TSV 置 `done` 并填证据。
 
 ### 2026-12-26 · P2 `heatmap-grid`：ToneHeatmapGrid 热力矩阵图
 - 实现：新增 `packages/tone/src/looks/heatmap-grid.ts`（`ToneHeatmapCell`、`HEATMAP_*` 常量、`heatmapCellCount`、`computeHeatmapStats`、`heatmapCellLevel`、`heatmapLevelColorToken`、`heatmapLeadOffset`、`computeHeatmapWeekGrid`、`heatmapGridWidth/Height`、`nextHeatmapIndex`、`resolveHeatmapGridCopy`、`heatmapGridLook`）与 `packages/tone/src/ui/heatmap-grid.tsx`（`ToneHeatmapGrid`：原生 View 7 行日历 + 横向 `Scroll`；级别填充、活动格 ink 边框 + 1.18×、头部摘要与 Less/More 图例、悬停/聚焦读数、补位格隐藏无障碍、空状态盒、漫游焦点 + `ViewRef.focus` 重试）。导出更新 `looks/index.ts`、`ui/index.ts`、`charts/index.ts`（`nsh-tone/charts`）；`tests/package.test.ts` 补 heatmap-grid 导出断言。

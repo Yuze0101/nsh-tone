@@ -17,3 +17,5 @@ export * from "../looks/sparkline";
 export * from "../ui/sparkline";
 export * from "../looks/heatmap-grid";
 export * from "../ui/heatmap-grid";
+export * from "../looks/breakdown-bar";
+export * from "../ui/breakdown-bar";

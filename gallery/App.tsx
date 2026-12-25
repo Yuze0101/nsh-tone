@@ -127,6 +127,7 @@ import { BarChartDemo } from "./src/demos/bar-chart";
 import { DonutChartDemo } from "./src/demos/donut-chart";
 import { SparklineDemo } from "./src/demos/sparkline";
 import { HeatmapGridDemo } from "./src/demos/heatmap-grid";
+import { BreakdownBarDemo } from "./src/demos/breakdown-bar";
 import {
   ToneApp,
   ToneInput,
@@ -739,6 +740,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Heatmap Grid 热力矩阵图" hint="activity calendar · 5 intensity levels · hover readout · roving keyboard focus" width={760}>
             <HeatmapGridDemo />
+          </GalleryCard>
+          <GalleryCard title="Breakdown Bar 占比分段条" hint="proportional segments · milestone target · legend details/percent · click + keyboard" width={760}>
+            <BreakdownBarDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
