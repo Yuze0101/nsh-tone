@@ -48,9 +48,18 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     assert.match(src, /export \{\};/, `${sub} currently exports nothing`);
     assert.doesNotMatch(src, /export (?:function|const|class|type|interface)\b/, `${sub} must not invent APIs`);
   }
-  // W-14 fills `nsh-tone/genui` step by step: the core runtime is live now.
+  // W-14 fills `nsh-tone/genui` step by step: core runtime + zero-Zod catalog are live now.
   const genui = readFileSync(join(PKG, exports["nsh-tone/genui"]!), "utf8");
   assert.match(genui, /export \* from "\.\/core\/index\.ts"/);
+  assert.match(genui, /export \* from "\.\/catalog\.ts"/);
+  assert.match(genui, /from "\.\/schema\.ts"/);
+  for (const genuiFile of [
+    "catalog.ts",
+    "catalog-extended.ts",
+    "schema.ts",
+  ]) {
+    assert.ok(existsSync(join(PKG, "src/genui", genuiFile)), `missing genui ${genuiFile}`);
+  }
   for (const coreFile of [
     "types.ts",
     "events.ts",

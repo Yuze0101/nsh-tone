@@ -175,6 +175,9 @@ const ENGINE_FILES = new Set([
   "packages/tone/src/finishes.ts",
   // W-14 GenUI security whitelist: names forbidden prop keys on purpose.
   "packages/tone/src/genui/core/types.ts",
+  // W-14 GenUI catalog engine: prompt() is the LLM prompt generator API (not window.prompt),
+  // and prompt guardrail text names forbidden props/HTML on purpose.
+  "packages/tone/src/genui/catalog.ts",
 ]);
 
 const PALETTE =
@@ -595,7 +598,8 @@ export const RULES = [
     descriptionZh: "`alert()`/`window.confirm()` 阻塞 UI 线程且无视主题与本地化。",
     fix: "Use `ToneDialog role=\"alertdialog\"` (or a toast for non-blocking feedback).",
     fixZh: "使用 `ToneDialog role=\"alertdialog\"`（非阻塞反馈用 toast）。",
-    check(code) {
+    check(code, ctx) {
+      if (ENGINE_FILES.has(ctx.repoRel)) return [];
       return lineHits(code, /(?<![.\w$])(?:alert|prompt)\s*\(|\b(?:window|globalThis)\.(?:alert|confirm|prompt)\s*\(/);
     },
   },

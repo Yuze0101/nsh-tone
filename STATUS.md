@@ -7,7 +7,7 @@
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
 - **进度**：components 116/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 127/222
 - **上一个完成**：`wheel-picker`（ToneWheelPicker / ToneWheelPickerSheet，别名 WheelPicker / WheelPickerSheet）—— 滚轮选择器（bucket C Scroll/List + scrollValue）：每列原生 NSH `Scroll` 按 `itemHeight` 吸附（`snapToAlignment="start"`），上下 `floor(visibleCount/2)` 占位行使选中项居中于同心圆角选择带（左右 8pt、高 44、细线边框+selected 填充）；行按距离透明度 1/0.58/0.45、缩放 1/0.94/0.88（禁用 0.45 且不缩放，减弱/瞬时保留透明度、取消缩放）；列内容 View `onWheel` 接管滚轮并驱动 `scrollTo`（行模式/点模式≥80 且整百/120 为离散档，步数 lines round(|dy|/3) / points round(|raw|/100)，否则连续累加钳制 ±2.5 行高、100ms 落定、4pt 微推阈值，跳过禁用项）；触摸滚动 120ms 落定吸附并动画对齐；键盘捕获 up/down/pageup/pagedown/home/end，Page 步长 max(1,visibleCount−1) 均跳过禁用项；整体禁用 0.45 并阻断输入；`ToneWheelPickerSheet` 底部 `ToneSheet` 自定义 取消/标题/确定 头部（zh 取消/确定、en Cancel/Done）、草稿在 open false→true 时重置、取消/Escape/遮罩丢弃、确定解析并 `onConfirm` 后 `onClose`；look 导出常量与 16 个纯函数；4/4 组件测试（无头 4/4、web 4/4）、760×565 双色截图（目检）、双语文档、画廊 Wheel Picker 卡片（web 画廊高 21379→21549，App.test 高度 22268→22438）
-- **下一个**：`W-14` GenUI 移植（P2 工作流，in_progress：第 1 步 **core runtime** 已完成并提交；下一步 catalog + NSH 渲染器、8 渠道、A2UI/AG-UI/OpenUI 适配）
+- **下一个**：`W-14` GenUI 移植（P2 工作流，in_progress：第 1 步 base core runtime 与第 2 步 **Tone catalog** 已完成并提交；下一步 NSH 渲染器/组件注册表、8 渠道、A2UI/AG-UI/OpenUI 适配）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，127/222 done）
@@ -131,7 +131,7 @@
 
 ## 进行中
 
-- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：**第 1 步完成** —— `packages/tone/src/genui/core/` core runtime 移植（9 文件 6,559 行、60 导出、零 React/Zod；spec/stream/repair/validation/functions/runtime/events；`docs/genui.md`；tests/genui-core 10/10）；**下一步第 2 步**：catalog（59 组件声明/白名单/扩展）+ NSH 渲染器映射 + 测试/demo；随后 8 渠道编译器与 A2UI/AG-UI/OpenUI 适配
+- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：**第 1 步完成** —— `packages/tone/src/genui/core/` core runtime 移植（9 文件 6,559 行、60 导出、零 React/Zod；spec/stream/repair/validation/functions/runtime/events）；**第 2 步完成** —— 零 Zod Tone catalog（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 行；59 组件/8 动作/7 rules、`validateProps`/`validateActionParams`/`validateSpec`、compact prompt 9,725 字符、`toJsonSchema`/`toA2UICatalog`、不可变 `extend`；genui 72 导出；tests/genui-catalog 6/6）；**下一步第 3 步**：NSH 渲染器与 59 组件注册表/扩展）+ NSH 渲染器映射 + 测试/demo；随后 8 渠道编译器与 A2UI/AG-UI/OpenUI 适配
 - `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
@@ -146,6 +146,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P2 W-14（第 2 步）：GenUI Tone catalog（零 Zod）
+- 实现：新增 `packages/tone/src/genui/schema.ts`（499 行，零依赖 Zod 风格 builder：`Schema`/`z`/`schemaToJsonSchema`/`schemaShape`/`schemaKindOf`/`schemaIsOptional`，链式可选/可空/描述/范围/整数/正数/前缀/trim/strict/union/extend，`safeParse` 返回 `{path,message}` issues）；`catalog-extended.ts`（1,192 行，上游 33 扩展组件定义 + 8 分组，仅改 import 至 `./schema.ts`）；`catalog.ts`（1,846 行，上游 26 核心组件/8 动作/7 rules 逐字沿用 + 本地 `defineToneCatalog` 引擎）
+- 引擎：`validateProps`（未知组件、非对象、禁用 prop/内联 handler/不安全 URL → `FORBIDDEN_PROP`、严格静态或 `allowDynamicExpressions` 动态感知）；`validateActionParams`；`validateSpec`（`validateToneSpecDocument` + `$fn` 白名单扫描）；`toJsonSchema`；`toA2UICatalog`（A2UI 1.0、59 组件、DataBinding/ActionCall/Component `$defs`、bindable anyOf、`x-tone-*`、自定义 ID）；`prompt`（compact 核心 9,725 字符 ≤ 10k、verbose 28,179、ratio 0.345；完整 catalog compact 20,211；includeComponents/includeGroups 并集、customRules、chat、examples）；不可变 `extend`（add/override/remove 组件/动作/函数、replaceRules、禁止键/未知覆盖抛错）
+- 入口：`packages/tone/src/genui/index.ts` 导出 core + catalog + schema（72 导出）；`tests/package.test.ts` 断言 index 导出 catalog/schema 与 3 个 catalog 文件存在；`tests/package-check/App.tsx` 新增 `pkg-genui` 运行期断言 `59,8,destructive,true`
+- 测试/审计：新增 `tests/genui-catalog.test.ts` 6/6（含真实 Card/Input/Button/Form runtime 集成、表单门禁、动作参数拦截）；catalog 的 `prompt()` API 与守卫文本触发 TONE-019/TONE-010 → `scripts/tone.mjs` 将 `genui/catalog.ts` 加入 `ENGINE_FILES` 并让 TONE-019 跳过引擎文件；audit 476 文件 0 违规
+- 文档/进度：`docs/genui.md` 更新第 2 步模块表/能力/验证/差异；`docs/packaging.md`、`packages/tone/README.md` 同步；W-14 workstreams.tsv 填 impl/test 证据（仍 in_progress）；TSV 6605→7010 字节，同步更新 `tests/components/file-dropzone.test.tsx`；D-117 记录
 
 ### 2026-12-25 · P2 W-14（第 1 步）：GenUI 核心引擎移植（core runtime）
 - 移植范围：上游 `packages/json-render/src/core/` 9 个纯 TS 模块 → `packages/tone/src/genui/core/`（`types.ts` 513、`events.ts` 246、`functions.ts` 842、`spec-engine.ts` 815、`validation.ts` 748、`stream-parser.ts` 940、`stream-repair.ts` 376、`runtime.ts` 1933、`index.ts` 146；合计 6,559 行）；`packages/tone/src/genui/index.ts` 由 W-11 预留 `export {}` 改为 `export * from "./core/index.ts"`（60 导出），保留 `.ts` 相对导入以便 Node 26 直接剥离类型运行与 NSH `nsh check` 双通过

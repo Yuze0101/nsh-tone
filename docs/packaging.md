@@ -12,7 +12,7 @@
 | `nsh-tone/icons` | `src/icons.tsx` | `ToneIcon`、24 个 `ToneIcon*` 具名组件、`LUCIDE_ICON_NAMES`、`TONE_ICON_SIZES`、native key 映射 |
 | `nsh-tone/blocks` | `src/blocks/index.ts` | 预留：10 个整页 Blocks 于 P3 从这里导出（当前 `export {}`，仅稳定子路径） |
 | `nsh-tone/charts` | `src/charts/index.ts` | 预留：13 个图表于 P2 从这里导出（当前 `export {}`） |
-| `nsh-tone/genui` | `src/genui/index.ts` | GenUI/json-render 移植（W-14 进行中）：已从 `core/index.ts` 导出纯 TS 核心运行时（spec/stream/validation/functions/runtime/events），catalog、渲染器、渠道与协议适配随 W-14 继续填充 |
+| `nsh-tone/genui` | `src/genui/index.ts` | GenUI/json-render 移植（W-14 进行中）：导出纯 TS 核心运行时（spec/stream/validation/functions/runtime/events）与零 Zod Tone catalog（59 组件/8 动作、校验、prompt、JSON Schema/A2UI 导出、extend）；渲染器、渠道与协议适配随 W-14 继续填充 |
 | `nsh-tone/fonts` | `src/fonts/index.ts` | 字体家族栈、`toneFontFamily`、CJK preset 元数据 |
 | `nsh-tone/fonts/{latin,misans,harmony,oppo,system}` | `src/fonts/*.ts` | 字体 feature：latin 主入口默认加载；CJK 按需子路径导入（D-020） |
 
@@ -53,11 +53,11 @@ node scripts/tone.mjs init my-app --dry-run
 ## 验证
 
 - `node --test tests/package.test.ts`（4/4）：
-  - 清单：版本 `0.1.0`、`nsh >=0.11`、主入口/`icons`/`blocks`/`charts`/`genui`/全部 fonts 子路径存在、键前缀与路径边界；`blocks`/`charts` 预留模块确为 `export {}` 且不导出 API；`icons` 入口含 `ToneIcon`；`genui` 入口已导出 `./core/index.ts` 且核心文件齐备。
+  - 清单：版本 `0.1.0`、`nsh >=0.11`、主入口/`icons`/`blocks`/`charts`/`genui`/全部 fonts 子路径存在、键前缀与路径边界；`blocks`/`charts` 预留模块确为 `export {}` 且不导出 API；`icons` 入口含 `ToneIcon`；`genui` 入口已导出 `./core/index.ts` 与 catalog（`catalog.ts`/`catalog-extended.ts`/`schema.ts`），核心与 catalog 文件齐备。
   - 全新应用 init：`nsh init --template ts` 生成骨架；`theme` 相对路径解析到 `packages/tone/theme/tone.theme.json`；`tailwind` 与生成文件完全一致；`dependencies["nsh-tone"]` 指向 `packages/tone`；第二次运行字节级不变；把 `App.tsx` 换成 `scaffold page` 后 `nsh check` 通过。
   - 已有应用 init：保留 `theme`（warn）/自定义 tailwind 键/其他依赖与字段；补齐库 tailwind 并添加依赖；`--force` 替换 theme、覆盖 `fontSize.base` 为 15 且保留 `colors.brand`；`--dependency` 更新已有依赖；`--no-dependency` 不写依赖；`--dry-run` 不落盘；`--no-scaffold` 对空目录退出 1。
   - `--help` 记录 init 与全部选项。
-- `tests/package-check`（NSH 应用，`nsh check` + `nsh test` 1/1）：同时 `import` 主入口、`nsh-tone/icons`、`nsh-tone/blocks`、`nsh-tone/charts`、`nsh-tone/genui`、`nsh-tone/fonts`，渲染 `ToneButton`/`ToneIcon` 并断言导出数量、`blocks`/`charts` 预留 0 导出、`genui` 核心已可用、字体 preset 与主题 token。
+- `tests/package-check`（NSH 应用，`nsh check` + `nsh test` 1/1）：同时 `import` 主入口、`nsh-tone/icons`、`nsh-tone/blocks`、`nsh-tone/charts`、`nsh-tone/genui`、`nsh-tone/fonts`，渲染 `ToneButton`/`ToneIcon` 并断言导出数量、`blocks`/`charts` 预留 0 导出、`genui` 核心与 `toneCatalog` 可用（`pkg-genui` = `59,8,destructive,true`）、字体 preset 与主题 token。
 - `node scripts/run-tests.ts` 全量通过（含新 `package.test.ts` 与 `package-check` 应用）。
 - `node scripts/tone.mjs audit` 对新增源码 0 违规。
 
