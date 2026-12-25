@@ -2,12 +2,12 @@
 
 Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立纯 TS 层移植：spec → 校验 → 运行时 → 渲染/渠道。W-14 分步推进，本文件记录每一步的范围与证据；每完成一步更新本页与 `STATUS.md`。
 
-- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）、第 2 步 **Tone catalog**（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,537 行）、第 3a 步 **NSH 渲染器 + 核心注册表**（`renderer.tsx` 254 + `registry.tsx` 928 行，26 核心组件）、第 3b 步 **扩展 33 组件注册表**（`registry-extended.tsx` 2,198 行，`toneRegistry` 覆盖 59 组件）与第 4 步 **8 渠道编译器**（`channels/` 11 文件 10,172 行：Feishu / DingTalk / WeCom / Slack / Discord / Teams / Telegram / Email + Anti-LCD 引擎/存储/防抖/交互循环）已完成；零 React / 零 Zod（NSH TSX 属于 NSH 原生运行时）。
-- **待办**：A2UI 1.0 / AG-UI / OpenUI 协议适配（以及按需评估的 chat / devtools / WebMCP 桥），随后文档站 GenUI 页与 W-14 done 收尾。
+- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）、第 2 步 **Tone catalog**（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,537 行）、第 3a 步 **NSH 渲染器 + 核心注册表**（`renderer.tsx` 254 + `registry.tsx` 928 行，26 核心组件）、第 3b 步 **扩展 33 组件注册表**（`registry-extended.tsx` 2,198 行，`toneRegistry` 覆盖 59 组件）、第 4 步 **8 渠道编译器**（`channels/` 11 文件 10,172 行：Feishu / DingTalk / WeCom / Slack / Discord / Teams / Telegram / Email + Anti-LCD 引擎/存储/防抖/交互循环）与第 5a 步 **A2UI 1.0 双向适配器**（`a2ui/` 3 文件 2,603 行）已完成；零 React / 零 Zod（NSH TSX 属于 NSH 原生运行时）。
+- **待办**：AG-UI、OpenUI 协议适配（以及按需评估的 chat / devtools / WebMCP 桥），随后文档站 GenUI 页与 W-14 done 收尾。
 
 ## 入口与导出
 
-`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts`、`./schema.ts`（12 导出）、`./registry.tsx`（含 `toneCoreRegistry` 与 59 组件 `toneRegistry`）、`./renderer.tsx` 与 `./channels/index.ts`（8 渠道编译器 + 引擎/存储/安全辅助/防抖，91 运行时导出）。纯 Node 测试直接导入 `core/index.ts` / `catalog.ts` / `schema.ts` / `channels/index.ts`（不经过 TSX 入口，Node 类型剥离不解析 JSX）。catalog 层模块：
+`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts`、`./schema.ts`（12 导出）、`./registry.tsx`（含 `toneCoreRegistry` 与 59 组件 `toneRegistry`）、`./renderer.tsx`、`./channels/index.ts`（8 渠道编译器 + 引擎/存储/安全辅助/防抖）与 `./a2ui/index.ts`（A2UI 1.0 双向适配器）。纯 Node 测试直接导入 `core/index.ts` / `catalog.ts` / `schema.ts` / `channels/index.ts` / `a2ui/index.ts`（不经过 TSX 入口，Node 类型剥离不解析 JSX）。catalog 层模块：
 
 | 模块 | 文件 | 内容 |
 |---|---|---|
@@ -82,6 +82,17 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - **Email 调色板单源**：`email.ts` 的上游 `@tone-ui/tokens` import 改指仓库唯一事实源 `../../../../../theme/schema/palettes.ts`（与上游 `packages/tokens/src/schema/palettes.ts` 字节一致），保持 light/dark 色彩零漂移。
 - **审计豁免**：渠道编译器输出外部协议载荷（卡片 JSON/SVG/HTML），内含协议必需颜色字面量、`prompt()` 方法名、守卫文本中的禁用字段名及渠道消息 emoji 标记（非 NSH UI 图标）→ 11 个渠道文件加入 `scripts/tone.mjs` `ENGINE_FILES`，TONE-013 同步对引擎文件跳过（原因记录于 `docs/decisions.md` D-120）。
 
+## 协议适配（第 5 步）
+
+### 第 5a 步：A2UI 1.0 双向适配器（`a2ui/`）
+
+`packages/tone/src/genui/a2ui/`（3 文件 2,603 行：`adapter.ts` 2,286、`types.ts` 280、`index.ts` 37）从上游逐文件移植，仅依赖 `../core/`：
+
+- **Agent → Renderer**：`createToneA2UIAdapter` 处理 `createSurface`、`surfaceUpdate` / `updateComponents`（同时接受 wrapped `{ id, component: { Card: {...} } }`、flat discriminator `{ id, component: "Card", ... }` 与显式 `{ id, type, props, children }` 三种组件形态）、`dataModelUpdate` / `updateDataModel`（RFC 6901 指针增量 + v0.8 `contents`）、`beginRendering`（设置 root 并激活 surface）、`deleteSurface`；支持 A2UI 模板 children（`{ componentId, path }` → Tone `$repeat`）与 JSONL 流式分块 `pushChunk`/`endStream`。
+- **Renderer → Agent**：`buildUserActionMessage(surfaceId, componentId, actionName, context, state, options)` 构造 userAction 消息；`sendDataModel` 为真时附带经脱敏的 surface 数据模型快照；`toneSpecToA2UIMessages` 将 ToneSpec 转为 A2UI 消息序列。
+- **安全闸**：指针/key/payload 中的 `__proto__` / `constructor` / `prototype` 一律拦截；所有 URL prop（`href`/`src`/`url`/`to`/`imageUrl` 等）经 `isSafeCatalogUrl` 校验，`javascript:`/`data:`/`vbscript:` 及控制字符混淆被拦截（`A2UISecurityError` + `UNSAFE_URL` 诊断）；多 surface 状态完全隔离（`Map<string, InternalSurface>`）。
+- 导出：`nsh-tone/genui` 增 `export * from "./a2ui/index.ts"`。
+
 ## 安全模型（与上游一致）
 
 - 模型输出仅为 JSON spec；**不执行 eval/Function/模型提供的正则**：表达式只有白名单内的 `$state`/`$bindState`/`$event`/`$template`/`$cond`/`$item`/`$index`/`$fn`，`$fn` 只允许注册表白名单函数。
@@ -90,6 +101,11 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - 资源上限：spec 深度 32、渲染节点 500、watch 级联 10、数组长度 10,000、流缓冲上限 2 MiB。
 
 ## 验证
+
+### 第 5a 步（A2UI 1.0 双向适配器）
+
+- `tests/genui-a2ui.test.ts`（上游 vitest 6 测试移植到 `node:test` + `tests/helpers/expect.ts` 共享断言 shim）：**6/6** 通过（4 suites）——createSurface → surfaceUpdate（wrapped + explicit + flat 混合）→ dataModelUpdate（RFC 6901 + contents）→ beginRendering → deleteSurface 全生命周期与 `getSurfaceSpec` 状态；模板 repeat children 与 11 字符分块 JSONL 流；原型污染（`/__proto__/polluted`、`/constructor/prototype`、禁用 payload key）阻断；javascript/data/vbscript 与控制字符混淆 URL 在组件 prop 与 userAction 上拦截（4 条 `UNSAFE_URL` 诊断 + `A2UISecurityError`）；多 surface 并发隔离；`createToneRendererRuntime` + `buildUserActionMessage` 的 Agent → Runtime → User press → userAction → Agent 完整回环（含 `sendDataModel` 快照与 `a2uiClientDataModel` 元数据）。
+- `tests/package.test.ts` 4/4（断言 `./a2ui/index.ts` 导出与 3 文件存在）；`tests/package-check` 更新 `pkg-genui` = `59,8,destructive,true,function,registry,59,ext,function-8-slack,a2ui`（`nsh check` + `nsh test` 1/1）；`tests/genui-channels.test.ts` 改用共享 `tests/helpers/expect.ts` 后 26/26；`node scripts/tone.mjs audit` 493 文件 0 MUST/SHOULD。
 
 ### 第 4 步（8 渠道编译器）
 
@@ -130,6 +146,7 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 ## 与 Tone 的差异（core + catalog 阶段）
 
 - **零 Zod / 零 React**：上游 `core/` 已与 Zod/React 解耦；catalog 的上游 Zod 4 定义改由 `schema.ts` 手写 builder 承载，`catalog-extended.ts` 仅改 import；`defineToneCatalog` / `toA2UICatalog` / `toJsonSchema` / `prompt` / `extend` 为本地 TS 实现并保持与上游 API/语义一致（包括 prompt 过滤并集、A2UI 1.0 结构）。上游 `catalog-extended.ts` 的组件定义与 `catalog.ts` 的组件/动作/rules 声明逐字沿用，避免语义漂移。
+- **A2UI 适配器**：`a2ui/` 3 文件逐文件移植（2,603 行），零源码改动；测试从 vitest 移植到 `node:test` + `tests/helpers/expect.ts`。
 - **渠道编译器**：`channels/` 11 个文件逐文件移植（10,172 行），唯一源码改动是 `email.ts` 调色板 import 指向本地 `theme/schema/palettes.ts`（与上游 tokens schema 字节等同）；测试从 vitest 改为 `node:test`，协议载荷/交互语义不变。
 - **prompt 体积**：上游 compact prompt 未做 10k 约束；本地实现将组件与动作压行并缩短 `whenToUse`/`avoidWhen`，核心 catalog compact 9,725 字符（verbose 28,179，ratio 0.345），仍保留 7 条 rules 与全部动作风险提示。
 - **v1.3.0 元数据**：catalog 版本沿用上游 `1.3.0` 与 `Tone UI Generative Catalog` 名称（`docs/decisions.md` 的占位命名 P-001 不影响 catalog 版本字段）。
@@ -137,5 +154,5 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 
 ## 下一步（W-14 拆分）
 
-1. **协议适配**：A2UI 1.0、AG-UI、OpenUI 兼容桥（纯变换 + 测试）。
+1. **协议适配（续）**：AG-UI、OpenUI 兼容桥（纯变换 + 测试）。
 2. **收尾**：文档站 GenUI 页、决策记录、workstream 证据与 `done` 门禁（按需再评估 chat / devtools / WebMCP 桥）。

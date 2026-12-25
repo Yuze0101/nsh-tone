@@ -1,9 +1,9 @@
 // W-14 GenUI channel compiler tests — 8 channel compilers (Feishu/DingTalk/WeCom/Slack/
 // Discord/Teams/Telegram/Email) ported from Tone's @tone-ui/json-render (MIT).
-// Adapted from upstream vitest suite to node:test + node:assert.
+// Adapted from upstream vitest suite to node:test + shared expect shim.
 // Run: node --test tests/genui-channels.test.ts
 import { describe, it } from "node:test";
-import assert from "node:assert/strict";
+import { expect } from "./helpers/expect.ts";
 import {
   TONE_SAND_CANVAS_SCHEMA,
   TONE_STATUS_SCHEMA,
@@ -58,37 +58,6 @@ import {
   type ToneChannelId,
 } from "../packages/tone/src/genui/channels/index.ts";
 
-// ── Minimal vitest-compatible `expect` over node:assert (matchers used by the suite) ──
-function createExpect(actual: any, negate = false): any {
-  const check = (cond: boolean, message: string) => {
-    if (negate ? cond : !cond) assert.fail(message);
-  };
-  const matchers: Record<string, (...args: any[]) => void> = {
-    toBe: (expected) => check(Object.is(actual, expected), `expected ${String(actual)} to be ${String(expected)}`),
-    toEqual: (expected) => {
-      let ok = true;
-      try { assert.deepStrictEqual(actual, expected); } catch { ok = false; }
-      check(ok, `expected ${JSON.stringify(actual)} to equal ${JSON.stringify(expected)}`);
-    },
-    toContain: (item) => {
-      const ok = typeof actual === "string" || Array.isArray(actual) ? actual.includes(item) : false;
-      check(ok, `expected ${JSON.stringify(actual)} to contain ${JSON.stringify(item)}`);
-    },
-    toMatch: (pattern) => {
-      const ok = typeof actual === "string" && (pattern instanceof RegExp ? pattern.test(actual) : actual.includes(String(pattern)));
-      check(ok, `expected ${JSON.stringify(actual)} to match ${String(pattern)}`);
-    },
-    toHaveLength: (len) => check(actual?.length === len, `expected length ${String(actual?.length)} to be ${len}`),
-    toBeDefined: () => check(actual !== undefined, "expected value to be defined"),
-    toBeUndefined: () => check(actual === undefined, `expected ${JSON.stringify(actual)} to be undefined`),
-    toBeTruthy: () => check(Boolean(actual), `expected ${JSON.stringify(actual)} to be truthy`),
-    toBeGreaterThan: (n) => check(actual > n, `expected ${String(actual)} > ${n}`),
-    toBeGreaterThanOrEqual: (n) => check(actual >= n, `expected ${String(actual)} >= ${n}`),
-    toBeLessThanOrEqual: (n) => check(actual <= n, `expected ${String(actual)} <= ${n}`),
-  };
-  return { ...matchers, get not() { return createExpect(actual, !negate); } };
-}
-const expect: any = (actual: any) => createExpect(actual);
 
 // ── Shared Rich Fixture Spec (Dashboard + Charts + Table + Form + Repeat + $fn) ─
 

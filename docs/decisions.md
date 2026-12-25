@@ -1018,3 +1018,12 @@
   - W-14 仍为 `in_progress`：剩余 A2UI 1.0 / AG-UI / OpenUI 协议适配与文档站/收尾（chat/devtools/WebMCP 视需要评估）。
 - **理由**：8 个 IM/Email 渠道是 GenUI「一套 spec → 任意渠道原生卡片」的核心输出面，纯 TS 零依赖可同时跑在 Node 与 NSH；逐文件移植保留协议细节与安全测试覆盖，仅替换调色板来源保持单一事实源。
 - **证据**：`packages/tone/src/genui/channels/*`、`packages/tone/src/genui/index.ts`、`tests/genui-channels.test.ts`（26/26）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 490 文件 0 违规、全量 `node scripts/run-tests.ts` ALL PASS 21/21、strict gate PASS（127/222）。
+
+### D-121 GenUI A2UI 1.0 双向适配器移植（P2 W-14 第 5a 步，2026-12-25）
+- **决定**：
+  - 新增 `packages/tone/src/genui/a2ui/`（3 文件 2,603 行：`adapter.ts` 2,286、`types.ts` 280、`index.ts` 37）：上游 `a2ui/` 逐文件移植，严格零外部依赖（仅复用 `../core/`）。
+  - `genui/index.ts` 增 `export * from "./a2ui/index.ts"`；`nsh-tone/genui` 导出 `createToneA2UIAdapter`、`toneSpecToA2UIMessages`、`buildUserActionMessage`、`A2UISecurityError` 及全部 A2UI 类型。
+  - 测试：新增共享 `tests/helpers/expect.ts`（node:assert 上的 vitest 风格断言，含 `.not`、`toThrowError`、`toMatchObject` 与 mock 断言）；新增 `tests/genui-a2ui.test.ts`（上游 6 测试移植，**6/6** 通过）；`tests/genui-channels.test.ts` 改用共享 helper 后仍 26/26。`tests/package.test.ts` 增断言 a2ui 导出与 3 文件存在；`tests/package-check` `pkg-genui` 追加 `,a2ui`（`nsh check` + `nsh test` 1/1）。
+  - W-14 仍为 `in_progress`：剩余 AG-UI 与 OpenUI 协议适配、文档站/收尾。
+- **理由**：A2UI 1.0 是上游 Agent↔Renderer 的标准协议面，覆盖 createSurface/surfaceUpdate/dataModelUpdate/beginRendering/deleteSurface 与 userAction 回环，逐文件移植保留三形态组件解析、模板 repeat、流式分块与安全闸行为不变。
+- **证据**：`packages/tone/src/genui/a2ui/*`、`packages/tone/src/genui/index.ts`、`tests/genui-a2ui.test.ts`（6/6）、`tests/helpers/expect.ts`、`tests/genui-channels.test.ts`（26/26）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 493 文件 0 违规。
