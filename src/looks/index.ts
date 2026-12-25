@@ -101,3 +101,4 @@ export * from "./qr-code";
 export * from "./transition-panel";
 export * from "./page-transition";
 export * from "./animated-list";
+export * from "./wheel-picker";
