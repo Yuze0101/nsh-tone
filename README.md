@@ -112,8 +112,9 @@ embedded WOFF2 base64 + runtime `registerFont` (D-020).
   (reserved empty modules until P3 / P2), `nsh-tone/genui` (W-14 core runtime,
   zero-Zod Tone catalog, NSH spec renderer, full 59-component registry, 8
   channel compilers, the A2UI 1.0 adapter, the AG-UI SSE adapter and the
-  OpenUI library/compat bridge exported), and
-  `nsh-tone/fonts*`. See `docs/packaging.md`.
+  OpenUI library/compat bridge exported), `nsh-tone/behaviors` (W-15
+  retained headless SDK utilities: approval gate, 2D grid focus, reorder and
+  focus-recovery supplement), and `nsh-tone/fonts*`. See `docs/packaging.md`.
 - `node scripts/tone.mjs init [DIR]` (the `nsh-tone init` scaffold) creates a
   TSX app with `nsh init --template ts` when needed, then writes `theme`
   (relative path to `theme/tone.theme.json`), merges the generated `tailwind`
