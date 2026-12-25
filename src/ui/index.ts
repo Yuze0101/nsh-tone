@@ -90,3 +90,4 @@ export * from "./callout";
 export * from "./descriptions";
 export * from "./kpi-card";
 export * from "./timeline";
+export * from "./prompt-composer";
