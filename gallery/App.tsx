@@ -96,6 +96,7 @@ import { PromptComposerDemo } from "./src/demos/prompt-composer";
 import { ChatMessageDemo } from "./src/demos/chat-message";
 import { ToolTraceDemo } from "./src/demos/tool-trace";
 import { ApprovalCardDemo } from "./src/demos/approval-card";
+import { ModelSwitcherDemo } from "./src/demos/model-switcher";
 import {
   ToneApp,
   ToneInput,
@@ -615,6 +616,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Approval Card 操作审批卡" hint="risk edges · scope · params · reject">
             <ApprovalCardDemo />
+          </GalleryCard>
+          <GalleryCard title="Model Switcher 模型切换器" hint="grouped listbox · search · params · sheet">
+            <ModelSwitcherDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

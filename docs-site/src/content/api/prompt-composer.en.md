@@ -148,7 +148,7 @@ export interface ToneModelParams { temperature?: number; reasoning?: boolean }
 | `onSelectSlashCommand` | `(command: ToneSlashCommand) => void` | — | Selection callback; no text is inserted when given |
 | `onSelectMention` | `(mention: ToneMentionChip) => void` | — | Selection callback; no text is inserted when given |
 | `models` / `model` / `onModelChange` | `ReadonlyArray<ToneModelOption>` / `string` / `(m: string) => void` | — | Model picker shown when all three are given |
-| `modelParams` / `onModelParamsChange` | `ToneModelParams` / `(next: ToneModelParams) => void` | — | Accepted for parity (parameter panel awaits `model-switcher`) |
+| `modelParams` / `onModelParamsChange` | `ToneModelParams` / `(next: ToneModelParams) => void` | — | Accepted for parity; temperature/reasoning tuning lives in the standalone `ToneModelSwitcher` |
 | `contextPercent` | `number` | — | Context usage percent (clamped 0–100) |
 | `stickyKeyboard` | `boolean` | — | Accepted for parity (NSH keeps focused inputs above the keyboard) |
 | `locale` | `string` | NSH `locale()` | `zh*` prefix → Chinese copy |
@@ -282,10 +282,10 @@ Test id suffixes: `-menu` (`-menu-heading`, `-menu-option-${index}` with
   outside-press dismissal or modal stack — the menu closes when the trigger
   token disappears, on the next edit, or on blur.
 - **Model parameter panel**: Tone's full model switcher includes
-  temperature/reasoning controls; NSH currently uses an inline
-  `ToneDropdownMenu` radio menu for model selection and accepts
-  `modelParams`/`onModelParamsChange` for parity until a standalone
-  `model-switcher` atom exists.
+  temperature/reasoning controls; NSH uses an inline `ToneDropdownMenu` radio
+  menu for model selection and accepts `modelParams`/`onModelParamsChange`
+  for parity — the standalone `ToneModelSwitcher` (model-switcher) provides
+  the searchable grouped list and temperature/reasoning parameter block.
 - **Context ring**: Tone uses the standalone ProgressRing component; NSH draws
   a local 16pt Canvas ring (ProgressRing is a separate pending atom).
 - **Glyphs**: the bundled Lucide subset lacks paperclip, volume-2, square and

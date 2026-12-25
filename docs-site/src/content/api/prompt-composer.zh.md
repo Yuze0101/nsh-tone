@@ -134,7 +134,7 @@ export interface ToneModelParams { temperature?: number; reasoning?: boolean }
 | `onSelectSlashCommand` | `(command: ToneSlashCommand) => void` | — | 选中命令回调；提供时不插入文本 |
 | `onSelectMention` | `(mention: ToneMentionChip) => void` | — | 选中引用回调；提供时不插入文本 |
 | `models` / `model` / `onModelChange` | `ReadonlyArray<ToneModelOption>` / `string` / `(m: string) => void` | — | 同时提供时显示模型选择菜单 |
-| `modelParams` / `onModelParamsChange` | `ToneModelParams` / `(next: ToneModelParams) => void` | — | 接收保留（参数面板待 `model-switcher` 原子） |
+| `modelParams` / `onModelParamsChange` | `ToneModelParams` / `(next: ToneModelParams) => void` | — | 接收保留；温度/深度思考调节由独立 `ToneModelSwitcher` 提供 |
 | `contextPercent` | `number` | — | 上下文占用百分比（0–100 截断） |
 | `stickyKeyboard` | `boolean` | — | 接受保留（NSH 自动保持聚焦输入在软键盘上方） |
 | `locale` | `string` | NSH `locale()` | `zh*` 前缀 → 中文文案 |
@@ -254,8 +254,9 @@ export interface ToneModelParams { temperature?: number; reasoning?: boolean }
   （NSH 行为），无 `preventDefault`；无外部点击关闭/模态栈，仅触发词消失、
   再次编辑或失焦后关闭。
 - **模型参数面板**：Tone 的完整模型切换器含 temperature/reasoning 控件；
-  NSH 当前以行内 `ToneDropdownMenu` 单选菜单实现模型选择，`modelParams`/
-  `onModelParamsChange` 仅接收保留，待独立 `model-switcher` 原子实现参数面板。
+  NSH 以行内 `ToneDropdownMenu` 单选菜单实现模型选择，`modelParams`/
+  `onModelParamsChange` 仅接收保留——独立 `ToneModelSwitcher`（model-switcher）
+  提供可搜索分组列表与温度/深度思考参数区。
 - **上下文环**：Tone 使用独立 ProgressRing 组件；NSH 在本地以 16pt Canvas
   画环（ProgressRing 原子另列待办）。
 - **字形**：内置 Lucide 子集无 paperclip、volume-2、square、circle，回形针、

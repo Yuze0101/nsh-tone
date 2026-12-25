@@ -146,13 +146,13 @@ agent-tree	pattern	Agent Tree	多智能体执行树	ToneAgentTree	blocks	ai	-	-	
 token-meter	pattern	Token Meter	Token 用量条	ToneTokenMeter	blocks	ai	-	-	P2	todo						todo	
 sources-bar	pattern	Sources Bar	引用来源条	ToneSourcesBar	blocks	ai	-	-	P2	todo						todo	
 agent-plan-card	pattern	Agent Plan Card	任务规划清单	ToneAgentPlanCard	blocks	ai	-	-	P2	todo						todo	
-model-switcher	component	Model Switcher	模型切换器	ToneModelSwitcher	blocks	ai	B	Menu/Select	P1	in_progress						todo	
+model-switcher	component	Model Switcher	模型切换器	ToneModelSwitcher	blocks	ai	B	Menu/Select	P1	done	packages/tone/src/looks/model-switcher.ts;packages/tone/src/ui/model-switcher.tsx;packages/tone/src/looks/index.ts;packages/tone/src/ui/index.ts	tests/components/model-switcher.test.tsx;tests/components/entries/model-switcher.tsx;tests/components/entries/model-switcher-mobile.tsx	gallery/src/demos/model-switcher.tsx;gallery/src/shots/model-switcher.tsx;gallery/App.tsx	docs-site/src/content/api/model-switcher.zh.md;docs-site/src/content/api/model-switcher.en.md	docs/screenshots/model-switcher/light.png;docs/screenshots/model-switcher/dark.png	pass	ToneModelSwitcher · secondary trigger (label, neutral badge, rotating chevron, sm/md, disabled) · 288pt paper popover or mobileSheet bottom ToneSheet <768pt · sm search well with clear + grouped 240pt listbox (10pt rows, badge, description, mono context, check) · temperature slider (0–2, 0.7) + reasoning switch · focus-based Down/Up/Home/End/Enter/Escape keyboard nav skipping disabled · zh/en copy, empty/no-match, placeholder · dark · 4/4 tests; shared ToneModelOption/ToneModelParams with prompt-composer
 artifact-canvas	pattern	Artifact Canvas	产物分屏画布	ToneArtifactCanvas	blocks	ai	-	-	P2	todo						todo	
 chat-thread	pattern	Chat Thread	对话流	ToneChatThread	blocks	ai	-	-	P2	todo						todo	
 tool-call-card	pattern	Tool Call Card	工具调用卡	ToneToolCallCard	blocks	ai	-	-	P2	todo						todo	
 context-tray	pattern	Context Tray	上下文用量面板	ToneContextTray	blocks	ai	-	-	P2	todo						todo	
 agent-graph	pattern	Agent Graph	智能体编排图	ToneAgentGraph	blocks	ai	-	-	P2	todo						todo	
-thinking-shimmer	component	Thinking Shimmer	思考微光文案	ToneThinkingShimmer	blocks	ai	B	View (animate-pulse)	P1	todo						todo	
+thinking-shimmer	component	Thinking Shimmer	思考微光文案	ToneThinkingShimmer	blocks	ai	B	View (animate-pulse)	P1	in_progress						todo	
 glass	pattern	Overlay Glass	浮层玻璃	ToneGlass	core	fluid-mobile	-	-	P2	todo						todo	
 glass-pill	pattern	Glass Pill	玻璃胶囊	ToneGlassPill	core	fluid-mobile	-	-	P2	todo						todo	
 progressive-blur	pattern	Progressive Blur	渐进模糊	ToneProgressiveBlur	core	fluid-mobile	-	-	P2	todo						todo	

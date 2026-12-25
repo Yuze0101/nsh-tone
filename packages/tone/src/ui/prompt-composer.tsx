@@ -43,13 +43,15 @@ import {
   toneColor,
   type ToneAttachmentKind,
   type ToneMentionKind,
+  type ToneModelOption,
+  type ToneModelParams,
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
 import { ToneBadge } from "./badge";
 import { ToneButton } from "./button";
 import { ToneDropdownMenu, type ToneMenuItem } from "./dropdown-menu";
 
-export type { ToneAttachmentKind, ToneMentionKind };
+export type { ToneAttachmentKind, ToneMentionKind, ToneModelOption, ToneModelParams };
 
 export interface ToneMentionChip {
   /** Stable id used for testIDs and remove callbacks. */
@@ -84,22 +86,6 @@ export interface ToneSlashCommand {
   description?: string;
   /** Optional leading glyph (JSX). */
   icon?: JSX.Element;
-}
-
-export interface ToneModelOption {
-  value: string;
-  label: string;
-  group?: string;
-  provider?: string;
-  description?: string;
-  contextWindow?: string;
-  badge?: string;
-  disabled?: boolean;
-}
-
-export interface ToneModelParams {
-  temperature?: number;
-  reasoning?: boolean;
 }
 
 export interface TonePromptComposerProps {
