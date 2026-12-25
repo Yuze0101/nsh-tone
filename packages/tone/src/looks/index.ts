@@ -81,3 +81,4 @@ export * from "./model-switcher";
 export * from "./thinking-shimmer";
 export * from "./mobile-search-bar";
 export * from "./index-bar";
+export * from "./infinite-scroll";

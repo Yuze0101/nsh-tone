@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 96/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 72/92 条目，总完成 107/222
-- **上一个完成**：`index-bar`（ToneIndexBar）—— 字母索引栏：固定高度卡片列表、吸顶区段标题、46pt 行（标签 + 等宽 meta）与自定义 renderItem、右侧 24pt 索引栏（当前键 accent-solid、roving 焦点、按下/拖动与 Arrow/Home/End 夹取跳转）、滚动联动（顶部 +4pt / 底部末节 / 程序化跳转保护）、56pt 玻璃指示气泡（polite、550/320ms 隐藏）、动态区段、中英文案与深浅色；4/4 测试、760×465 双色截图、双语文档、画廊 Index Bar 卡片
-- **下一个**：`infinite-scroll`（触底无限加载，P1 原子，bucket B List/Scroll onScroll；已置 in_progress）
+- **进度**：components 97/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 73/92 条目，总完成 108/222
+- **上一个完成**：`infinite-scroll`（ToneInfiniteScroll）—— 触底无限加载：48pt 居中哨兵行四态（加载中 status/polite + sm 旋转器；错误 alert 包装 + refresh-cw 重试按钮；到底 260pt 细线导轨；空闲 Load more）、`scrollOffset`/`viewportHeight` + `onLayout` + rAF 延迟自动触发、异步内部追踪/in-flight 去重/错误锁存与重试/外部 error/受控 loading/disabled、中英与深色 token；5/5 测试、760×506 双色截图、双语文档、画廊 Infinite Scroll 卡片
+- **下一个**：`number-keyboard`（安全数字键盘 ToneNumberKeyboard，P1 原子，bucket B View + Button grid；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，107/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，108/222 done）
 
 ## 已完成
 
@@ -116,6 +116,7 @@
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 | kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
+| infinite-scroll | 2026-12-25 | `packages/tone/src/ui/infinite-scroll.tsx`、`packages/tone/src/looks/infinite-scroll.ts`、`tests/components/{infinite-scroll.test.tsx,entries/infinite-scroll.tsx}`、`gallery/src/{demos,shots}/infinite-scroll.tsx`、`docs-site/src/content/api/infinite-scroll.{zh,en}.md`、`docs/screenshots/infinite-scroll/{light,dark}.png`、D-096 | ToneInfiniteScroll：四态哨兵、rAF 延迟阈值自动加载、错误锁存/重试、外部 error、受控 loading、disabled、中英与深色；5/5 测试、760×506 双色截图、双语文档、画廊 Inf Scroll 卡片、audit 387 文件 0 违规 |
 | index-bar | 2026-12-25 | `packages/tone/src/ui/index-bar.tsx`、`packages/tone/src/looks/index-bar.ts`、`tests/components/{index-bar.test.tsx,entries/index-bar.tsx}`、`gallery/src/{demos,shots}/index-bar.tsx`、`docs-site/src/content/api/index-bar.{zh,en}.md`、`docs/screenshots/index-bar/{light,dark}.png`、D-095 | ToneIndexBar：卡片列表/吸顶标题/46pt 行/renderItem、右侧索引栏与拖动/键盘/滚动联动、玻璃气泡、动态区段、中英与深色；4/4 测试、760×465 双色截图、双语文档、画廊 Index Bar 卡片、audit 383 文件 0 违规 |
 | mobile-search-bar | 2026-12-25 | `packages/tone/src/ui/mobile-search-bar.tsx`、`packages/tone/src/looks/mobile-search-bar.ts`、`tests/components/{mobile-search-bar.test.tsx,entries/mobile-search-bar.tsx}`、`gallery/src/{demos,shots}/mobile-search-bar.tsx`、`docs-site/src/content/api/mobile-search-bar.{zh,en}.md`、`docs/screenshots/mobile-search-bar/{light,dark}.png`、D-094 | ToneMobileSearchBar：药丸域聚焦光环/清空/取消、发现药丸与 listbox 建议、keymap 导航、IME 保护、中英与深色；4/4 测试、760×395 双色截图、双语文档、画廊 Mobile Search Bar 卡片、audit 379 文件 0 违规 |
 | thinking-shimmer | 2026-12-25 | `packages/tone/src/ui/thinking-shimmer.tsx`、`packages/tone/src/looks/thinking-shimmer.ts`、`tests/components/{thinking-shimmer.test.tsx,entries/thinking-shimmer.tsx}`、`gallery/src/{demos,shots}/thinking-shimmer.tsx`、`docs-site/src/content/api/thinking-shimmer.{zh,en}.md`、`docs/screenshots/thinking-shimmer/{light,dark}.png`、D-093 | ToneThinkingShimmer：脉动 muted 标签 + 可选等宽时长、单行截断、polite 状态区、响应式/深色；3/3 测试、760×291 双色截图、双语文档、画廊 Thinking Shimmer 卡片、audit 375 文件 0 违规 |
@@ -128,7 +129,7 @@
 
 ## 进行中
 
-- `infinite-scroll`（ToneInfiniteScroll，2026-12-25 起）：P1 原子，bucket B List/Scroll onScroll；下一步读档上游 Tone InfiniteScroll 并实现触底无限加载 + 测试 + demo/截图/双语文档
+- `number-keyboard`（ToneNumberKeyboard，2026-12-25 起）：P1 原子，bucket B View + Button grid；下一步读档上游 Tone NumberKeyboard 并实现安全数字键盘 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -142,6 +143,12 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #97：`infinite-scroll`（ToneInfiniteScroll）
+- 实现：新 look `packages/tone/src/looks/infinite-scroll.ts`（`infiniteScrollLook`：48pt 居中根行、加载行/文案、错误换行行、260pt 到底导轨、1pt 细线、非收缩文本；纯函数 `resolveInfiniteScrollCopy`（`??` 覆盖、zh/en 四文案）/`resolveInfiniteScrollThreshold`/`shouldTriggerInfiniteScroll`/`formatInfiniteScrollError`/`resolveInfiniteScrollDisplayError`/`resolveInfiniteScrollState`）。新 UI `packages/tone/src/ui/infinite-scroll.tsx`（`ToneInfiniteScroll` + 别名；View/Text + ToneSpinner sm + ToneButton secondary/ghost sm `refresh-cw`：加载/错误/到底/空闲四态与 role status/alert、polite/alert 名；保留 Tone props 并新增 `scrollOffset`/`viewportHeight`/`accessibilityLabel`/`testID`；`scrollOffset`/`viewportHeight` + 哨兵 `onLayout` 顶部替代 IntersectionObserver/scrollRootRef；rAF 延迟检查避免追加行后过期偏移重复加载；in-flight 去重；受控 loading；`untracked` 清除锁存错误避免追踪回环；外部 error、disabled 阻止自动与手动；ime noop）。排查记录：错误锁存清除 effect 曾读取 `internalError()` 导致错误刚写入即被清并自动循环重试，改 `untracked` 修复；自动效应改为帧延迟后在 `onLayout` 更新后判断，首次加载后不再立即多触发一页。
+- 测试：`tests/components/infinite-scroll.test.tsx` 5/5（纯函数；静态浅色四态布局/排版/无障碍/自定义标签/中文；近底自动加载、错误锁存不循环、手动重试、手动加载、普通拒绝默认文案、End feed 清错误与到底导轨；外部错误字符串/布尔、受控 loading、disabled 暂停与恢复；深色 token）。全量 run-tests 17/17。
+- Demo/截图：`gallery/src/demos/infinite-scroll.tsx`（220pt 有界 Scroll 8 行 + threshold 40 + 360ms 加载器 + Error/Reset 与计数；`locale="en"`）、`gallery/src/shots/infinite-scroll.tsx` 760×506（8 张状态卡 en/zh loading/error/end/idle，静态示例禁用触发；web trim 内容底 482+24 定高并目检双色，英文卡显式 `locale="en"` 避免系统中文 locale 影响）、`gallery/App.tsx` 新增 **Infinite Scroll 触底无限加载** 卡片（画廊高度 headless 18310→18670 / web 17640→18000、footer y=18265→18627）；gallery 双色重拍目检、Screenshots.test 新增与高度更新、`scripts/screenshot.ts` EXPECTED、`gallery/App.test.tsx`、`tests/gallery.test.ts`。
+- 文档/门禁：`docs-site/src/content/api/infinite-scroll.{zh,en}.md`（order 97 group core；类型、API 全表、look 导出、行为与无障碍、实测、与 Tone 差异）；D-096；look-guard 3/3、audit 387 文件 0 违规、`nsh check`、gallery 测试、`progress.mjs --check --strict` PASS（108/222）；下一项 `number-keyboard` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #96：`index-bar`（ToneIndexBar）
 - 实现：新 look `packages/tone/src/looks/index-bar.ts`（`indexBarLook`：卡片根、滚动/内容预留 32pt、区段、吸顶 31pt 标题与 13/600 lh18 文本、46pt 行与分隔线/hover/focusRing、14/500 标签与 13/400 等宽 meta、右侧 24pt 索引栏与 20pt flex 键、当前 accent-solid/on-accent 12/600 文本、hover 次要→ink、56pt `glassSurfaceLook("floating")` 气泡与 22.5/600 文本；纯函数 `resolveIndexBarRailLabel`/`resolveIndexBarRailIndex`/`resolveIndexBarAtBottom`/`resolveIndexBarActiveIndex`/`resolveIndexBarKeyTarget`；`INDEX_BAR_DEFAULT_HEIGHT = 360`）。新 UI `packages/tone/src/ui/index-bar.tsx`（`ToneIndexBar` + 别名；View/Text + Scroll + `<Each>` 保持区段/行/键节点 + `<If>` 气泡：`ScrollRef` 立即跳转、`onLayout` 记录区段偏移、`role="group"/"header"/"navigation"/"button"`/current、roving focus + 立即/延迟聚焦、按下/拖动/鼠标进入移动离开/抬起与拖动清理、550/320ms 气泡隐藏、滚动顶部 +4pt 与底部末节、程序化跳转 120ms 保护、动态区段静默重置、`style`/`class`/`accessibilityLabel`/`testID`）。关键排查：数组 `.map()` 渲染的键节点在 `activeIndex` 变化时被重建导致 `onPressUp`/`onPress` 丢失与 ref 重复 mount；改用 `<Each>` 后保持节点，press 与键盘/拖动正常。
