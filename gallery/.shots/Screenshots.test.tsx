@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 19810 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 19956 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 19810 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 19956 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1743,5 +1743,21 @@ test("navigation-menu dark screenshot", async () => {
   await app.waitFor("id:shot-nm-panel-0", { timeout: 5000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/navigation-menu/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("progress-ring light screenshot", async () => {
+  const app = await open("../src/shots/progress-ring.tsx", { colorScheme: "light", width: 760, height: 440 });
+  await app.waitFor("text:ToneProgressRing", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/progress-ring/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("progress-ring dark screenshot", async () => {
+  const app = await open("../src/shots/progress-ring.tsx", { colorScheme: "dark", width: 760, height: 440 });
+  await app.waitFor("text:ToneProgressRing", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/progress-ring/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

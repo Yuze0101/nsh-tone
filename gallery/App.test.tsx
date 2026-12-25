@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20836 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20836 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20836 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1278,7 +1278,7 @@ test("gallery dialog and sheet demos open and close", async () => {
 });
 
 test("gallery signature pad demo draws a stroke, exports PNG and clears", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20836 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-sp-status")[0]).toBe("Sign above · drag to draw · exports 0");
   await app.drag("id:demo-sp-pad-canvas", { x: 60, y: 20 });
@@ -1292,7 +1292,7 @@ test("gallery signature pad demo draws a stroke, exports PNG and clears", async 
 });
 
 test("gallery tour demo navigates steps, finishes and skips", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20836 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · idle");
   await app.press("id:demo-tour-start");
@@ -1332,7 +1332,7 @@ test("gallery tour demo navigates steps, finishes and skips", async () => {
 });
 
 test("gallery navigation menu demo opens panels and reports the selected entry", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20682 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20836 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Tokens");
   await app.press("id:demo-nm-trigger-0");
@@ -1349,4 +1349,23 @@ test("gallery navigation menu demo opens panels and reports the selected entry",
   await app.waitUntil(() => app.texts("id:demo-nm-status")[0] === "Active: ToneNote v3.4.2", {
     timeout: 2000,
   });
+});
+
+test("gallery progress ring demo reports thresholds and advances completion", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 20836 });
+  await app.waitFor("text:gallery-ready", { timeout: 15000 });
+  expect(app.texts("id:demo-prg-status")[0]).toBe("usage 72% · completion 70%");
+  expect(app.accessibility("id:demo-prg-usage")!.value).toBe("72%");
+  expect(app.accessibility("id:demo-prg-completion")!.value).toBe("70%");
+  expect(app.accessibility("id:demo-prg-orbit")!.value).toBe("In progress");
+  expect(app.shows("id:demo-prg-orbit-readout")).toBe(false);
+  await app.press("id:demo-prg-preset-92");
+  await app.waitUntil(() => app.texts("id:demo-prg-status")[0] === "usage 92% · completion 70%", { timeout: 2000 });
+  expect(app.accessibility("id:demo-prg-usage")!.value).toBe("92%");
+  await app.press("id:demo-prg-advance");
+  await app.waitUntil(() => app.texts("id:demo-prg-status")[0] === "usage 92% · completion 85%", { timeout: 2000 });
+  expect(app.accessibility("id:demo-prg-completion")!.value).toBe("85%");
+  await app.press("id:demo-prg-advance");
+  await app.waitUntil(() => app.texts("id:demo-prg-status")[0] === "usage 92% · completion 100%", { timeout: 2000 });
+  expect(app.accessibility("id:demo-prg-completion")!.value).toBe("100%");
 });
