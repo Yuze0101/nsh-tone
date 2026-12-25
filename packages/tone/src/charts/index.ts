@@ -7,5 +7,7 @@
  */
 export * from "../looks/chart";
 export * from "../looks/line-area-chart";
+export * from "../looks/bar-chart";
 export * from "../ui/chart-sync";
 export * from "../ui/line-area-chart";
+export * from "../ui/bar-chart";

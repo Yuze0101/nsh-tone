@@ -122,3 +122,4 @@ export * from "./avatar";
 export * from "./virtual-data-grid";
 export * from "./chart-sync";
 export * from "./line-area-chart";
+export * from "./bar-chart";
