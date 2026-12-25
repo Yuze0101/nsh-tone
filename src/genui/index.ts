@@ -4,15 +4,18 @@
  *
  * Current W-14 slices: the framework-agnostic core runtime (spec engine,
  * whitelisted functions, streaming parser/repair, validation, renderer runtime
- * and event bus) plus the zero-Zod Tone UI catalog (59 components, 8 actions,
+ * and event bus), the zero-Zod Tone UI catalog (59 components, 8 actions,
  * strict prop/param/spec validation, prompt builders, JSON Schema / A2UI
- * catalog export and immutable `extend`).
+ * catalog export and immutable `extend`), and the NSH spec renderer +
+ * component registry (26 core components mapped to NSH Tone components).
  *
- * NSH renderer, channel compilers and protocol adapters follow in the
- * remaining W-14 steps.
+ * Extended registry coverage, channel compilers and protocol adapters follow
+ * in the remaining W-14 steps.
  */
 export * from "./core/index.ts";
 export * from "./catalog.ts";
+export * from "./registry.tsx";
+export * from "./renderer.tsx";
 export {
   Schema,
   z,
