@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 21008 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 21379 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 21008 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 21379 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1101,7 +1101,7 @@ test("form dark screenshot", async () => {
 });
 
 test("tree-select light screenshot", async () => {
-  const app = await open("../src/shots/tree-select.tsx", { colorScheme: "light", width: 760, height: 460 });
+  const app = await open("../src/shots/tree-select.tsx", { colorScheme: "light", width: 760, height: 509 });
   await app.waitFor("text:ToneTreeSelect", { timeout: 10000 });
   await app.press("role:combobox[Component]");
   await app.waitFor("role:tree", { timeout: 5000 });
@@ -1111,7 +1111,7 @@ test("tree-select light screenshot", async () => {
 });
 
 test("tree-select dark screenshot", async () => {
-  const app = await open("../src/shots/tree-select.tsx", { colorScheme: "dark", width: 760, height: 460 });
+  const app = await open("../src/shots/tree-select.tsx", { colorScheme: "dark", width: 760, height: 509 });
   await app.waitFor("text:ToneTreeSelect", { timeout: 10000 });
   await app.press("role:combobox[Component]");
   await app.waitFor("role:tree", { timeout: 5000 });
@@ -1457,7 +1457,7 @@ test("approval-card dark screenshot", async () => {
 });
 
 test("model-switcher light screenshot", async () => {
-  const app = await open("../src/shots/model-switcher.tsx", { colorScheme: "light", width: 760, height: 560 });
+  const app = await open("../src/shots/model-switcher.tsx", { colorScheme: "light", width: 760, height: 509 });
   await app.waitFor("text:ToneModelSwitcher", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/model-switcher/light.png");
@@ -1465,7 +1465,7 @@ test("model-switcher light screenshot", async () => {
 });
 
 test("model-switcher dark screenshot", async () => {
-  const app = await open("../src/shots/model-switcher.tsx", { colorScheme: "dark", width: 760, height: 560 });
+  const app = await open("../src/shots/model-switcher.tsx", { colorScheme: "dark", width: 760, height: 509 });
   await app.waitFor("text:ToneModelSwitcher", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/model-switcher/dark.png");
@@ -1709,7 +1709,7 @@ test("signature-pad dark screenshot", async () => {
 });
 
 test("tour light screenshot", async () => {
-  const app = await open("../src/shots/tour.tsx", { colorScheme: "light", width: 760, height: 460 });
+  const app = await open("../src/shots/tour.tsx", { colorScheme: "light", width: 760, height: 509 });
   await app.waitFor("text:ToneTour", { timeout: 10000 });
   await app.waitFor("id:shot-tour-card", { timeout: 5000 });
   await app.waitFor("id:shot-tour-spotlight", { timeout: 5000 });
@@ -1719,7 +1719,7 @@ test("tour light screenshot", async () => {
 });
 
 test("tour dark screenshot", async () => {
-  const app = await open("../src/shots/tour.tsx", { colorScheme: "dark", width: 760, height: 460 });
+  const app = await open("../src/shots/tour.tsx", { colorScheme: "dark", width: 760, height: 509 });
   await app.waitFor("text:ToneTour", { timeout: 10000 });
   await app.waitFor("id:shot-tour-card", { timeout: 5000 });
   await app.waitFor("id:shot-tour-spotlight", { timeout: 5000 });
@@ -1823,5 +1823,21 @@ test("page-transition dark screenshot", async () => {
   await app.waitFor("text:TonePageTransition", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/page-transition/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("animated-list light screenshot", async () => {
+  const app = await open("../src/shots/animated-list.tsx", { colorScheme: "light", width: 760, height: 509 });
+  await app.waitFor("text:ToneAnimatedList", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/animated-list/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("animated-list dark screenshot", async () => {
+  const app = await open("../src/shots/animated-list.tsx", { colorScheme: "dark", width: 760, height: 509 });
+  await app.waitFor("text:ToneAnimatedList", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/animated-list/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

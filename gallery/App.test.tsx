@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1278,7 +1278,7 @@ test("gallery dialog and sheet demos open and close", async () => {
 });
 
 test("gallery signature pad demo draws a stroke, exports PNG and clears", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-sp-status")[0]).toBe("Sign above · drag to draw · exports 0");
   await app.drag("id:demo-sp-pad-canvas", { x: 60, y: 20 });
@@ -1292,7 +1292,7 @@ test("gallery signature pad demo draws a stroke, exports PNG and clears", async 
 });
 
 test("gallery tour demo navigates steps, finishes and skips", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · idle");
   await app.press("id:demo-tour-start");
@@ -1332,7 +1332,7 @@ test("gallery tour demo navigates steps, finishes and skips", async () => {
 });
 
 test("gallery navigation menu demo opens panels and reports the selected entry", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Tokens");
   await app.press("id:demo-nm-trigger-0");
@@ -1352,7 +1352,7 @@ test("gallery navigation menu demo opens panels and reports the selected entry",
 });
 
 test("gallery progress ring demo reports thresholds and advances completion", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-prg-status")[0]).toBe("usage 72% · completion 70%");
   expect(app.accessibility("id:demo-prg-usage")!.value).toBe("72%");
@@ -1371,7 +1371,7 @@ test("gallery progress ring demo reports thresholds and advances completion", as
 });
 
 test("gallery rolling number demo rolls values, formats and trend", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-rn-status")[0]).toBe("value 1842.5 · trend auto");
   expect(app.accessibility("id:demo-rn-value")!.label).toBe("1,842.5 km");
@@ -1402,7 +1402,7 @@ test("gallery rolling number demo rolls values, formats and trend", async () => 
 });
 
 test("gallery qr code demo switches payload, style, exports and flags overflow", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-qr-status")[0]).toBe("preset url · style rounded · export none");
   expect(app.accessibility("id:demo-qr-main-canvas")!.label).toBe("QR code for https://tonenote.example/order/42");
@@ -1437,7 +1437,7 @@ test("gallery qr code demo switches payload, style, exports and flags overflow",
 });
 
 test("gallery transition panel demo steps forward/backward with direction, RTL and motion modes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tp-status")[0]).toBe("step 1/3 · dir 1 · en · motion full");
   expect(app.texts("id:demo-tp-page-1")[0]).toContain("1 · Tokens");
@@ -1471,7 +1471,7 @@ test("gallery transition panel demo steps forward/backward with direction, RTL a
 });
 
 test("gallery page transition demo derives nav direction and switches modes with RTL", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 21897 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-pg-status")[0]).toBe("path / · kind sibling · mode enter · ltr");
   expect(app.texts("id:demo-pg-panel").join("")).toContain("Home");
@@ -1499,4 +1499,95 @@ test("gallery page transition demo derives nav direction and switches modes with
   await app.press("id:demo-pg-go-1");
   await app.waitFor("text:path /components · kind sibling · mode presence · rtl", { timeout: 2000 });
   await app.waitUntil(() => app.shows("id:demo-pg-page-1") && !app.shows("id:demo-pg-page-0"), { timeout: 2500 });
+});
+
+test("gallery animated list demo inserts, trims, removes and switches motion scopes and stagger", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 22268 });
+  await app.waitFor("text:gallery-ready", { timeout: 15000 });
+  const y = (id: string) => app.layout(`id:${id}`)?.y;
+  expect(app.texts("id:demo-ald-status")[0]).toBe("3 items · motion full · stagger on · ready");
+  expect(app.shows("id:demo-ald-list-item-glass")).toBe(true);
+  expect(app.shows("id:demo-ald-list-item-calendar")).toBe(true);
+  expect(app.shows("id:demo-ald-list-item-command")).toBe(true);
+  expect(app.texts("id:demo-ald-list").join("")).toContain("glass.tsx");
+  expect(app.texts("id:demo-ald-list").join("")).toContain("command-dialog.tsx");
+  const listY = y("demo-ald-list-item-glass")!;
+  expect(y("demo-ald-list-item-calendar")).toBe(listY + 44);
+  expect(y("demo-ald-list-item-command")).toBe(listY + 88);
+  expect(app.layout("id:demo-ald-list")!.height).toBe(126);
+
+  // First insert fills the 4-row cap and enters at the top.
+  await app.press("id:demo-ald-insert");
+  await app.waitFor("text:4 items · motion full · stagger on · inserted primitive-4", { timeout: 2000 });
+  await app.waitUntil(
+    () =>
+      app.shows("id:demo-ald-list-item-p4") &&
+      y("demo-ald-list-item-p4") === listY &&
+      y("demo-ald-list-item-glass") === listY + 44 &&
+      y("demo-ald-list-item-calendar") === listY + 88 &&
+      y("demo-ald-list-item-command") === listY + 132,
+    { timeout: 2000 },
+  );
+  expect(app.layout("id:demo-ald-list")!.height).toBe(170);
+
+  // Second insert trims the oldest row (command-dialog); its popLayout exit completes and the cap holds.
+  await app.press("id:demo-ald-insert");
+  await app.waitFor("text:4 items · motion full · stagger on · inserted primitive-5", { timeout: 2000 });
+  await app.waitUntil(() => !app.layout("id:demo-ald-list-item-command"), { timeout: 2500 });
+  await app.waitUntil(
+    () =>
+      y("demo-ald-list-item-p5") === listY &&
+      y("demo-ald-list-item-p4") === listY + 44 &&
+      y("demo-ald-list-item-glass") === listY + 88 &&
+      y("demo-ald-list-item-calendar") === listY + 132,
+    { timeout: 2000 },
+  );
+  expect(app.layout("id:demo-ald-list")!.height).toBe(170);
+  expect(app.texts("id:demo-ald-list").join("")).not.toContain("command-dialog.tsx");
+
+  // Row-internal remove exits p5; the list closes the gap.
+  await app.press("id:demo-ald-remove-p5");
+  await app.waitFor("text:3 items · motion full · stagger on · removed p5", { timeout: 2000 });
+  await app.waitUntil(() => !app.layout("id:demo-ald-list-item-p5"), { timeout: 2500 });
+  await app.waitUntil(
+    () =>
+      y("demo-ald-list-item-p4") === listY &&
+      y("demo-ald-list-item-glass") === listY + 44 &&
+      y("demo-ald-list-item-calendar") === listY + 88,
+    { timeout: 2000 },
+  );
+  expect(app.layout("id:demo-ald-list")!.height).toBe(126);
+
+  // Reset restores the three initial rows (p4 exits).
+  await app.press("id:demo-ald-reset");
+  await app.waitFor("text:3 items · motion full · stagger on · reset", { timeout: 2000 });
+  await app.waitUntil(() => !app.layout("id:demo-ald-list-item-p4"), { timeout: 2500 });
+  expect(app.shows("id:demo-ald-list-item-glass")).toBe(true);
+  expect(app.shows("id:demo-ald-list-item-calendar")).toBe(true);
+  expect(app.shows("id:demo-ald-list-item-command")).toBe(true);
+
+  // Reduced scope: fade-only insertion/exits still keep the list consistent.
+  await app.press("id:demo-ald-motion-reduced");
+  await app.waitFor("text:3 items · motion reduced · stagger on · reset", { timeout: 2000 });
+  await app.press("id:demo-ald-insert");
+  await app.waitFor("text:4 items · motion reduced · stagger on · inserted primitive-6", { timeout: 2000 });
+  await app.waitUntil(() => app.shows("id:demo-ald-list-item-p6"), { timeout: 2000 });
+  await app.press("id:demo-ald-remove-p6");
+  await app.waitFor("text:3 items · motion reduced · stagger on · removed p6", { timeout: 2000 });
+  await app.waitUntil(() => !app.layout("id:demo-ald-list-item-p6"), { timeout: 2500 });
+
+  // Instant scope + stagger off: the new row mounts at rest and a remove drops it at once.
+  await app.press("id:demo-ald-motion-instant");
+  await app.waitFor("text:3 items · motion instant · stagger on · removed p6", { timeout: 2000 });
+  await app.press("id:demo-ald-stagger");
+  await app.waitFor("text:3 items · motion instant · stagger off · removed p6", { timeout: 2000 });
+  await app.press("id:demo-ald-insert");
+  await app.waitFor("text:4 items · motion instant · stagger off · inserted primitive-7", { timeout: 2000 });
+  await app.waitUntil(
+    () => app.shows("id:demo-ald-list-item-p7") && y("demo-ald-list-item-p7") === listY,
+    { timeout: 2000 },
+  );
+  await app.press("id:demo-ald-remove-p7");
+  await app.waitUntil(() => !app.layout("id:demo-ald-list-item-p7"), { timeout: 2000 });
+  expect(app.texts("id:demo-ald-status")[0]).toBe("3 items · motion instant · stagger off · removed p7");
 });

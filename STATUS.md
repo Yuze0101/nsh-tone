@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 114/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 90/92 条目，总完成 125/222
-- **上一个完成**：`page-transition`（TonePageTransition，别名 PageTransition）—— 路由无关空间页面转场容器（bucket C NavStack + sharedElement）：`splitToneNavSegments`（去 query/hash、剥离一个前导区域前缀 zh-tw/zh/en/ja/ko/fr/de/es/pt/ar 后接 `/` 或结尾、去空段）与 `resolveToneNavDirection`（任一方无段、首段不同或深度相同 → sibling；同段更深 → forward、更浅 → back）；`kind` sibling/fade 0 位移交叉淡入、forward 进入 +14pt→0 / 退出 −6pt、back 进入 −14pt→0 / 退出 +10pt（`-round(14×0.45)` 与 `round(14×0.7)`），RTL 前缀镜像，none 与瞬时渲染普通容器 0ms 原地更新；进入 180ms out 曲线、退出 120ms exit 曲线，减弱 120ms 两侧仅 opacity out 曲线；`mode="enter"` 立即换场景进入、`mode="presence"` 先退出（120ms）落定后再挂载进入（等待模式，退出期间键变化保留最新待进入快照）；首次渲染落定（`initial={false}`）；按 `transitionKey` 快照 children（场景 id 递增，快照内信号保持响应），以 `createAnimatedValue` opacity/translate 通道驱动；`viewTransitionName` 映射到根 `sharedElement`；`startToneViewTransition`（NSH 无 View Transitions API，同步执行 update 并返回 null）与 `useToneViewTransition`（`isSupported()` 恒 false、`reduced()` 响应式、`start` 同步执行并返回 null）；`locale` 扩展与 `testID`（根 + `-scene-<id>`）；look 导出常量与纯函数；2/2 组件测试（另在真实浏览器动画下通过）、760×461 双色截图（目检）、双语文档、画廊 Page Transition 卡片（headless footer 21778→21850 / 高 21825→21897；web 20936→21008）
-- **下一个**：`animated-list`（动效列表，P1 原子，bucket C LayoutAnimation + Presence；已置 in_progress）
+- **进度**：components 115/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 91/92 条目，总完成 126/222
+- **上一个完成**：`animated-list`（ToneAnimatedList / ToneAnimatedItem，别名 AnimatedList / AnimatedItem）—— popLayout 弹簧列表（bucket C LayoutAnimation + Presence）：数据驱动 `items/keyOf/children` 访问器/`renderItem`/`stagger` 按 key 管理行生命周期，新行从 opacity 0、+6pt、scale 0.98 以 gentle 弹簧 320/34/1 入场，移除行固定在末次 `onLayout` 纵向偏移作为绝对浮层（pointerEvents none + a11y 隐藏）在 110ms 内沿 exit 曲线（opacity→0、y −4、scale 0.98）退出后卸载，保留行与根经 `animateLayout` spring 更新相位滑动补位；错峰 `min(index×40ms,160ms)`；减弱 120ms opacity-only out 曲线且无布局动画，瞬时 0ms 同步增删，首屏落定（`initial={false}`）；静态 children 模式首波落定、后挂载入场、卸载无退出；`ToneAnimatedItem` 支持 `style`/`testID`/`staggerIndex`/`layoutId`→`sharedElement`，数据列表内只渲染普通包装层；look 导出常量/纯函数；2/2 组件测试（真实浏览器动画下 2/2）、760×509 双色截图（目检）、双语文档、画廊 Animated List 卡片（web 画廊高 21008→21379，App.test 高度 22268）
+- **下一个**：`wheel-picker`（滚轮选择器，P1 原子，bucket C Scroll/List + scrollValue；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，125/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，126/222 done）
 
 ## 已完成
 
@@ -131,8 +131,8 @@
 
 ## 进行中
 
-- `animated-list`（ToneAnimatedList，2026-12-25 起）：P1 原子，bucket C（LayoutAnimation + Presence）；下一步读档上游 Tone animated-list 并实现动效列表 + 测试 + demo/截图/双语文档
-- `page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
+- `wheel-picker`（ToneWheelPicker，2026-12-25 起）：P1 原子，bucket C（Scroll/List + scrollValue）；下一步读档上游 Tone wheel-picker 并实现滚轮选择器 + 测试 + demo/截图/双语文档
+- `animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -147,6 +147,13 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-25 · P1 组件 #115：`animated-list`（ToneAnimatedList / ToneAnimatedItem）
+- 实现：新 look `packages/tone/src/looks/animated-list.ts`（常量 `ANIMATED_LIST_STAGGER_TIGHT_MS 25`/`BASE_MS 40`/`MAX_MS 160`、`EXIT_MS 110`、`REDUCED_MS 120`、`GENTLE_SPRING {320,34,1}`、`OUT_EASING [0.23,1,0.32,1]`、`EXIT_EASING [0.4,0,1,1]`；纯函数 `resolveAnimatedListStaggerMs`、`resolveAnimatedListMotion`（full/reduced/instant 端点、弹簧、时长、缓动副本、延迟）、`resolveAnimatedListItemKey`（keyOf/原始值/对象身份/null）、`resolveAnimatedListItemLabel`；`animatedListLook` root/rowStyle）
+- 新 UI `packages/tone/src/ui/animated-list.tsx`：`ToneAnimatedList<T>` 数据驱动对账（`entriesFor` 重复键后缀、`rows` 信号 `id/key/label/itemSignal/indexSignal/content/build/exiting/opacity/translateY/scale/metrics`、`Each key=id`、onLayout 记录 y、`ensureContent(row())` 懒构建行内容保持 token/信号响应、effect 仅追踪 items + `untracked(reconcile)`、新行入场 spring、退出行绝对定位 popLayout + timing→removeRow、full 模式 `rootRef.animateLayout` spring、instant 同步停止移除、cleanup 清定时器与通道）；静态 children 模式 `firstWave` 上下文首波落定、后挂载入场；`ToneAnimatedItem` 托管上下文只渲染普通 View（`layoutId`→`sharedElement`），独立项入口 spring/staggerIndex；barrel 导出
+- 测试：`tests/components/animated-list.test.tsx` 2/2（含 `entries/animated-list.tsx` 680×900 夹具；纯函数；初始落定/顶部插入滑动/跨行计数/条目更新/行内移除退出补位/重排/外部移除/深色 token 更新/批量错峰/减弱/瞬时/静态模式/独立项）；`--target web` 真实浏览器动画 2/2 通过；`gallery/App.test.tsx` 新增 Animated List 演示用例；look-guard 3/3、audit 460 文件 0 MUST/SHOULD、strict gate PASS（126/222）；全量 run-tests 首轮 arc-slider 并行抖动（前轮已记录的同名已知抖动）standalone 5/5 通过后全量复跑 ALL PASS 19/19
+- Demo/截图：`gallery/src/demos/animated-list.tsx`（demo-ald-*，插入/重置/行内移除/Full Reduced Instant/Stagger 开关，状态行）、`gallery/src/shots/animated-list.tsx` 760×509（四行列表 + 三张规格砖 + 控件条 + 三张说明卡；双色目检）、`gallery/App.tsx` 新增 **Animated List 动效列表** 卡片（Page Transition 之后）、`gallery/.shots/Screenshots.test.tsx` 与 `scripts/screenshot.ts` EXPECTED 新增 animated-list light/dark、`tests/gallery.test.ts` 画廊高度 21008→21379 与 `["animated-list",760,509]`、画廊 light/dark 1100×21379 重拍并裁剪卡片/底部目检（web footer y 20961→21332 / 高 +371；App.test 高度 21897→22268）
+- 文档：`docs-site/src/content/api/animated-list.{zh,en}.md`（order 115 group core；动效表、popLayout 生命周期、静态模式、API、testID、look 导出、实测、与 Tone 差异）
+- 排查记录：effect 内构建行 JSX 导致回调 token 绑定失效/串扰 → `ensureContent` 在渲染绑定中惰性调用回调；含 `<Each>` 的静态 children 是函数槽 → 以 `items === undefined` 判静态模式；`app.shows/texts` 过滤退出中 a11y 隐藏行 → 用 `app.layout` 缺失断言卸载；错峰位置断言修正为列表向下增长
 ### 2026-12-25 · P1 组件 #114：`page-transition`（TonePageTransition）
 - 实现：新 look `packages/tone/src/looks/page-transition.ts`（类型 `TonePageTransitionKind`、`TonePageTransitionMode`、`TonePageTransitionNavDirection`、`PageTransitionMotionState`、`PageTransitionMotionSpec`、`PageTransitionLookOptions`；常量 `PAGE_TRANSITION_KINDS`、`PAGE_TRANSITION_TRAVEL 14`、`PAGE_TRANSITION_FORWARD_EXIT −6`、`PAGE_TRANSITION_BACK_EXIT 10`、`PAGE_TRANSITION_ENTER_MS 180`、`PAGE_TRANSITION_EXIT_MS 120`、`PAGE_TRANSITION_REDUCED_MS 120`、三组缓动四元组；纯函数 `splitToneNavSegments`（区域前缀正则 zh-tw/zh/en/ja/ko/fr/de/es/pt/ar，仅后接 `/` 或结尾）、`resolveToneNavDirection`、`resolvePageTransitionKind`/`Mode`/`Direction`、`resolvePageTransitionTravel`、`resolvePageTransitionExit`、`resolvePageTransitionMotion`（cut/reduced/full 规格）；`pageTransitionLook` 返回 wrapperStyle/rootStyle/motion/cut 等）
 - 新 UI `packages/tone/src/ui/page-transition.tsx`：`TonePageTransition`（默认导出；别名 `PageTransition`；类型别名）。场景信号列表（通常 0/1 个场景，场景 id 递增）+ `pending` 快照；`enterChange` 立即替换并 timing 进入；`presenceChange` 先将当前场景标 exiting 并以 `Promise.all(timing)` 退出，落定校验 `alive`/`exitRun` 后 `mountPending()` 进入，退出期间重复换键只更新 pending；`cut` 分支（kind none 或瞬时）渲染普通 `View` 直接输出 `props.children`；`cutSignal = computed(() => look.motion().cut)` 让 key effect 只在 key 或布尔 cut 变化时重跑（避免 kind/动效对象变化打断场景内 token 绑定）；`resetCurrent` 在 cut 切换时以静止新快照同步；`cleanup` 停止全部通道并递增 exitRun；动画分支外层 `View testID` + `Each` 场景 `View`（`class`/`style`/`sharedElement={viewTransitionName}`、`opacity`/`translate` 绑定 AnimatedValue、`-scene-<id>`）；导出 `startToneViewTransition`（同步调用 update、返回 null）、`useToneViewTransition`（`{start,isSupported,reduced}` 访问器）
