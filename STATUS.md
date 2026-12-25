@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 85/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 61/92 条目，总完成 96/222
-- **上一个完成**：`callout`（ToneCallout）—— 知识库提示框：6 语义色调（danger 别名）+ variant 别名、与 Alert 共用提示纸面、中英默认标题、有标题/无标题布局、14/600 标题 + 14/400 正文 + 13/500 正体出处、可折叠标题触发钮 + 旋转箭头（Collapsible reveal、受控/非受控 open）、action 与 28×28 ghost 关闭钮（整卡收起）、role alert/静态省略、深色 token、窄屏折行；4/4 测试、760×660 双色截图、双语文档、画廊 Callout 卡片
-- **下一个**：`descriptions`（键值描述列表 ToneDescriptions，P1 原子，bucket B View/Text；已置 in_progress）
+- **进度**：components 86/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 62/92 条目，总完成 97/222
+- **上一个完成**：`descriptions`（ToneDescriptions）—— 键值描述列表：bordered 卡片 + 1pt 细线 CSS 网格 / 无边框网格、标题 + extra 表头、响应式列数（<640 单列 / 640–1023 至多 2 列 / ≥1024 按 1–4 列）、跨列夹紧（1–4 / full）、纵向或横向基线布局、compact/default/spacious 密度、13/500 弱化标签 + 14/500 等宽数字 ink 值、可复制 Copy/Copied（中文 复制/已复制）、空值回退（—）、深色 token；4/4 测试、760×590 双色截图、双语文档、画廊 Descriptions 卡片
+- **下一个**：`kpi-card`（指标卡片 ToneKpiCard，P1 原子，bucket B View/Text；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，96/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，97/222 done）
 
 ## 已完成
 
@@ -114,10 +114,11 @@
 | banner | 2026-12-25 | `packages/tone/src/ui/banner.tsx`、`packages/tone/src/looks/banner.ts`、`tests/components/{banner.test.tsx,entries/banner.tsx,entries/banner-narrow.tsx}`、`gallery/src/{demos,shots}/banner.tsx`、`docs-site/src/content/api/banner.{zh,en}.md`、`docs/screenshots/banner/{light,dark}.png`、D-082 | ToneBanner：6 色调 + danger 别名、default/accent/solid、sm/md、通栏 1pt 上下边、15pt 图标 + 可换行基线行、action + dismiss（Collapsible reveal，solid on 色）、受控 open、sticky、role alert/region、zh dismiss、深色；4/4 测试、3/3 画廊、audit 330 文件 0 违规 |
 | status-view | 2026-12-25 | `packages/tone/src/ui/status-view.tsx`、`packages/tone/src/looks/status-view.ts`、`packages/tone/src/looks/status-illustration.ts`、`tests/components/{status-view.test.tsx,entries/status-view.tsx,entries/status-view-narrow.tsx}`、`gallery/src/{demos,shots}/status-view.tsx`、`docs-site/src/content/api/status-view.{zh,en}.md`、`docs/screenshots/status-view/{light,dark}.png`、D-083 | ToneStatusView：6 预设、96×64 Canvas 插画、compact 图标盒、中英文案、等宽代码、15/600 标题 + 14/400 描述、Trace ID 复制胶囊、次/主操作、role alert/region/status、深色、窄屏；4/4 测试、3/3 画廊、audit 335 文件 0 违规 |
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
+| descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 
 ## 进行中
 
-- `descriptions`（ToneDescriptions，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone Descriptions 并实现键值描述列表 + 测试 + demo/截图/双语文档
+- `kpi-card`（ToneKpiCard，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone KpiCard 并实现指标卡片 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -131,6 +132,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #86：`descriptions`（ToneDescriptions）
+- 实现：新 look `packages/tone/src/looks/descriptions.ts`（`descriptionsLook`：bordered 卡片底/边/continuous 圆角/卡片阴影/裁切、表头行与底细线、CSS grid `repeat(N, minmax(0, 1fr))` 与 −1pt 重叠、响应式列数与跨列夹紧（`windowSize` 640/1024）、单元格纵向 gap 4 / 横向基线 gap 16、三密度内边距、13/500 标签 45% 上限、14/500 表格数字值 + mono + 横向右对齐、gap 6 复制槽）。新 UI `packages/tone/src/ui/descriptions.tsx`（`ToneDescriptions` + 类型：标题/extra 表头、逐项 label/value JSX 或字符串数字、空值回退、字符串 copyable 优先或布尔取 String(value)、ToneCopyButton ghost sm 与中英文案、完整 testID 派生）。
+- 测试：`tests/components/descriptions.test.tsx` 4/4（入口 `entries/descriptions.tsx` 900×4200 linux 及同入口 500/1280 宽度 + `entries/descriptions-narrow.tsx` 390×1400 linux）：主卡片样式/表头/网格几何/排版/空值/可读名/复制；横向/三密度/plain/无标题单列/单列 bordered；500/900/1280 响应式列数与跨列夹紧；JSX/数字/显式复制/空复制隐藏/中文复制/自定义回退/深色切回/窄屏折行与复制。
+- Demo/截图：`gallery/src/demos/descriptions.tsx`（1/2 列切换、Bordered 开关、Refresh extra、可复制值、空回退、状态行、locale="en"）、`gallery/src/shots/descriptions.tsx`（760×590，初测 610 留白后改 590；左列改单列卡避免值/复制按钮挤压后重拍目检）、`gallery/App.tsx` 新增 **Descriptions 键值描述列表** 卡片（与 Callout 同排，画廊高度 headless 16370→16500、web 15700→15830，footer y=16454）；`gallery/App.test.tsx` 3/3（复制/Refresh/列切换 239→477/bordered off 与 on）；`docs/screenshots/descriptions/{light,dark}.png` 已目检；gallery 双色重拍并目检新卡片；更新 `App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处 + 新用例、`tests/gallery.test.ts` 高度、`scripts/screenshot.ts` EXPECTED。
+- 文档：`docs-site/src/content/api/descriptions.{zh,en}.md`（order 86 group core；类型、API 全表、look 导出、响应式/跨列/密度/复制/回退行为、浅色/响应式/深色/窄屏实测、与 Tone 差异）。
+- 审计/门禁：`node scripts/tone.mjs audit` 343 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test descriptions.test.tsx` 4/4；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 通过；`progress.mjs --check --strict` 0 违规（97/222）；TSV `audit=pass`；决策 D-085；下一项 `kpi-card` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #85：`callout`（ToneCallout）
 - 实现：新 look `packages/tone/src/looks/callout.ts`（`calloutLook`：共用提示纸面 1pt 语义边/16pt continuous/14-10pt 内边距、有标题头部行与 2pt 图标列、grow/shrink 标题与 JSX 标题包裹、折叠触发钮 −4/−2 边距 + 旋转箭头、6pt 正文内边距、13/500 出处、无标题单行互补偏移）。新 UI `packages/tone/src/ui/callout.tsx`（`ToneCallout` + 类型：6 色调 + danger/variant 别名、中英默认标题、有/无标题布局、base Button 折叠触发与 Collapsible reveal、受控/非受控 open、字符串/JSX 标题正文图标 action 出处、dismiss ghost 关闭钮与整卡 Collapsible 收起、alert/省略角色与覆盖、`accessibilityLabel`、完整 testID 派生）。

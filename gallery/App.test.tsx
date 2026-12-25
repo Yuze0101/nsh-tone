@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16370 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16370 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16370 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1103,4 +1103,22 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-co-restore");
   await app.waitFor("id:demo-co-dismiss-title", { timeout: 3000 });
   expect(app.enabled("id:demo-co-restore")).toBe(false);
+
+  // Descriptions: copyable value, Refresh extra, column toggle and bordered/plain switch.
+  expect(app.texts("id:demo-de-status")[0]).toBe("cols 2 · bordered on · refreshes 0");
+  expect(app.layout("id:demo-de-item-version")!.width).toBe(239);
+  await app.press("id:demo-de-item-version-copy");
+  await app.waitUntil(() => app.clipboardItem()?.text === "v3.4.2", { timeout: 2000 });
+  await app.waitUntil(() => app.accessibility("id:demo-de-item-version-copy")!.label === "Copied", { timeout: 2000 });
+  await app.press("id:demo-de-refresh");
+  await app.waitUntil(() => app.texts("id:demo-de-status")[0] === "cols 2 · bordered on · refreshes 1", { timeout: 3000 });
+  await app.press("id:demo-de-col1");
+  await app.waitUntil(() => app.texts("id:demo-de-status")[0] === "cols 1 · bordered on · refreshes 1", { timeout: 3000 });
+  await app.waitUntil(() => app.layout("id:demo-de-item-version")!.width === 477, { timeout: 3000 });
+  await app.press("id:demo-de-bordered");
+  await app.waitUntil(() => app.texts("id:demo-de-status")[0] === "cols 1 · bordered off · refreshes 1", { timeout: 3000 });
+  expect(app.viewStyle("id:demo-de")!.backgroundColor).toBeUndefined();
+  await app.press("id:demo-de-bordered");
+  await app.waitUntil(() => app.texts("id:demo-de-status")[0] === "cols 1 · bordered on · refreshes 1", { timeout: 3000 });
+  expect(app.viewStyle("id:demo-de")!.backgroundColor).toBe("#ffffffff");
 });

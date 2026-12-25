@@ -89,6 +89,7 @@ import { AlertDemo } from "./src/demos/alert";
 import { BannerDemo } from "./src/demos/banner";
 import { StatusViewDemo } from "./src/demos/status-view";
 import { CalloutDemo } from "./src/demos/callout";
+import { DescriptionsDemo } from "./src/demos/descriptions";
 import {
   ToneApp,
   ToneInput,
@@ -587,6 +588,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Callout 提示框" hint="6 tones · collapsible · cite · action · dismiss">
             <CalloutDemo />
+          </GalleryCard>
+          <GalleryCard title="Descriptions 键值描述列表" hint="metadata grid · bordered / plain · spans · copy · horizontal">
+            <DescriptionsDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
