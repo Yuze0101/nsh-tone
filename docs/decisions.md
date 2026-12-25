@@ -1007,3 +1007,14 @@
   - 差异与限制（记录于 `docs/genui.md`）：图表与部分 AI/数据组件为轻量 NSH 可视化，独立 charts 包/VirtualDataGrid/AI 原语落地后可替换；VirtualDataGrid 复用 ToneDataTable 分页近似；DiffViewer `collapseThreshold`、Sheet `subtitle`/`contained`、Dialog `contained`、ColorPicker `formatChange` 等暂无 NSH 对应，忽略；W-14 仍为 `in_progress`（剩余 8 渠道编译器与 A2UI/AG-UI/OpenUI 适配）。
 - **理由**：59 组件全部可由 NSH 真实渲染、触发 catalog 事件并遵守绑定/表单/placeholder 契约，先打通完整 GenUI 渲染闭环；轻量组合避免依赖尚未落地的 charts AI 组件，同时保留替换点。
 - **证据**：`packages/tone/src/genui/{registry-extended.tsx,registry.tsx,index.ts}`、`tests/genui-check/{Extended.tsx,Extended.test.tsx}`（genui-check 9/9）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/packaging.md`、`docs/registry/workstreams.tsv`。workstreams.tsv 7227→7204 字节，同步更新 `tests/components/file-dropzone.test.tsx`；audit 479 文件 0 违规、全量 `node scripts/run-tests.ts` ALL PASS 21/21、strict gate PASS（127/222）。
+
+### D-120 GenUI 8 渠道编译器移植（P2 W-14 第 4 步，2026-12-25）
+- **决定**：
+  - 新增 `packages/tone/src/genui/channels/`（11 文件 10,172 行）：上游 `channels/{types,core,index,feishu,dingtalk,wecom,slack,discord,teams,telegram,email}.ts` 逐文件移植，严格零外部依赖，仅复用本地 `../core/`。
+  - `email.ts` 的调色板 import 由 `@tone-ui/tokens` 改指仓库唯一事实源 `../../../../../theme/schema/palettes.ts`（与上游 `packages/tokens/src/schema/palettes.ts` 字节一致，`diff -q` 验证），不复制颜色常量。
+  - `genui/index.ts` 增 `export * from "./channels/index.ts"`；`nsh-tone/genui` 运行时导出 91 项（含 `TONE_CHANNEL_COMPILERS`、`getToneChannelCompiler`、8 个 `*ChannelCompiler`、`compileTo*`、`validate*`、`createToneChannelEngine`、`createMemoryChannelStore`、`createChannelStreamDebouncer`、Telegram callback codec、`buildChannelPrompt` 等）。
+  - 测试：新增 `tests/genui-channels.test.ts`（上游 vitest 26 测试移植为 `node:test` + 断言 shim；Slack 500ms / Discord 1200ms 防抖用 `t.mock.timers` 驱动默认 setTimeout+Date）：**26/26** 通过。`tests/package.test.ts` 增断言 channels 导出与 11 文件存在；`tests/package-check` `pkg-genui` 更新为 `59,8,destructive,true,function,registry,59,ext,function-8-slack`（`nsh check` + `nsh test` 1/1）。
+  - 审计：渠道协议载荷（卡片/SVG/Email HTML）含协议颜色字面量、`prompt()` LLM 生成方法、守卫文本中的禁用 prop 名与渠道消息 emoji 标记（非 NSH UI 图标）→ 11 个渠道文件加入 `scripts/tone.mjs` `ENGINE_FILES`，并让 TONE-013 对引擎文件跳过；audit 490 文件 0 MUST / 0 SHOULD、audit-cli 7/7、look-guard 3/3。
+  - W-14 仍为 `in_progress`：剩余 A2UI 1.0 / AG-UI / OpenUI 协议适配与文档站/收尾（chat/devtools/WebMCP 视需要评估）。
+- **理由**：8 个 IM/Email 渠道是 GenUI「一套 spec → 任意渠道原生卡片」的核心输出面，纯 TS 零依赖可同时跑在 Node 与 NSH；逐文件移植保留协议细节与安全测试覆盖，仅替换调色板来源保持单一事实源。
+- **证据**：`packages/tone/src/genui/channels/*`、`packages/tone/src/genui/index.ts`、`tests/genui-channels.test.ts`（26/26）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 490 文件 0 违规、全量 `node scripts/run-tests.ts` ALL PASS 21/21、strict gate PASS（127/222）。

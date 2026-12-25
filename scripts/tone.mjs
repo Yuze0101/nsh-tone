@@ -178,6 +178,20 @@ const ENGINE_FILES = new Set([
   // W-14 GenUI catalog engine: prompt() is the LLM prompt generator API (not window.prompt),
   // and prompt guardrail text names forbidden props/HTML on purpose.
   "packages/tone/src/genui/catalog.ts",
+  // W-14 GenUI channel compilers (Feishu/DingTalk/WeCom/Slack/Discord/Teams/Telegram/Email):
+  // external protocol executors, not NSH UI — card/SVG payloads carry protocol colour literals,
+  // `prompt()` is the LLM prompt generator API, and guardrail/chat text uses channel emoji markers.
+  "packages/tone/src/genui/channels/types.ts",
+  "packages/tone/src/genui/channels/core.ts",
+  "packages/tone/src/genui/channels/feishu.ts",
+  "packages/tone/src/genui/channels/dingtalk.ts",
+  "packages/tone/src/genui/channels/wecom.ts",
+  "packages/tone/src/genui/channels/slack.ts",
+  "packages/tone/src/genui/channels/discord.ts",
+  "packages/tone/src/genui/channels/teams.ts",
+  "packages/tone/src/genui/channels/telegram.ts",
+  "packages/tone/src/genui/channels/email.ts",
+  "packages/tone/src/genui/channels/index.ts",
 ]);
 
 const PALETTE =
@@ -489,7 +503,8 @@ export const RULES = [
     descriptionZh: "emoji 跨平台渲染不一致且不能跟随墨色；使用内置 Lucide 图标集。",
     fix: "Use `<ToneIcon name=\"…\" size={16} />`.",
     fixZh: "使用 `<ToneIcon name=\"…\" size={16} />`。",
-    check(code) {
+    check(code, ctx) {
+      if (ENGINE_FILES.has(ctx.repoRel)) return [];
       const re = /\p{Extended_Pictographic}/u;
       const hits = [];
       const lines = code.split("\n");

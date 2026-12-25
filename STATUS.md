@@ -7,7 +7,7 @@
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
 - **进度**：components 116/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 127/222
 - **上一个完成**：`wheel-picker`（ToneWheelPicker / ToneWheelPickerSheet，别名 WheelPicker / WheelPickerSheet）—— 滚轮选择器（bucket C Scroll/List + scrollValue）：每列原生 NSH `Scroll` 按 `itemHeight` 吸附（`snapToAlignment="start"`），上下 `floor(visibleCount/2)` 占位行使选中项居中于同心圆角选择带（左右 8pt、高 44、细线边框+selected 填充）；行按距离透明度 1/0.58/0.45、缩放 1/0.94/0.88（禁用 0.45 且不缩放，减弱/瞬时保留透明度、取消缩放）；列内容 View `onWheel` 接管滚轮并驱动 `scrollTo`（行模式/点模式≥80 且整百/120 为离散档，步数 lines round(|dy|/3) / points round(|raw|/100)，否则连续累加钳制 ±2.5 行高、100ms 落定、4pt 微推阈值，跳过禁用项）；触摸滚动 120ms 落定吸附并动画对齐；键盘捕获 up/down/pageup/pagedown/home/end，Page 步长 max(1,visibleCount−1) 均跳过禁用项；整体禁用 0.45 并阻断输入；`ToneWheelPickerSheet` 底部 `ToneSheet` 自定义 取消/标题/确定 头部（zh 取消/确定、en Cancel/Done）、草稿在 open false→true 时重置、取消/Escape/遮罩丢弃、确定解析并 `onConfirm` 后 `onClose`；look 导出常量与 16 个纯函数；4/4 组件测试（无头 4/4、web 4/4）、760×565 双色截图（目检）、双语文档、画廊 Wheel Picker 卡片（web 画廊高 21379→21549，App.test 高度 22268→22438）
-- **下一个**：`W-14` GenUI 移植（P2 工作流，in_progress：第 1 步 core runtime、第 2 步 Tone catalog、第 3a 步 NSH 渲染器 + 核心注册表、第 3b 步**扩展 33 组件注册表（`toneRegistry` 59 组件）** 已完成并提交；下一步 8 渠道编译器、A2UI/AG-UI/OpenUI 适配）
+- **下一个**：`W-14` GenUI 移植（P2 工作流，in_progress：第 1 步 core runtime、第 2 步 Tone catalog、第 3a 步 NSH 渲染器 + 核心注册表、第 3b 步扩展 33 组件注册表（`toneRegistry` 59 组件）、第 4 步 **8 渠道编译器（Feishu/DingTalk/WeCom/Slack/Discord/Teams/Telegram/Email + 渠道引擎）** 已完成并提交；下一步 A2UI/AG-UI/OpenUI 协议适配与文档站收尾）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
 - **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，127/222 done）
@@ -146,6 +146,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P2 W-14（第 4 步）：GenUI 8 渠道编译器
+- 实现：新增 `packages/tone/src/genui/channels/`（11 文件 10,172 行：`types.ts` 339、`core.ts` 1,901、`index.ts` 299、`feishu.ts` 1,457、`dingtalk.ts` 976、`wecom.ts` 757、`slack.ts` 961、`discord.ts` 858、`teams.ts` 924、`telegram.ts` 774、`email.ts` 926），逐文件移植上游渠道编译器与 Anti-LCD 渠道引擎（零外部依赖，仅复用 `../core/`）；`email.ts` 调色板 import 由 `@tone-ui/tokens` 改指本仓库唯一事实源 `theme/schema/palettes.ts`（与上游 tokens schema 字节一致）
+- 入口/导出：`genui/index.ts` 增 `export * from "./channels/index.ts"`（`nsh-tone/genui` 91 运行时导出，含 8 个 `*ChannelCompiler`、`compileTo*`、`validate*`、`createToneChannelEngine`、`createMemoryChannelStore`、Slack/Discord 流防抖、Telegram 64B callback codec、`buildChannelPrompt`）
+- 测试：`tests/genui-channels.test.ts` 将上游 vitest 26 测试移植到 `node:test`（断言 shim；Slack 500ms / Discord 1200ms 防抖用 `t.mock.timers` 控制默认 setTimeout+Date）**26/26** 通过（11 suites）；`tests/package.test.ts` 增断言 channels 导出与 11 文件存在；`tests/package-check` 更新 `pkg-genui` = `59,8,destructive,true,function,registry,59,ext,function-8-slack`（`nsh check` + `nsh test` 1/1）；`tests/genui-check` 9/9
+- 审计：11 个渠道文件是外部协议载荷执行器（颜色字面量、`prompt()` 方法名、守卫文本禁用字段名、渠道消息 emoji 标记）→ 加入 `scripts/tone.mjs` `ENGINE_FILES`，TONE-013 同步对引擎文件跳过；audit 490 文件 0 MUST/SHOULD、audit-cli 7/7、look-guard 3/3；全量 `node scripts/run-tests.ts` ALL PASS 21/21、strict gate PASS（127/222）
+- 文档/进度：`docs/genui.md` 增第 4 步渠道模块表/Email 调色板/审计豁免/验证/差异并更新进度与下一步；`docs/packaging.md`、`packages/tone/README.md` 同步；W-14 workstreams.tsv 更新证据（仍 in_progress，待协议适配与收尾），TSV 7204→7493 字节同步更新 `tests/components/file-dropzone.test.tsx`；D-120 记录
 
 ### 2026-12-25 · P2 W-14（第 3b 步）：扩展 33 组件 NSH 注册表（`toneRegistry` 59 组件）
 - 实现：新增 `packages/tone/src/genui/registry-extended.tsx`（2,198 行）实现 33 个扩展组件适配器；`toneRegistry = createToneRegistry(toneCatalog, {...toneCoreImplementations, ...toneExtendedImplementations})` 在 `registry.tsx` 合并导出（核心 26 + 扩展 33 = 59）

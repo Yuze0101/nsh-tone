@@ -9,13 +9,16 @@
  * catalog export and immutable `extend`), and the NSH spec renderer +
  * component registry (26 core components mapped to NSH Tone components).
  *
- * Extended registry coverage, channel compilers and protocol adapters follow
- * in the remaining W-14 steps.
+ * Extended registry coverage (59 components via `toneRegistry`) and the 8
+ * channel compilers (Feishu / DingTalk / WeCom / Slack / Discord / Teams /
+ * Telegram / Email plus the stateless update engine) are included; protocol
+ * adapters follow in the remaining W-14 steps.
  */
 export * from "./core/index.ts";
 export * from "./catalog.ts";
 export * from "./registry.tsx";
 export * from "./renderer.tsx";
+export * from "./channels/index.ts";
 export {
   Schema,
   z,

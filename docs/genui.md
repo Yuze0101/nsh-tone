@@ -2,12 +2,12 @@
 
 Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立纯 TS 层移植：spec → 校验 → 运行时 → 渲染/渠道。W-14 分步推进，本文件记录每一步的范围与证据；每完成一步更新本页与 `STATUS.md`。
 
-- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）、第 2 步 **Tone catalog**（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,537 行）、第 3a 步 **NSH 渲染器 + 核心注册表**（`renderer.tsx` 254 + `registry.tsx` 928 行，26 核心组件）与第 3b 步 **扩展 33 组件注册表**（`registry-extended.tsx` 2,198 行，`toneRegistry` 覆盖 59 组件）已完成；零 React / 零 Zod（NSH TSX 属于 NSH 原生运行时）。
-- **待办**：8 个 IM/Email 渠道编译器、A2UI / AG-UI / OpenUI 适配（以及按需的 chat / devtools / WebMCP 桥）。
+- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）、第 2 步 **Tone catalog**（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,537 行）、第 3a 步 **NSH 渲染器 + 核心注册表**（`renderer.tsx` 254 + `registry.tsx` 928 行，26 核心组件）、第 3b 步 **扩展 33 组件注册表**（`registry-extended.tsx` 2,198 行，`toneRegistry` 覆盖 59 组件）与第 4 步 **8 渠道编译器**（`channels/` 11 文件 10,172 行：Feishu / DingTalk / WeCom / Slack / Discord / Teams / Telegram / Email + Anti-LCD 引擎/存储/防抖/交互循环）已完成；零 React / 零 Zod（NSH TSX 属于 NSH 原生运行时）。
+- **待办**：A2UI 1.0 / AG-UI / OpenUI 协议适配（以及按需评估的 chat / devtools / WebMCP 桥），随后文档站 GenUI 页与 W-14 done 收尾。
 
 ## 入口与导出
 
-`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts`、`./schema.ts`（12 导出）、`./registry.tsx`（含 `toneCoreRegistry` 与 59 组件 `toneRegistry`）与 `./renderer.tsx`。纯 Node 测试直接导入 `core/index.ts` / `catalog.ts` / `schema.ts`（不经过 TSX 入口，Node 类型剥离不解析 JSX）。catalog 层模块：
+`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts`、`./schema.ts`（12 导出）、`./registry.tsx`（含 `toneCoreRegistry` 与 59 组件 `toneRegistry`）、`./renderer.tsx` 与 `./channels/index.ts`（8 渠道编译器 + 引擎/存储/安全辅助/防抖，91 运行时导出）。纯 Node 测试直接导入 `core/index.ts` / `catalog.ts` / `schema.ts` / `channels/index.ts`（不经过 TSX 入口，Node 类型剥离不解析 JSX）。catalog 层模块：
 
 | 模块 | 文件 | 内容 |
 |---|---|---|
@@ -68,6 +68,20 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - **Overlay（4）**：`Dialog` → `ToneDialog`；`Sheet` → `ToneSheet`；`Drawer` → `ToneDrawer`；`ConfirmDialog` → `ToneConfirmDialog`。统一经 `onOpenChange` 单一路径同步 `bindings.open` 并 emit `change`，关闭时另 emit `close`（`ConfirmDialog` 在 reason=`confirm` 时不误发 `cancel`；`onConfirm` 发 `confirm`，取消/Escape 发 `cancel`）；Dialog `maxWidth` sm/md/lg 透传、xl/2xl/full 映射为 lg，`closeDisabled` 同时禁用关闭按钮/Escape/遮罩；`contained`/Sheet `subtitle` 暂无 NSH 对应 prop，忽略。
 - **AI（9）**：`ReasoningPanel` → `ToneCollapsible`（Thinking/Reasoned · title · duration 触发头 + 步骤/正文 + open 绑定/change）；`SourcesBar` → NSH 轻量 chips + 可展开详情（selectSource，url 安全化）；`DiffViewer` → NSH 轻量多文件/单文件 diff 视图（Unified/Split 切换绑定 viewMode + viewModeChange、文件 tab 绑定 activeFileId + activeFileChange、hunk 行按 add/del/context 着色、Accept/Reject → decision、Apply all → applyAll；collapseThreshold 忽略）；`ToolTrace` → `ToneToolTrace`；`ToolCallCard` → NSH 轻量卡片（kind terminal/sql/search/screenshot/generic 摘要 + 展开详情、logs/sqlResult 表格/searchResults/安全图片 URL、approve/reject/cancel/retry 事件、expanded 绑定 + change）；`AgentPlanCard` → NSH 轻量计划列表（状态字形、toggleStep/addStep/removeStep）；`TokenMeter` → NSH 轻量用量条 + breakdown/cache/cost/tps（点击 openTray，ToneProgress 按阈值变色）；`ApprovalCard` → `ToneApprovalCard`（status 绑定 + approve/approveAlways/reject/parameterChange）；`ContextTray` → NSH 轻量上下文条目列表（toggleItem/removeItem/compact/prune、compacting 提示）。
 
+## 8 渠道编译器（第 4 步）
+
+`packages/tone/src/genui/channels/`（11 文件 10,172 行，严格零外部依赖，仅复用 `../core/` 与本地 `theme/schema/palettes.ts`）自上游 `channels/` 逐文件移植：
+
+| 模块 | 文件 | 内容 |
+|---|---|---|
+| 类型与交互契约 | `types.ts`（339） | `ToneChannelId`（8 渠道）、编译结果/选项、`ToneChannelCompiler`、归一化 3 原语交互事件、消息存储/引擎/防抖/审批类型 |
+| 核心引擎 | `core.ts`（1,901） | Anti-LCD 编译管线、`TONE_CHANNEL_COMPONENTS`（58 组件清单）、`createToneChannelEngine`（3 原语零 LLM 原地更新循环、表单门禁、RFC 6902 patch、destructive 审批闸）、`createMemoryChannelStore`、`createChannelStreamDebouncer`、URL/HTML/Markdown/Telegram HTML 转义、ASCII 柱状图与安全 SVG 图表、`buildChannelPrompt`（zh/en） |
+| 8 渠道 | `feishu.ts`（1,457）、`dingtalk.ts`（976）、`wecom.ts`（757）、`slack.ts`（961）、`discord.ts`（858）、`teams.ts`（924）、`telegram.ts`（774）、`email.ts`（926） | 飞书 Interactive Card JSON 2.0（native VChart 映射 + 校验）；钉钉 Interactive Card（校验）；企微 Template Card（字段上限截断 warning：horizontal 6 / buttons 6 / jump 3 / select 3）；Slack Block Kit + 自动 Modal View 提取 + 500ms 流防抖；Discord Components V2（flags 32768）+ 1200ms 防抖；Teams Adaptive Card 1.5；Telegram Bot Rich Message + Inline Keyboard + 64 字节 callback_data 无状态编解码；Email 纯表格 + 内联 CSS 静态 HTML（light/dark 单源调色板 + XSS/URL 防护） |
+| 统一入口 | `index.ts`（299） | `TONE_CHANNEL_COMPILERS`、`getToneChannelCompiler`、8 个编译器与全部辅助/类型导出（91 运行时导出） |
+
+- **Email 调色板单源**：`email.ts` 的上游 `@tone-ui/tokens` import 改指仓库唯一事实源 `../../../../../theme/schema/palettes.ts`（与上游 `packages/tokens/src/schema/palettes.ts` 字节一致），保持 light/dark 色彩零漂移。
+- **审计豁免**：渠道编译器输出外部协议载荷（卡片 JSON/SVG/HTML），内含协议必需颜色字面量、`prompt()` 方法名、守卫文本中的禁用字段名及渠道消息 emoji 标记（非 NSH UI 图标）→ 11 个渠道文件加入 `scripts/tone.mjs` `ENGINE_FILES`，TONE-013 同步对引擎文件跳过（原因记录于 `docs/decisions.md` D-120）。
+
 ## 安全模型（与上游一致）
 
 - 模型输出仅为 JSON spec；**不执行 eval/Function/模型提供的正则**：表达式只有白名单内的 `$state`/`$bindState`/`$event`/`$template`/`$cond`/`$item`/`$index`/`$fn`，`$fn` 只允许注册表白名单函数。
@@ -76,6 +90,11 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - 资源上限：spec 深度 32、渲染节点 500、watch 级联 10、数组长度 10,000、流缓冲上限 2 MiB。
 
 ## 验证
+
+### 第 4 步（8 渠道编译器）
+
+- `tests/genui-channels.test.ts`（上游 vitest 26 测试移植到 `node:test` + 断言 shim；两例防抖用 Node `t.mock.timers` 控制 setTimeout+Date）：**26/26** 通过（11 suites）——核心安全辅助（危险 URL 含控制字符绕过、HTML/Markdown 转义、58 组件/8 编译器名册）、飞书 Card 2.0 复杂 dashboard/表单/VChart/表格/折叠 + Donut/Funnel/RadialGauge/LineArea native VChart 映射、钉钉卡片、企微 4 种卡片 + 字段截断 warning、Slack Block Kit + Modal 提取 + 500ms 防抖（200+200 不触发、500 后 flush 最新帧）、Discord V2 `flags=32768` + 1200ms 防抖、Teams 1.5、Telegram 64B callback_data 编码/确定性哈希回退/转义、Email light/dark 调色板 + XSS/事件属性/URL 中和、渠道引擎完整 3 原语循环（状态更新/表单失败恢复/RFC 6902 patch/破坏性审批零 LLM + 程序化 reject/approve）、58 组件在 8 渠道全部可编译且 zh/en prompt 含渠道 id。
+- `tests/package.test.ts` 4/4（断言 `./channels/index.ts` 导出与 11 个文件存在）；`tests/package-check` 更新 `pkg-genui` = `59,8,destructive,true,function,registry,59,ext,function-8-slack`（验证 `createToneChannelEngine`、8 编译器与 `getToneChannelCompiler("slack")` 从 `nsh-tone/genui` 加载）；`tests/genui-check` 9/9；`node scripts/tone.mjs audit` 490 文件 0 MUST/SHOULD、audit-cli 7/7、look-guard 3/3；全量 `node scripts/run-tests.ts` ALL PASS 21/21（11 个 node test 文件合并为 1 步 + 10 个 NSH 应用 × 2 步）。
 
 ### 第 3b 步（扩展 33 组件注册表）
 
@@ -111,12 +130,12 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 ## 与 Tone 的差异（core + catalog 阶段）
 
 - **零 Zod / 零 React**：上游 `core/` 已与 Zod/React 解耦；catalog 的上游 Zod 4 定义改由 `schema.ts` 手写 builder 承载，`catalog-extended.ts` 仅改 import；`defineToneCatalog` / `toA2UICatalog` / `toJsonSchema` / `prompt` / `extend` 为本地 TS 实现并保持与上游 API/语义一致（包括 prompt 过滤并集、A2UI 1.0 结构）。上游 `catalog-extended.ts` 的组件定义与 `catalog.ts` 的组件/动作/rules 声明逐字沿用，避免语义漂移。
+- **渠道编译器**：`channels/` 11 个文件逐文件移植（10,172 行），唯一源码改动是 `email.ts` 调色板 import 指向本地 `theme/schema/palettes.ts`（与上游 tokens schema 字节等同）；测试从 vitest 改为 `node:test`，协议载荷/交互语义不变。
 - **prompt 体积**：上游 compact prompt 未做 10k 约束；本地实现将组件与动作压行并缩短 `whenToUse`/`avoidWhen`，核心 catalog compact 9,725 字符（verbose 28,179，ratio 0.345），仍保留 7 条 rules 与全部动作风险提示。
 - **v1.3.0 元数据**：catalog 版本沿用上游 `1.3.0` 与 `Tone UI Generative Catalog` 名称（`docs/decisions.md` 的占位命名 P-001 不影响 catalog 版本字段）。
 - **未移植部分**（下一步）：`chat.tsx` / `devtools` / `webmcp`；NSH 版本已以 `renderer.tsx` + `registry.tsx` + `registry-extended.tsx` 替代 React 渲染器（59 组件全部映射），并保留/适配 8 渠道与 A2UI/AG-UI/OpenUI 纯变换模块。图表/Chat 渲染等轻量 NSH 组合待独立组件（charts 包 / AI 原语）落地后可替换为完整实现。
 
 ## 下一步（W-14 拆分）
 
-1. **8 渠道编译器**：Telegram、Slack、Discord、飞书、钉钉、企业微信、Teams、Email（纯字符串/JSON 变换，附测试）。
-2. **协议适配**：A2UI 1.0、AG-UI、OpenUI 兼容桥。
-3. **收尾**：文档站 GenUI 页、决策记录、workstream 证据与 `done` 门禁。
+1. **协议适配**：A2UI 1.0、AG-UI、OpenUI 兼容桥（纯变换 + 测试）。
+2. **收尾**：文档站 GenUI 页、决策记录、workstream 证据与 `done` 门禁（按需再评估 chat / devtools / WebMCP 桥）。

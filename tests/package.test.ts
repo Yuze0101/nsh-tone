@@ -54,6 +54,7 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
   assert.match(genui, /export \* from "\.\/catalog\.ts"/);
   assert.match(genui, /export \* from "\.\/registry\.tsx"/);
   assert.match(genui, /export \* from "\.\/renderer\.tsx"/);
+  assert.match(genui, /export \* from "\.\/channels\/index\.ts"/);
   assert.match(genui, /from "\.\/schema\.ts"/);
   for (const genuiFile of [
     "catalog.ts",
@@ -64,6 +65,21 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     "renderer.tsx",
   ]) {
     assert.ok(existsSync(join(PKG, "src/genui", genuiFile)), `missing genui ${genuiFile}`);
+  }
+  for (const channelFile of [
+    "types.ts",
+    "core.ts",
+    "index.ts",
+    "feishu.ts",
+    "dingtalk.ts",
+    "wecom.ts",
+    "slack.ts",
+    "discord.ts",
+    "teams.ts",
+    "telegram.ts",
+    "email.ts",
+  ]) {
+    assert.ok(existsSync(join(PKG, "src/genui/channels", channelFile)), `missing genui channel ${channelFile}`);
   }
   for (const coreFile of [
     "types.ts",
