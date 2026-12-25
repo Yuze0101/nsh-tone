@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 86/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 62/92 条目，总完成 97/222
-- **上一个完成**：`descriptions`（ToneDescriptions）—— 键值描述列表：bordered 卡片 + 1pt 细线 CSS 网格 / 无边框网格、标题 + extra 表头、响应式列数（<640 单列 / 640–1023 至多 2 列 / ≥1024 按 1–4 列）、跨列夹紧（1–4 / full）、纵向或横向基线布局、compact/default/spacious 密度、13/500 弱化标签 + 14/500 等宽数字 ink 值、可复制 Copy/Copied（中文 复制/已复制）、空值回退（—）、深色 token；4/4 测试、760×590 双色截图、双语文档、画廊 Descriptions 卡片
-- **下一个**：`kpi-card`（指标卡片 ToneKpiCard，P1 原子，bucket B View/Text；已置 in_progress）
+- **进度**：components 87/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 63/92 条目，总完成 98/222
+- **上一个完成**：`kpi-card`（ToneKpiCard）—— 指标卡片：raised/subtle 卡片、14/500 标签 + status/icon/箭头尾部组、25/600 等宽数字（千分位/小数/前后缀/U+2212/—）或 300 hero 遥测数字（36–52pt 流式）、delta 三语义色 + 方向箭头/横杠 + comparison、96×28 Canvas 趋势图（渐变面积 + 描边端点）、目标读数 + 4pt progressbar（达标 check、120% 原文夹紧 100%）、次要行/页脚细线、加载骨架（busy status）、Button/Link 交互 + href 净化、深色 token、窄屏；5/5 测试、760×678 双色截图、双语文档、画廊 KPI Card 卡片
+- **下一个**：`timeline`（时间轴 ToneTimeline，P1 原子，bucket B View/Text；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，97/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，98/222 done）
 
 ## 已完成
 
@@ -115,10 +115,11 @@
 | status-view | 2026-12-25 | `packages/tone/src/ui/status-view.tsx`、`packages/tone/src/looks/status-view.ts`、`packages/tone/src/looks/status-illustration.ts`、`tests/components/{status-view.test.tsx,entries/status-view.tsx,entries/status-view-narrow.tsx}`、`gallery/src/{demos,shots}/status-view.tsx`、`docs-site/src/content/api/status-view.{zh,en}.md`、`docs/screenshots/status-view/{light,dark}.png`、D-083 | ToneStatusView：6 预设、96×64 Canvas 插画、compact 图标盒、中英文案、等宽代码、15/600 标题 + 14/400 描述、Trace ID 复制胶囊、次/主操作、role alert/region/status、深色、窄屏；4/4 测试、3/3 画廊、audit 335 文件 0 违规 |
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
+| kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
 
 ## 进行中
 
-- `kpi-card`（ToneKpiCard，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone KpiCard 并实现指标卡片 + 测试 + demo/截图/双语文档
+- `timeline`（ToneTimeline，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone Timeline 并实现时间轴 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -133,6 +134,11 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-25 · P1 组件 #87：`kpi-card`（ToneKpiCard）
+- 实现：新 look `packages/tone/src/looks/kpi-card.ts`（`kpiCardLook`：cardLook 表面 + 加载 gap 12、subtle 边覆盖、14/500 标签单行截断、尾部组 gap 6、13pt 箭头 hover 轻移、25/600 展示数字或 300 hero 遥测数字（`windowSize` 36–52pt、字距 −0.04em、行高 0.96）、delta 三语义色与横杠、96×28 趋势图、目标读数/4pt 轨道/`scaleX` 填充、次要行/页脚细线、加载行；纯函数 `formatKpiNumber`/`formatKpiValue`/`kpiDeltaIcon`/`kpiSparklineGeometry`/`kpiHeroFontSize`）。新 UI `packages/tone/src/ui/kpi-card.tsx`（`ToneKpiCard`：header/status/icon/arrow、value + delta/comparison + Canvas 趋势图（面积渐变 + 折线 + 描边端点，token draw 内读取）、target progressbar（role/label/value/text）+ 达标 check + 120% 原文、secondary/footer 细线、ToneSkeleton 加载（busy status + 中英文案）、Button（onClick）/Link（安全 href，复用净化器）/普通 View 三分支、完整 testID 派生）。
+- 测试：`tests/components/kpi-card.test.tsx` 5/5（纯函数 + 入口 `entries/kpi-card.tsx` 900×5200 linux 与 `entries/kpi-card-narrow.tsx` 390×900 linux）：格式化/箭头/几何/hero 字号纯函数；主卡样式/几何/排版/文本/可读名/progressbar/格式化卡片/delta 色与图标/趋势图显隐/subtle/极简；目标四变体/加载骨架/中文本地化/hero/深色切回；点击/链接/不安全 href/悬停/JSX 槽/响应式 loading；窄屏布局与 hero 36pt。
+- Demo/截图：`gallery/src/demos/kpi-card.tsx`（7d/30d 切换联动数值/delta/趋势图/目标进度，可点击卡片累计 opens，状态行）、`gallery/src/shots/kpi-card.tsx`（760×678；初测 660 底边仅 6pt 留白，按 web 内容底 654+24 改 678 后重拍目检双色）、`gallery/App.tsx` 新增 **KPI Card 指标卡片** 卡片（Descriptions 下方；画廊高度 headless 16500→16800、web 15830→16130，footer y=16759）；`gallery/App.test.tsx` 3/3（范围切换 1,482→6,240、进度 74%→78%、点击 opens 0→1、切回 7d）；`docs/screenshots/kpi-card/{light,dark}.png` 已目检；gallery 双色重拍并目检；更新 `App.test.tsx` 3 处高度、`Screenshots.test.tsx` 2 处高度 + 新用例、`tests/gallery.test.ts` 高度、`scripts/screenshot.ts` EXPECTED。
+- 文档：`docs-site/src/content/api/kpi-card.{zh,en}.md`（order 87 group core；类型、API 全表、look 导出、格式化/delta/趋势图/目标/加载/交互行为、浅色/格式/深色/窄屏实测、与 Tone 差异）。
 ### 2026-12-25 · P1 组件 #86：`descriptions`（ToneDescriptions）
 - 实现：新 look `packages/tone/src/looks/descriptions.ts`（`descriptionsLook`：bordered 卡片底/边/continuous 圆角/卡片阴影/裁切、表头行与底细线、CSS grid `repeat(N, minmax(0, 1fr))` 与 −1pt 重叠、响应式列数与跨列夹紧（`windowSize` 640/1024）、单元格纵向 gap 4 / 横向基线 gap 16、三密度内边距、13/500 标签 45% 上限、14/500 表格数字值 + mono + 横向右对齐、gap 6 复制槽）。新 UI `packages/tone/src/ui/descriptions.tsx`（`ToneDescriptions` + 类型：标题/extra 表头、逐项 label/value JSX 或字符串数字、空值回退、字符串 copyable 优先或布尔取 String(value)、ToneCopyButton ghost sm 与中英文案、完整 testID 派生）。
 - 测试：`tests/components/descriptions.test.tsx` 4/4（入口 `entries/descriptions.tsx` 900×4200 linux 及同入口 500/1280 宽度 + `entries/descriptions-narrow.tsx` 390×1400 linux）：主卡片样式/表头/网格几何/排版/空值/可读名/复制；横向/三密度/plain/无标题单列/单列 bordered；500/900/1280 响应式列数与跨列夹紧；JSX/数字/显式复制/空复制隐藏/中文复制/自定义回退/深色切回/窄屏折行与复制。

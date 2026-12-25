@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 15830 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 16130 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 15830 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 16130 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1329,7 +1329,7 @@ test("status-view dark screenshot", async () => {
 });
 
 test("callout light screenshot", async () => {
-  const app = await open("../src/shots/callout.tsx", { colorScheme: "light", width: 760, height: 660 });
+  const app = await open("../src/shots/callout.tsx", { colorScheme: "light", width: 760, height: 678 });
   await app.waitFor("text:ToneCallout", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/callout/light.png");
@@ -1337,7 +1337,7 @@ test("callout light screenshot", async () => {
 });
 
 test("callout dark screenshot", async () => {
-  const app = await open("../src/shots/callout.tsx", { colorScheme: "dark", width: 760, height: 660 });
+  const app = await open("../src/shots/callout.tsx", { colorScheme: "dark", width: 760, height: 678 });
   await app.waitFor("text:ToneCallout", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/callout/dark.png");
@@ -1357,5 +1357,21 @@ test("descriptions dark screenshot", async () => {
   await app.waitFor("text:ToneDescriptions", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/descriptions/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("kpi-card light screenshot", async () => {
+  const app = await open("../src/shots/kpi-card.tsx", { colorScheme: "light", width: 760, height: 678 });
+  await app.waitFor("text:ToneKpiCard", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/kpi-card/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("kpi-card dark screenshot", async () => {
+  const app = await open("../src/shots/kpi-card.tsx", { colorScheme: "dark", width: 760, height: 678 });
+  await app.waitFor("text:ToneKpiCard", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/kpi-card/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

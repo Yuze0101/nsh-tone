@@ -90,6 +90,7 @@ import { BannerDemo } from "./src/demos/banner";
 import { StatusViewDemo } from "./src/demos/status-view";
 import { CalloutDemo } from "./src/demos/callout";
 import { DescriptionsDemo } from "./src/demos/descriptions";
+import { KpiCardDemo } from "./src/demos/kpi-card";
 import {
   ToneApp,
   ToneInput,
@@ -591,6 +592,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Descriptions 键值描述列表" hint="metadata grid · bordered / plain · spans · copy · horizontal">
             <DescriptionsDemo />
+          </GalleryCard>
+          <GalleryCard title="KPI Card 指标卡片" hint="metric · delta tones · sparkline · target · hero · loading">
+            <KpiCardDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

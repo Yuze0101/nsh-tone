@@ -71,3 +71,4 @@ export * from "./banner";
 export * from "./status-view";
 export * from "./callout";
 export * from "./descriptions";
+export * from "./kpi-card";

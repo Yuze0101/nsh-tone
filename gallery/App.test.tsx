@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16800 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16800 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16800 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1121,4 +1121,16 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-de-bordered");
   await app.waitUntil(() => app.texts("id:demo-de-status")[0] === "cols 1 · bordered on · refreshes 1", { timeout: 3000 });
   expect(app.viewStyle("id:demo-de")!.backgroundColor).toBe("#ffffffff");
+
+  // KPI Card: range switch updates value/target progress, clickable card increments opens.
+  expect(app.texts("id:demo-kc-status")[0]).toBe("range 7d · progress 74% · opens 0");
+  expect(app.texts("id:demo-kc-card-value")[0]).toBe("1,482");
+  expect(app.accessibility("id:demo-kc-card")!.role).toBe("button");
+  await app.press("id:demo-kc-30d");
+  await app.waitUntil(() => app.texts("id:demo-kc-status")[0] === "range 30d · progress 78% · opens 0", { timeout: 3000 });
+  expect(app.texts("id:demo-kc-card-value")[0]).toBe("6,240");
+  await app.press("id:demo-kc-card");
+  await app.waitUntil(() => app.texts("id:demo-kc-status")[0] === "range 30d · progress 78% · opens 1", { timeout: 3000 });
+  await app.press("id:demo-kc-7d");
+  await app.waitUntil(() => app.texts("id:demo-kc-status")[0] === "range 7d · progress 74% · opens 1", { timeout: 3000 });
 });
