@@ -86,3 +86,4 @@ export * from "./number-keyboard";
 export * from "./list-cell";
 export * from "./sticky-action-bar";
 export * from "./audio-player";
+export * from "./hover-highlight";
