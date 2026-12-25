@@ -43,7 +43,7 @@ test("gallery light/dark screenshots are real PNGs with expected size", () => {
     assert.equal(data.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${name}.png is not a PNG`);
     // IHDR width/height (big-endian at bytes 16..24).
     assert.equal(data.readUInt32BE(16), 1100);
-    assert.equal(data.readUInt32BE(20), 18050);
+    assert.equal(data.readUInt32BE(20), 18510);
   }
   // The two appearances must differ (not a duplicated image).
   const light = readFileSync(join(ROOT, "docs/screenshots/gallery/light.png"));
@@ -135,6 +135,7 @@ test("component screenshots are real light/dark PNGs", () => {
   ["index-bar", 760, 465],
   ["infinite-scroll", 760, 506],
   ["number-keyboard", 760, 730],
+  ["list-cell", 760, 517],
   ] as const) {
     for (const name of ["light", "dark"]) {
       const file = join(ROOT, "docs/screenshots", id, `${name}.png`);

@@ -102,6 +102,7 @@ import { MobileSearchBarDemo } from "./src/demos/mobile-search-bar";
 import { IndexBarDemo } from "./src/demos/index-bar";
 import { InfiniteScrollDemo } from "./src/demos/infinite-scroll";
 import { NumberKeyboardDemo } from "./src/demos/number-keyboard";
+import { ListCellDemo } from "./src/demos/list-cell";
 import {
   ToneApp,
   ToneInput,
@@ -639,6 +640,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Number Keyboard 数字键盘" hint="numeric pad · sidebar confirm · shuffle · long-press delete">
             <NumberKeyboardDemo />
+          </GalleryCard>
+          <GalleryCard title="List Cell 分组列表项" hint="inset card · densities · trailing action · destructive">
+            <ListCellDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
