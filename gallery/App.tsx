@@ -94,6 +94,7 @@ import { KpiCardDemo } from "./src/demos/kpi-card";
 import { TimelineDemo } from "./src/demos/timeline";
 import { PromptComposerDemo } from "./src/demos/prompt-composer";
 import { ChatMessageDemo } from "./src/demos/chat-message";
+import { ToolTraceDemo } from "./src/demos/tool-trace";
 import {
   ToneApp,
   ToneInput,
@@ -607,6 +608,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Chat Message 对话气泡" hint="system pill · user bubble · assistant">
             <ChatMessageDemo />
+          </GalleryCard>
+          <GalleryCard title="Tool Trace 工具调用轨迹" hint="status glyphs · diff · IO panel">
+            <ToolTraceDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

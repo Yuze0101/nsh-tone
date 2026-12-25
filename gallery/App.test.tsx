@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17230 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17230 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17230 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1222,4 +1222,28 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-cm-reset");
   await app.waitUntil(() => app.texts("id:demo-cm-status")[0] === "retries 0 · streaming off · state normal", { timeout: 3000 });
   expect(app.shows("id:demo-cm-ai-error")).toBe(false);
+
+  // Tool trace: running step drives the shimmer trigger; toggles flip status; IO panel expands; reset restores.
+  expect(app.texts("id:demo-tt-status")[0]).toBe("search running · write pending · steps 3");
+  expect(app.shows("id:demo-tt-trigger-shimmer")).toBe(true);
+  expect(app.shows("id:demo-tt-trigger-title")).toBe(false);
+  expect(app.shows("id:demo-tt-step-search-spinner")).toBe(true);
+  await app.press("id:demo-tt-run");
+  await app.waitUntil(() => app.texts("id:demo-tt-status")[0] === "search done · write pending · steps 3", { timeout: 3000 });
+  expect(app.shows("id:demo-tt-trigger-shimmer")).toBe(false);
+  expect(app.texts("id:demo-tt-trigger-title")).toEqual(["3 steps"]);
+  expect(app.shows("id:demo-tt-step-search-spinner")).toBe(false);
+  expect(app.shows("id:demo-tt-step-search-status-icon")).toBe(true);
+  await app.press("id:demo-tt-error");
+  await app.waitUntil(() => app.texts("id:demo-tt-status")[0] === "search done · write error · steps 3", { timeout: 3000 });
+  expect(app.shows("id:demo-tt-step-write-status-icon")).toBe(true);
+  await app.press("id:demo-tt-step-read-row");
+  await app.waitFor("id:demo-tt-step-read-io", { timeout: 3000 });
+  expect(app.texts("id:demo-tt-step-read-input-code")).toEqual(["{\n  \"path\": \"docs/handbook.md\"\n}"]);
+  expect(app.texts("id:demo-tt-step-read-output-code")).toEqual(["# Release 3.4.2\nMigration is automatic."]);
+  await app.press("id:demo-tt-step-read-row");
+  await app.waitUntil(() => !app.shows("id:demo-tt-step-read-io"), { timeout: 3000 });
+  await app.press("id:demo-tt-reset");
+  await app.waitUntil(() => app.texts("id:demo-tt-status")[0] === "search running · write pending · steps 3", { timeout: 3000 });
+  expect(app.shows("id:demo-tt-trigger-shimmer")).toBe(true);
 });

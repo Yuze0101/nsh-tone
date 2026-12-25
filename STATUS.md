@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 90/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 66/92 条目，总完成 101/222
-- **上一个完成**：`chat-message`（ToneChatMessage）—— 对话气泡：system 居中胶囊、user 右对齐表头/头像 + 576pt 上限 22pt 圆角气泡 + 复制/操作/等宽时间页脚、assistant 表头 + meta + 15pt/1.7 正文内联流式光标（`animate-pulse`，减弱动效关闭）+ 中止徽章 + destructive 错误告警 + Retry/Regenerate + 引用 + 页脚、中英文案与复制标签、深色 token；4/4 测试、760×559 双色截图、双语文档、画廊 Chat Message 卡片
-- **下一个**：`tool-trace`（工具调用轨迹 ToneToolTrace，P1 原子，bucket B Collapsible + View；已置 in_progress）
+- **进度**：components 91/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 67/92 条目，总完成 102/222
+- **上一个完成**：`tool-trace`（ToneToolTrace）—— 工具调用轨迹：整宽触发行（终端图标、摘要或运行中脉动标签、旋转箭头）、8pt 缩进 1pt 竖线步骤面板、五态状态字形（旋转环/时钟/斜线/圆叹/勾选）、等宽工具名 + 截断标签 + 时长、步骤 Button + Collapsible 输入/输出代码井（160pt 截断、8000 字符 JSON 守卫）、diff ToneCodeBlock、中英文案、深色 token；4/4 测试、760×440 双色截图、双语文档、画廊 Tool Trace 卡片
+- **下一个**：`approval-card`（操作审批卡 ToneApprovalCard，P1 原子，bucket B View + Button；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，101/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，102/222 done）
 
 ## 已完成
 
@@ -116,13 +116,14 @@
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 | kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
+| tool-trace | 2026-12-25 | `packages/tone/src/ui/tool-trace.tsx`、`packages/tone/src/looks/tool-trace.ts`、`tests/components/{tool-trace.test.tsx,entries/tool-trace.tsx}`、`gallery/src/{demos,shots}/tool-trace.tsx`、`docs-site/src/content/api/tool-trace.{zh,en}.md`、`docs/screenshots/tool-trace/{light,dark}.png`、D-090 | ToneToolTrace：触发行摘要/微光、五态字形、步骤 IO 面板（160pt 滚动截断）、diff 代码块、响应式状态切换、中英文案、深色；4/4 测试、3/3 画廊、audit 363 文件 0 违规 |
 | chat-message | 2026-12-25 | `packages/tone/src/ui/chat-message.tsx`、`packages/tone/src/looks/chat-message.ts`、`tests/components/{chat-message.test.tsx,entries/chat-message.tsx}`、`gallery/src/{demos,shots}/chat-message.tsx`、`docs-site/src/content/api/chat-message.{zh,en}.md`、`docs/screenshots/chat-message/{light,dark}.png`、D-089 | ToneChatMessage：system/user/assistant 三角色、内联流式光标、中止徽章、错误告警 Retry、引用/meta 槽、复制/重新生成/操作页脚、中英文案、深色；4/4 测试、3/3 画廊、audit 359 文件 0 违规 |
 | prompt-composer | 2026-12-25 | `packages/tone/src/ui/prompt-composer.tsx`、`packages/tone/src/looks/prompt-composer.ts`、`tests/components/{prompt-composer.test.tsx,entries/prompt-composer.tsx}`、`gallery/src/{demos,shots}/prompt-composer.tsx`、`docs-site/src/content/api/prompt-composer.{zh,en}.md`、`docs/screenshots/prompt-composer/{light,dark}.png`、D-088 | TonePromptComposer：对话输入卡、聚焦/拖拽边与光晕、流内玻璃斜杠/引用补全、附件/引用芯片、自动增高输入、附件/模型/上下文环/发送停止、中英文案、深色；4/4 测试、3/3 画廊、audit 355 文件 0 违规 |
 | timeline | 2026-12-25 | `packages/tone/src/ui/timeline.tsx`、`packages/tone/src/looks/timeline.ts`、`tests/components/{timeline.test.tsx,entries/timeline.tsx,entries/timeline-narrow.tsx}`、`gallery/src/{demos,shots}/timeline.tsx`、`docs-site/src/content/api/timeline.{zh,en}.md`、`docs/screenshots/timeline/{light,dark}.png`、D-087 | ToneTimeline：列表地标、tone 节点与 8pt 环、条目连接线、可换行表头 + 徽章/时间、详情与 meta、响应式增删连接线移交、深色/窄屏；4/4 测试、3/3 画廊、audit 351 文件 0 违规 |
 
 ## 进行中
 
-- `tool-trace`（ToneToolTrace，2026-12-25 起）：P1 原子，bucket B Collapsible + View；下一步读档上游 Tone ToolTrace 并实现工具调用轨迹 + 测试 + demo/截图/双语文档
+- `approval-card`（ToneApprovalCard，2026-12-25 起）：P1 原子，bucket B View + Button；下一步读档上游 Tone ApprovalCard 并实现操作审批卡 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -137,6 +138,11 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-25 · P1 组件 #91：`tool-trace`（ToneToolTrace）
+- 实现：新 look `packages/tone/src/looks/tool-trace.ts`（`toolTraceLook`：触发行/悬停/焦点环、摘要与微光样式、8pt 缩进竖线步骤面板、步骤行/静态行/状态盒/工具名/标签/时长/箭头、IO 面板与代码井、图标着色；纯函数 `formatTraceDuration`/`traceJsonStringify`、`ToolTraceLookOptions`、状态/差异类型）。新 UI `packages/tone/src/ui/tool-trace.tsx`（`ToneToolTrace` + 完整 props 与别名；触发行 Button、运行微光本地 Text、五态字形 + Canvas 斜线、步骤级 Button + Collapsible IO 面板、120pt→160pt Scroll、diff ToneCodeBlock、响应式步骤子槽）。
+- 测试：`tests/components/tool-trace.test.tsx` 4/4（纯函数 + 入口 `entries/tool-trace.tsx` 900×3000 linux）：时长/JSON 守卫；主轨迹几何/字形/排版/无障碍/悬停、运行中微光与旋转环、默认收起、中文标题与根标签；展开/收起 IO 面板（JSON/原文）、160pt 滚动截断与 757 字符输出、diff 文本与 Copy、触发开合、默认收起轨迹展开、reactive running↔done；中文输入/输出标签与深色/切回。
+- Demo/截图：`gallery/src/demos/tool-trace.tsx`（3 步 + Mark done / Trigger error / Reset + 状态行）、`gallery/src/shots/tool-trace.tsx` 760×440（按 web 内容底 416+24 定高并目检双色）、`gallery/App.tsx` 新增 **Tool Trace 工具调用轨迹** 卡片（Chat Message 下方新起一行；画廊高度 headless 17500 / web 16830、footer y=17456）；`gallery/App.test.tsx` 3/3（运行微光/摘要切换、错误切换、IO 面板展开、重置）；gallery 双色重拍目检；`Screenshots.test.tsx`、`scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts` 同步。
+- 文档：`docs-site/src/content/api/tool-trace.{zh,en}.md`（order 91 group core；类型、API 全表、look 导出、行为、浅色/运行/收起/中文/展开/滚动截断/深色实测、与 Tone 差异）；D-090；audit 363 文件 0 违规。
 ### 2026-12-25 · P1 组件 #90：`chat-message`（ToneChatMessage）
 - 实现：新 look `packages/tone/src/looks/chat-message.ts`（`chatMessageLook`：三角色根布局、system 胶囊、user 表头/22pt 气泡/页脚、assistant meta/正文/内联光标/引用/页脚、错误行与等宽时间；`CHAT_MESSAGE_MAX_WIDTH`、角色/状态类型）。新 UI `packages/tone/src/ui/chat-message.tsx`（`ToneChatMessage` + 完整 props 与别名；流式内联 View 光标 + `animate-pulse`、busy、aborted ToneBadge、destructive ToneAlert + Retry/Regenerate、本地化复制按钮、zh/en 文案）。
 - 测试：`tests/components/chat-message.test.tsx` 4/4（入口 `entries/chat-message.tsx` 900×3000 linux）：system/user/assistant 几何/样式/排版/无障碍名；流式光标/隐藏页脚与徽章/JSX 内容光标包装；错误默认与自定义文案、中文用户与错误、复制/重试/操作回调；深色与切回。
