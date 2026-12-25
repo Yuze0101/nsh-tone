@@ -19,6 +19,7 @@ export * from "./catalog.ts";
 export * from "./registry.tsx";
 export * from "./renderer.tsx";
 export * from "./channels/index.ts";
+export * from "./a2ui/index.ts";
 export {
   Schema,
   z,
