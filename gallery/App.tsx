@@ -119,6 +119,7 @@ import { QrCodeDemo } from "./src/demos/qr-code";
 import { TransitionPanelDemo } from "./src/demos/transition-panel";
 import { PageTransitionDemo } from "./src/demos/page-transition";
 import { AnimatedListDemo } from "./src/demos/animated-list";
+import { WheelPickerDemo } from "./src/demos/wheel-picker";
 import {
   ToneApp,
   ToneInput,
@@ -707,6 +708,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Animated List 动效列表" hint="popLayout spring list · bounded stagger · layout glide">
             <AnimatedListDemo />
+          </GalleryCard>
+          <GalleryCard title="Wheel Picker 滚轮选择器" hint="scroll-snap wheels · center band · wheel / keys / sheet draft">
+            <WheelPickerDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

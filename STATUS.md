@@ -4,13 +4,13 @@
 
 ## 快照（更新于 2026-12-25）
 
-- **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 115/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 91/92 条目，总完成 126/222
-- **上一个完成**：`animated-list`（ToneAnimatedList / ToneAnimatedItem，别名 AnimatedList / AnimatedItem）—— popLayout 弹簧列表（bucket C LayoutAnimation + Presence）：数据驱动 `items/keyOf/children` 访问器/`renderItem`/`stagger` 按 key 管理行生命周期，新行从 opacity 0、+6pt、scale 0.98 以 gentle 弹簧 320/34/1 入场，移除行固定在末次 `onLayout` 纵向偏移作为绝对浮层（pointerEvents none + a11y 隐藏）在 110ms 内沿 exit 曲线（opacity→0、y −4、scale 0.98）退出后卸载，保留行与根经 `animateLayout` spring 更新相位滑动补位；错峰 `min(index×40ms,160ms)`；减弱 120ms opacity-only out 曲线且无布局动画，瞬时 0ms 同步增删，首屏落定（`initial={false}`）；静态 children 模式首波落定、后挂载入场、卸载无退出；`ToneAnimatedItem` 支持 `style`/`testID`/`staggerIndex`/`layoutId`→`sharedElement`，数据列表内只渲染普通包装层；look 导出常量/纯函数；2/2 组件测试（真实浏览器动画下 2/2）、760×509 双色截图（目检）、双语文档、画廊 Animated List 卡片（web 画廊高 21008→21379，App.test 高度 22268）
-- **下一个**：`wheel-picker`（滚轮选择器，P1 原子，bucket C Scroll/List + scrollValue；已置 in_progress）
+- **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
+- **进度**：components 116/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 127/222
+- **上一个完成**：`wheel-picker`（ToneWheelPicker / ToneWheelPickerSheet，别名 WheelPicker / WheelPickerSheet）—— 滚轮选择器（bucket C Scroll/List + scrollValue）：每列原生 NSH `Scroll` 按 `itemHeight` 吸附（`snapToAlignment="start"`），上下 `floor(visibleCount/2)` 占位行使选中项居中于同心圆角选择带（左右 8pt、高 44、细线边框+selected 填充）；行按距离透明度 1/0.58/0.45、缩放 1/0.94/0.88（禁用 0.45 且不缩放，减弱/瞬时保留透明度、取消缩放）；列内容 View `onWheel` 接管滚轮并驱动 `scrollTo`（行模式/点模式≥80 且整百/120 为离散档，步数 lines round(|dy|/3) / points round(|raw|/100)，否则连续累加钳制 ±2.5 行高、100ms 落定、4pt 微推阈值，跳过禁用项）；触摸滚动 120ms 落定吸附并动画对齐；键盘捕获 up/down/pageup/pagedown/home/end，Page 步长 max(1,visibleCount−1) 均跳过禁用项；整体禁用 0.45 并阻断输入；`ToneWheelPickerSheet` 底部 `ToneSheet` 自定义 取消/标题/确定 头部（zh 取消/确定、en Cancel/Done）、草稿在 open false→true 时重置、取消/Escape/遮罩丢弃、确定解析并 `onConfirm` 后 `onClose`；look 导出常量与 16 个纯函数；4/4 组件测试（无头 4/4、web 4/4）、760×565 双色截图（目检）、双语文档、画廊 Wheel Picker 卡片（web 画廊高 21379→21549，App.test 高度 22268→22438）
+- **下一个**：`W-14` GenUI 移植（P2 工作流：json-render catalog/spec/stream/安全白名单/channels；TSX 优先，性能热点下沉 Rust nshm；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，126/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，127/222 done）
 
 ## 已完成
 
@@ -131,8 +131,8 @@
 
 ## 进行中
 
-- `wheel-picker`（ToneWheelPicker，2026-12-25 起）：P1 原子，bucket C（Scroll/List + scrollValue）；下一步读档上游 Tone wheel-picker 并实现滚轮选择器 + 测试 + demo/截图/双语文档
-- `animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
+- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：json-render 的 catalog/spec engine/流式解析/安全白名单/8 渠道编译器；TSX 纯 TS 优先，性能热点再下沉 Rust nshm；下一步读档并拆分首个小步
+- `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -146,6 +146,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #116：`wheel-picker`（ToneWheelPicker / ToneWheelPickerSheet）
+- 实现：新 look `packages/tone/src/looks/wheel-picker.ts`（类型 `ToneWheelPickerOption`/`ToneWheelPickerColumn`（NSH 扩展 `width`，`widthClassName` 兼容忽略）/`ToneWheelPickerSurface`/`ToneWheelPickerVisibleCount`/`WheelPickerRowVisual`/`WheelPickerLookOptions`；常量 `WHEEL_PICKER_ITEM_HEIGHT 44`、`VISIBLE_COUNT 5`、`DRAG_THRESHOLD_PX 4`、`WHEEL_SETTLE_MS 100`、`WHEEL_NUDGE_THRESHOLD_PX 4`、`TOUCH_SETTLE_MS 120`、`MASK`、`INSET 8`、`COLUMN_GAP 4`、`HEADER_PADDING_X/Y 8/6`、`DISABLED_OPACITY 0.45`、`ROW_OPACITY {1,0.58,0.45,0.45}`、`ROW_SCALE {1,0.94,0.88}`、`CAPTURE_KEYS`；16 个纯函数：行高/可见数/表面/标签/取消/确定解析、`resolveWheelPickerValues`、`resolveWheelPickerActiveIndex`、`resolveWheelPickerEnabledIndex`（夹取，禁用先 +offset 后 −offset）、`findWheelPickerNextEnabledIndex`、`stepWheelPickerEnabledIndex`、`resolveWheelPickerWheelRawDelta`、`isWheelPickerDiscreteWheel`、`resolveWheelPickerWheelSteps`、`resolveWheelPickerKeyTarget`、`resolveWheelPickerRowVisual`；`wheelPickerLook` 根卡片/透明/禁用、表头、列单元、主体、选择带、列容器 mask、列、内容、占位、选项、文字、弹层头部/标题/按钮、焦点环）
+- 新 UI `packages/tone/src/ui/wheel-picker.tsx`：`ToneWheelPicker`（默认导出，别名 `WheelPicker`，类型别名）内部 `WheelColumn` 每列 `Scroll`（`snapToInterval`、`snapToAlignment="start"`、`scrollbar false`、`bounces false`、`scrollable={!disabled}`、`focusable`、`captureKeys`、`role=listbox`、选项 `role=option` + `accessibilityState selected/disabled`、`onKeyDown`）；运行模式 `idle|wheel|programmatic` 与 520ms 编程兜底/120ms 触摸落定/100ms 滚轮落定定时器；`onScroll` 空闲时取最近索引提交可用项并排触摸落定，`onScrollEnd` 落定或清编程态，`onScrollDragStart` 清全部定时器；`onWheel` 在列内容 View 接管滚轮：离散档按步数跳过禁用项并 `scrollToIndex` 动画，连续模式按 ±2.5 行高累加预览（`scrollTo` 立即）、100ms 落定比较起始索引与 4pt 阈值决定下一可用刻度或最近可用项；`handleOptionPress`/`handleKeyDown` 提交并动画滚动；`effect` 首挂载无动画定位、滚轮/匹配编程目标时忽略、外部值或行高/选项变化时按动效状态动画或立即同步；`cleanup` 清定时器。`ToneWheelPickerSheet`（ToneSheet 底部、`showClose false`、Escape/遮罩关闭、禁滑动）自定义 取消/可选标题/确定 头部（36pt 按钮 + `hitSlop 4`、focusVisibleStyle），草稿 signal 在 `open` false→true 时从 `resolveWheelPickerValues(columns, value ?? defaultValue)` 重置；内部选择器受控、`surface="transparent"`、`testID ${testID}-picker`；确定解析并 `onConfirm` 后 `onClose`，取消/Escape/遮罩（`onOpenChange(false)`）调 `onClose`；locale 默认 `nshLocale()`，zh/en 标签；barrel 导出
+- 排查记录：临时探针确认无头需 `platform:"linux"` 才能注入 wheel；`onWheel` 挂在 `Scroll` 自身会只观察且原生仍滚动，挂在列内内容 View 才接管并抑制原生滚动，可由 `scrollRef.scrollTo` 驱动偏移并触发 `onScroll`；`ToneSheet` 内自定义头部标题最初用 `<If when={props.title !== undefined}>` 静态布尔子回调未渲染 → 改为与 Dialog 相同的条件表达式 `props.title !== undefined ? <Text/> : null`；web 目标浏览器默认 locale 为 zh-CN、且测试用 `app.wheel` 不支持 → 夹具的常规选择器显式 `locale="en-US"` 并在测试中捕获 unsupported 跳过滚轮分支；web `app.press` 点击被裁剪或贴边的选项会触发浏览器滚动导致中间项先提交 → 测试与演示只点击当前可见范围内的选项（先相邻后继续）；`viewStyle.opacity` 为 f32 需 `toBeCloseTo`；Tab 顺序需计入基础演示区 4 个按钮（键盘列第 8 个停靠点）
+- 测试：`tests/components/wheel-picker.test.tsx` 4/4 无头 + 4/4 web（含 `entries/wheel-picker.tsx` 680×1000 linux 夹具）：纯常量与全部纯函数；基础布局（340 根、220 主体、160 列宽 4 间距、8pt 内缩 44pt 带居中、卡面/细线带/焦点环）、行透明度 1/0.58/0.45 含禁用、group/listbox/option 无障碍、选中 ink 15/500 对比 secondary 14/400、点按相邻选项提交一次并滑到带下更新深度、外部受控更新不触发 onChange、非法值回退首个可用项、禁用根 0.45 + 拒绝点击 + 重新启用列索引 1、深色 token；滚轮 120/−120/240/40/2/−120/−120/40 全序列、键盘 Tab×8 后方向/翻页/Home/End 跳过禁用并逐项对齐；减弱/瞬时透明表面与立即跳转、弹层中文标签/标题/无障碍名/透明内选择器/草稿变更仅 onChange/取消丢弃/重开重置/确定确认/Escape 关闭；`gallery/App.test.tsx` 新增 Wheel Picker 演示用例通过；look-guard 3/3、audit 464 文件 0 MUST/SHOULD、全量 `node scripts/run-tests.ts` 19/19、strict gate PASS（127/222）；W-14 置 in_progress 使 `docs/registry/workstreams.tsv` 6143→6150 字节，同步更新 `file-dropzone.test.tsx` 的 stat 大小期望
+- Demo/截图：`gallery/src/demos/wheel-picker.tsx`（demo-wp-*，日期/时段双列、状态行、Sheet/Reset 按钮、底部弹层草稿）、`gallery/src/shots/wheel-picker.tsx` 760×565（双列日期时段轮 + 四张规格砖 + 控件条 + 三张说明卡；双色目检）、`gallery/App.tsx` 新增 **Wheel Picker 滚轮选择器** 卡片（Animated List 之后）、`gallery/.shots/Screenshots.test.tsx` 与 `scripts/screenshot.ts` EXPECTED 新增 wheel-picker light/dark、`tests/gallery.test.ts` 画廊高度 21379→21549 与 `["wheel-picker",760,565]`、画廊 light/dark 1100×21549 重拍并裁剪底部卡片/页脚目检（web footer y 21332→21502 / 高 +170；App.test 高度 22268→22438）
+- 文档：`docs-site/src/content/api/wheel-picker.{zh,en}.md`（order 116 group core；数据模型与取值解析、触摸/滚轮/键盘交互、动效与作用域、布局与外观、ToneWheelPickerSheet、API 全表、testID、look 导出与纯函数、测量、与 Tone 差异——自定义拖动/惯性→原生 Scroll 吸附、滚轮挂在内容视图与 web 不支持注入、无触觉/声音、远端透明度 0.45 审计下限、减弱取消缩放、widthClassName 忽略、弹层草稿仅 open 边沿重置、无障碍增强）
 
 ### 2026-12-25 · P1 组件 #115：`animated-list`（ToneAnimatedList / ToneAnimatedItem）
 - 实现：新 look `packages/tone/src/looks/animated-list.ts`（常量 `ANIMATED_LIST_STAGGER_TIGHT_MS 25`/`BASE_MS 40`/`MAX_MS 160`、`EXIT_MS 110`、`REDUCED_MS 120`、`GENTLE_SPRING {320,34,1}`、`OUT_EASING [0.23,1,0.32,1]`、`EXIT_EASING [0.4,0,1,1]`；纯函数 `resolveAnimatedListStaggerMs`、`resolveAnimatedListMotion`（full/reduced/instant 端点、弹簧、时长、缓动副本、延迟）、`resolveAnimatedListItemKey`（keyOf/原始值/对象身份/null）、`resolveAnimatedListItemLabel`；`animatedListLook` root/rowStyle）
