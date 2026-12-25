@@ -93,3 +93,4 @@ export * from "./arc-slider";
 export * from "./mention-input";
 export * from "./signature-pad";
 export * from "./signature-pad-image";
+export * from "./tour";
