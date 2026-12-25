@@ -760,6 +760,29 @@ export function toneDarkColor(name: string): string {
   return typeof v === "string" && v ? v : toneColor(name);
 }
 
+let lightVarsConfig: ToneThemeConfig | null = null;
+let lightVarsCache: Record<string, string | number> | null = null;
+
+/**
+ * Reads a token resolved for the light scheme without changing the app's
+ * appearance (for always-light paper such as printed QR codes under a dark
+ * theme). Reactive to the global theme config; cached per config.
+ */
+export function toneLightToken(name: string): string | number {
+  const cfg = toneThemeConfig();
+  if (cfg !== lightVarsConfig || !lightVarsCache) {
+    lightVarsConfig = cfg;
+    lightVarsCache = composeToneTheme(cfg).cssVars.light;
+  }
+  return lightVarsCache[name] ?? "";
+}
+
+/** Reads a light-scheme colour token as a CSS colour string. */
+export function toneLightColor(name: string): string {
+  const v = toneLightToken(name);
+  return typeof v === "string" && v ? v : toneColor(name);
+}
+
 /** Resolved numeric metrics for the current axis settings (used by looks and scopes). */
 export interface ToneMetrics {
   density: ToneDensity;
