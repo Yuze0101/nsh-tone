@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 18810 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 18910 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 18810 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 18910 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1602,4 +1602,20 @@ test("audio-player dark screenshot", async () => {
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/audio-player/dark.png");
   expect(png.length).toBeGreaterThan(1000);
+});
+
+test("hover-highlight light screenshot", async () => {
+  const app = await open("../src/shots/hover-highlight.tsx", { colorScheme: "light", width: 760, height: 464 });
+  await app.waitFor("text:ToneHoverHighlight", { timeout: 3000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/hover-highlight/light.png");
+  expect(png).toBeTruthy();
+});
+
+test("hover-highlight dark screenshot", async () => {
+  const app = await open("../src/shots/hover-highlight.tsx", { colorScheme: "dark", width: 760, height: 464 });
+  await app.waitFor("text:ToneHoverHighlight", { timeout: 3000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/hover-highlight/dark.png");
+  expect(png).toBeTruthy();
 });

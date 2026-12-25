@@ -105,6 +105,7 @@ import { NumberKeyboardDemo } from "./src/demos/number-keyboard";
 import { ListCellDemo } from "./src/demos/list-cell";
 import { StickyActionBarDemo } from "./src/demos/sticky-action-bar";
 import { AudioPlayerDemo } from "./src/demos/audio-player";
+import { HoverHighlightDemo } from "./src/demos/hover-highlight";
 import {
   ToneApp,
   ToneInput,
@@ -651,6 +652,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Audio Player 音频波形播放器" hint="md card · sm row · waveform scrub · rate · mute">
             <AudioPlayerDemo />
+          </GalleryCard>
+          <GalleryCard title="Hover Highlight 滑移高亮" hint="listbox · menu · tabs · spring glide · RTL · keyboard">
+            <HoverHighlightDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
