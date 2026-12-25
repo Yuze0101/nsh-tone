@@ -68,6 +68,8 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     assert.match(src, /export \* from "\.\.\/ui\/breakdown-bar"/);
     assert.match(src, /export \* from "\.\.\/looks\/combo-chart"/);
     assert.match(src, /export \* from "\.\.\/ui\/combo-chart"/);
+    assert.match(src, /export \* from "\.\.\/looks\/matrix-heatmap"/);
+    assert.match(src, /export \* from "\.\.\/ui\/matrix-heatmap"/);
   }
   // W-14 fills `nsh-tone/genui` step by step: core runtime + zero-Zod catalog are live now.
   const genui = readFileSync(join(PKG, exports["nsh-tone/genui"]!), "utf8");

@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -32,6 +32,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Heatmap Grid 热力矩阵图",
     "Breakdown Bar 占比分段条",
     "Combo Chart 柱线组合图",
+    "Matrix Heatmap 二维矩阵热力图",
   ]) {
     expect(texts).toContain(section);
   }
@@ -197,7 +198,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -241,7 +242,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1286,7 +1287,7 @@ test("gallery dialog and sheet demos open and close", async () => {
 });
 
 test("gallery signature pad demo draws a stroke, exports PNG and clears", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-sp-status")[0]).toBe("Sign above · drag to draw · exports 0");
   await app.drag("id:demo-sp-pad-canvas", { x: 60, y: 20 });
@@ -1300,7 +1301,7 @@ test("gallery signature pad demo draws a stroke, exports PNG and clears", async 
 });
 
 test("gallery tour demo navigates steps, finishes and skips", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · idle");
   await app.press("id:demo-tour-start");
@@ -1340,7 +1341,7 @@ test("gallery tour demo navigates steps, finishes and skips", async () => {
 });
 
 test("gallery navigation menu demo opens panels and reports the selected entry", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Tokens");
   await app.press("id:demo-nm-trigger-0");
@@ -1360,7 +1361,7 @@ test("gallery navigation menu demo opens panels and reports the selected entry",
 });
 
 test("gallery progress ring demo reports thresholds and advances completion", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-prg-status")[0]).toBe("usage 72% · completion 70%");
   expect(app.accessibility("id:demo-prg-usage")!.value).toBe("72%");
@@ -1379,7 +1380,7 @@ test("gallery progress ring demo reports thresholds and advances completion", as
 });
 
 test("gallery rolling number demo rolls values, formats and trend", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-rn-status")[0]).toBe("value 1842.5 · trend auto");
   expect(app.accessibility("id:demo-rn-value")!.label).toBe("1,842.5 km");
@@ -1410,7 +1411,7 @@ test("gallery rolling number demo rolls values, formats and trend", async () => 
 });
 
 test("gallery qr code demo switches payload, style, exports and flags overflow", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-qr-status")[0]).toBe("preset url · style rounded · export none");
   expect(app.accessibility("id:demo-qr-main-canvas")!.label).toBe("QR code for https://tonenote.example/order/42");
@@ -1445,7 +1446,7 @@ test("gallery qr code demo switches payload, style, exports and flags overflow",
 });
 
 test("gallery transition panel demo steps forward/backward with direction, RTL and motion modes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tp-status")[0]).toBe("step 1/3 · dir 1 · en · motion full");
   expect(app.texts("id:demo-tp-page-1")[0]).toContain("1 · Tokens");
@@ -1479,7 +1480,7 @@ test("gallery transition panel demo steps forward/backward with direction, RTL a
 });
 
 test("gallery page transition demo derives nav direction and switches modes with RTL", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-pg-status")[0]).toBe("path / · kind sibling · mode enter · ltr");
   expect(app.texts("id:demo-pg-panel").join("")).toContain("Home");
@@ -1510,7 +1511,7 @@ test("gallery page transition demo derives nav direction and switches modes with
 });
 
 test("gallery animated list demo inserts, trims, removes and switches motion scopes and stagger", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const y = (id: string) => app.layout(`id:${id}`)?.y;
   expect(app.texts("id:demo-ald-status")[0]).toBe("3 items · motion full · stagger on · ready");
@@ -1601,7 +1602,7 @@ test("gallery animated list demo inserts, trims, removes and switches motion sco
 });
 
 test("gallery wheel picker demo scrolls options, resets and confirms sheet drafts", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-wp-status")[0]).toBe("Today · 14:00");
   expect(app.accessibility("id:demo-wp-picker-col-day-opt-0")!.selected).toBe(true);
@@ -1660,7 +1661,7 @@ test("gallery wheel picker demo scrolls options, resets and confirms sheet draft
 });
 
 test("gallery avatar demo cycles person, status, shape, initials and group overflow", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-av-status")[0]).toBe("Alex Chen · online · circle · initials");
   expect(app.texts("id:demo-av-size-md-initials")[0]).toBe("AC");
@@ -1718,7 +1719,7 @@ test("gallery avatar demo cycles person, status, shape, initials and group overf
 });
 
 test("gallery virtual data grid demo filters, sorts, selects, expands and switches states", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-vdg-status")[0]).toBe("200 rows · 1 selected · ready");
   expect(app.layout("id:demo-vdg-grid")).not.toBeNull();
@@ -1811,7 +1812,7 @@ test("gallery virtual data grid demo filters, sorts, selects, expands and switch
 });
 
 test("gallery line-area-chart demo cycles curves, stacks, clicks and shows empty", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.layout("id:demo-lac-chart-plot-wrap")!.width).toBe(726);
   expect(app.texts("id:demo-lac-status")[0]).toBe("12 months · curve smooth · overlay");
@@ -1886,7 +1887,7 @@ test("gallery line-area-chart demo cycles curves, stacks, clicks and shows empty
 });
 
 test("gallery bar-chart demo cycles modes, orientation, values, clicks and empty", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-bar-status")[0]).toBe("6 months · grouped · vertical");
   expect(app.layout("id:demo-bar-chart-plot-wrap")!.width).toBe(726);
@@ -1998,7 +1999,7 @@ test("gallery bar-chart demo cycles modes, orientation, values, clicks and empty
 });
 
 test("gallery donut-chart demo cycles size/thickness/legend/empty and arc + legend interaction", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 27070 });
   await app.waitFor("id:demo-donut-chart-ring", { timeout: 15000 });
   await app.wait(200);
 
@@ -2097,7 +2098,7 @@ test("gallery sparkline demo cycles variant/size/color/reference/empty and inter
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 26678,
+    height: 27070,
     platform: "linux",
   });
   await app.waitFor("id:demo-spark-chart-hit", { timeout: 15000 });
@@ -2185,7 +2186,7 @@ test("gallery heatmap-grid demo hover readout, locale toggle, empty and reset", 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 26678,
+    height: 27070,
     platform: "linux",
   });
   await app.waitFor("id:demo-heat-chart-grid", { timeout: 15000 });
@@ -2253,7 +2254,7 @@ test("gallery breakdown-bar demo selection, milestone, detail, legend, empty and
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 26678,
+    height: 27070,
     platform: "linux",
   });
   await app.waitFor("id:demo-break-chart-track", { timeout: 15000 });
@@ -2338,7 +2339,7 @@ test("gallery combo-chart demo toggles stacked, grid, captions, curve, legend, e
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 26678,
+    height: 27070,
     platform: "linux",
   });
   await app.waitFor("id:demo-combo-chart-plot", { timeout: 15000 });
@@ -2465,4 +2466,137 @@ test("gallery combo-chart demo toggles stacked, grid, captions, curve, legend, e
   expect(app.texts("id:demo-combo-chart-ltick-6")).toEqual(["300"]);
   expect(app.texts("id:demo-combo-chart-ref-label-0")).toEqual(["Target"]);
   expect(app.shows("id:demo-combo-chart-legend")).toBe(true);
+});
+
+test("gallery matrix-heatmap demo hover, click, values, tint, locale, empty and reset", async () => {
+  const app = await open("./App.tsx", {
+    colorScheme: "light",
+    width: 1100,
+    height: 27070,
+    platform: "linux",
+  });
+  await app.waitFor("id:demo-matrix-chart-grid", { timeout: 15000 });
+  await app.wait(200);
+
+  // Default: 724/726-wide grid, 84pt labels, 103pt cells, 32pt rows, range 8..90.
+  const scroll = app.layout("id:demo-matrix-chart-scroll")!;
+  const grid = app.layout("id:demo-matrix-chart-grid")!;
+  expect(scroll.width).toBe(726);
+  expect(scroll.height).toBe(208);
+  expect(grid.width).toBe(726);
+  expect(grid.height).toBe(204);
+  expect(app.layout("id:demo-matrix-chart")!.height).toBe(240);
+  expect(app.layout("id:demo-matrix-chart-corner")!.width).toBe(84);
+  expect(app.layout("id:demo-matrix-chart-row-0")!.height).toBe(32);
+  expect(app.layout("id:demo-matrix-chart-cell-0-0")!.width).toBe(103);
+  expect(Math.round(app.layout("id:demo-matrix-chart-cell-0-0")!.x - grid.x)).toBe(88);
+  expect(Math.round(app.layout("id:demo-matrix-chart-cell-1-0")!.x - grid.x)).toBe(195);
+  expect(Math.round(app.layout("id:demo-matrix-chart-cell-0-0")!.y - grid.y)).toBe(28);
+  expect(app.texts("id:demo-matrix-chart-x-0")).toEqual(["00"]);
+  expect(app.texts("id:demo-matrix-chart-x-5")).toEqual(["20"]);
+  expect(app.texts("id:demo-matrix-chart-y-0")).toEqual(["Mon"]);
+  expect(app.texts("id:demo-matrix-chart-y-4")).toEqual(["Fri"]);
+  expect(app.texts("id:demo-matrix-chart-range")).toEqual(["Range 8 – 90 req"]);
+  expect(app.texts("id:demo-matrix-chart-legend-lo")).toEqual(["8"]);
+  expect(app.texts("id:demo-matrix-chart-legend-hi")).toEqual(["90"]);
+  expect(app.texts("id:demo-matrix-chart-cell-value-1-0")).toEqual(["8"]);
+  expect(app.texts("id:demo-matrix-chart-cell-value-3-1")).toEqual(["86"]);
+  expect(app.texts("id:demo-matrix-chart-cell-value-3-4")).toEqual(["90"]);
+  expect(app.viewStyle("id:demo-matrix-chart-cell-fill-0-0")!.backgroundColor).toBe("#feebe7ff");
+  expect(app.viewStyle("id:demo-matrix-chart-cell-fill-3-4")!.backgroundColor).toBe("#d13415ff");
+  expect(app.spanStyle("id:demo-matrix-chart-cell-value-1-0 >> text:8")!.color).toBe("#09090bff");
+  expect(app.spanStyle("id:demo-matrix-chart-cell-value-3-4 >> text:90")!.color).toBe("#ffffffff");
+  expect(app.texts("id:demo-matrix-status")[0]).toBe("6 × 5 cells · range 8 – 90 req");
+
+  // Hover Mon × 04 (8) then the labelled peak Tue × 12 (86).
+  await app.hover("id:demo-matrix-chart-cell-1-0");
+  await app.waitUntil(() => app.texts("id:demo-matrix-chart-active-label")[0] === "Mon × 04", {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-matrix-chart-active-value")).toEqual(["8 req"]);
+  expect(app.shows("id:demo-matrix-chart-active-note")).toBe(false);
+  await app.hover("id:demo-matrix-chart-cell-3-1");
+  await app.waitUntil(() => app.texts("id:demo-matrix-chart-active-label")[0] === "Tue × 12", {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-matrix-chart-active-value")).toEqual(["86 req"]);
+  expect(app.texts("id:demo-matrix-chart-active-note")).toEqual(["peak"]);
+  expect(app.accessibility("id:demo-matrix-chart-cell-3-1")!.selected).toBe(true);
+
+  // Click Fri × 12 (90) then the labelled peak; status reflects each payload.
+  await app.press("id:demo-matrix-chart-cell-3-4");
+  await app.waitUntil(() => app.texts("id:demo-matrix-status")[0] === "Fri × 12: 90 req", {
+    timeout: 3000,
+  });
+  await app.press("id:demo-matrix-chart-cell-3-1");
+  await app.waitUntil(() => app.texts("id:demo-matrix-status")[0] === "Tue × 12: 86 req · peak", {
+    timeout: 3000,
+  });
+
+  // Values toggle hides cell text but keeps fills.
+  await app.press("id:demo-matrix-values");
+  await app.waitUntil(() => app.texts("id:demo-matrix-values")[0] === "Values: Off", {
+    timeout: 3000,
+  });
+  expect(app.shows("id:demo-matrix-chart-cell-value-1-0")).toBe(false);
+  expect(app.shows("id:demo-matrix-chart-cell-fill-1-0")).toBe(true);
+  expect(app.texts("id:demo-matrix-status")[0]).toBe("6 × 5 cells · range 8 – 90 req");
+
+  // Tint switches to the amber colorVar overlay (0.05+ ratio fill opacity, swatch 0 hidden).
+  await app.press("id:demo-matrix-tint");
+  await app.waitUntil(() => app.texts("id:demo-matrix-tint")[0] === "Tint: Amber", {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-matrix-status")[0]).toBe(
+    "6 × 5 cells · range 8 – 90 req · amber tint"
+  );
+  expect(app.shows("id:demo-matrix-chart-swatch-fill-0")).toBe(false);
+  expect(app.shows("id:demo-matrix-chart-swatch-fill-1")).toBe(true);
+  expect(app.viewStyle("id:demo-matrix-chart-cell-fill-0-0")!.backgroundColor).toBe("#ffc53dff");
+  const ratio = (12 - 8) / 82;
+  const fillOpacity = app.viewStyle("id:demo-matrix-chart-cell-fill-0-0")!.opacity!;
+  expect(Math.round(fillOpacity * 1000) / 1000).toBe(
+    Math.round((0.1 + ratio * 0.84) * 1000) / 1000
+  );
+
+  // Chinese locale: localized range, unit, grid aria and empty copy.
+  await app.press("id:demo-matrix-zh");
+  await app.waitUntil(() => app.texts("id:demo-matrix-zh")[0] === "Locale: 中文", {
+    timeout: 3000,
+  });
+  await app.hover("id:demo-matrix-status");
+  await app.waitUntil(() => app.texts("id:demo-matrix-chart-range")[0] === "区间 8 – 90 次", {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-matrix-chart-range")).toEqual(["区间 8 – 90 次"]);
+  expect(app.texts("id:demo-matrix-status")[0]).toBe("6 × 5 格 · 区间 8 – 90 次 · 琥珀染色");
+  expect(app.accessibility("id:demo-matrix-chart-grid")!.label).toBe("二维矩阵热力图");
+  expect(app.accessibility("id:demo-matrix-chart-cell-1-0")!.label).toBe("Mon × 04: 8 次");
+
+  // Empty: 140pt box with zh copy and status; reset restores defaults.
+  await app.press("id:demo-matrix-empty");
+  await app.waitUntil(() => app.texts("id:demo-matrix-status")[0] === "空 · 暂无数据", {
+    timeout: 3000,
+  });
+  expect(app.shows("id:demo-matrix-chart-grid")).toBe(false);
+  expect(app.texts("id:demo-matrix-chart-empty-text")).toEqual(["暂无数据"]);
+  expect(app.layout("id:demo-matrix-chart-empty")!.height).toBe(140);
+  await app.press("id:demo-matrix-reset");
+  await app.waitUntil(
+    () => app.texts("id:demo-matrix-status")[0] === "6 × 5 cells · range 8 – 90 req",
+    { timeout: 3000 }
+  );
+  expect(app.texts("id:demo-matrix-values")[0]).toBe("Values: On");
+  expect(app.texts("id:demo-matrix-tint")[0]).toBe("Tint: Seq");
+  expect(app.texts("id:demo-matrix-zh")[0]).toBe("Locale: en");
+  expect(app.texts("id:demo-matrix-empty")[0]).toBe("Empty");
+  expect(app.shows("id:demo-matrix-chart-grid")).toBe(true);
+  await app.hover("id:demo-matrix-status");
+  await app.waitUntil(() => app.texts("id:demo-matrix-chart-range")[0] === "Range 8 – 90 req", {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-matrix-chart-range")).toEqual(["Range 8 – 90 req"]);
+  expect(app.texts("id:demo-matrix-chart-cell-value-3-4")).toEqual(["90"]);
+  expect(app.viewStyle("id:demo-matrix-chart-cell-fill-0-0")!.backgroundColor).toBe("#feebe7ff");
+  expect(app.shows("id:demo-matrix-chart-swatch-fill-0")).toBe(true);
 });

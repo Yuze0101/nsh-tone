@@ -273,6 +273,8 @@ const EXPECTED: Array<[string, string]> = [
   ["breakdown-bar", "dark"],
   ["combo-chart", "light"],
   ["combo-chart", "dark"],
+  ["matrix-heatmap", "light"],
+  ["matrix-heatmap", "dark"],
 ];
 for (const [dir] of EXPECTED) mkdirSync(join(ROOT, "docs/screenshots", dir), { recursive: true });
 console.log(`capturing screenshots (target ${target}): ${EXPECTED.map(([d, n]) => `${d}/${n}.png`).join(", ")}`);
