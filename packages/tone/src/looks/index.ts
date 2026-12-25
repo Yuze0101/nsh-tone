@@ -76,3 +76,4 @@ export * from "./timeline";
 export * from "./prompt-composer";
 export * from "./chat-message";
 export * from "./tool-trace";
+export * from "./approval-card";

@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 91/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 67/92 条目，总完成 102/222
-- **上一个完成**：`tool-trace`（ToneToolTrace）—— 工具调用轨迹：整宽触发行（终端图标、摘要或运行中脉动标签、旋转箭头）、8pt 缩进 1pt 竖线步骤面板、五态状态字形（旋转环/时钟/斜线/圆叹/勾选）、等宽工具名 + 截断标签 + 时长、步骤 Button + Collapsible 输入/输出代码井（160pt 截断、8000 字符 JSON 守卫）、diff ToneCodeBlock、中英文案、深色 token；4/4 测试、760×440 双色截图、双语文档、画廊 Tool Trace 卡片
-- **下一个**：`approval-card`（操作审批卡 ToneApprovalCard，P1 原子，bucket B View + Button；已置 in_progress）
+- **进度**：components 92/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 68/92 条目，总完成 103/222
+- **上一个完成**：`approval-card`（ToneApprovalCard）—— 操作审批卡：raised 20pt 卡片、风险等级边/环/混色底（medium 强边 / high danger 边 / critical danger 边 + danger-border 环 + danger-soft 混色底）、盾牌 + 15/600 标题 + 风险/状态徽章、等宽 scope 行、分隔参数表（待审批受控输入保持焦点）、会话复选框、必填暂缓原因面板（alert 校验、Enter 提交）、暂缓/允许执行（critical destructive）、回 pending 重置、中英文案、深色、窄屏；4/4 测试、760×715 双色截图、双语文档、画廊 Approval Card 卡片
+- **下一个**：`model-switcher`（模型切换器 ToneModelSwitcher，P1 原子，bucket B Menu/Select；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，102/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，103/222 done）
 
 ## 已完成
 
@@ -116,6 +116,7 @@
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 | kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
+| approval-card | 2026-12-25 | `packages/tone/src/ui/approval-card.tsx`、`packages/tone/src/looks/approval-card.ts`、`tests/components/{approval-card.test.tsx,entries/approval-card.tsx,entries/approval-card-narrow.tsx}`、`gallery/src/{demos,shots}/approval-card.tsx`、`docs-site/src/content/api/approval-card.{zh,en}.md`、`docs/screenshots/approval-card/{light,dark}.png`、D-091 | ToneApprovalCard：风险边/环/混色底、盾牌/标题/徽章、scope/参数/会话/拒绝面板/操作行、回 pending 重置、中英文案、深色、窄屏；4/4 测试、3/3 画廊、audit 367 文件 0 违规 |
 | tool-trace | 2026-12-25 | `packages/tone/src/ui/tool-trace.tsx`、`packages/tone/src/looks/tool-trace.ts`、`tests/components/{tool-trace.test.tsx,entries/tool-trace.tsx}`、`gallery/src/{demos,shots}/tool-trace.tsx`、`docs-site/src/content/api/tool-trace.{zh,en}.md`、`docs/screenshots/tool-trace/{light,dark}.png`、D-090 | ToneToolTrace：触发行摘要/微光、五态字形、步骤 IO 面板（160pt 滚动截断）、diff 代码块、响应式状态切换、中英文案、深色；4/4 测试、3/3 画廊、audit 363 文件 0 违规 |
 | chat-message | 2026-12-25 | `packages/tone/src/ui/chat-message.tsx`、`packages/tone/src/looks/chat-message.ts`、`tests/components/{chat-message.test.tsx,entries/chat-message.tsx}`、`gallery/src/{demos,shots}/chat-message.tsx`、`docs-site/src/content/api/chat-message.{zh,en}.md`、`docs/screenshots/chat-message/{light,dark}.png`、D-089 | ToneChatMessage：system/user/assistant 三角色、内联流式光标、中止徽章、错误告警 Retry、引用/meta 槽、复制/重新生成/操作页脚、中英文案、深色；4/4 测试、3/3 画廊、audit 359 文件 0 违规 |
 | prompt-composer | 2026-12-25 | `packages/tone/src/ui/prompt-composer.tsx`、`packages/tone/src/looks/prompt-composer.ts`、`tests/components/{prompt-composer.test.tsx,entries/prompt-composer.tsx}`、`gallery/src/{demos,shots}/prompt-composer.tsx`、`docs-site/src/content/api/prompt-composer.{zh,en}.md`、`docs/screenshots/prompt-composer/{light,dark}.png`、D-088 | TonePromptComposer：对话输入卡、聚焦/拖拽边与光晕、流内玻璃斜杠/引用补全、附件/引用芯片、自动增高输入、附件/模型/上下文环/发送停止、中英文案、深色；4/4 测试、3/3 画廊、audit 355 文件 0 违规 |
@@ -123,7 +124,7 @@
 
 ## 进行中
 
-- `approval-card`（ToneApprovalCard，2026-12-25 起）：P1 原子，bucket B View + Button；下一步读档上游 Tone ApprovalCard 并实现操作审批卡 + 测试 + demo/截图/双语文档
+- `model-switcher`（ToneModelSwitcher，2026-12-25 起）：P1 原子，bucket B Menu/Select；下一步读档上游 Tone ModelSwitcher 并实现模型切换器 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -138,6 +139,11 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-25 · P1 组件 #92：`approval-card`（ToneApprovalCard）
+- 实现：新 look `packages/tone/src/looks/approval-card.ts`（`approvalCardLook`：风险边/环/混色底、头部/标题/徽章着色、scope/参数/输入/拒绝/操作样式、图标着色；纯函数 `approvalRiskBadgeTone`/`approvalRiskIsAlert`/`approvalRiskBorder`/`approvalRiskIconColor`、风险/状态类型）。新 UI `packages/tone/src/ui/approval-card.tsx`（`ToneApprovalCard` + 完整 props 与别名；cardStyle 卡片、头部徽章、scope、稳定参数行 + 受控输入、会话/拒绝/操作 Collapsible、effect 重置、zh/en 文案）。
+- 测试：`tests/components/approval-card.test.tsx` 4/4（纯函数 + 入口 `entries/approval-card.tsx` 900×3200 与 `entries/approval-card-narrow.tsx` 390×900）：风险纯函数；各风险/状态/中文卡几何/样式/排版/无障碍；参数连续输入保焦点、会话勾选批准、拒绝面板几何与校验/提交/取消、状态切换重置、高危批准、中文拒绝、最终日志；深色与窄屏换行/纵列拒绝面板。
+- Demo/截图：`gallery/src/demos/approval-card.tsx`（风险循环/Reset/状态行）、`gallery/src/shots/approval-card.tsx` 760×715（按 web 内容底 691+24 定高并目检双色）、`gallery/App.tsx` 新增 **Approval Card 操作审批卡** 卡片（Tool Trace 右侧同排；画廊高度 headless 17710 / web 17040、footer y=17664）；`gallery/App.test.tsx` 3/3（批准/Reset/风险循环/拒绝原因/重置）；gallery 双色重拍目检；`Screenshots.test.tsx`、`scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts` 同步。
+- 文档：`docs-site/src/content/api/approval-card.{zh,en}.md`（order 92 group core；类型、API 全表、look 导出、行为、浅色/各风险与状态/中文/交互/深色/窄屏实测、与 Tone 差异）；D-091；audit 367 文件 0 违规（期间以 `hexWithAlpha`/`rgbaToHex` 与局部 `ring` 变量修复 TONE-015/004）。
 ### 2026-12-25 · P1 组件 #91：`tool-trace`（ToneToolTrace）
 - 实现：新 look `packages/tone/src/looks/tool-trace.ts`（`toolTraceLook`：触发行/悬停/焦点环、摘要与微光样式、8pt 缩进竖线步骤面板、步骤行/静态行/状态盒/工具名/标签/时长/箭头、IO 面板与代码井、图标着色；纯函数 `formatTraceDuration`/`traceJsonStringify`、`ToolTraceLookOptions`、状态/差异类型）。新 UI `packages/tone/src/ui/tool-trace.tsx`（`ToneToolTrace` + 完整 props 与别名；触发行 Button、运行微光本地 Text、五态字形 + Canvas 斜线、步骤级 Button + Collapsible IO 面板、120pt→160pt Scroll、diff ToneCodeBlock、响应式步骤子槽）。
 - 测试：`tests/components/tool-trace.test.tsx` 4/4（纯函数 + 入口 `entries/tool-trace.tsx` 900×3000 linux）：时长/JSON 守卫；主轨迹几何/字形/排版/无障碍/悬停、运行中微光与旋转环、默认收起、中文标题与根标签；展开/收起 IO 面板（JSON/原文）、160pt 滚动截断与 757 字符输出、diff 文本与 Copy、触发开合、默认收起轨迹展开、reactive running↔done；中文输入/输出标签与深色/切回。

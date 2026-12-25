@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17710 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17710 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17500 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 17710 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1246,4 +1246,33 @@ test("gallery dialog and sheet demos open and close", async () => {
   await app.press("id:demo-tt-reset");
   await app.waitUntil(() => app.texts("id:demo-tt-status")[0] === "search running · write pending · steps 3", { timeout: 3000 });
   expect(app.shows("id:demo-tt-trigger-shimmer")).toBe(true);
+
+  // Approval card: approve sets approved and hides actions; reset returns pending; risk cycles; reject requires a reason.
+  expect(app.texts("id:demo-ac-log")[0]).toBe(
+    "status pending · risk high · approved 0 · always 0 · rejected 0 · reason none · cmd tone migrate --apply",
+  );
+  expect(app.viewStyle("id:demo-ac")!.borderColors![0]).toBe("#f4d1d2ff");
+  await app.press("id:demo-ac-approve");
+  await app.waitUntil(() => app.texts("id:demo-ac-log")[0]!.startsWith("status approved · risk high · approved 1"), { timeout: 3000 });
+  expect(app.shows("id:demo-ac-actions")).toBe(false);
+  expect(app.accessibility("id:demo-ac-status")!.name).toBe("Approved");
+  await app.press("id:demo-ac-reset");
+  await app.waitUntil(() => app.texts("id:demo-ac-log")[0]!.startsWith("status pending · risk high · approved 0"), { timeout: 3000 });
+  expect(app.shows("id:demo-ac-actions")).toBe(true);
+  await app.press("id:demo-ac-cycle-risk");
+  await app.waitUntil(() => app.texts("id:demo-ac-log")[0]!.includes("risk critical"), { timeout: 3000 });
+  expect(app.viewStyle("id:demo-ac")!.borderColors![0]).toBe("#ce2d32ff");
+  await app.press("id:demo-ac-decline");
+  await app.waitFor("id:demo-ac-reject", { timeout: 3000 });
+  await app.type("id:demo-ac-reject-input", "not now");
+  await app.waitUntil(() => app.accessibility("id:demo-ac-reject-confirm")?.disabled === false, { timeout: 3000 });
+  await app.press("id:demo-ac-reject-confirm");
+  await app.waitUntil(
+    () => app.texts("id:demo-ac-log")[0] ===
+      "status rejected · risk critical · approved 0 · always 0 · rejected 1 · reason not now · cmd tone migrate --apply",
+    { timeout: 3000 },
+  );
+  expect(app.shows("id:demo-ac-actions")).toBe(false);
+  await app.press("id:demo-ac-reset");
+  await app.waitUntil(() => app.texts("id:demo-ac-log")[0]!.startsWith("status pending · risk high · approved 0"), { timeout: 3000 });
 });

@@ -95,6 +95,7 @@ import { TimelineDemo } from "./src/demos/timeline";
 import { PromptComposerDemo } from "./src/demos/prompt-composer";
 import { ChatMessageDemo } from "./src/demos/chat-message";
 import { ToolTraceDemo } from "./src/demos/tool-trace";
+import { ApprovalCardDemo } from "./src/demos/approval-card";
 import {
   ToneApp,
   ToneInput,
@@ -611,6 +612,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Tool Trace 工具调用轨迹" hint="status glyphs · diff · IO panel">
             <ToolTraceDemo />
+          </GalleryCard>
+          <GalleryCard title="Approval Card 操作审批卡" hint="risk edges · scope · params · reject">
+            <ApprovalCardDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
