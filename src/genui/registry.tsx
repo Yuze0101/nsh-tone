@@ -37,7 +37,8 @@ import {
 } from "../ui/index";
 import { toneColor } from "../looks";
 import type { ToneIconName } from "../icons";
-import { toneCoreCatalog, type ToneCatalog, type ToneComponentMap } from "./catalog.ts";
+import { toneCatalog, toneCoreCatalog, type ToneCatalog, type ToneComponentMap } from "./catalog.ts";
+import { toneExtendedImplementations } from "./registry-extended.tsx";
 import {
   normalizeSafeCatalogUrl,
   type ToneFormValidationResult,
@@ -915,4 +916,13 @@ function ButtonAdapter(ctx: ToneComponentRenderContext): JSX.Element {
 export const toneCoreRegistry = createToneRegistry(
   toneCoreCatalog,
   toneCoreImplementations as ToneRegistryImplementations<typeof toneCoreCatalog["components"]>,
+);
+
+/** Registry binding all 59 `toneCatalog` components to NSH implementations. */
+export const toneRegistry = createToneRegistry(
+  toneCatalog,
+  {
+    ...toneCoreImplementations,
+    ...toneExtendedImplementations,
+  } as ToneRegistryImplementations<typeof toneCatalog["components"]>,
 );
