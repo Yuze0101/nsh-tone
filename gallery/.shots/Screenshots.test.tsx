@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 19273 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 19601 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 19273 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 19601 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -29,14 +29,14 @@ test("button dark screenshot", async () => {
 });
 
 test("input light screenshot", async () => {
-  const app = await open("../src/shots/input.tsx", { colorScheme: "light", width: 760, height: 620 });
+  const app = await open("../src/shots/input.tsx", { colorScheme: "light", width: 760, height: 616 });
   await app.waitFor("text:ToneInput", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/input/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("input dark screenshot", async () => {
-  const app = await open("../src/shots/input.tsx", { colorScheme: "dark", width: 760, height: 620 });
+  const app = await open("../src/shots/input.tsx", { colorScheme: "dark", width: 760, height: 616 });
   await app.waitFor("text:ToneInput", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/input/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -71,14 +71,14 @@ test("checkbox dark screenshot", async () => {
 });
 
 test("radio-group light screenshot", async () => {
-  const app = await open("../src/shots/radio-group.tsx", { colorScheme: "light", width: 760, height: 620 });
+  const app = await open("../src/shots/radio-group.tsx", { colorScheme: "light", width: 760, height: 616 });
   await app.waitFor("text:ToneRadioGroup", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/radio-group/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("radio-group dark screenshot", async () => {
-  const app = await open("../src/shots/radio-group.tsx", { colorScheme: "dark", width: 760, height: 620 });
+  const app = await open("../src/shots/radio-group.tsx", { colorScheme: "dark", width: 760, height: 616 });
   await app.waitFor("text:ToneRadioGroup", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/radio-group/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -99,14 +99,14 @@ test("switch dark screenshot", async () => {
 });
 
 test("slider light screenshot", async () => {
-  const app = await open("../src/shots/slider.tsx", { colorScheme: "light", width: 760, height: 620 });
+  const app = await open("../src/shots/slider.tsx", { colorScheme: "light", width: 760, height: 616 });
   await app.waitFor("text:ToneSlider", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/slider/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("slider dark screenshot", async () => {
-  const app = await open("../src/shots/slider.tsx", { colorScheme: "dark", width: 760, height: 620 });
+  const app = await open("../src/shots/slider.tsx", { colorScheme: "dark", width: 760, height: 616 });
   await app.waitFor("text:ToneSlider", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/slider/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1313,7 +1313,7 @@ test("banner dark screenshot", async () => {
 });
 
 test("status-view light screenshot", async () => {
-  const app = await open("../src/shots/status-view.tsx", { colorScheme: "light", width: 760, height: 620 });
+  const app = await open("../src/shots/status-view.tsx", { colorScheme: "light", width: 760, height: 616 });
   await app.waitFor("text:ToneStatusView", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/status-view/light.png");
@@ -1321,7 +1321,7 @@ test("status-view light screenshot", async () => {
 });
 
 test("status-view dark screenshot", async () => {
-  const app = await open("../src/shots/status-view.tsx", { colorScheme: "dark", width: 760, height: 620 });
+  const app = await open("../src/shots/status-view.tsx", { colorScheme: "dark", width: 760, height: 616 });
   await app.waitFor("text:ToneStatusView", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/status-view/dark.png");
@@ -1681,5 +1681,29 @@ test("mention-input dark screenshot", async () => {
   await app.waitFor("id:shot-mi-main-popup", { timeout: 5000 });
   await app.wait(450);
   const png = await app.screenshot("docs/screenshots/mention-input/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("signature-pad light screenshot", async () => {
+  const app = await open("../src/shots/signature-pad.tsx", { colorScheme: "light", width: 760, height: 616 });
+  await app.waitFor("text:ToneSignaturePad", { timeout: 10000 });
+  await app.drag("id:shot-sp-main-canvas", { x: 110, y: -28 });
+  await app.waitFor("text:Signed · 1 strokes", { timeout: 5000 });
+  await app.drag("id:shot-sp-main-canvas", { x: -80, y: 20 });
+  await app.waitFor("text:Signed · 2 strokes", { timeout: 5000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/signature-pad/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("signature-pad dark screenshot", async () => {
+  const app = await open("../src/shots/signature-pad.tsx", { colorScheme: "dark", width: 760, height: 616 });
+  await app.waitFor("text:ToneSignaturePad", { timeout: 10000 });
+  await app.drag("id:shot-sp-main-canvas", { x: 110, y: -28 });
+  await app.waitFor("text:Signed · 1 strokes", { timeout: 5000 });
+  await app.drag("id:shot-sp-main-canvas", { x: -80, y: 20 });
+  await app.waitFor("text:Signed · 2 strokes", { timeout: 5000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/signature-pad/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

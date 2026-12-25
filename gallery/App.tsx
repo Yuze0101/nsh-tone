@@ -110,6 +110,7 @@ import { MorphCardDemo } from "./src/demos/morph-card";
 import { PresenceDemo } from "./src/demos/presence";
 import { ArcSliderDemo } from "./src/demos/arc-slider";
 import { MentionInputDemo } from "./src/demos/mention-input";
+import { SignaturePadDemo } from "./src/demos/signature-pad";
 import {
   ToneApp,
   ToneInput,
@@ -671,6 +672,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Mention Input 提及输入框" hint="caret popup · @/#// triggers · IME-safe · groups">
             <MentionInputDemo />
+          </GalleryCard>
+          <GalleryCard title="Signature Pad 手写签名板" hint="canvas ink · pressure strokes · PNG export · undo / clear">
+            <SignaturePadDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
