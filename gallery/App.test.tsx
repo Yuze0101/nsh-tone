@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15980 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16370 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -189,7 +189,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15980 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16370 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -233,7 +233,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 15980 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 16370 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1074,4 +1074,33 @@ test("gallery dialog and sheet demos open and close", async () => {
   expect(app.texts("id:demo-sv-code")).toEqual(["500"]);
   await app.press("id:demo-sv-pick-offline");
   await app.waitUntil(() => app.texts("id:demo-sv-title")[0] === "You are offline", { timeout: 5000 });
+
+  // Callout: tone picker, collapsible trigger + log, dismiss/restore, roles and citations.
+  expect(app.texts("id:demo-co-status")[0]).toBe("info · collapsible off · shown · none");
+  expect(app.accessibility("id:demo-co")!.role).toBeUndefined();
+  expect(app.texts("id:demo-co-title")).toEqual(["Info"]);
+  await app.press("id:demo-co-pick-neutral");
+  await app.waitUntil(() => app.texts("id:demo-co-status")[0] === "neutral · collapsible off · shown · none", { timeout: 5000 });
+  expect(app.texts("id:demo-co-title")).toEqual(["Note"]);
+  expect(app.texts("id:demo-co-cite")).toEqual(["— Release Runbook · v2.4"]);
+  await app.press("id:demo-co-pick-destructive");
+  await app.waitUntil(() => app.texts("id:demo-co-title")[0] === "Critical", { timeout: 5000 });
+  expect(app.accessibility("id:demo-co")!.role).toBe("alert");
+  await app.press("id:demo-co-collapsible");
+  await app.waitFor("id:demo-co-trigger", { timeout: 3000 });
+  expect(app.accessibility("id:demo-co-trigger")!.expanded).toBe(true);
+  await app.press("id:demo-co-trigger");
+  await app.waitUntil(() => !app.shows("id:demo-co-body"), { timeout: 3000 });
+  expect(app.texts("id:demo-co-status")[0]).toBe("destructive · collapsible on · shown · open false");
+  expect(app.accessibility("id:demo-co-trigger")!.expanded).toBe(false);
+  await app.press("id:demo-co-trigger");
+  await app.waitFor("id:demo-co-body", { timeout: 3000 });
+  expect(app.texts("id:demo-co-status")[0]).toBe("destructive · collapsible on · shown · open true");
+  await app.press("id:demo-co-dismiss-dismiss");
+  await app.waitUntil(() => !app.shows("id:demo-co-dismiss-title"), { timeout: 3000 });
+  expect(app.texts("id:demo-co-status")[0]).toBe("destructive · collapsible on · dismissed · open true");
+  expect(app.enabled("id:demo-co-restore")).toBe(true);
+  await app.press("id:demo-co-restore");
+  await app.waitFor("id:demo-co-dismiss-title", { timeout: 3000 });
+  expect(app.enabled("id:demo-co-restore")).toBe(false);
 });

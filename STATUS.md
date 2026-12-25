@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 84/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 60/92 条目，总完成 95/222
-- **上一个完成**：`status-view`（ToneStatusView）—— 状态页：6 预设（empty/404/403/500/offline/rate-limited）、96×64 Canvas 主题 token 线稿插画、compact 36×36 图标盒、中英预设文案、等宽代码、15/600 标题 + 14/400 弱化描述、可复制 Trace ID 胶囊（剪贴板 + 1.5s check + 复制态读屏名）、次/主操作、role alert/region/status、深色 token、窄屏折行；4/4 测试、760×620 双色截图、双语文档、画廊 Status View 卡片
-- **下一个**：`callout`（提示框 ToneCallout，P1 原子，bucket B View/Text；已置 in_progress）
+- **进度**：components 85/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 61/92 条目，总完成 96/222
+- **上一个完成**：`callout`（ToneCallout）—— 知识库提示框：6 语义色调（danger 别名）+ variant 别名、与 Alert 共用提示纸面、中英默认标题、有标题/无标题布局、14/600 标题 + 14/400 正文 + 13/500 正体出处、可折叠标题触发钮 + 旋转箭头（Collapsible reveal、受控/非受控 open）、action 与 28×28 ghost 关闭钮（整卡收起）、role alert/静态省略、深色 token、窄屏折行；4/4 测试、760×660 双色截图、双语文档、画廊 Callout 卡片
+- **下一个**：`descriptions`（键值描述列表 ToneDescriptions，P1 原子，bucket B View/Text；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，95/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，96/222 done）
 
 ## 已完成
 
@@ -113,10 +113,11 @@
 | alert | 2026-12-25 | `packages/tone/src/ui/alert.tsx`、`packages/tone/src/looks/alert.ts`、`tests/components/{alert.test.tsx,entries/alert.tsx,entries/alert-narrow.tsx}`、`gallery/src/{demos,shots}/alert.tsx`、`docs-site/src/content/api/alert.{zh,en}.md`、`docs/screenshots/alert/{light,dark}.png`、D-081 | ToneAlert：6 色调 + danger 别名、default/outline/soft、15pt 图标、14/600 标题 + 14/400 正文、action + dismiss（Collapsible reveal）、受控 open、role alert/status、zh dismiss、深色；4/4 测试、3/3 画廊、audit 326 文件 0 违规 |
 | banner | 2026-12-25 | `packages/tone/src/ui/banner.tsx`、`packages/tone/src/looks/banner.ts`、`tests/components/{banner.test.tsx,entries/banner.tsx,entries/banner-narrow.tsx}`、`gallery/src/{demos,shots}/banner.tsx`、`docs-site/src/content/api/banner.{zh,en}.md`、`docs/screenshots/banner/{light,dark}.png`、D-082 | ToneBanner：6 色调 + danger 别名、default/accent/solid、sm/md、通栏 1pt 上下边、15pt 图标 + 可换行基线行、action + dismiss（Collapsible reveal，solid on 色）、受控 open、sticky、role alert/region、zh dismiss、深色；4/4 测试、3/3 画廊、audit 330 文件 0 违规 |
 | status-view | 2026-12-25 | `packages/tone/src/ui/status-view.tsx`、`packages/tone/src/looks/status-view.ts`、`packages/tone/src/looks/status-illustration.ts`、`tests/components/{status-view.test.tsx,entries/status-view.tsx,entries/status-view-narrow.tsx}`、`gallery/src/{demos,shots}/status-view.tsx`、`docs-site/src/content/api/status-view.{zh,en}.md`、`docs/screenshots/status-view/{light,dark}.png`、D-083 | ToneStatusView：6 预设、96×64 Canvas 插画、compact 图标盒、中英文案、等宽代码、15/600 标题 + 14/400 描述、Trace ID 复制胶囊、次/主操作、role alert/region/status、深色、窄屏；4/4 测试、3/3 画廊、audit 335 文件 0 违规 |
+| callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 
 ## 进行中
 
-- `callout`（ToneCallout，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone Callout 并实现提示框 + 测试 + demo/截图/双语文档
+- `descriptions`（ToneDescriptions，2026-12-25 起）：P1 原子，bucket B View/Text；下一步读档上游 Tone Descriptions 并实现键值描述列表 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -130,6 +131,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #85：`callout`（ToneCallout）
+- 实现：新 look `packages/tone/src/looks/callout.ts`（`calloutLook`：共用提示纸面 1pt 语义边/16pt continuous/14-10pt 内边距、有标题头部行与 2pt 图标列、grow/shrink 标题与 JSX 标题包裹、折叠触发钮 −4/−2 边距 + 旋转箭头、6pt 正文内边距、13/500 出处、无标题单行互补偏移）。新 UI `packages/tone/src/ui/callout.tsx`（`ToneCallout` + 类型：6 色调 + danger/variant 别名、中英默认标题、有/无标题布局、base Button 折叠触发与 Collapsible reveal、受控/非受控 open、字符串/JSX 标题正文图标 action 出处、dismiss ghost 关闭钮与整卡 Collapsible 收起、alert/省略角色与覆盖、`accessibilityLabel`、完整 testID 派生）。
+- 测试：`tests/components/callout.test.tsx` 4/4（入口 `entries/callout.tsx` 900×4200 linux 与 `entries/callout-narrow.tsx` 390×900 linux）：六色调/别名/默认标题/几何/排版/角色；无标题/出处/JSX/action/dismiss 日志；折叠展开与受控 open/close；深色 token 与窄屏标题折行 + 触发钮/尾部/正文/出处布局 + 折叠与关闭叠加。
+- Demo/截图：`gallery/src/demos/callout.tsx`（六色调、collapsible 开关、dismiss/restore、状态行）、`gallery/src/shots/callout.tsx`（760×660，初测 600 裁切、710 留白后按 web 内容底 634 改 660 重拍）、`gallery/App.tsx` 新增 **Callout 提示框** 卡片（画廊高度 headless 15980→16370、web 15310→15700，footer y=16323）；`gallery/App.test.tsx` 3/3（tone 切换/标题/出处/destructive alert/折叠日志/dismiss 与 restore）；`docs/screenshots/callout/{light,dark}.png` 已目检；gallery 双色重拍并目检新卡片；更新 `App.test.tsx` 3 处、`Screenshots.test.tsx` 2 处 + 新用例、`tests/gallery.test.ts` 高度、`scripts/screenshot.ts` EXPECTED。
+- 文档：`docs-site/src/content/api/callout.{zh,en}.md`（order 85 group core；类型、API 全表、色调/标题表、look 导出、有/无标题/折叠/关闭/角色/窄屏行为、浅色/无标题/折叠/深色/窄屏实测、与 Tone 差异）。
+- 审计/门禁：`node scripts/tone.mjs audit` 339 文件 0 违规（0 MUST · 0 SHOULD）；`node scripts/run-tests.ts` ALL PASS 17/17；`nsh test callout.test.tsx` 4/4；`nsh test App.test.tsx` 3/3；`tests/gallery.test.ts` 通过；`progress.mjs --check --strict` 0 违规（96/222）；TSV `audit=pass`；决策 D-084；下一项 `descriptions` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #84：`status-view`（ToneStatusView）
 - 实现：新 look `packages/tone/src/looks/status-view.ts`（`statusViewLook`：根面板 16pt continuous 圆角/无边框/subtle 底与 16/24 或 24/40 内边距、96×64 插画与 36×36 compact 图标盒、等宽 13/500 代码、15/600 标题、14/400 弱化描述、`min(100%,320px)` trace 槽与截断值、可换行操作行与 primary icon 样式）、内部 `packages/tone/src/looks/status-illustration.ts`（Canvas 2D + Path2D 复刻六幅 96×64 线稿，绘制时读主题 token）。新 UI `packages/tone/src/ui/status-view.tsx`（`ToneStatusView` + 类型：六预设元数据与中英默认文案、插画/紧凑模式切换、trace 剪贴板复制 + 1.5s check + 复制态读屏名 + 卸载清理、secondary/primary 操作描述符、角色 alert/region/status 与 none、region 默认标题命名、`accessibilityLabel`、完整 testID 派生）。
