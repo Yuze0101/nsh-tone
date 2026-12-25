@@ -96,3 +96,4 @@ export * from "./signature-pad-image";
 export * from "./tour";
 export * from "./navigation-menu";
 export * from "./progress-ring";
+export * from "./rolling-number";

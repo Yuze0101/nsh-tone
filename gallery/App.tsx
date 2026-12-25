@@ -114,6 +114,7 @@ import { SignaturePadDemo } from "./src/demos/signature-pad";
 import { TourDemo } from "./src/demos/tour";
 import { NavigationMenuDemo } from "./src/demos/navigation-menu";
 import { ProgressRingDemo } from "./src/demos/progress-ring";
+import { RollingNumberDemo } from "./src/demos/rolling-number";
 import {
   ToneApp,
   ToneInput,
@@ -687,6 +688,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Progress Ring 环形进度条" hint="Canvas arc · usage/completion tones · orbit · readout">
             <ProgressRingDemo />
+          </GalleryCard>
+          <GalleryCard title="Rolling Number 滚动数字" hint="rolling digits · currency / percent / compact · trend">
+            <RollingNumberDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
