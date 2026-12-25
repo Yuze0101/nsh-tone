@@ -91,3 +91,4 @@ export * from "./descriptions";
 export * from "./kpi-card";
 export * from "./timeline";
 export * from "./prompt-composer";
+export * from "./chat-message";
