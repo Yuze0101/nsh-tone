@@ -1027,3 +1027,12 @@
   - W-14 仍为 `in_progress`：剩余 AG-UI 与 OpenUI 协议适配、文档站/收尾。
 - **理由**：A2UI 1.0 是上游 Agent↔Renderer 的标准协议面，覆盖 createSurface/surfaceUpdate/dataModelUpdate/beginRendering/deleteSurface 与 userAction 回环，逐文件移植保留三形态组件解析、模板 repeat、流式分块与安全闸行为不变。
 - **证据**：`packages/tone/src/genui/a2ui/*`、`packages/tone/src/genui/index.ts`、`tests/genui-a2ui.test.ts`（6/6）、`tests/helpers/expect.ts`、`tests/genui-channels.test.ts`（26/26）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 493 文件 0 违规。
+
+### D-122 GenUI AG-UI SSE 与运行时适配器移植（P2 W-14 第 5b 步，2026-12-25）
+- **决定**：
+  - 新增 `packages/tone/src/genui/ag-ui/`（3 文件 1,490 行：`adapter.ts` 1,193、`types.ts` 249、`index.ts` 48）：上游 `ag-ui/` 逐文件移植，零外部依赖（不引入 `@ag-ui/*`），仅复用 `../core/`。
+  - `genui/index.ts` 增 `export * from "./ag-ui/index.ts"`；`nsh-tone/genui` 导出 `createToneAgUiAdapter`、`createAgUiSseParser`、`parseAgUiSseChunk`、`applyAgUiStateDelta`、`isAgUiEvent`、`AGUIEventType` 与全部 AG-UI 类型。
+  - 测试：新增 `tests/genui-agui.test.ts`（上游 `openui-agui.test.ts` Layer 3 的 6 测试移植，**6/6** 通过）；`tests/package.test.ts` 增断言 ag-ui 导出与 3 文件存在（4/4）；`tests/package-check` `pkg-genui` 追加 `,agui`（`nsh check` + `nsh test` 1/1）。
+  - W-14 仍为 `in_progress`：剩余 OpenUI 兼容桥与文档站/收尾。
+- **理由**：AG-UI 是上游 Agent 流式事件协议面（SSE → ToneStreamParser → Runtime + state 同步 + tool-call args 去重），逐文件移植保留分块解析、原型污染防护与 OpenAI 重发去重语义不变。
+- **证据**：`packages/tone/src/genui/ag-ui/*`、`packages/tone/src/genui/index.ts`、`tests/genui-agui.test.ts`（6/6）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 496 文件 0 违规。

@@ -56,6 +56,7 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
   assert.match(genui, /export \* from "\.\/renderer\.tsx"/);
   assert.match(genui, /export \* from "\.\/channels\/index\.ts"/);
   assert.match(genui, /export \* from "\.\/a2ui\/index\.ts"/);
+  assert.match(genui, /export \* from "\.\/ag-ui\/index\.ts"/);
   assert.match(genui, /from "\.\/schema\.ts"/);
   for (const genuiFile of [
     "catalog.ts",
@@ -84,6 +85,9 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
   }
   for (const a2uiFile of ["types.ts", "adapter.ts", "index.ts"]) {
     assert.ok(existsSync(join(PKG, "src/genui/a2ui", a2uiFile)), `missing genui a2ui ${a2uiFile}`);
+  }
+  for (const agUiFile of ["types.ts", "adapter.ts", "index.ts"]) {
+    assert.ok(existsSync(join(PKG, "src/genui/ag-ui", agUiFile)), `missing genui ag-ui ${agUiFile}`);
   }
   for (const coreFile of [
     "types.ts",
