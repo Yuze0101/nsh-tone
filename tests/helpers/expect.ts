@@ -3,6 +3,9 @@
 import assert from "node:assert/strict";
 
 export function isPartialMatch(actual: any, expected: any): boolean {
+  if (expected && typeof expected === "object" && expected.__expectObjectContaining === true) {
+    return isPartialMatch(actual, expected.expected);
+  }
   if (expected && typeof expected === "object") {
     if (Array.isArray(expected)) {
       if (!Array.isArray(actual) || actual.length !== expected.length) return false;
@@ -77,3 +80,19 @@ function createExpect(actual: any, negate = false): any {
 }
 
 export const expect: any = (actual: any) => createExpect(actual);
+expect.objectContaining = (expected: Record<string, unknown>) => ({
+  __expectObjectContaining: true,
+  expected,
+});
+
+/** Minimal vitest-style `vi.fn(impl)` mock over plain call recording. */
+export function fn(impl?: (...args: any[]) => any): any {
+  const mock: any = (...args: any[]) => {
+    mock.mock.calls.push(args);
+    return impl ? impl(...args) : undefined;
+  };
+  mock.mock = { calls: [] as any[][] };
+  return mock;
+}
+
+export const vi = { fn };

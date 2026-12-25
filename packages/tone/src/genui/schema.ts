@@ -110,7 +110,7 @@ export class Schema {
     this.branches = init.branches;
   }
 
-  private clone(patch: Partial<SchemaInit>): Schema {
+  clone(patch: Partial<SchemaInit> = {}): Schema {
     return new Schema({
       kind: this.kind,
       description: this.description,
@@ -386,7 +386,13 @@ export function schemaIsOptional(schema: Schema): boolean {
 }
 
 /** Converts a schema to draft 2020-12 JSON Schema for catalogs and A2UI. */
-export function schemaToJsonSchema(schema: Schema, strict = false): Record<string, unknown> {
+export function schemaToJsonSchema(
+  schema: Schema,
+  strict = false,
+  refFor?: (schema: Schema) => string | undefined
+): Record<string, unknown> {
+  const ref = refFor?.(schema);
+  if (ref) return { $ref: ref };
   const out: Record<string, unknown> = {};
   switch (schema.kind) {
     case "unknown":
@@ -421,7 +427,7 @@ export function schemaToJsonSchema(schema: Schema, strict = false): Record<strin
     }
     case "array": {
       out.type = "array";
-      if (schema.element) out.items = schemaToJsonSchema(schema.element);
+      if (schema.element) out.items = schemaToJsonSchema(schema.element, strict, refFor);
       if (schema.checks.min !== undefined) out.minItems = schema.checks.min;
       if (schema.checks.max !== undefined) out.maxItems = schema.checks.max;
       break;
@@ -429,14 +435,14 @@ export function schemaToJsonSchema(schema: Schema, strict = false): Record<strin
     case "tuple": {
       out.type = "array";
       const items = schema.items ?? [];
-      out.prefixItems = items.map((item) => schemaToJsonSchema(item));
+      out.prefixItems = items.map((item) => schemaToJsonSchema(item, strict, refFor));
       out.minItems = items.length;
       out.maxItems = items.length;
       break;
     }
     case "record": {
       out.type = "object";
-      out.additionalProperties = schema.valueSchema ? schemaToJsonSchema(schema.valueSchema) : true;
+      out.additionalProperties = schema.valueSchema ? schemaToJsonSchema(schema.valueSchema, strict, refFor) : true;
       break;
     }
     case "object": {
@@ -445,7 +451,7 @@ export function schemaToJsonSchema(schema: Schema, strict = false): Record<strin
       const properties: Record<string, unknown> = {};
       const required: string[] = [];
       for (const [key, fieldSchema] of Object.entries(shape)) {
-        properties[key] = schemaToJsonSchema(fieldSchema);
+        properties[key] = schemaToJsonSchema(fieldSchema, strict, refFor);
         if (!fieldSchema.optionalFlag) required.push(key);
       }
       out.properties = properties;
@@ -454,7 +460,7 @@ export function schemaToJsonSchema(schema: Schema, strict = false): Record<strin
       break;
     }
     case "union":
-      out.anyOf = (schema.branches ?? []).map((branch) => schemaToJsonSchema(branch));
+      out.anyOf = (schema.branches ?? []).map((branch) => schemaToJsonSchema(branch, strict, refFor));
       break;
   }
   if (schema.nullableFlag) {
@@ -468,8 +474,9 @@ export function schemaToJsonSchema(schema: Schema, strict = false): Record<strin
   return out;
 }
 
-export type ZodType = Schema;
-export type ZodObject = Schema;
+export type ZodType<T = unknown> = Schema;
+export type ZodTypeAny = Schema;
+export type ZodObject<T extends ZodRawShape = ZodRawShape> = Schema;
 export type ZodRawShape = Record<string, Schema>;
 export type infer<T extends Schema> = ReturnType<T["safeParse"]> extends { success: true; data: infer D } ? D : unknown;
 
@@ -492,8 +499,10 @@ export const z = {
   union: (branches: readonly Schema[]): Schema => make("union", { branches }),
   record: (keySchema: Schema, valueSchema: Schema): Schema => make("record", { keySchema, valueSchema }),
   safeParse: (schema: Schema, value: unknown): SafeParseResult => schema.safeParse(value),
-  toJSONSchema: (schema: Schema, _options?: { readonly target?: string }): Record<string, unknown> =>
-    schemaToJsonSchema(schema),
+  toJSONSchema: (
+    schema: Schema,
+    _options?: { readonly target?: string; readonly [key: string]: unknown }
+  ): Record<string, unknown> => schemaToJsonSchema(schema),
 };
 
 export default z;

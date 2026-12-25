@@ -192,6 +192,13 @@ const ENGINE_FILES = new Set([
   "packages/tone/src/genui/channels/telegram.ts",
   "packages/tone/src/genui/channels/email.ts",
   "packages/tone/src/genui/channels/index.ts",
+  // W-14 GenUI OpenUI bridge: external OpenUI Lang adapter — `prompt()` is the library prompt
+  // generator API, rule text names forbidden DOM props on purpose, and the compat bridge carries
+  // OpenUI syntax/class fixtures mapped to Tone props (not NSH UI source).
+  "packages/tone/src/genui/openui/types.ts",
+  "packages/tone/src/genui/openui/library-adapter.ts",
+  "packages/tone/src/genui/openui/compat-bridge.ts",
+  "packages/tone/src/genui/openui/index.ts",
 ]);
 
 const PALETTE =
@@ -416,6 +423,7 @@ export const RULES = [
     fix: "Move the declaration into `style={{ … }}` or a look.",
     fixZh: "把声明放进 `style={{ … }}` 或 look。",
     check(_code, ctx) {
+      if (ENGINE_FILES.has(ctx.repoRel)) return [];
       return stringHits(ctx, (value) =>
         tokensOf(value).some((t) => {
           const u = baseUtility(t);

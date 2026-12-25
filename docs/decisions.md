@@ -1036,3 +1036,14 @@
   - W-14 仍为 `in_progress`：剩余 OpenUI 兼容桥与文档站/收尾。
 - **理由**：AG-UI 是上游 Agent 流式事件协议面（SSE → ToneStreamParser → Runtime + state 同步 + tool-call args 去重），逐文件移植保留分块解析、原型污染防护与 OpenAI 重发去重语义不变。
 - **证据**：`packages/tone/src/genui/ag-ui/*`、`packages/tone/src/genui/index.ts`、`tests/genui-agui.test.ts`（6/6）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 496 文件 0 违规。
+
+### D-123 GenUI OpenUI 兼容桥移植与零 Zod 适配 + W-14 收尾（P2 W-14 第 5c 步，2026-12-25）
+- **决定**：
+  - 新增 `packages/tone/src/genui/openui/`（4 文件 6,128 行：`compat-bridge.ts` 4,035、`library-adapter.ts` 1,721、`types.ts` 312、`index.ts` 60）：上游 OpenUI Layer 1（Library Adapter：React 59 + Vue 38 core、拓扑 children ref unions、renderNode/createElement/h slot 桥接、onAction、static manifest、安全 sanitizer）与 Layer 2（Compat Bridge：`OPENUI_COMPONENT_COMPAT_MAP` 50+ 别名、`fromOpenUIParseResult`/`WithReport` AST→ToneSpec、加固与转换报告）零外部依赖移植。
+  - 适配零 Zod：`library-adapter.ts` 与 `types.ts` 不再 import `zod`，改指 `../schema.ts`；`schema.ts` 增补 `ZodTypeAny`/泛型 `ZodType`/`ZodObject`、公开 `clone()`、`schemaToJsonSchema` 可选 `refFor` 回调并将 `z.toJSONSchema` options 放宽；`buildLibraryDefsJsonSchema` 直接生成 `$defs` 并用 `refFor` 将容器 children union 分支输出为 `#/$defs/<Component>` `$ref`（恢复真实组件签名，替代上游 `z.registry` + metadata 机制）。
+  - `genui/index.ts` 增 `export * from "./openui/index.ts"`；`nsh-tone/genui` 导出 `createToneOpenUILibrary`、`createStandaloneOpenUIFactory`、`exportToneOpenUILibraryManifest`、`fromOpenUIParseResult`/`WithReport`、`sanitizeOpenUIAction`/`sanitizeOpenUIRenderProps`、`OPENUI_COMPONENT_COMPAT_MAP` 与全部类型。
+  - 测试：新增 `tests/genui-openui.test.ts`（上游 `openui-agui.test.ts` Layer 1 + Layer 2 共 11 测试 + 1 个 NSH 零 Zod `$ref` 适配测试，**12/12** 通过）；`tests/helpers/expect.ts` 增 `vi.fn` mock 与 `expect.objectContaining`；`tests/package.test.ts` 增 openui 导出与 4 文件断言（4/4）；`tests/package-check` `pkg-genui` 追加 `,openui`（`nsh check` + `nsh test` 1/1）。
+  - 审计：4 个 openui 文件加入 `scripts/tone.mjs` `ENGINE_FILES`（prompt API、规则文本禁用 DOM prop 名、OpenUI 语法 fixture）；TONE-008 新增对引擎文件跳过（与 TONE-013 一致）；audit 500 文件 0 MUST / 0 SHOULD。
+  - **W-14 收尾**：PLAN W-14 所列 catalog / spec engine / stream / 安全白名单 / 8 渠道 / A2UI+AG-UI+OpenUI 全部落地；workstreams.tsv W-14 置 `done`，进度 128/222、workstreams 12/18。范围外 `chat.tsx`/`devtools`/`webmcp` 未移植并记录于 `docs/genui.md`；文档站 GenUI 页归 W-12。
+- **理由**：OpenUI 兼容桥让 OpenUI Lang 既有组件名/AST 可直接进入 ToneSpec → NSH renderer 与 8 渠道，同时静态 manifest 可作为 OpenUI 工具链输入；用本地零 Zod schema builder 适配避免引入上游唯一的第三方依赖，保持整个 `nsh-tone/genui` 零运行时依赖。
+- **证据**：`packages/tone/src/genui/openui/*`、`packages/tone/src/genui/schema.ts`、`packages/tone/src/genui/index.ts`、`tests/genui-openui.test.ts`（12/12）、`tests/helpers/expect.ts`、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 500 文件 0 违规、全量 `node scripts/run-tests.ts` ALL PASS 21/21、strict gate PASS（128/222）。

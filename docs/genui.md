@@ -2,16 +2,16 @@
 
 Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立纯 TS 层移植：spec → 校验 → 运行时 → 渲染/渠道。W-14 分步推进，本文件记录每一步的范围与证据；每完成一步更新本页与 `STATUS.md`。
 
-- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）、第 2 步 **Tone catalog**（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,537 行）、第 3a 步 **NSH 渲染器 + 核心注册表**（`renderer.tsx` 254 + `registry.tsx` 928 行，26 核心组件）、第 3b 步 **扩展 33 组件注册表**（`registry-extended.tsx` 2,198 行，`toneRegistry` 覆盖 59 组件）、第 4 步 **8 渠道编译器**（`channels/` 11 文件 10,172 行：Feishu / DingTalk / WeCom / Slack / Discord / Teams / Telegram / Email + Anti-LCD 引擎/存储/防抖/交互循环）、第 5a 步 **A2UI 1.0 双向适配器**（`a2ui/` 3 文件 2,603 行）与第 5b 步 **AG-UI SSE 与运行时适配器**（`ag-ui/` 3 文件 1,490 行）已完成；零 React / 零 Zod（NSH TSX 属于 NSH 原生运行时）。
-- **待办**：OpenUI 兼容桥（以及按需评估的 chat / devtools / WebMCP 桥），随后文档站 GenUI 页与 W-14 done 收尾。
+- **当前进度**：第 1 步 **core runtime**（`packages/tone/src/genui/core/`，9 文件 6,559 行）、第 2 步 **Tone catalog**（`schema.ts` 508 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 = 3,546 行）、第 3a 步 **NSH 渲染器 + 核心注册表**（`renderer.tsx` 254 + `registry.tsx` 928 行，26 核心组件）、第 3b 步 **扩展 33 组件注册表**（`registry-extended.tsx` 2,198 行，`toneRegistry` 覆盖 59 组件）、第 4 步 **8 渠道编译器**（`channels/` 11 文件 10,172 行：Feishu / DingTalk / WeCom / Slack / Discord / Teams / Telegram / Email + Anti-LCD 引擎/存储/防抖/交互循环）、第 5a 步 **A2UI 1.0 双向适配器**（`a2ui/` 3 文件 2,603 行）、第 5b 步 **AG-UI SSE 与运行时适配器**（`ag-ui/` 3 文件 1,490 行）与第 5c 步 **OpenUI 兼容桥**（`openui/` 4 文件 6,128 行）已完成——**W-14 计划范围全部落地并 `done`**；零 React / 零 Zod（NSH TSX 属于 NSH 原生运行时）。
+- **待办**：`chat.tsx` / `devtools` / `webmcp` 未纳入 W-14 PLAN 范围，留待后续按需评估；文档站 GenUI 页归 W-12。
 
 ## 入口与导出
 
-`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts`、`./schema.ts`（12 导出）、`./registry.tsx`（含 `toneCoreRegistry` 与 59 组件 `toneRegistry`）、`./renderer.tsx`、`./channels/index.ts`（8 渠道编译器 + 引擎/存储/安全辅助/防抖）、`./a2ui/index.ts`（A2UI 1.0 双向适配器）与 `./ag-ui/index.ts`（AG-UI SSE 解析 + 运行时适配器）。纯 Node 测试直接导入 `core/index.ts` / `catalog.ts` / `schema.ts` / `channels/index.ts` / `a2ui/index.ts` / `ag-ui/index.ts`（不经过 TSX 入口，Node 类型剥离不解析 JSX）。catalog 层模块：
+`nsh-tone/genui`（`packages/tone/src/genui/index.ts`）重导出 `./core/index.ts`（60 导出）、`./catalog.ts`、`./schema.ts`（12 导出）、`./registry.tsx`（含 `toneCoreRegistry` 与 59 组件 `toneRegistry`）、`./renderer.tsx`、`./channels/index.ts`（8 渠道编译器 + 引擎/存储/安全辅助/防抖）、`./a2ui/index.ts`（A2UI 1.0 双向适配器）、`./ag-ui/index.ts`（AG-UI SSE 解析 + 运行时适配器）与 `./openui/index.ts`（OpenUI library adapter + compat bridge）。纯 Node 测试直接导入 `core/index.ts` / `catalog.ts` / `schema.ts` / `channels/index.ts` / `a2ui/index.ts` / `ag-ui/index.ts` / `openui/index.ts`（不经过 TSX 入口，Node 类型剥离不解析 JSX）。catalog 层模块：
 
 | 模块 | 文件 | 内容 |
 |---|---|---|
-| 零依赖 schema builder | `schema.ts` | 499 行手写校验/JSON Schema 生成器替代 Zod 4：`Schema`（`string` / `number` / `boolean` / `null` / `literal` / `enum` / `object` / `array` / `tuple` / `record` / `union` / `unknown`；链式 `.optional()`/`.nullable()`/`.describe()`/`.min()`/`.max()`/`.int()`/`.positive()`/`.startsWith()`/`.trim()`/`.strict()`/`.union()`/`.extend()`；`safeParse` 返回 `{success,data}` 或 `{success:false,error:{issues:[{path,message}]}}`）；`schemaToJsonSchema`、`z` 门面、`schemaShape`/`schemaKindOf`/`schemaIsOptional` 与类型 `ZodType`/`ZodObject`/`ZodRawShape`/`infer` 等 |
+| 零依赖 schema builder | `schema.ts` | 508 行手写校验/JSON Schema 生成器替代 Zod 4：`Schema`（`string` / `number` / `boolean` / `null` / `literal` / `enum` / `object` / `array` / `tuple` / `record` / `union` / `unknown`；链式 `.optional()`/`.nullable()`/`.describe()`/`.min()`/`.max()`/`.int()`/`.positive()`/`.startsWith()`/`.trim()`/`.strict()`/`.union()`/`.extend()`；`safeParse` 返回 `{success,data}` 或 `{success:false,error:{issues:[{path,message}]}}`；公开 `clone()`）、`schemaToJsonSchema(schema, strict?, refFor?)`（支持跨组件 `$ref` 解析）、`z` 门面、`schemaShape`/`schemaKindOf`/`schemaIsOptional` 与类型 `ZodType`/`ZodObject`/`ZodRawShape`/`ZodTypeAny`/`infer` 等 |
 | 扩展组件定义 | `catalog-extended.ts` | 33 个扩展组件 schema（data/charts/overlay/ai：`StatusView`、`Form`、`ColorPicker`、`KpiCard`、`DataTable`、`VirtualDataGrid`、`CodeBlock`、`Markdown`、`Timeline`、`ChartCard`、`BarChart`、`LineAreaChart`、`DonutChart`、`Sparkline`、`BreakdownBar`、`ComboChart`、`HeatmapGrid`、`MatrixHeatmap`、`FunnelChart`、`RadialGauge`、`Dialog`、`Sheet`、`Drawer`、`ConfirmDialog`、`ReasoningPanel`、`SourcesBar`、`DiffViewer`、`ToolTrace`、`ToolCallCard`、`AgentPlanCard`、`TokenMeter`、`ApprovalCard`、`ContextTray`）、`TONE_STANDARD_COMPONENT_GROUPS`（8 类）与 `ToneExtendedComponentMap`；import 自 `./schema.ts` |
 | 核心 catalog + 引擎 | `catalog.ts` | 26 个核心组件（`toneCoreComponents`）：`Card`、`Stack`、`Text`、`Label`、`Separator`、`Collapsible`、`Alert`、`Callout`、`Banner`、`Badge`、`Progress`、`Meter`、`Skeleton`、`Kbd`、`Avatar`、`Button`、`Input`、`Textarea`、`Switch`、`Checkbox`、`Slider`、`Select`、`SegmentedControl`、`Tabs`、`Accordion`、`Breadcrumb`；8 个动作（`setState`/`toggleState`/`resetState`/`submitForm`/`notify`/`trackChange`/`navigate`/`deleteResource`，含 `risk` 与参数 schema）；7 条设计宪法 rules；`defineToneCatalog` 构造的 `toneCatalog`（59 组件 / 8 动作）、`toneCoreCatalog`（26 组件）；`validateProps`、`validateActionParams`、`validateSpec`、`toJsonSchema`、`toA2UICatalog`、`prompt`、不可变 `extend`（add/override/remove 组件/动作/函数 + `replaceRules`） |
 
@@ -102,6 +102,16 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - **状态与工具调用**：`STATE_SNAPSHOT` 与 RFC 6902 `STATE_DELTA`（`applyAgUiStateDelta`）经原型污染防护后直接同步 runtime；`TOOL_CALL_ARGS` 用 `argsEmittedSoFar` 前缀去重修复 OpenAI Responses API 全量重发 bug，同时保留常规增量 delta；支持 `MESSAGES_SNAPSHOT`、`RUN_ERROR`、`TOOL_CALL_CHUNK`、`subscribe`、`reset` 与 `AGUIEventType`。
 - 导出：`nsh-tone/genui` 增 `export * from "./ag-ui/index.ts"`。
 
+### 第 5c 步：OpenUI 兼容桥（`openui/`）
+
+`packages/tone/src/genui/openui/`（4 文件 6,128 行：`compat-bridge.ts` 4,035、`library-adapter.ts` 1,721、`types.ts` 312、`index.ts` 60）从上游移植并适配到本地零 Zod schema builder，零外部依赖（不安装 `@openuidev/*`）：
+
+- **Layer 1 — Library Adapter**：`createToneOpenUILibrary(factory, componentsMap, options)` 通过依赖注入将 59 个 Tone 组件注册进任意 OpenUI factory（React 59 / Vue 38 core via `TONE_OPENUI_VUE_CORE_COMPONENTS`）；按拓扑层级（Tier 0 叶子 → Tier 6 Overlay）为容器 children slot 构造真实 `z.union` refs；保留 catalog schema 键序（OpenUI 位置参数），`renderNode` slot 桥接、React `createElement` / Vue `h` 注入、`onAction` 安全回调、子集/扩展 catalog 过滤；`exportToneOpenUILibraryManifest` 输出纯静态 `openui-library.json`（`$defs` + 属性 `$ref` + 签名/位置参数/分组/动作 schema）；`sanitizeOpenUIAction` / `sanitizeOpenUIRenderProps` 拦截 `javascript:`/`data:`/`vbscript:`/控制字符 URL、`OpenUrl` 步骤、禁用 prop/key（`OpenUISecurityBlockEvent`）。
+- **Layer 2 — Compat Bridge**：`OPENUI_COMPONENT_COMPAT_MAP` 覆盖 50+ OpenUI 内建组件名（TextContent / MarkDownRenderer / Header / CardHeader / Table / EditableTable / Col / Row / BarChartCompiled / PieChartCompiled / FollowUpBlock / SectionBlock / ListBlock / Overlays 等）→ 59 个 Tone 组件；`fromOpenUIParseResult` / `fromOpenUIParseResultWithReport` 将 `stateDeclarations`、Cards、Tables、Charts、Forms、Tabs、Sections、FollowUps、`$state`、Overlays 转成通过 `toneCatalog.validateSpec()` 的 ToneSpec，并加固原型污染、XSS props、不安全 URL、对象循环、节点爆炸与流式 partial 节点，附转换报告。
+- **NSH 零 Zod 适配**：上游 `library-adapter.ts`/`types.ts` 依赖 Zod 4（`z.registry`/`z.toJSONSchema` metadata/`.clone()`）；本地改为 `import { z, schemaToJsonSchema, type ZodObject, ... } from "../schema.ts"`，`schema.ts` 增补 `ZodTypeAny`/泛型别名、公开 `clone()`、`schemaToJsonSchema` 可选 `refFor` 与 `z.toJSONSchema` 宽松 options；`buildLibraryDefsJsonSchema` 直接按组件生成 `$defs` 并以 `refFor` 把容器 children union 分支输出为 `{ $ref: "#/$defs/<Component>" }`（签名恢复真实组件名，如 `Card(children?: (Text | Label | ... | Tabs)[])`）。
+- **审计豁免**：4 个 openui 文件加入 `scripts/tone.mjs` `ENGINE_FILES`（`prompt()` 是 OpenUI library prompt API、规则文本故意点名禁用 DOM props、compat bridge 携带 OpenUI 语法 fixture），TONE-008 与 TONE-013 同步对引擎文件跳过。
+- 导出：`nsh-tone/genui` 增 `export * from "./openui/index.ts"`。
+
 ## 安全模型（与上游一致）
 
 - 模型输出仅为 JSON spec；**不执行 eval/Function/模型提供的正则**：表达式只有白名单内的 `$state`/`$bindState`/`$event`/`$template`/`$cond`/`$item`/`$index`/`$fn`，`$fn` 只允许注册表白名单函数。
@@ -110,6 +120,11 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - 资源上限：spec 深度 32、渲染节点 500、watch 级联 10、数组长度 10,000、流缓冲上限 2 MiB。
 
 ## 验证
+
+### 第 5c 步（OpenUI 兼容桥）
+
+- `tests/genui-openui.test.ts`（上游 `openui-agui.test.ts` Layer 1 + Layer 2 移植到 `node:test` + 共享 `tests/helpers/expect.ts`，增 1 个 NSH 零 Zod 适配测试）：**12/12** 通过（3 suites）——59 组件 8 分组/38 Vue core/规则；依赖注入 factory 注册 59 组件、位置参数键序（Card/Stack→children、Text→content、Button→label、KpiCard→label,value、DataTable→columns,rows）、`renderNode` slot 桥接；Vue wrapper `setup/h`；`javascript:`/`data:`/控制字符 URL、`OpenUrl` 步骤与禁用 prop/key 拦截；manifest 纯静态可 JSON 往返（59 组件、8 分组、root Card、`BarChart(` 签名、ApprovalCard category ai、`deleteResource` 动作）；React `createElement`、`onAction` 安全回调、`onlyProvidedComponents` 与扩展 DeployWidget catalog；compat map 50+ 别名；复杂 ParseResult（stateDeclarations + Cards/Tables/Charts/Forms/Tabs/Sections/FollowUps/`$state`）无损转 ToneSpec 并由 `createToneRendererRuntime` 直接消费；原型污染/XSS/不安全 URL/循环/节点爆炸/partial 加固；Header/Heading/Blockquote/InlineCode/Carousel/Steps/EntityList/RadioGroup/Chips/Overlays/图表别名映射；NSH 适配验证 `$ref` 输出（Card children 含 `#/$defs/Text`、`#/$defs/Stack`、不含自身；Dialog children 含 `#/$defs/Card`）、59 组件 `jsonSchema.type=object`、签名以组件名开头、`deleteResource` params schema。
+- `tests/package.test.ts` 4/4（断言 `./openui/index.ts` 导出与 4 文件存在）；`tests/package-check` 更新 `pkg-genui` = `59,8,destructive,true,function,registry,59,ext,function-8-slack,a2ui,agui,openui`（`nsh check` + `nsh test` 1/1）；`node scripts/tone.mjs audit` 500 文件 0 MUST/SHOULD；全量 `node scripts/run-tests.ts` ALL PASS 21/21；strict gate PASS（128/222，W-14 `done`）。
 
 ### 第 5b 步（AG-UI SSE 与运行时适配器）
 
@@ -165,9 +180,10 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - **渠道编译器**：`channels/` 11 个文件逐文件移植（10,172 行），唯一源码改动是 `email.ts` 调色板 import 指向本地 `theme/schema/palettes.ts`（与上游 tokens schema 字节等同）；测试从 vitest 改为 `node:test`，协议载荷/交互语义不变。
 - **prompt 体积**：上游 compact prompt 未做 10k 约束；本地实现将组件与动作压行并缩短 `whenToUse`/`avoidWhen`，核心 catalog compact 9,725 字符（verbose 28,179，ratio 0.345），仍保留 7 条 rules 与全部动作风险提示。
 - **v1.3.0 元数据**：catalog 版本沿用上游 `1.3.0` 与 `Tone UI Generative Catalog` 名称（`docs/decisions.md` 的占位命名 P-001 不影响 catalog 版本字段）。
-- **未移植部分**（下一步）：`chat.tsx` / `devtools` / `webmcp`；NSH 版本已以 `renderer.tsx` + `registry.tsx` + `registry-extended.tsx` 替代 React 渲染器（59 组件全部映射），并保留/适配 8 渠道与 A2UI/AG-UI/OpenUI 纯变换模块。图表/Chat 渲染等轻量 NSH 组合待独立组件（charts 包 / AI 原语）落地后可替换为完整实现。
+- **OpenUI 适配器**：`openui/` 4 文件移植（6,128 行）并将上游 Zod 4 schema 构造替换为本地零 Zod `schema.ts`（见第 5c 步）；测试取上游 Layer 1 + Layer 2 并增 NSH `$ref` 适配验证。
+- **未移植部分**（范围外）：`chat.tsx` / `devtools` / `webmcp` 未纳入 W-14 PLAN 范围，留待后续按需评估；NSH 版本已以 `renderer.tsx` + `registry.tsx` + `registry-extended.tsx` 替代 React 渲染器（59 组件全部映射），并保留/适配 8 渠道与 A2UI/AG-UI/OpenUI 纯变换模块。图表/Chat 渲染等轻量 NSH 组合待独立组件（charts 包 / AI 原语）落地后可替换为完整实现。
 
-## 下一步（W-14 拆分）
+## W-14 收尾状态
 
-1. **协议适配（续）**：OpenUI 兼容桥（纯变换 + 测试）。
-2. **收尾**：文档站 GenUI 页、决策记录、workstream 证据与 `done` 门禁（按需再评估 chat / devtools / WebMCP 桥）。
+- 全部计划步骤（core runtime、Tone catalog、NSH 渲染器与 59 组件注册表、8 渠道编译器、A2UI / AG-UI / OpenUI 适配）已完成，workstream 置 `done`。
+- 后续未决（不在 W-14 计划范围）：`chat.tsx` / `devtools` / `webmcp` 视产品需要评估；文档站 GenUI 页面由 W-12 承接。
