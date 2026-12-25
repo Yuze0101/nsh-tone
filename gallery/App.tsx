@@ -128,6 +128,7 @@ import { DonutChartDemo } from "./src/demos/donut-chart";
 import { SparklineDemo } from "./src/demos/sparkline";
 import { HeatmapGridDemo } from "./src/demos/heatmap-grid";
 import { BreakdownBarDemo } from "./src/demos/breakdown-bar";
+import { ComboChartDemo } from "./src/demos/combo-chart";
 import {
   ToneApp,
   ToneInput,
@@ -743,6 +744,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Breakdown Bar 占比分段条" hint="proportional segments · milestone target · legend details/percent · click + keyboard" width={760}>
             <BreakdownBarDemo />
+          </GalleryCard>
+          <GalleryCard title="Combo Chart 柱线组合图" hint="dual-axis bars + lines · grouped / stacked · curve · captions · reference lines" width={760}>
+            <ComboChartDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

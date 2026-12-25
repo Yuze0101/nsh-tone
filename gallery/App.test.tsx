@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -31,6 +31,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
     "Sparkline 迷你趋势线",
     "Heatmap Grid 热力矩阵图",
     "Breakdown Bar 占比分段条",
+    "Combo Chart 柱线组合图",
   ]) {
     expect(texts).toContain(section);
   }
@@ -196,7 +197,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -240,7 +241,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1285,7 +1286,7 @@ test("gallery dialog and sheet demos open and close", async () => {
 });
 
 test("gallery signature pad demo draws a stroke, exports PNG and clears", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-sp-status")[0]).toBe("Sign above · drag to draw · exports 0");
   await app.drag("id:demo-sp-pad-canvas", { x: 60, y: 20 });
@@ -1299,7 +1300,7 @@ test("gallery signature pad demo draws a stroke, exports PNG and clears", async 
 });
 
 test("gallery tour demo navigates steps, finishes and skips", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · idle");
   await app.press("id:demo-tour-start");
@@ -1339,7 +1340,7 @@ test("gallery tour demo navigates steps, finishes and skips", async () => {
 });
 
 test("gallery navigation menu demo opens panels and reports the selected entry", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Tokens");
   await app.press("id:demo-nm-trigger-0");
@@ -1359,7 +1360,7 @@ test("gallery navigation menu demo opens panels and reports the selected entry",
 });
 
 test("gallery progress ring demo reports thresholds and advances completion", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-prg-status")[0]).toBe("usage 72% · completion 70%");
   expect(app.accessibility("id:demo-prg-usage")!.value).toBe("72%");
@@ -1378,7 +1379,7 @@ test("gallery progress ring demo reports thresholds and advances completion", as
 });
 
 test("gallery rolling number demo rolls values, formats and trend", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-rn-status")[0]).toBe("value 1842.5 · trend auto");
   expect(app.accessibility("id:demo-rn-value")!.label).toBe("1,842.5 km");
@@ -1409,7 +1410,7 @@ test("gallery rolling number demo rolls values, formats and trend", async () => 
 });
 
 test("gallery qr code demo switches payload, style, exports and flags overflow", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-qr-status")[0]).toBe("preset url · style rounded · export none");
   expect(app.accessibility("id:demo-qr-main-canvas")!.label).toBe("QR code for https://tonenote.example/order/42");
@@ -1444,7 +1445,7 @@ test("gallery qr code demo switches payload, style, exports and flags overflow",
 });
 
 test("gallery transition panel demo steps forward/backward with direction, RTL and motion modes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tp-status")[0]).toBe("step 1/3 · dir 1 · en · motion full");
   expect(app.texts("id:demo-tp-page-1")[0]).toContain("1 · Tokens");
@@ -1478,7 +1479,7 @@ test("gallery transition panel demo steps forward/backward with direction, RTL a
 });
 
 test("gallery page transition demo derives nav direction and switches modes with RTL", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-pg-status")[0]).toBe("path / · kind sibling · mode enter · ltr");
   expect(app.texts("id:demo-pg-panel").join("")).toContain("Home");
@@ -1509,7 +1510,7 @@ test("gallery page transition demo derives nav direction and switches modes with
 });
 
 test("gallery animated list demo inserts, trims, removes and switches motion scopes and stagger", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const y = (id: string) => app.layout(`id:${id}`)?.y;
   expect(app.texts("id:demo-ald-status")[0]).toBe("3 items · motion full · stagger on · ready");
@@ -1600,7 +1601,7 @@ test("gallery animated list demo inserts, trims, removes and switches motion sco
 });
 
 test("gallery wheel picker demo scrolls options, resets and confirms sheet drafts", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-wp-status")[0]).toBe("Today · 14:00");
   expect(app.accessibility("id:demo-wp-picker-col-day-opt-0")!.selected).toBe(true);
@@ -1659,7 +1660,7 @@ test("gallery wheel picker demo scrolls options, resets and confirms sheet draft
 });
 
 test("gallery avatar demo cycles person, status, shape, initials and group overflow", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-av-status")[0]).toBe("Alex Chen · online · circle · initials");
   expect(app.texts("id:demo-av-size-md-initials")[0]).toBe("AC");
@@ -1717,7 +1718,7 @@ test("gallery avatar demo cycles person, status, shape, initials and group overf
 });
 
 test("gallery virtual data grid demo filters, sorts, selects, expands and switches states", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-vdg-status")[0]).toBe("200 rows · 1 selected · ready");
   expect(app.layout("id:demo-vdg-grid")).not.toBeNull();
@@ -1810,7 +1811,7 @@ test("gallery virtual data grid demo filters, sorts, selects, expands and switch
 });
 
 test("gallery line-area-chart demo cycles curves, stacks, clicks and shows empty", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.layout("id:demo-lac-chart-plot-wrap")!.width).toBe(726);
   expect(app.texts("id:demo-lac-status")[0]).toBe("12 months · curve smooth · overlay");
@@ -1885,7 +1886,7 @@ test("gallery line-area-chart demo cycles curves, stacks, clicks and shows empty
 });
 
 test("gallery bar-chart demo cycles modes, orientation, values, clicks and empty", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-bar-status")[0]).toBe("6 months · grouped · vertical");
   expect(app.layout("id:demo-bar-chart-plot-wrap")!.width).toBe(726);
@@ -1997,7 +1998,7 @@ test("gallery bar-chart demo cycles modes, orientation, values, clicks and empty
 });
 
 test("gallery donut-chart demo cycles size/thickness/legend/empty and arc + legend interaction", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 25344 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 26678 });
   await app.waitFor("id:demo-donut-chart-ring", { timeout: 15000 });
   await app.wait(200);
 
@@ -2096,7 +2097,7 @@ test("gallery sparkline demo cycles variant/size/color/reference/empty and inter
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 25344,
+    height: 26678,
     platform: "linux",
   });
   await app.waitFor("id:demo-spark-chart-hit", { timeout: 15000 });
@@ -2184,7 +2185,7 @@ test("gallery heatmap-grid demo hover readout, locale toggle, empty and reset", 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 25344,
+    height: 26678,
     platform: "linux",
   });
   await app.waitFor("id:demo-heat-chart-grid", { timeout: 15000 });
@@ -2252,7 +2253,7 @@ test("gallery breakdown-bar demo selection, milestone, detail, legend, empty and
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 25344,
+    height: 26678,
     platform: "linux",
   });
   await app.waitFor("id:demo-break-chart-track", { timeout: 15000 });
@@ -2331,4 +2332,137 @@ test("gallery breakdown-bar demo selection, milestone, detail, legend, empty and
   expect(app.texts("id:demo-break-chart-total")).toEqual(["100"]);
   expect(app.texts("id:demo-break-chart-legend-search")).toEqual(["Search4848%"]);
   expect(app.shows("id:demo-break-chart-track")).toBe(true);
+});
+
+test("gallery combo-chart demo toggles stacked, grid, captions, curve, legend, empty and reset", async () => {
+  const app = await open("./App.tsx", {
+    colorScheme: "light",
+    width: 1100,
+    height: 26678,
+    platform: "linux",
+  });
+  await app.waitFor("id:demo-combo-chart-plot", { timeout: 15000 });
+  await app.wait(200);
+
+  // Default: 726×260 plot, dual axes 0..300 / 20..40, 6 categories, tooltip login.
+  const wrap = app.layout("id:demo-combo-chart-plot-wrap")!;
+  expect(wrap.width).toBe(726);
+  expect(wrap.height).toBe(260);
+  expect(app.texts("id:demo-combo-chart-axis-left")).toEqual(["Revenue"]);
+  expect(app.texts("id:demo-combo-chart-axis-right")).toEqual(["Margin %"]);
+  expect(app.texts("id:demo-combo-chart-ltick-0")).toEqual(["0"]);
+  expect(app.texts("id:demo-combo-chart-ltick-6")).toEqual(["300"]);
+  expect(app.shows("id:demo-combo-chart-ltick-7")).toBe(false);
+  expect(app.texts("id:demo-combo-chart-rtick-0")).toEqual(["20"]);
+  expect(app.texts("id:demo-combo-chart-rtick-4")).toEqual(["40"]);
+  expect(app.shows("id:demo-combo-chart-rtick-5")).toBe(false);
+  expect(app.texts("id:demo-combo-chart-category-0")).toEqual(["Jan"]);
+  expect(app.texts("id:demo-combo-chart-category-5")).toEqual(["Jun"]);
+  expect(app.texts("id:demo-combo-chart-ref-label-0")).toEqual(["Target"]);
+  expect(app.texts("id:demo-combo-chart-legend-revenue")).toEqual(["Revenue"]);
+  expect(app.texts("id:demo-combo-chart-legend-cost")).toEqual(["Cost"]);
+  expect(app.texts("id:demo-combo-chart-legend-margin")).toEqual(["Margin"]);
+  expect(app.texts("id:demo-combo-status")[0]).toBe("6 categories · 3 series");
+  expect(app.shows("id:demo-combo-chart-empty")).toBe(false);
+
+  // Tap Jan (slot centre 100.5): formatted tooltip, readout and click status.
+  await app.press("id:demo-combo-chart-plot", { position: { x: 100.5, y: 100 } });
+  await app.waitUntil(
+    () => app.texts("id:demo-combo-chart-live")[0] === "Jan: Revenue $120k, Cost $80k, Margin 22%",
+    { timeout: 3000 }
+  );
+  expect(app.texts("id:demo-combo-chart-tooltip-label")).toEqual(["Jan"]);
+  expect(app.texts("id:demo-combo-chart-tooltip-value-revenue")).toEqual(["$120k"]);
+  expect(app.texts("id:demo-combo-chart-tooltip-value-cost")).toEqual(["$80k"]);
+  expect(app.texts("id:demo-combo-chart-tooltip-value-margin")).toEqual(["22%"]);
+  const tip = app.layout("id:demo-combo-chart-tooltip")!;
+  const wrapNow = app.layout("id:demo-combo-chart-plot-wrap")!;
+  expect(Math.round(tip.x - wrapNow.x)).toBe(113);
+  expect(Math.round(tip.y - wrapNow.y)).toBe(10);
+  expect(tip.width).toBe(176);
+  await app.waitUntil(
+    () =>
+      app.texts("id:demo-combo-status")[0] ===
+      "click Jan: Revenue $120k, Cost $80k, Margin 22%",
+    { timeout: 3000 }
+  );
+
+  // Stacked: sums drive the left axis (0..500), status reports the mode.
+  await app.press("id:demo-combo-stacked");
+  await app.waitUntil(
+    () => app.texts("id:demo-combo-status")[0] === "6 categories · 3 series · stacked",
+    { timeout: 3000 }
+  );
+  expect(app.texts("id:demo-combo-stacked")[0]).toBe("Stacked: On");
+  expect(app.texts("id:demo-combo-chart-ltick-5")).toEqual(["500"]);
+  expect(app.shows("id:demo-combo-chart-ltick-6")).toBe(false);
+  expect(app.texts("id:demo-combo-chart-ltick-6") ?? []).toEqual([]);
+  await app.press("id:demo-combo-chart-plot", { position: { x: 205.5, y: 100 } });
+  await app.waitUntil(
+    () =>
+      app.texts("id:demo-combo-status")[0] ===
+      "click Feb: Revenue $180k, Cost $110k, Margin 28%",
+    { timeout: 3000 }
+  );
+  expect(app.texts("id:demo-combo-chart-tooltip-label")).toEqual(["Feb"]);
+
+  // Grid / captions / curve / legend toggles update labels and chart structure.
+  await app.press("id:demo-combo-grid");
+  await app.waitUntil(
+    () =>
+      app.texts("id:demo-combo-status")[0] ===
+      "6 categories · 3 series · stacked · no grid",
+    { timeout: 3000 }
+  );
+  expect(app.texts("id:demo-combo-grid")[0]).toBe("Grid: Off");
+  await app.press("id:demo-combo-captions");
+  await app.waitUntil(() => app.shows("id:demo-combo-chart-axis-left") === false, {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-combo-captions")[0]).toBe("Captions: Off");
+  expect(app.shows("id:demo-combo-chart-axis-right")).toBe(false);
+  expect(app.texts("id:demo-combo-status")[0]).toBe(
+    "6 categories · 3 series · stacked · no grid · no captions"
+  );
+  await app.press("id:demo-combo-curve");
+  await app.waitUntil(() => app.texts("id:demo-combo-curve")[0] === "Curve: Linear", {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-combo-status")[0]).toBe(
+    "6 categories · 3 series · stacked · no grid · no captions · linear"
+  );
+  await app.press("id:demo-combo-legend");
+  await app.waitUntil(() => app.shows("id:demo-combo-chart-legend") === false, {
+    timeout: 3000,
+  });
+  expect(app.texts("id:demo-combo-legend")[0]).toBe("Legend: Off");
+  expect(app.texts("id:demo-combo-status")[0]).toBe(
+    "6 categories · 3 series · stacked · no grid · no legend · no captions · linear"
+  );
+
+  // Empty: bordered box with "No data", plot hidden, status reports empty.
+  await app.press("id:demo-combo-empty");
+  await app.waitUntil(() => app.texts("id:demo-combo-status")[0] === "empty · No data", {
+    timeout: 3000,
+  });
+  expect(app.shows("id:demo-combo-chart-plot")).toBe(false);
+  expect(app.texts("id:demo-combo-chart-empty-text")).toEqual(["No data"]);
+
+  // Reset restores defaults and the full chart.
+  await app.press("id:demo-combo-reset");
+  await app.waitUntil(
+    () => app.texts("id:demo-combo-status")[0] === "6 categories · 3 series",
+    { timeout: 3000 }
+  );
+  expect(app.texts("id:demo-combo-stacked")[0]).toBe("Stacked: Off");
+  expect(app.texts("id:demo-combo-grid")[0]).toBe("Grid: On");
+  expect(app.texts("id:demo-combo-legend")[0]).toBe("Legend: On");
+  expect(app.texts("id:demo-combo-captions")[0]).toBe("Captions: On");
+  expect(app.texts("id:demo-combo-curve")[0]).toBe("Curve: Smooth");
+  expect(app.texts("id:demo-combo-empty")[0]).toBe("Empty");
+  expect(app.shows("id:demo-combo-chart-plot")).toBe(true);
+  expect(app.texts("id:demo-combo-chart-axis-left")).toEqual(["Revenue"]);
+  expect(app.texts("id:demo-combo-chart-ltick-6")).toEqual(["300"]);
+  expect(app.texts("id:demo-combo-chart-ref-label-0")).toEqual(["Target"]);
+  expect(app.shows("id:demo-combo-chart-legend")).toBe(true);
 });
