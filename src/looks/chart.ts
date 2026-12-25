@@ -151,14 +151,23 @@ function trimChartNumber(value: number, maxDecimals: number): string {
  * Default Y-axis tick label: `0`, compact (`1.2K`, `3M`) at ≥ 1000, else up to
  * 3/2/1/0 fraction digits depending on the axis span (`<0.05`, `<2`, `<5`).
  */
-export function formatDefaultChartYTick(tick: number, span: number): string {
+export function formatDefaultChartYTick(
+  tick: number,
+  span: number,
+  asciiMinus = false
+): string {
   if (!Number.isFinite(tick)) return "";
   if (Math.abs(tick) < 1e-9) return "0";
-  if (Math.abs(tick) >= 1000) return formatChartCompact(tick);
+  const minus = asciiMinus ? "-" : "\u2212";
+  if (Math.abs(tick) >= 1000) {
+    const compact = formatChartCompact(Math.abs(tick));
+    return tick < 0 ? `${minus}${compact}` : compact;
+  }
   const s = Math.abs(span) || 1;
   const d = s < 0.05 ? 3 : s < 2 ? 2 : s < 5 ? 1 : 0;
   const val = d === 0 ? Math.round(tick) : Number(tick.toFixed(d));
-  return val === 0 ? "0" : formatKpiNumber(val);
+  if (val === 0) return "0";
+  return val < 0 ? `${minus}${formatKpiNumber(-val)}` : formatKpiNumber(val);
 }
 
 /** Resolves the curve mode: explicit `curve` wins, else `smooth` → smooth / linear. */
@@ -266,6 +275,8 @@ export interface ChartDomainInput {
   labelCount: number;
   visible: ReadonlyArray<ToneChartSeries>;
   stacked?: boolean;
+  /** Bar chart domain rules: positive-only max, 8% negative padding. */
+  bar?: boolean;
   referenceLines?: ReadonlyArray<ToneChartReferenceLine>;
   thresholdBands?: ReadonlyArray<ToneChartThresholdBand>;
 }
@@ -318,10 +329,11 @@ export function computeChartDomain(input: ChartDomainInput): ChartDomain {
     }
   }
   const [extMin, extMax] = chartExtent(values);
-  const rawMax = extMax !== undefined ? extMax : 100;
+  const bar = input.bar === true;
+  const rawMax = extMax !== undefined ? (bar ? Math.max(0, extMax) : extMax) : 100;
   const rawMin = extMin !== undefined ? Math.min(0, extMin) : 0;
   const sp = rawMax - rawMin || Math.abs(rawMax) || 1;
-  const paddedMin = values.length && rawMin < 0 ? rawMin - sp * 0.05 : rawMin;
+  const paddedMin = values.length && rawMin < 0 ? rawMin - sp * (bar ? 0.08 : 0.05) : rawMin;
   const paddedMax = values.length
     ? rawMax > 0
       ? rawMax + sp * 0.1
@@ -595,14 +607,17 @@ export function resolveChartHoverIndex(plotX: number, plotW: number, count: numb
 export function nextChartHoverIndex(
   current: number | null,
   count: number,
-  key: string
+  key: string,
+  verticalKeys = false
 ): number | null | undefined {
   if (count <= 0) return undefined;
   if (key === "Escape") return null;
   if (key === "Home") return 0;
   if (key === "End") return count - 1;
-  if (key === "ArrowRight") return current === null ? 0 : Math.min(count - 1, current + 1);
-  if (key === "ArrowLeft") return current === null ? count - 1 : Math.max(0, current - 1);
+  const inc = key === "ArrowRight" || (verticalKeys && key === "ArrowDown");
+  const dec = key === "ArrowLeft" || (verticalKeys && key === "ArrowUp");
+  if (inc) return current === null ? 0 : Math.min(count - 1, current + 1);
+  if (dec) return current === null ? count - 1 : Math.max(0, current - 1);
   return undefined;
 }
 
@@ -688,9 +703,13 @@ export function chartTooltipMetrics(
   height: number,
   anchorX: number | null,
   padLeft: number,
-  plotW: number
+  plotW: number,
+  tipWidthRequest: number = CHART_TIP_WIDTH
 ): ChartTooltipMetrics {
-  const tipWidth = Math.min(CHART_TIP_WIDTH, Math.max(CHART_TIP_MIN_WIDTH, width - CHART_TIP_MARGIN * 2));
+  const tipWidth = Math.min(
+    tipWidthRequest,
+    Math.max(CHART_TIP_MIN_WIDTH, width - CHART_TIP_MARGIN * 2)
+  );
   const left = anchorX === null ? CHART_TIP_MARGIN : clampChartTipLeft(anchorX, padLeft, plotW, width, tipWidth);
   const top = Math.max(6, Math.min(CHART_TIP_TOP, Math.max(6, height - 72)));
   const maxHeight = Math.max(72, height - 16);
