@@ -14,8 +14,9 @@
  * NSH deviations are documented in `docs-site/src/content/api/tool-trace.*.md`:
  * step reveal uses `nsh/base` Collapsible (native layout spring), there is no
  * Motion stagger or status cross-fade, running shimmer pulses via
- * `animate-pulse` until the standalone ThinkingShimmer atom lands, and the
- * bundled icon subset draws the cancelled Slash glyph on Canvas.
+ * `animate-pulse` in place (the standalone ToneThinkingShimmer atom offers the
+ * same pulse treatment with optional elapsed time), and the bundled icon subset
+ * draws the cancelled Slash glyph on Canvas.
  */
 import {
   Canvas,

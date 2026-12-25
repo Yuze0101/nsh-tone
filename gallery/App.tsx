@@ -97,6 +97,7 @@ import { ChatMessageDemo } from "./src/demos/chat-message";
 import { ToolTraceDemo } from "./src/demos/tool-trace";
 import { ApprovalCardDemo } from "./src/demos/approval-card";
 import { ModelSwitcherDemo } from "./src/demos/model-switcher";
+import { ThinkingShimmerDemo } from "./src/demos/thinking-shimmer";
 import {
   ToneApp,
   ToneInput,
@@ -619,6 +620,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Model Switcher 模型切换器" hint="grouped listbox · search · params · sheet">
             <ModelSwitcherDemo />
+          </GalleryCard>
+          <GalleryCard title="Thinking Shimmer 思考微光文案" hint="pulse label · elapsed · truncate">
+            <ThinkingShimmerDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

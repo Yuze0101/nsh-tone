@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 17180 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 17230 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 17180 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 17230 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -733,7 +733,7 @@ test("menubar dark screenshot", async () => {
 });
 
 test("pagination light screenshot", async () => {
-  const app = await open("../src/shots/pagination.tsx", { colorScheme: "light", width: 760, height: 300 });
+  const app = await open("../src/shots/pagination.tsx", { colorScheme: "light", width: 760, height: 291 });
   await app.waitFor("text:TonePagination", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 220));
   const png = await app.screenshot("docs/screenshots/pagination/light.png");
@@ -741,7 +741,7 @@ test("pagination light screenshot", async () => {
 });
 
 test("pagination dark screenshot", async () => {
-  const app = await open("../src/shots/pagination.tsx", { colorScheme: "dark", width: 760, height: 300 });
+  const app = await open("../src/shots/pagination.tsx", { colorScheme: "dark", width: 760, height: 291 });
   await app.waitFor("text:TonePagination", { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 220));
   const png = await app.screenshot("docs/screenshots/pagination/dark.png");
@@ -1169,7 +1169,7 @@ test("lightbox dark screenshot", async () => {
 });
 
 test("segmented-control light screenshot", async () => {
-  const app = await open("../src/shots/segmented-control.tsx", { colorScheme: "light", width: 760, height: 300 });
+  const app = await open("../src/shots/segmented-control.tsx", { colorScheme: "light", width: 760, height: 291 });
   await app.waitFor("text:ToneSegmentedControl", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/segmented-control/light.png");
@@ -1177,7 +1177,7 @@ test("segmented-control light screenshot", async () => {
 });
 
 test("segmented-control dark screenshot", async () => {
-  const app = await open("../src/shots/segmented-control.tsx", { colorScheme: "dark", width: 760, height: 300 });
+  const app = await open("../src/shots/segmented-control.tsx", { colorScheme: "dark", width: 760, height: 291 });
   await app.waitFor("text:ToneSegmentedControl", { timeout: 10000 });
   await app.wait(200);
   const png = await app.screenshot("docs/screenshots/segmented-control/dark.png");
@@ -1469,5 +1469,21 @@ test("model-switcher dark screenshot", async () => {
   await app.waitFor("text:ToneModelSwitcher", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/model-switcher/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("thinking-shimmer light screenshot", async () => {
+  const app = await open("../src/shots/thinking-shimmer.tsx", { colorScheme: "light", width: 760, height: 291 });
+  await app.waitFor("text:ToneThinkingShimmer", { timeout: 10000 });
+  await app.wait(250);
+  const png = await app.screenshot("docs/screenshots/thinking-shimmer/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("thinking-shimmer dark screenshot", async () => {
+  const app = await open("../src/shots/thinking-shimmer.tsx", { colorScheme: "dark", width: 760, height: 291 });
+  await app.waitFor("text:ToneThinkingShimmer", { timeout: 10000 });
+  await app.wait(250);
+  const png = await app.screenshot("docs/screenshots/thinking-shimmer/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

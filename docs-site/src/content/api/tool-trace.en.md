@@ -216,11 +216,13 @@ Test id suffixes: `-trigger` (`-trigger-left`, `-trigger-icon`, `-trigger-title`
   glyph cross-fades and a spring chevron rotation; NSH has none of those,
   keeping only the 110ms fill/rotation transition and the `Collapsible`
   reveal layout spring (instant under reduced motion).
-- **Running shimmer**: the standalone `ToneThinkingShimmer` atom is not built
-  yet (separate pending item); this component uses a local pulsing `Text`
-  (`animate-pulse` 1↔0.5, off under reduced motion, `role="status"`) instead
-  of Tone's gradient text sweep (NSH has no background-clip text), in
-  `tone-muted`.
+- **Running shimmer**: the standalone `ToneThinkingShimmer` atom
+  (`thinking-shimmer`) now provides the same pulsing muted label with optional
+  elapsed time; this component keeps a local pulsing `Text` (`animate-pulse`
+  1↔0.5, off under reduced motion, `role="status"`) in its label slot to
+  preserve its own layout and test ids, instead of Tone's gradient text sweep
+  (NSH supports static `background-clip: text` but does not animate gradient
+  background positions).
 - **Cancelled glyph**: the bundled Lucide subset has no `slash`; the
   `cancelled` status draws a 12pt diagonal stroke on Canvas Path2D (1.5
   absolute stroke).

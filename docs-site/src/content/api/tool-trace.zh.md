@@ -198,9 +198,11 @@ export interface ToneToolTraceStep {
 - **动效**：Tone 用 Motion 做步骤交错入场（spring + stagger）、状态字形交叉淡入
   与箭头弹簧旋转；NSH 无这些动画，仅保留 110ms 底色/旋转过渡与
   `Collapsible` reveal 的原生布局弹簧（减弱动效时立即切换）。
-- **运行微光**：`ToneThinkingShimmer` 原子尚未实现（另列待办），本组件内以
-  `Text` + `animate-pulse`（1↔0.5，减弱动效时关闭）+ `role="status"` 的本地
-  微光替代 Tone 的渐变文字扫光（NSH 无 background-clip text）；文字颜色取
+- **运行微光**：独立 `ToneThinkingShimmer` 原子（`thinking-shimmer`）现已
+  提供相同的脉动 muted 文案与可选时长；本组件在标签槽内保留本地
+  `Text` + `animate-pulse`（1↔0.5，减弱动效时关闭）+ `role="status"` 微光
+  以保持自身布局与测试 id，替代 Tone 的渐变文字扫光（NSH 支持静态
+  `background-clip: text`，但不支持渐变背景位置动画）；文字颜色取
   `tone-muted`。
 - **取消字形**：内置 Lucide 子集无 `slash`，`cancelled` 状态用 Canvas Path2D
   绘制 12pt 斜线（1.5 绝对描边）。
