@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 113/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 89/92 条目，总完成 124/222
-- **上一个完成**：`transition-panel`（ToneTransitionPanel，别名 TransitionPanel）—— 键控动效切换容器（bucket C sharedElement + presence）：`activeKey` 变化时把当前 `children` 快照为新场景并保留旧场景（NSH 无 React 元素保留，采用场景列表 + `Each` id 键控，旧节点保持实时响应）；方向位移 14pt（`TONE_PAGE_TRAVEL_PX`，`direction >= 0` 前进 / 负值后退），RTL 前缀（ar/he/iw/fa/ur/ps/sd/ug/yi）镜像，退出目标 `-offset × 0.65`；进入 `opacity 0→1` + `x offset→0` 用 gentle 弹簧（320/34/1）由 `createAnimatedValue.spring` 驱动；退出 `opacity→0` + `x→-offset×0.65` 110ms exit 曲线 `[0.4,0,1,1]`；退出场景 popLayout 为绝对定位覆盖层（`top/left/right 0`、`pointerEvents none`、对辅助技术隐藏），进入场景在正常流中使面板高度跟随新内容；减弱作用域 120ms 仅 opacity（两侧 out 曲线无位移），瞬时作用域停止动画并同步替换为新当前场景，首次渲染落定（`initial={false}`）；取消/过期回调不误删或误标场景，快速换键时旧进入场景转为退出；根 `position relative` + `overflow hidden` 裁剪位移；`locale` 扩展用于 RTL 判定、`testID` 派生 `-track`/`-scene-<id>`；look 导出常量与纯函数；2/2 组件测试（另在真实浏览器目标以实际动画通过）、760×394 双色截图（目检）、双语文档、画廊 Transition Panel 卡片（headless footer 21457→21778 / 高 21504→21825；web 20615→20936）
-- **下一个**：`page-transition`（页面转场容器，P1 原子，bucket C NavStack + sharedElement；已置 in_progress）
+- **进度**：components 114/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 90/92 条目，总完成 125/222
+- **上一个完成**：`page-transition`（TonePageTransition，别名 PageTransition）—— 路由无关空间页面转场容器（bucket C NavStack + sharedElement）：`splitToneNavSegments`（去 query/hash、剥离一个前导区域前缀 zh-tw/zh/en/ja/ko/fr/de/es/pt/ar 后接 `/` 或结尾、去空段）与 `resolveToneNavDirection`（任一方无段、首段不同或深度相同 → sibling；同段更深 → forward、更浅 → back）；`kind` sibling/fade 0 位移交叉淡入、forward 进入 +14pt→0 / 退出 −6pt、back 进入 −14pt→0 / 退出 +10pt（`-round(14×0.45)` 与 `round(14×0.7)`），RTL 前缀镜像，none 与瞬时渲染普通容器 0ms 原地更新；进入 180ms out 曲线、退出 120ms exit 曲线，减弱 120ms 两侧仅 opacity out 曲线；`mode="enter"` 立即换场景进入、`mode="presence"` 先退出（120ms）落定后再挂载进入（等待模式，退出期间键变化保留最新待进入快照）；首次渲染落定（`initial={false}`）；按 `transitionKey` 快照 children（场景 id 递增，快照内信号保持响应），以 `createAnimatedValue` opacity/translate 通道驱动；`viewTransitionName` 映射到根 `sharedElement`；`startToneViewTransition`（NSH 无 View Transitions API，同步执行 update 并返回 null）与 `useToneViewTransition`（`isSupported()` 恒 false、`reduced()` 响应式、`start` 同步执行并返回 null）；`locale` 扩展与 `testID`（根 + `-scene-<id>`）；look 导出常量与纯函数；2/2 组件测试（另在真实浏览器动画下通过）、760×461 双色截图（目检）、双语文档、画廊 Page Transition 卡片（headless footer 21778→21850 / 高 21825→21897；web 20936→21008）
+- **下一个**：`animated-list`（动效列表，P1 原子，bucket C LayoutAnimation + Presence；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，124/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，125/222 done）
 
 ## 已完成
 
@@ -131,8 +131,8 @@
 
 ## 进行中
 
-- `page-transition`（TonePageTransition，2026-12-25 起）：P1 原子，bucket C（NavStack + sharedElement）；下一步读档上游 Tone page-transition 并实现页面转场容器 + 测试 + demo/截图/双语文档
-- `transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
+- `animated-list`（ToneAnimatedList，2026-12-25 起）：P1 原子，bucket C（LayoutAnimation + Presence）；下一步读档上游 Tone animated-list 并实现动效列表 + 测试 + demo/截图/双语文档
+- `page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -146,6 +146,15 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #114：`page-transition`（TonePageTransition）
+- 实现：新 look `packages/tone/src/looks/page-transition.ts`（类型 `TonePageTransitionKind`、`TonePageTransitionMode`、`TonePageTransitionNavDirection`、`PageTransitionMotionState`、`PageTransitionMotionSpec`、`PageTransitionLookOptions`；常量 `PAGE_TRANSITION_KINDS`、`PAGE_TRANSITION_TRAVEL 14`、`PAGE_TRANSITION_FORWARD_EXIT −6`、`PAGE_TRANSITION_BACK_EXIT 10`、`PAGE_TRANSITION_ENTER_MS 180`、`PAGE_TRANSITION_EXIT_MS 120`、`PAGE_TRANSITION_REDUCED_MS 120`、三组缓动四元组；纯函数 `splitToneNavSegments`（区域前缀正则 zh-tw/zh/en/ja/ko/fr/de/es/pt/ar，仅后接 `/` 或结尾）、`resolveToneNavDirection`、`resolvePageTransitionKind`/`Mode`/`Direction`、`resolvePageTransitionTravel`、`resolvePageTransitionExit`、`resolvePageTransitionMotion`（cut/reduced/full 规格）；`pageTransitionLook` 返回 wrapperStyle/rootStyle/motion/cut 等）
+- 新 UI `packages/tone/src/ui/page-transition.tsx`：`TonePageTransition`（默认导出；别名 `PageTransition`；类型别名）。场景信号列表（通常 0/1 个场景，场景 id 递增）+ `pending` 快照；`enterChange` 立即替换并 timing 进入；`presenceChange` 先将当前场景标 exiting 并以 `Promise.all(timing)` 退出，落定校验 `alive`/`exitRun` 后 `mountPending()` 进入，退出期间重复换键只更新 pending；`cut` 分支（kind none 或瞬时）渲染普通 `View` 直接输出 `props.children`；`cutSignal = computed(() => look.motion().cut)` 让 key effect 只在 key 或布尔 cut 变化时重跑（避免 kind/动效对象变化打断场景内 token 绑定）；`resetCurrent` 在 cut 切换时以静止新快照同步；`cleanup` 停止全部通道并递增 exitRun；动画分支外层 `View testID` + `Each` 场景 `View`（`class`/`style`/`sharedElement={viewTransitionName}`、`opacity`/`translate` 绑定 AnimatedValue、`-scene-<id>`）；导出 `startToneViewTransition`（同步调用 update、返回 null）、`useToneViewTransition`（`{start,isSupported,reduced}` 访问器）
+- 排查记录：NSH 场景快照中 `ink()` token 绑定在一次 kind 变化后不再随方案更新 → 根因是 effect 追踪 `look.motion()`（含 kind）导致 kind 变化时 effect 重跑并清理了快照内的订阅；改用 `computed` 的布尔 `cutSignal` 后仅 cut 真值变化才重跑 effect，颜色恢复实时；动画分支最初把 opacity/translate 绑在带 `testID` 的根上、场景直接作为 `Each` 行返回，重构为外层根 + 行内场景 `View`（与 transition-panel 一致的 `{scene().node}` 结构）；fixture 的 `pt-*` 与既有 preset-tile 演示冲突 → 页面转场演示 ID 改为 `demo-pg-*`（App.test 中原 preset-tile 的 `demo-pt-*` 断言一度被批量替换误改，已恢复）
+- 测试：`tests/components/page-transition.test.tsx` 2/2（入口 `tests/components/entries/page-transition.tsx`，680×1150 linux：常量、路径分段中含区域/查询/哈希/空段、导航方向、解析器、travel/exit 偏移（forward/back/RTL/reduced/instant）、完整/减弱/瞬时/none 动效规格与缓动副本、`startToneViewTransition` 同步与异步回调；组件初始落定 100/110/90/84/76/80pt、页面内计数实时、A→B→C→A 进入切换高度 70/90/100、kind 轮换 forward/back/fade、深色 token 实时与重新挂载后、presence 等待（sibling/forward/切 enter 再切回）、kind none、减弱 forward 进入与减弱 back presence、瞬时切换、`useToneViewTransition` 支持/减弱/start 日志）；`--target web` 真实浏览器动画 2/2 通过；`gallery/App.test.tsx` 新增 Page Transition 演示用例；look-guard 3/3、audit 456 文件 0 违规、全量 `node scripts/run-tests.ts` 19/19、strict gate PASS（125/222）
+- Demo/截图：`gallery/src/demos/page-transition.tsx`（迷你路由 Home / Components / Button / System 自动推导 kind，Presence 与 RTL 切换，状态行）、`gallery/src/shots/page-transition.tsx` 760×461（路径面包屑 + 主页面卡片 + 三张 Forward/Back/Sibling·Fade 内卡 + 三张说明卡；web 内容 696×411 + 24 边距，双色目检）、`gallery/App.tsx` 新增 **Page Transition 页面转场容器** 卡片（Transition Panel 之后）、`gallery/.shots/Screenshots.test.tsx` 与 `scripts/screenshot.ts` EXPECTED 新增 page-transition light/dark、`tests/gallery.test.ts` 画廊高度 20936→21008 与 `["page-transition",760,461]`、画廊 light/dark 1100×21008 重拍并裁剪卡片/底部目检（headless footer y 21778→21850 / 高 21825→21897）
+- 文档：`docs-site/src/content/api/page-transition.{zh,en}.md`（order 114 group core；空间方向、动效表、场景与布局、View Transition 辅助、API、testID、look 导出与纯函数、实测、与 Tone 差异——motion/react→原生 timing 通道、无 View Transitions API 同步回退、viewTransitionName→sharedElement、none/瞬时普通分支、减弱来源与作用域、结构差异）
+- **理由**：Tone 用 `motion/react` 的 `AnimatePresence mode="wait"` 与浏览器 View Transitions；NSH 无虚拟 DOM、无 DOM View Transitions，因此以场景快照 + `createAnimatedValue` 时间通道复现 enter/presence 与空间位移，View Transition 辅助保留签名走同步回退，`viewTransitionName` 映射为 NSH 原生 `sharedElement` 键，差异与测量如实记入文档。
 
 ### 2026-12-25 · P1 组件 #113：`transition-panel`（ToneTransitionPanel）
 - 实现：新 look `packages/tone/src/looks/transition-panel.ts`（类型/常量 `TRANSITION_PANEL_RTL_PREFIXES`、`TRANSITION_PANEL_TRAVEL 14`、`TRANSITION_PANEL_EXIT_RATIO 0.65`、`TRANSITION_PANEL_EXIT_MS 110`、`TRANSITION_PANEL_REDUCED_MS 120`、`TRANSITION_PANEL_GENTLE_SPRING {320,34,1}`（取 `TONE_SPRINGS.gentle`）、`TRANSITION_PANEL_OUT_EASING [0.23,1,0.32,1]`、`TRANSITION_PANEL_EXIT_EASING [0.4,0,1,1]`；纯函数 `resolveTransitionPanelDirection`、`resolveTransitionPanelOffset`、`resolveTransitionPanelExitOffset`、`resolveTransitionPanelMotion(state, direction, locale)`（full/reduced/instant 规格）、`transitionPanelLook`（rootStyle/trackStyle/sceneStyle(exiting) 等））

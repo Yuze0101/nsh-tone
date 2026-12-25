@@ -117,6 +117,7 @@ import { ProgressRingDemo } from "./src/demos/progress-ring";
 import { RollingNumberDemo } from "./src/demos/rolling-number";
 import { QrCodeDemo } from "./src/demos/qr-code";
 import { TransitionPanelDemo } from "./src/demos/transition-panel";
+import { PageTransitionDemo } from "./src/demos/page-transition";
 import {
   ToneApp,
   ToneInput,
@@ -699,6 +700,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Transition Panel 动效切换容器" hint="keyed directional cross-fade · popLayout exit · RTL-aware · motion scopes">
             <TransitionPanelDemo />
+          </GalleryCard>
+          <GalleryCard title="Page Transition 页面转场容器" hint="spatial forward/back travel · sibling cross-fade · presence wait · instant cut">
+            <PageTransitionDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
