@@ -1635,3 +1635,17 @@ test("morph-card dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/morph-card/dark.png");
   expect(png).toBeTruthy();
 });
+
+test("presence light screenshot", async () => {
+  const app = await open("../src/shots/presence.tsx", { colorScheme: "light", width: 760, height: 244 });
+  await app.waitFor("text:TonePresence & ToneCollapse", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/presence/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("presence dark screenshot", async () => {
+  const app = await open("../src/shots/presence.tsx", { colorScheme: "dark", width: 760, height: 244 });
+  await app.waitFor("text:TonePresence & ToneCollapse", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/presence/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

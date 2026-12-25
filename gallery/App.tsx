@@ -107,6 +107,7 @@ import { StickyActionBarDemo } from "./src/demos/sticky-action-bar";
 import { AudioPlayerDemo } from "./src/demos/audio-player";
 import { HoverHighlightDemo } from "./src/demos/hover-highlight";
 import { MorphCardDemo } from "./src/demos/morph-card";
+import { PresenceDemo } from "./src/demos/presence";
 import {
   ToneApp,
   ToneInput,
@@ -659,6 +660,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Morph Card 形变卡片" hint="shared bounds · aspect clip guard · floating dialog · RTL">
             <MorphCardDemo />
+          </GalleryCard>
+          <GalleryCard title="Presence 进退场容器" hint="spring enter/exit · fade-scale/slide/pop · zero-reflow collapse">
+            <PresenceDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
