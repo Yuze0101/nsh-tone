@@ -19,3 +19,5 @@ export * from "../looks/heatmap-grid";
 export * from "../ui/heatmap-grid";
 export * from "../looks/breakdown-bar";
 export * from "../ui/breakdown-bar";
+export * from "../looks/combo-chart";
+export * from "../ui/combo-chart";

@@ -111,3 +111,4 @@ export * from "./donut-chart";
 export * from "./sparkline";
 export * from "./heatmap-grid";
 export * from "./breakdown-bar";
+export * from "./combo-chart";
