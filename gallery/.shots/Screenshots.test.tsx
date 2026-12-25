@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 19210 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 19273 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 19210 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 19273 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -1647,5 +1647,19 @@ test("presence dark screenshot", async () => {
   const app = await open("../src/shots/presence.tsx", { colorScheme: "dark", width: 760, height: 244 });
   await app.waitFor("text:TonePresence & ToneCollapse", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/presence/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("arc-slider light screenshot", async () => {
+  const app = await open("../src/shots/arc-slider.tsx", { colorScheme: "light", width: 760, height: 358 });
+  await app.waitFor("text:ToneArcSlider", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/arc-slider/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("arc-slider dark screenshot", async () => {
+  const app = await open("../src/shots/arc-slider.tsx", { colorScheme: "dark", width: 760, height: 358 });
+  await app.waitFor("text:ToneArcSlider", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/arc-slider/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

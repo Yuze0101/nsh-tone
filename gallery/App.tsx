@@ -108,6 +108,7 @@ import { AudioPlayerDemo } from "./src/demos/audio-player";
 import { HoverHighlightDemo } from "./src/demos/hover-highlight";
 import { MorphCardDemo } from "./src/demos/morph-card";
 import { PresenceDemo } from "./src/demos/presence";
+import { ArcSliderDemo } from "./src/demos/arc-slider";
 import {
   ToneApp,
   ToneInput,
@@ -663,6 +664,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Presence 进退场容器" hint="spring enter/exit · fade-scale/slide/pop · zero-reflow collapse">
             <PresenceDemo />
+          </GalleryCard>
+          <GalleryCard title="Arc Slider 弧形滑块" hint="canvas arc · ticks · tone gradient · drag tooltip">
+            <ArcSliderDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
