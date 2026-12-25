@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P1 原子全覆盖 —— **进行中**（P0 地基 35/35 条目已完成；2026-12-24 用户 /loop 指令要求按 PLAN 当前阶段持续推进；沿用分支 `work/p0`）
-- **进度**：components 94/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 70/92 条目，总完成 105/222
-- **上一个完成**：`thinking-shimmer`（ToneThinkingShimmer）—— 思考微光文案：14pt/500 muted 单行截断标签 + 可选 13pt muted 等宽数字已用时长（`N.Ns`，有限非负，0→0.0s，非法隐藏）、6pt 居中行、`animate-pulse`（减弱动效关闭）、polite `role="status"` 实时区域、`accessibilityLabel` 覆盖、`style`/`class`/`testID`、中英文案、深色；3/3 测试、760×291 双色截图、双语文档、画廊 Thinking Shimmer 卡片
-- **下一个**：`mobile-search-bar`（移动端搜索栏 ToneMobileSearchBar，P1 原子，bucket B Input + Button；已置 in_progress）
+- **进度**：components 95/116 component、0/88 pattern；workstreams 11/18（W-01..W-11 已完成）；P0 35/35 已完成，P1 完成 71/92 条目，总完成 106/222
+- **上一个完成**：`mobile-search-bar`（ToneMobileSearchBar）—— 移动端搜索栏：40pt 药丸输入域（聚焦底色/accent 描边/3pt 光环）、16px 缩放安全输入、20pt 清空 + 取消（focus/always/never）、下方 10pt 最高 240pt 浮动面板（最近/热门药丸 + 清空最近、listbox 建议 44pt 行）、keymap Down/Up 环绕、IME 安全 Enter 选择/提交、Escape 取消、中英文案与标签、深色 token；4/4 测试、760×395 双色截图、双语文档、画廊 Mobile Search Bar 卡片
+- **下一个**：`index-bar`（字母索引栏 ToneIndexBar，P1 原子，bucket B View/Text + Scroll；已置 in_progress）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，105/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，106/222 done）
 
 ## 已完成
 
@@ -116,6 +116,7 @@
 | callout | 2026-12-25 | `packages/tone/src/ui/callout.tsx`、`packages/tone/src/looks/callout.ts`、`tests/components/{callout.test.tsx,entries/callout.tsx,entries/callout-narrow.tsx}`、`gallery/src/{demos,shots}/callout.tsx`、`docs-site/src/content/api/callout.{zh,en}.md`、`docs/screenshots/callout/{light,dark}.png`、D-084 | ToneCallout：6 色调 + danger/variant 别名、共用提示纸面、中英默认标题、有/无标题布局、14/600 标题 + 14/400 正文 + 13/500 出处、可折叠触发钮 + 旋转箭头、action + dismiss 整卡收起、role alert/省略、深色、窄屏；4/4 测试、3/3 画廊、audit 339 文件 0 违规 |
 | descriptions | 2026-12-25 | `packages/tone/src/ui/descriptions.tsx`、`packages/tone/src/looks/descriptions.ts`、`tests/components/{descriptions.test.tsx,entries/descriptions.tsx,entries/descriptions-narrow.tsx}`、`gallery/src/{demos,shots}/descriptions.tsx`、`docs-site/src/content/api/descriptions.{zh,en}.md`、`docs/screenshots/descriptions/{light,dark}.png`、D-085 | ToneDescriptions：bordered 卡片/plain 网格、标题+extra、响应式 1–4 列、跨列夹紧、纵向/横向、三密度、13/500 标签 + 14/500 表格数字值 + mono、可复制 Copy/Copied（复制/已复制）、空回退、深色；4/4 测试、3/3 画廊、audit 343 文件 0 违规 |
 | kpi-card | 2026-12-25 | `packages/tone/src/ui/kpi-card.tsx`、`packages/tone/src/looks/kpi-card.ts`、`tests/components/{kpi-card.test.tsx,entries/kpi-card.tsx,entries/kpi-card-narrow.tsx}`、`gallery/src/{demos,shots}/kpi-card.tsx`、`docs-site/src/content/api/kpi-card.{zh,en}.md`、`docs/screenshots/kpi-card/{light,dark}.png`、D-086 | ToneKpiCard：指标读数卡、数字/值格式化、delta 三语义色 + 箭头/横杠、Canvas 趋势图、目标进度条 + 达标勾选、次要指标/页脚、加载骨架、Button/Link + href 净化、hero 数字、深色/窄屏；5/5 测试、3/3 画廊、audit 345 文件 0 违规 |
+| mobile-search-bar | 2026-12-25 | `packages/tone/src/ui/mobile-search-bar.tsx`、`packages/tone/src/looks/mobile-search-bar.ts`、`tests/components/{mobile-search-bar.test.tsx,entries/mobile-search-bar.tsx}`、`gallery/src/{demos,shots}/mobile-search-bar.tsx`、`docs-site/src/content/api/mobile-search-bar.{zh,en}.md`、`docs/screenshots/mobile-search-bar/{light,dark}.png`、D-094 | ToneMobileSearchBar：药丸域聚焦光环/清空/取消、发现药丸与 listbox 建议、keymap 导航、IME 保护、中英与深色；4/4 测试、760×395 双色截图、双语文档、画廊 Mobile Search Bar 卡片、audit 379 文件 0 违规 |
 | thinking-shimmer | 2026-12-25 | `packages/tone/src/ui/thinking-shimmer.tsx`、`packages/tone/src/looks/thinking-shimmer.ts`、`tests/components/{thinking-shimmer.test.tsx,entries/thinking-shimmer.tsx}`、`gallery/src/{demos,shots}/thinking-shimmer.tsx`、`docs-site/src/content/api/thinking-shimmer.{zh,en}.md`、`docs/screenshots/thinking-shimmer/{light,dark}.png`、D-093 | ToneThinkingShimmer：脉动 muted 标签 + 可选等宽时长、单行截断、polite 状态区、响应式/深色；3/3 测试、760×291 双色截图、双语文档、画廊 Thinking Shimmer 卡片、audit 375 文件 0 违规 |
 | model-switcher | 2026-12-25 | `packages/tone/src/ui/model-switcher.tsx`、`packages/tone/src/looks/model-switcher.ts`、`tests/components/{model-switcher.test.tsx,entries/model-switcher.tsx,entries/model-switcher-mobile.tsx}`、`gallery/src/{demos,shots}/model-switcher.tsx`、`docs-site/src/content/api/model-switcher.{zh,en}.md`、`docs/screenshots/model-switcher/{light,dark}.png`、D-092 | ToneModelSwitcher：触发器/浮层/抽屉、搜索、分组列表、参数滑块与开关、键盘导航、中英文案、深色；4/4 测试、760×560 双色截图、双语文档、画廊 Model Switcher 卡片、audit 371 文件 0 违规 |
 | approval-card | 2026-12-25 | `packages/tone/src/ui/approval-card.tsx`、`packages/tone/src/looks/approval-card.ts`、`tests/components/{approval-card.test.tsx,entries/approval-card.tsx,entries/approval-card-narrow.tsx}`、`gallery/src/{demos,shots}/approval-card.tsx`、`docs-site/src/content/api/approval-card.{zh,en}.md`、`docs/screenshots/approval-card/{light,dark}.png`、D-091 | ToneApprovalCard：风险边/环/混色底、盾牌/标题/徽章、scope/参数/会话/拒绝面板/操作行、回 pending 重置、中英文案、深色、窄屏；4/4 测试、3/3 画廊、audit 367 文件 0 违规 |
@@ -126,7 +127,7 @@
 
 ## 进行中
 
-- `model-switcher`（ToneModelSwitcher，2026-12-25 起）：P1 原子，bucket B Menu/Select；下一步读档上游 Tone ModelSwitcher 并实现模型切换器 + 测试 + demo/截图/双语文档
+- `index-bar`（ToneIndexBar，2026-12-25 起）：P1 原子，bucket B View/Text + Scroll；下一步读档上游 Tone IndexBar 并实现字母索引栏 + 测试 + demo/截图/双语文档
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -140,6 +141,12 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P1 组件 #95：`mobile-search-bar`（ToneMobileSearchBar）
+- 实现：新 look `packages/tone/src/looks/mobile-search-bar.ts`（`mobileSearchBarLook`：药丸域 idle/focused/disabled、15pt 图标位、16/14pt 输入、20pt 清空钮、36/44pt 取消钮、绝对定位 240pt 面板 + 扣边框滚动区、44pt 建议行与活动底色、发现标题/药丸/清空最近样式、hitSlop；纯函数 `resolveMobileSearchInputFontSize`、`isChineseLocale`、`resolveMobileSearchPlaceholder`、`resolveMobileSearchCancelLabel`、`shouldShowMobileSearchCancel`、`resolveMobileSearchPanelMode`、`nextMobileSearchSuggestionIndex`；`MOBILE_SEARCH_ZOOM_SAFE_FONT_SIZE`）。新 UI `packages/tone/src/ui/mobile-search-bar.tsx`（`ToneMobileSearchBar` + 别名；View + `nsh/base` Input + Scroll + keymap：`role="search"` 根以 `onFocusIn`/`onFocusOut` 维持焦点态与 `onFocusChange`、内部 `InputRef` blur/refocus、Down/Up keymap 环绕、IME 组合守卫、IME 安全 Enter 选择/提交、Escape 取消、清空重聚焦、清空最近 `focusable={false}` 保持面板、`row`/`option` 语义与 selected、`textbox` 输入语义、热门用 `arrow-up-right`、无 Motion 过渡、`style`/`class`/`className`/`accessibilityLabel`/`testID`）。
+- 测试：`tests/components/mobile-search-bar.test.tsx` 4/4（入口 `entries/mobile-search-bar.tsx` 390×1100/1500 linux）：纯函数；布局/发现/建议/键盘选择；交互/清空/取消/Escape/非受控/中英/变体/禁用/深色 token。调试记录：同一应用内测试夹具日志文本增长使内容溢出窗口高度后，NSH headless 中新聚焦 Input 键入不再触发 onChange（焦点事件仍正常）；交互测试窗口高度提至 1500 后全部通过（非组件缺陷）。全量 run-tests 17/17。
+- Demo/截图：`gallery/src/demos/mobile-search-bar.tsx`（药丸栏 + 最近/热门/建议 + 状态行）、`gallery/src/shots/mobile-search-bar.tsx` 760×395（聚焦发现面板 + 已填查询/always 取消/中文/禁用；截图前 focus 输入打开面板，按 web 内容底 371+24 定高并目检双色）、`gallery/App.tsx` 新增 **Mobile Search Bar 移动端搜索栏** 卡片（画廊高度 headless 17900→18050 / web 17230→17380、footer y=17862→18005）；gallery 双色重拍目检、`Screenshots.test.tsx` 新增与高度更新、`scripts/screenshot.ts` EXPECTED、`gallery/App.test.tsx`、`tests/gallery.test.ts`。
+- 文档/门禁：`docs-site/src/content/api/mobile-search-bar.{zh,en}.md`（order 95 group core；类型、API 表、look 导出、纯函数、行为/无障碍、实测、与 Tone 差异）；D-094；look-guard 3/3、audit 379 文件 0 违规、`nsh check`、gallery 测试、`progress.mjs --check --strict` PASS（106/222）；下一项 `index-bar` 已置 in_progress。
 
 ### 2026-12-25 · P1 组件 #94：`thinking-shimmer`（ToneThinkingShimmer）
 - 实现：新 look `packages/tone/src/looks/thinking-shimmer.ts`（`thinkingShimmerLook`：行内行/标签/等宽时长样式；纯函数 `formatThinkingElapsed`；`ThinkingShimmerLookOptions`）。新 UI `packages/tone/src/ui/thinking-shimmer.tsx`（`ToneThinkingShimmer` + 别名；View + Text、6pt 间距、`role="status"` + polite 实时区域、`animate-pulse`（`reduceMotion()` 关闭）、`accessibilityLabel` 覆盖、`style`/`class`/`className`/`testID`、负/非有限时长隐藏）。移除根 `maxWidth: "100%"` 以避免文案更新后列中根节点收缩（保持 420 宽并截断标签）。
