@@ -13,3 +13,5 @@ export * from "../ui/line-area-chart";
 export * from "../ui/bar-chart";
 export * from "../looks/donut-chart";
 export * from "../ui/donut-chart";
+export * from "../looks/sparkline";
+export * from "../ui/sparkline";
