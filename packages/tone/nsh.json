@@ -8,6 +8,7 @@
     "nsh-tone/blocks": "src/blocks/index.ts",
     "nsh-tone/charts": "src/charts/index.ts",
     "nsh-tone/genui": "src/genui/index.ts",
+    "nsh-tone/behaviors": "src/behaviors/index.ts",
     "nsh-tone/fonts": "src/fonts/index.ts",
     "nsh-tone/fonts/latin": "src/fonts/latin.ts",
     "nsh-tone/fonts/misans": "src/fonts/misans.ts",

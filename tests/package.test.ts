@@ -30,6 +30,7 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     ["blocks", "src/blocks/index.ts"],
     ["charts", "src/charts/index.ts"],
     ["genui", "src/genui/index.ts"],
+    ["behaviors", "src/behaviors/index.ts"],
   ] as const) {
     assert.equal(exports[`nsh-tone/${sub}`], entry, `export nsh-tone/${sub}`);
   }
@@ -105,6 +106,24 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
   ]) {
     assert.ok(existsSync(join(PKG, "src/genui/core", coreFile)), `missing genui core ${coreFile}`);
   }
+  // W-15 retained SDK behaviors after nsh/base dedup (approval-gate, grid-focus, reorder, focus-recovery).
+  const behaviors = readFileSync(join(PKG, exports["nsh-tone/behaviors"]!), "utf8");
+  assert.match(behaviors, /createApprovalGate/);
+  assert.match(behaviors, /createGridFocus/);
+  assert.match(behaviors, /createReorder/);
+  assert.match(behaviors, /createFocusRecovery/);
+  for (const behaviorFile of [
+    "index.ts",
+    "store.ts",
+    "approval-gate.ts",
+    "grid-focus.ts",
+    "reorder.ts",
+    "focus-recovery.ts",
+  ]) {
+    assert.ok(existsSync(join(PKG, "src/behaviors", behaviorFile)), `missing behavior ${behaviorFile}`);
+  }
+  assert.ok(existsSync(join(ROOT, "tests/sdk-behaviors.test.ts")));
+  assert.ok(existsSync(join(ROOT, "docs/sdk-behaviors.md")));
   const icons = readFileSync(join(PKG, exports["nsh-tone/icons"]!), "utf8");
   assert.match(icons, /export function ToneIcon/);
   assert.ok(existsSync(join(ROOT, "tests/package-check/App.test.tsx")));

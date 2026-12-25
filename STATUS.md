@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-25）
 
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
-- **进度**：components 116/116 component、0/88 pattern；workstreams 12/18（W-01..W-11、W-14 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 128/222
-- **上一个完成**：`W-14` GenUI 移植（P2 workstream）——`nsh-tone/genui` 零 React/零 Zod 完整落地：纯 TS core runtime（spec/stream/validation/functions/runtime/events 9 文件 6,559 行）、Tone catalog（59 组件/8 动作/7 rules、本地 schema builder 508 行、validate*/prompt/toJsonSchema/toA2UICatalog/extend）、NSH 渲染器 + 59 组件注册表（`ToneSpecRenderer` + `toneRegistry` 核心 26 + 扩展 33）、8 渠道编译器（Feishu/DingTalk/WeCom/Slack/Discord/Teams/Telegram/Email + Anti-LCD 渠道引擎，10,172 行）、A2UI 1.0 双向适配器（2,603 行）、AG-UI SSE 与运行时适配器（1,490 行）、OpenUI 兼容桥（Library Adapter + Compat Bridge 6,128 行，适配零 Zod 并输出 `$ref` 签名）；测试覆盖 genui-core 10、genui-catalog 6、genui-channels 26、genui-a2ui 6、genui-agui 6、genui-openui 12、genui-check 9/9 与 package/package-check 断言；audit 500 文件 0 违规、全量 run-tests 21/21
-- **下一个**：`W-15` SDK behaviors 对照与保留（P2 workstream，todo：15 个 behavior 逐个对照 `nsh/base`，已覆盖丢弃、未覆盖保留为 TS 工具）
+- **进度**：entries 116/204（116/116 component、P2 起 0/88 pattern 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 129/222
+- **上一个完成**：`W-15` SDK behaviors 对照与保留（P2 workstream）——对照上游实测 14 个 `@tone-ui/sdk` behavior（PLAN 写 15，多出的 1 个不在 behaviors 目录，已在 `docs/sdk-behaviors.md` 记录）：10 个丢弃（controllable-state / disclosure / dismissable / focus-trap / popup / roving-focus / selection / shortcut / toast-queue / typeahead，逐项记录 `nsh/base` / `nsh/core` 覆盖证据）；保留 4 个为纯 TS 零 DOM 工具 `nsh-tone/behaviors`（6 文件 1,252 行：`createApprovalGate`、`createGridFocus`、`createReorder`、`createFocusRecovery` 补充）；`tests/sdk-behaviors.test.ts` 8/8、`tests/package.test.ts` 4/4、`tests/package-check` `pkg-behaviors` 1/1、audit 506 文件 0 违规、全量 run-tests 21/21
+- **下一个**：`avatar`（P2 pattern「头像」，bucket data/—；随后 `virtual-data-grid` 等 P2 pattern/图表/AI 条目）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，128/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，129/222 done）
 
 ## 已完成
 
@@ -146,6 +146,12 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-25 · P2 W-15：SDK behaviors 对照与保留
+- 对照：上游 `@tone-ui/sdk/src/behaviors/` 实测 14 个 behavior（测试标题 `14 Atomic Headless Behaviors`；PLAN/分析写 15 的差异已在 `docs/sdk-behaviors.md` 说明）；逐个对照 `nsh/base` / `nsh/core`：丢弃 10 个（controllable-state、disclosure、dismissable、focus-trap、popup、roving-focus、selection、shortcut、toast-queue、typeahead），保留 4 个（approval-gate、grid-focus、reorder、focus-recovery 补充）；`agent.ts`/primitive 编译器/React-Vue-Solid-Vanilla 适配器范围外不移植
+- 实现：新增 `packages/tone/src/behaviors/`（6 文件 1,252 行：`store.ts` 129、`approval-gate.ts` 245、`grid-focus.ts` 397、`reorder.ts` 301、`focus-recovery.ts` 132、`index.ts` 48），纯 TS 零 DOM：审批闸记录队列/可等待 Promise/重复 id 取代/destroy 拒绝；2D 网格焦点导航（单 Tab stop、禁用跳过、循环/换行、Home/End/Ctrl+Home/End/Page、NSH 单元格 props 与 `onFocusCoord`）；列表重排（程序化 move、Alt+方向键/Home/End、IME 守卫、指针拖拽会话与 live 宣告）；焦点恢复补充（`ToneFocusTarget` capture/restore、移除回退顺序）；`packages/tone/nsh.json` 新增 `nsh-tone/behaviors` 子路径导出
+- 测试/验证：新增 `tests/sdk-behaviors.test.ts` **8/8** 通过；`tests/package.test.ts` 增 behaviors 子路径/文件/文档断言（4/4）；`tests/package-check` 新增 `pkg-behaviors` = `function-function-function-function-4`（`nsh check` 通过、`nsh test` 1/1）；audit 506 文件 0 MUST/SHOULD；全量 `node scripts/run-tests.ts` ALL PASS 21/21；strict gate PASS（129/222）
+- 文档/进度：新增 `docs/sdk-behaviors.md`（14 行为对照表、保留 API、NSH 适配差异、验证）；`docs/packaging.md`、`packages/tone/README.md` 同步；W-15 workstreams.tsv 置 `done`（13/18），TSV 8203→8914 字节同步更新 `tests/components/file-dropzone.test.tsx`；D-124 记录；`STATUS.md` 快照更新（上一个完成 W-15、下一个 P2 pattern `avatar`）
 
 ### 2026-12-25 · P2 W-14（第 5c 步 + 收尾）：OpenUI 兼容桥与 W-14 done
 - 实现：新增 `packages/tone/src/genui/openui/`（4 文件 6,128 行：`compat-bridge.ts` 4,035、`library-adapter.ts` 1,721、`types.ts` 312、`index.ts` 60），移植 Layer 1 Library Adapter（59 Tone 组件 React + 38 Vue core 依赖注入 factory、拓扑 children ref unions、位置参数键序、renderNode/createElement/h 桥接、onAction、静态 manifest、安全 sanitizer）与 Layer 2 Compat Bridge（`OPENUI_COMPONENT_COMPAT_MAP` 50+ 别名、`fromOpenUIParseResult`/`WithReport` AST→ToneSpec、原型污染/XSS/URL/循环/节点爆炸/partial 加固）

@@ -1047,3 +1047,15 @@
   - **W-14 收尾**：PLAN W-14 所列 catalog / spec engine / stream / 安全白名单 / 8 渠道 / A2UI+AG-UI+OpenUI 全部落地；workstreams.tsv W-14 置 `done`，进度 128/222、workstreams 12/18。范围外 `chat.tsx`/`devtools`/`webmcp` 未移植并记录于 `docs/genui.md`；文档站 GenUI 页归 W-12。
 - **理由**：OpenUI 兼容桥让 OpenUI Lang 既有组件名/AST 可直接进入 ToneSpec → NSH renderer 与 8 渠道，同时静态 manifest 可作为 OpenUI 工具链输入；用本地零 Zod schema builder 适配避免引入上游唯一的第三方依赖，保持整个 `nsh-tone/genui` 零运行时依赖。
 - **证据**：`packages/tone/src/genui/openui/*`、`packages/tone/src/genui/schema.ts`、`packages/tone/src/genui/index.ts`、`tests/genui-openui.test.ts`（12/12）、`tests/helpers/expect.ts`、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/genui.md`、`docs/registry/workstreams.tsv`。audit 500 文件 0 违规、全量 `node scripts/run-tests.ts` ALL PASS 21/21、strict gate PASS（128/222）。
+
+### D-124 SDK behaviors 对照与保留（P2 W-15，2026-12-25）
+- **决定**：
+  - 对照上游 `@tone-ui/sdk/src/behaviors/` 实测全部 **14** 个 behavior 模块（上游测试标题亦为 `14 Atomic Headless Behaviors`；PLAN/分析中的「15 个」差 1，疑把 `agent.ts`/WebMCP 或 primitive 编译器计入，已在 `docs/sdk-behaviors.md` 记录）。
+  - 丢弃 10 个被 `nsh/base` / `nsh/core` 覆盖的行为（controllable-state、disclosure、dismissable、focus-trap、popup、roving-focus、selection、shortcut、toast-queue、typeahead），逐项记录 nsh 模块证据（如 `popup.rs`、`roving.rs`、`listbox.rs`、`toast/manager.rs`、`collapsible.rs`、`accordion.rs`、keymap / `keys.rs` / `shortcut_input.rs`、data_table/select/combobox 选择、core focus/modal 焦点等）。
+  - 保留 4 个未覆盖行为为纯 TS 工具并新增子路径 `nsh-tone/behaviors`（`packages/tone/src/behaviors/`，6 文件 1,252 行，零 DOM/零第三方依赖）：`createApprovalGate`、`createGridFocus`、`createReorder`、`createFocusRecovery`（移除回退 + 显式 capture/restore 补充）。相对上游去除 `HTMLElement`/`document`/`MutationObserver`/`PointerEvent` 依赖：grid 返回 NSH `role:"cell"`/`focusable`/`accessibilityState`/onFocus/onKeyDown 与 `onFocusCoord` 回调；reorder 由 NSH drop 调用 `setPointerOver` 并接受 NSH `KeyEvent.modifiers`；focus-recovery 使用 `ToneFocusTarget`（`focus()` + 可选 `isEnabled()`），移除了 DOM 观察器。
+  - 范围外不移植：`agent.ts`（Agent/WebMCP 桥）、primitive 编译器、React/Vue/Solid/Vanilla 适配器。
+  - 测试：新增 `tests/sdk-behaviors.test.ts` **8/8** 通过；`tests/package.test.ts` 增 behaviors 子路径/文件/文档断言（4/4）；`tests/package-check` 新增 `pkg-behaviors` = `function-function-function-function-4`（`nsh check` + `nsh test` 1/1）。
+  - 文档：新增 `docs/sdk-behaviors.md`（范围、14 行为对照表、保留 API、NSH 适配差异、验证）；`docs/packaging.md`、`packages/tone/README.md` 同步。
+  - W-15 置 `done`，进度 129/222（workstreams 13/18）；audit 506 文件 0 MUST/SHOULD；全量 `node scripts/run-tests.ts` ALL PASS 21/21；strict gate PASS。
+- **理由**：避免在 NSH 上重复实现 `nsh/base` 已原生具备的焦点/选择/浮层/提示/披露/快捷键行为；仅保留 NSH 尚无等价物的审批队列、2D 网格导航、可访问列表重排与移除焦点恢复，且改写为无 DOM 的纯 TS 以适配 QuickJS/原生视图。
+- **证据**：`packages/tone/src/behaviors/*`、`packages/tone/nsh.json`、`tests/sdk-behaviors.test.ts`（8/8）、`tests/package.test.ts`（4/4）、`tests/package-check`（1/1）、`docs/sdk-behaviors.md`、`docs/packaging.md`、`docs/registry/workstreams.tsv`。audit 506 文件 0 违规、全量 `node scripts/run-tests.ts` ALL PASS 21/21、strict gate PASS（129/222）。

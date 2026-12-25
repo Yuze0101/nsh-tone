@@ -2,6 +2,7 @@ import { mount, signal, Text, View } from "nsh";
 import { Window } from "nsh/desktop";
 import { ToneApp, ToneButton, toneToken } from "nsh-tone";
 import { LUCIDE_ICON_NAMES, TONE_ICON_SIZES, ToneIcon } from "nsh-tone/icons";
+import * as behaviors from "nsh-tone/behaviors";
 import * as blocks from "nsh-tone/blocks";
 import * as charts from "nsh-tone/charts";
 import * as genui from "nsh-tone/genui";
@@ -22,6 +23,7 @@ function PackageCheck() {
         <Text testID="pkg-icons">{String(LUCIDE_ICON_NAMES.length)}</Text>
         <Text testID="pkg-reserved">{`${Object.keys(blocks).length},${Object.keys(charts).length},${typeof genui.createToneStreamParser},${Object.keys(genui).length > 50}`}</Text>
         <Text testID="pkg-genui">{`${Object.keys(genui.toneCatalog.components).length},${Object.keys(genui.toneCatalog.actions).length},${genui.toneCatalog.getActionRisk("deleteResource")},${genui.toneCatalog.validateProps("Card", { title: "x" }).ok},${typeof genui.ToneSpecRenderer},${genui.toneCoreRegistry.get("Card") ? "registry" : "missing"},${Object.keys(genui.toneRegistry.components).length},${genui.toneRegistry.get("StatusView") && genui.toneRegistry.get("BarChart") ? "ext" : "missing"},${typeof genui.createToneChannelEngine}-${Object.keys(genui.TONE_CHANNEL_COMPILERS).length}-${genui.getToneChannelCompiler("slack")?.id},${typeof genui.createToneA2UIAdapter === "function" && typeof genui.toneSpecToA2UIMessages === "function" ? "a2ui" : "missing"},${typeof genui.createToneAgUiAdapter === "function" && typeof genui.createAgUiSseParser === "function" ? "agui" : "missing"},${typeof genui.createToneOpenUILibrary === "function" && typeof genui.fromOpenUIParseResult === "function" ? "openui" : "missing"}`}</Text>
+        <Text testID="pkg-behaviors">{`${typeof behaviors.createApprovalGate}-${typeof behaviors.createGridFocus}-${typeof behaviors.createReorder}-${typeof behaviors.createFocusRecovery}-${Object.keys(behaviors).length}`}</Text>
         <Text testID="pkg-fonts">{`${Object.keys(TONE_FONT_STACKS).join(",")}|${Object.keys(TONE_CJK_FONT_PRESETS).length}|${Object.keys(TONE_LATIN_FAMILIES).length}`}</Text>
         <Text testID="pkg-token">{String(toneToken("tone-bg"))}</Text>
       </View>

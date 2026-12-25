@@ -7,6 +7,7 @@
       "path": "../packages/tone",
       "exports": {
         "nsh-tone": "src/index.tsx",
+        "nsh-tone/behaviors": "src/behaviors/index.ts",
         "nsh-tone/blocks": "src/blocks/index.ts",
         "nsh-tone/charts": "src/charts/index.ts",
         "nsh-tone/fonts": "src/fonts/index.ts",
