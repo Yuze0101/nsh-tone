@@ -2,21 +2,21 @@
 
 > 每次循环结束必须更新本文件顶部「快照」与「本轮记录」。机器可读进度以 `node scripts/progress.mjs` 为准。
 
-## 快照（更新于 2026-12-25）
+## 快照（更新于 2026-12-26）
 
 - **当前阶段**：P2 数据 / AI / 复杂件 —— **进行中**（P0 地基 35/35、P1 原子 92/92 已完成；2026-12-25 起按队列推进 P2；沿用分支 `work/p0`）
-- **进度**：entries 116/204（116/116 component、P2 起 0/88 pattern 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 129/222
-- **上一个完成**：`W-15` SDK behaviors 对照与保留（P2 workstream）——对照上游实测 14 个 `@tone-ui/sdk` behavior（PLAN 写 15，多出的 1 个不在 behaviors 目录，已在 `docs/sdk-behaviors.md` 记录）：10 个丢弃（controllable-state / disclosure / dismissable / focus-trap / popup / roving-focus / selection / shortcut / toast-queue / typeahead，逐项记录 `nsh/base` / `nsh/core` 覆盖证据）；保留 4 个为纯 TS 零 DOM 工具 `nsh-tone/behaviors`（6 文件 1,252 行：`createApprovalGate`、`createGridFocus`、`createReorder`、`createFocusRecovery` 补充）；`tests/sdk-behaviors.test.ts` 8/8、`tests/package.test.ts` 4/4、`tests/package-check` `pkg-behaviors` 1/1、audit 506 文件 0 违规、全量 run-tests 21/21
-- **下一个**：`avatar`（P2 pattern「头像」，bucket data/—；随后 `virtual-data-grid` 等 P2 pattern/图表/AI 条目）
+- **进度**：entries 117/204（116/116 component、P2 pattern 1/88 进行中）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，总完成 130/222
+- **上一个完成**：`avatar` P2 pattern「头像」——`ToneAvatar` + `ToneAvatarGroup`（bucket B：`View`/`Text`/`Image`、CSS radial-gradient 光球、FNV-1a 8 套 orb 调色板、CJK/拉丁首字母、五档尺寸与圆/squircle、照片 onLoad/onError 回退、4 种在线状态点 1.5pt surface 环 + 10 语言本地化、组默认 sm 6pt 重叠/max4/2pt 环/悬停上移/+N 溢出、role image/group 无障碍）；`tests/components/avatar.test.tsx` 4/4、audit 510 文件 0 违规、look-guard 3/3、760×548 双色截图、gallery 1100×21930、D-125
+- **下一个**：`virtual-data-grid`（P2 pattern「虚拟滚动网格」，bucket data/—；随后 line-area-chart / bar-chart / donut-chart 等 P2 pattern/图表/AI 条目）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，129/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，130/222 done）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
-| 仓库分析 | 2026-12-24 | `docs/tonenote-to-nsh-analysis.md` | Tone UI 全量清点 + NSH 能力矩阵 + 116 原子分类（49 A / 51 B / 16 C）+ 依赖替换表 |
+| avatar | 2026-12-26 | `packages/tone/src/looks/avatar.ts`、`packages/tone/src/ui/avatar.tsx`、`tests/components/{avatar.test.tsx,entries/avatar.tsx}`、`gallery/src/{demos,shots}/avatar.tsx`、`docs-site/src/content/api/avatar.{zh,en}.md`、`docs/screenshots/avatar/{light,dark}.png`、D-125 | ToneAvatar/ToneAvatarGroup：FNV-1a 8 orb palettes + 双 radial-gradient 光球/38/64 环/4.4/64 点；CJK/拉丁首字母 42% hue 混 ink；xs24/sm28/md32/lg40/xl48、12/12/13/14/15pt 500；circle/squircle；照片 Image 透明加载/onError 回退；状态点 6/8/8/10/12 + 1.5pt ring + 10 语言；组默认 sm、6pt 重叠、max4、2pt 环、hover -2px、+N 药丸；role image/group；4/4 测试、760×548 双色截图、gallery 新增卡片与交互测试（1100×21930）、audit 510 文件 0 违规 |
 | 决策记录 | 2026-12-24 | `docs/decisions.md` | D-001..D-014（14 项决策）+ 遗留待确认项 |
 | 驾驶舱协议 | 2026-12-24 | `CLAUDE.md`、`PLAN.md`、`STATUS.md`、`docs/registry/components.tsv`、`docs/registry/workstreams.tsv`、`scripts/progress.mjs` | 204 条目矩阵 + 18 工作流 + DoD 门禁 |
 | W-02（P0-1） | 2026-12-24 | `vendor/nsh`、`docs/spikes/gaps.md`、`docs/spikes/app/`、`docs/decisions.md` D-015 | fork NSH（pin `855df3a`，分支 `nsh-tone`）+ 9 项缺口验证；`nsh check` PASS、`nsh test` 2/2 |
@@ -131,8 +131,8 @@
 
 ## 进行中
 
-- `W-14` GenUI 移植（P2 工作流，2026-12-25 起）：**第 1 步完成** —— `packages/tone/src/genui/core/` core runtime 移植（9 文件 6,559 行、60 导出、零 React/Zod；spec/stream/repair/validation/functions/runtime/events）；**第 2 步完成** —— 零 Zod Tone catalog（`schema.ts` 499 + `catalog-extended.ts` 1,192 + `catalog.ts` 1,846 行；59 组件/8 动作/7 rules、`validateProps`/`validateActionParams`/`validateSpec`、compact prompt 9,725 字符、`toJsonSchema`/`toA2UICatalog`、不可变 `extend`；genui 72 导出；tests/genui-catalog 6/6）；**第 3a 步完成** —— NSH 渲染器 + 核心注册表（`registry.tsx` 918 + `renderer.tsx` 254 行；26 核心组件映射；反应式快照/绑定/表单门禁/审批/流式补丁/spec 更新；`tests/genui-check` 5/5）；**第 3b 步完成** —— 扩展 33 组件注册表（`registry-extended.tsx` 2,198 行；`toneRegistry` 59 组件；轻量 NSH 图表/overlay/AI 适配；`tests/genui-check` 9/9）；**下一步第 4 步**：8 渠道编译器（Telegram/Slack/Discord/Feishu/DingTalk/WeCom/Teams/Email）/扩展）+ NSH 渲染器映射 + 测试/demo；随后 8 渠道编译器与 A2UI/AG-UI/OpenUI 适配
-- `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider` 已完成（见本轮记录）
+- 当前无进行中条目；`W-14` GenUI 与 `W-15` SDK behaviors 已完成（见本轮记录）。P2 patterns/charts/AI 待按队列逐项推进；已完成组件含 `wheel-picker`、`animated-list`、`page-transition`、`transition-panel`、`qr-code`、`rolling-number`、`progress-ring`、`navigation-menu`、`tour`、`signature-pad`、`mention-input`、`arc-slider`、`avatar`。
+
 ## 下一步队列（P0 顺序）
 
 1. `W-02`（P0-1）fork NSH → `vendor/nsh`；缺口验证 spike（IME isComposing / Listbox / FocusScope / Presence / 环形 Progress / 主题作用域 / 自定义 superellipse / 渐进模糊 / 渐变文字）→ `docs/spikes/gaps.md`
@@ -146,6 +146,13 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `avatar`：ToneAvatar 与 ToneAvatarGroup
+- 实现：新增 `packages/tone/src/looks/avatar.ts` 与 `packages/tone/src/ui/avatar.tsx`（bucket B：`View`/`Text`/`Image`，无 DOM Avatar/SVG）；经 `looks/index.ts`、`ui/index.ts` 导出 `ToneAvatar`（默认导出）、`ToneAvatarGroup` 与 `ToneAvatarSize`/`ToneAvatarGroupSize`/`ToneAvatarShape`/`ToneAvatarStatus`、8 套 orb token（`TONE_AVATAR_ORBS`）、五档 metrics（`TONE_AVATAR_METRICS`）、状态 token/环/组重叠/光球比例常量与纯函数（`hashToneAvatarSeed`、`resolveToneAvatarOrb`、`extractToneAvatarInitials`、`resolveAvatarStatusLabel`、`resolveAvatarGroupOverflow`、`mixToneColor`、`resolveAvatarGroupSize` 等）；`avatarLook`/`avatarGroupLook` 提供尺寸/圆角/混色/光球/状态点/照片/组样式。
+- 行为：种子 FNV-1a 选 8 套 orb 调色板 + 两组渐变中心；无首字母绘制双层 CSS radial-gradient 光球 + 38/64 1pt 环 + 4.4/64 高光点；CJK/拉丁/驼峰/紧凑首字母 42% hue 混 ink；xs/sm/md/lg/xl 24/28/32/40/48pt、字号 12/12/13/14/15pt 500、圆/squircle（半径轴 sm→md→md→lg→xl）；`Image` 加载中透明覆盖与 `onError` 卸载保留回退；4 种状态点 6/8/8/10/12pt、1.5pt surface 环、10 语言标签与覆盖；`ToneAvatarGroup` 默认 sm、6pt 重叠、max4、2pt 环、非减弱悬停上移 2pt、compact 首字母、`+N` 等宽溢出药丸；根 `role="image"` 合并名称+状态（或覆盖），组标签存在时 `role="group"`，内部节点均 `accessible=false`。
+- 测试/验证：新增 `tests/components/avatar.test.tsx` + `tests/components/entries/avatar.tsx` **4/4** 通过（纯函数、五档尺寸与字体、圆/squircle、8 套 orb token 解析、显式 seed 归一化、光球层、状态点尺寸/颜色/本地化/覆盖、照片加载中与 `failImages` 回退、组默认 sm/重叠坐标/溢出/role group、响应式与亮暗切换）；`gallery/App.test.tsx` 新增 Avatar 演示交互测试（循环人物/状态、squircle、首字母/光球、Add 溢出 +1/+2、Reset）；audit 510 文件 0 MUST/SHOULD、look-guard 3/3、strict gate PASS（130/222）。
+- Gallery/截图/文档：新增 `gallery/src/demos/avatar.tsx`、`gallery/src/shots/avatar.tsx`、`gallery/App.tsx` 卡片（Avatar 头像与在线状态）；重拍 `docs/screenshots/avatar/{light,dark}.png`（760×548）与 `docs/screenshots/gallery/{light,dark}.png`（1100×21930），截图须用禁用 GPU 的浏览器包装脚本避免 web 视口 >16384 的回绕；`scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts` 尺寸与 `gallery/.shots/Screenshots.test.tsx` 同步；新增 `docs-site/src/content/api/avatar.{zh,en}.md`（order 117, group core）；D-125 记录；TSV `avatar` 置 `done` 并填证据，总进度 130/222。
+
 
 ### 2026-12-25 · P2 W-15：SDK behaviors 对照与保留
 - 对照：上游 `@tone-ui/sdk/src/behaviors/` 实测 14 个 behavior（测试标题 `14 Atomic Headless Behaviors`；PLAN/分析写 15 的差异已在 `docs/sdk-behaviors.md` 说明）；逐个对照 `nsh/base` / `nsh/core`：丢弃 10 个（controllable-state、disclosure、dismissable、focus-trap、popup、roving-focus、selection、shortcut、toast-queue、typeahead），保留 4 个（approval-gate、grid-focus、reorder、focus-recovery 补充）；`agent.ts`/primitive 编译器/React-Vue-Solid-Vanilla 适配器范围外不移植
@@ -300,6 +307,13 @@
 - **理由**：Tone 的提及输入依赖原生 textarea/隐藏镜像测量、TonePortal 与 DOM keydown；NSH 没有这些 DOM 基础设施，因此用 `nsh/base` Input 的 `onCaretMove` 页面坐标作为 Overlay 锚点，按 `nsh/keymap` 焦点绑定映射键盘导航与提交，按 D-015 用 `createMotion` 通道实现 snappy/减弱/瞬时三档弹层，并以 ToneField/Form 上下文和 ToneCollapse 接续表单与错误语义；纯函数与常量单独导出便于复用与测试，不扩张到上游之外的 API。
 
 ## 本轮记录（最新在上）
+
+### 2026-12-26 · P2 `avatar`：ToneAvatar 与 ToneAvatarGroup
+- 实现：新增 `packages/tone/src/looks/avatar.ts` 与 `packages/tone/src/ui/avatar.tsx`（bucket B：`View`/`Text`/`Image`，无 DOM Avatar/SVG）；经 `looks/index.ts`、`ui/index.ts` 导出 `ToneAvatar`（默认导出）、`ToneAvatarGroup` 与 `ToneAvatarSize`/`ToneAvatarGroupSize`/`ToneAvatarShape`/`ToneAvatarStatus`、8 套 orb token（`TONE_AVATAR_ORBS`）、五档 metrics（`TONE_AVATAR_METRICS`）、状态 token/环/组重叠/光球比例常量与纯函数（`hashToneAvatarSeed`、`resolveToneAvatarOrb`、`extractToneAvatarInitials`、`resolveAvatarStatusLabel`、`resolveAvatarGroupOverflow`、`mixToneColor`、`resolveAvatarGroupSize` 等）；`avatarLook`/`avatarGroupLook` 提供尺寸/圆角/混色/光球/状态点/照片/组样式。
+- 行为：种子 FNV-1a 选 8 套 orb 调色板 + 两组渐变中心；无首字母绘制双层 CSS radial-gradient 光球 + 38/64 1pt 环 + 4.4/64 高光点；CJK/拉丁/驼峰/紧凑首字母 42% hue 混 ink；xs/sm/md/lg/xl 24/28/32/40/48pt、字号 12/12/13/14/15pt 500、圆/squircle（半径轴 sm→md→md→lg→xl）；`Image` 加载中透明覆盖与 `onError` 卸载保留回退；4 种状态点 6/8/8/10/12pt、1.5pt surface 环、10 语言标签与覆盖；`ToneAvatarGroup` 默认 sm、6pt 重叠、max4、2pt 环、非减弱悬停上移 2pt、compact 首字母、`+N` 等宽溢出药丸；根 `role="image"` 合并名称+状态（或覆盖），组标签存在时 `role="group"`，内部节点均 `accessible=false`。
+- 测试/验证：新增 `tests/components/avatar.test.tsx` + `tests/components/entries/avatar.tsx` **4/4** 通过（纯函数、五档尺寸与字体、圆/squircle、8 套 orb token 解析、显式 seed 归一化、光球层、状态点尺寸/颜色/本地化/覆盖、照片加载中与 `failImages` 回退、组默认 sm/重叠坐标/溢出/role group、响应式与亮暗切换）；`gallery/App.test.tsx` 新增 Avatar 演示交互测试（循环人物/状态、squircle、首字母/光球、Add 溢出 +1/+2、Reset）；audit 510 文件 0 MUST/SHOULD、look-guard 3/3、strict gate PASS（130/222）。
+- Gallery/截图/文档：新增 `gallery/src/demos/avatar.tsx`、`gallery/src/shots/avatar.tsx`、`gallery/App.tsx` 卡片（Avatar 头像与在线状态）；重拍 `docs/screenshots/avatar/{light,dark}.png`（760×548）与 `docs/screenshots/gallery/{light,dark}.png`（1100×21930），截图须用禁用 GPU 的浏览器包装脚本避免 web 视口 >16384 的回绕；`scripts/screenshot.ts` EXPECTED、`tests/gallery.test.ts` 尺寸与 `gallery/.shots/Screenshots.test.tsx` 同步；新增 `docs-site/src/content/api/avatar.{zh,en}.md`（order 117, group core）；D-125 记录；TSV `avatar` 置 `done` 并填证据，总进度 130/222。
+
 
 ### 2026-12-25 · P1 组件 #105：`arc-slider`（ToneArcSlider）
 - 实现：新 look `packages/tone/src/looks/arc-slider.ts`（类型 `ToneArcSliderArc`、`ToneArcSliderTone`、`ArcSliderLookOptions`、`ArcSliderPoint`、`ArcSliderTick`、`ArcSliderPalette`；常量 viewBox 240×68、圆心 x 120、半径 148、半扫 38/全扫 76、底/顶圆心 y −102/170、默认宽 240/线宽 5.5/刻度 21/滑块 18、刻度偏移 9/15/12.5、线宽 1.15/0.9、alpha 0.72/0.42、主刻度每 5、激活阈值 0.005、图标 8/4/14、提示气泡偏移 14/入场 0.84·4/退场 0.88·3/110ms/减弱 120ms、tactile `{500,30,0.8}`、暖色停靠点 38%@0/68%@65/96%@100）；纯函数 `degToRad`、`snapArcSliderValue`（夹紧、步长舍入、小数位、非正 step 回退 1）、`resolveArcSliderArc`、`resolveArcSliderTone`、`resolveArcSliderDefaultLabel`（zh* 弧形滑块/其它 Arc slider）、`arcSliderPointOnArc`（底 128°→52°、顶 −128°→−52°、切线角）、`arcSliderPointToRatio`（圆心错误侧饱和到端点）、`arcSliderValueFromPoint`、`arcSliderTicks`（<=1 空、主刻度每 5 + 两端、t<=ratio+0.005 激活）；`arcSliderLook` 提供 `wrapperStyle/rootStyle/focusVisibleStyle/iconWrapStyle/iconTint/canvasStyle/palette/thumbStyle/tooltipAnchorStyle/tooltipFrameStyle/tooltipStyle/tooltipTextStyle/draw`（Canvas 响应式读 token 绘制刻度、完整轨道、激活弧与暖色渐变）。新 UI `packages/tone/src/ui/arc-slider.tsx`：`ToneArcSlider`（别名 ArcSlider、默认导出；props 含 value/defaultValue/onValueChange/min/max/step/arc/tone/ticks/startIcon/endIcon/width/strokeWidth/formatValue/showDragTooltip/disabled/readOnly/error/invalid/haptic/sound/id/name/locale/aria-*/accessibilityLabel/ariaLabel/accessibilityDescription/className/class/style/wrapperStyle/testID）：受控/非受控 signal、吸附提交；`onPressDown` 立即映射位置并置 dragging（`clickCount===0` 忽略）、`onPress` 去重兜底、`onPressUp` 复位；`PanResponder` grant/move 持续映射、release/terminate 结束、`panActivation` 2pt；键盘方向键 ±step/PageUp/PageDown ±max(step,span/10)/Home/End（组合输入忽略）；AT increment/decrement ±step；字段/字段组/表单上下文（disabled/invalid/error/description/controlId/name、`errorFor`、`useToneFormValue`）；默认标签按禁则与 locale；tooltip effect 用 `createMotion` 通道 + 弹簧/110ms/120ms/瞬时生命周期与 run 计数防过期卸载；`Canvas` 绘制、thumb 百分比定位、提示气泡玻璃胶囊；根 `role="adjustable"` + `accessibilityValue/State/Actions` + focusRing。looks/ui barrel 导出。

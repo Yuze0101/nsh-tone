@@ -120,6 +120,7 @@ import { TransitionPanelDemo } from "./src/demos/transition-panel";
 import { PageTransitionDemo } from "./src/demos/page-transition";
 import { AnimatedListDemo } from "./src/demos/animated-list";
 import { WheelPickerDemo } from "./src/demos/wheel-picker";
+import { AvatarDemo } from "./src/demos/avatar";
 import {
   ToneApp,
   ToneInput,
@@ -711,6 +712,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Wheel Picker 滚轮选择器" hint="scroll-snap wheels · center band · wheel / keys / sheet draft">
             <WheelPickerDemo />
+          </GalleryCard>
+          <GalleryCard title="Avatar 头像与在线状态" hint="orb palettes · CJK/Latin initials · presence · overlapping groups">
+            <AvatarDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
