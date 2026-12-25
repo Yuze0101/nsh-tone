@@ -1571,3 +1571,19 @@ test("list-cell dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/list-cell/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("sticky-action-bar light screenshot", async () => {
+  const app = await open("../src/shots/sticky-action-bar.tsx", { colorScheme: "light", width: 760, height: 326 });
+  await app.waitFor("text:ToneStickyActionBar", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/sticky-action-bar/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("sticky-action-bar dark screenshot", async () => {
+  const app = await open("../src/shots/sticky-action-bar.tsx", { colorScheme: "dark", width: 760, height: 326 });
+  await app.waitFor("text:ToneStickyActionBar", { timeout: 10000 });
+  await app.wait(200);
+  const png = await app.screenshot("docs/screenshots/sticky-action-bar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

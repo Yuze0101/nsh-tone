@@ -136,6 +136,7 @@ test("component screenshots are real light/dark PNGs", () => {
   ["infinite-scroll", 760, 506],
   ["number-keyboard", 760, 730],
   ["list-cell", 760, 517],
+  ["sticky-action-bar", 760, 326],
   ] as const) {
     for (const name of ["light", "dark"]) {
       const file = join(ROOT, "docs/screenshots", id, `${name}.png`);
