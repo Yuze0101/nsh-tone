@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 32626 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 33263 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 32626 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 33263 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2259,5 +2259,21 @@ test("tool-call-card dark screenshot", async () => {
   await app.waitFor("text:ToneToolCallCard", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/tool-call-card/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("context-tray light screenshot", async () => {
+  const app = await open("../src/shots/context-tray.tsx", { colorScheme: "light", width: 800, height: 651 });
+  await app.waitFor("text:ToneContextTray", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/context-tray/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("context-tray dark screenshot", async () => {
+  const app = await open("../src/shots/context-tray.tsx", { colorScheme: "dark", width: 800, height: 651 });
+  await app.waitFor("text:ToneContextTray", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/context-tray/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

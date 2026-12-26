@@ -145,6 +145,7 @@ import { AgentPlanCardDemo } from "./src/demos/agent-plan-card";
 import { ArtifactCanvasDemo } from "./src/demos/artifact-canvas";
 import { ChatThreadDemo } from "./src/demos/chat-thread";
 import { ToolCallCardDemo } from "./src/demos/tool-call-card";
+import { ContextTrayDemo } from "./src/demos/context-tray";
 import {
   ToneApp,
   ToneInput,
@@ -811,6 +812,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Tool Call Card 工具调用卡" hint="terminal · SQL table · search results · screenshot · approval · lazy JSON input / output" width={760}>
             <ToolCallCardDemo />
+          </GalleryCard>
+          <GalleryCard title="Context Tray 上下文用量面板" hint="budget bar · category filter · toggle & remove · share bars · compact & prune with undo" width={760}>
+            <ContextTrayDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

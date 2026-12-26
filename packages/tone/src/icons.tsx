@@ -1,5 +1,5 @@
 /**
- * NSH Tone icons: `ToneIcon` (56 Lucide icons on the 24 × 24 grid, stroked at
+ * NSH Tone icons: `ToneIcon` (58 Lucide icons on the 24 × 24 grid, stroked at
  * Tone's 1.5 line weight) and the 24 `ToneIcon*` named components (25 exports
  * with `ToneIcon`). Drawn natively on a `Canvas` with `Path2D`, tinted by a
  * theme colour (default `tone-ink`, reactive to theme/appearance changes).
