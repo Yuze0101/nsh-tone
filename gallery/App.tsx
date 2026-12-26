@@ -146,6 +146,7 @@ import { ArtifactCanvasDemo } from "./src/demos/artifact-canvas";
 import { ChatThreadDemo } from "./src/demos/chat-thread";
 import { ToolCallCardDemo } from "./src/demos/tool-call-card";
 import { ContextTrayDemo } from "./src/demos/context-tray";
+import { AgentGraphDemo } from "./src/demos/agent-graph";
 import {
   ToneApp,
   ToneInput,
@@ -815,6 +816,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Context Tray 上下文用量面板" hint="budget bar · category filter · toggle & remove · share bars · compact & prune with undo" width={760}>
             <ContextTrayDemo />
+          </GalleryCard>
+          <GalleryCard title="Agent Graph 智能体编排图" hint="layered DAG · critical / retry edges · zoom · minimap · node inspector · JSON payloads" width={760}>
+            <AgentGraphDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

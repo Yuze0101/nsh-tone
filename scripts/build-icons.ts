@@ -10,8 +10,9 @@
  * were pinned to lucide-static 1.61.0 (the version NSH's gallery generator
  * uses); code-2, file-diff, list-tree, monitor, smartphone, maximize-2,
  * minimize-2, chevron-left, thumbs-up, thumbs-down, arrow-down, square,
- * database, globe, wrench, pin and scissors were added from lucide-static 1.96.0
- * for the AI canvas, chat, tool-call and context-tray patterns.
+ * database, globe, wrench, pin, scissors and minus were added from
+ * lucide-static 1.96.0 for the AI canvas, chat, tool-call, context-tray and
+ * agent-graph patterns.
  *
  * Usage: node scripts/build-icons.ts [--check]
  */

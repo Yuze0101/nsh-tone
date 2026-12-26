@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 33263 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 33702 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 33263 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 33702 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2275,5 +2275,21 @@ test("context-tray dark screenshot", async () => {
   await app.waitFor("text:ToneContextTray", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/context-tray/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("agent-graph light screenshot", async () => {
+  const app = await open("../src/shots/agent-graph.tsx", { colorScheme: "light", width: 800, height: 453 });
+  await app.waitFor("text:ToneAgentGraph", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/agent-graph/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("agent-graph dark screenshot", async () => {
+  const app = await open("../src/shots/agent-graph.tsx", { colorScheme: "dark", width: 800, height: 453 });
+  await app.waitFor("text:ToneAgentGraph", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/agent-graph/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
