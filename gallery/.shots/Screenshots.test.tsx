@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 34244 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 34771 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 34244 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 34771 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2305,5 +2305,19 @@ test("glass dark screenshot", async () => {
   const app = await open("../src/shots/glass.tsx", { colorScheme: "dark", width: 800, height: 556 });
   await app.waitFor("text:ToneGlass", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/glass/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("glass-pill light screenshot", async () => {
+  const app = await open("../src/shots/glass-pill.tsx", { colorScheme: "light", width: 800, height: 541 });
+  await app.waitFor("text:ToneGlassPill", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/glass-pill/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("glass-pill dark screenshot", async () => {
+  const app = await open("../src/shots/glass-pill.tsx", { colorScheme: "dark", width: 800, height: 541 });
+  await app.waitFor("text:ToneGlassPill", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/glass-pill/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

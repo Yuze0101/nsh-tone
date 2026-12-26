@@ -148,6 +148,7 @@ import { ToolCallCardDemo } from "./src/demos/tool-call-card";
 import { ContextTrayDemo } from "./src/demos/context-tray";
 import { AgentGraphDemo } from "./src/demos/agent-graph";
 import { GlassDemo } from "./src/demos/glass";
+import { GlassPillDemo } from "./src/demos/glass-pill";
 import {
   ToneApp,
   ToneInput,
@@ -823,6 +824,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Overlay Glass 浮层玻璃" hint="solid-first tiers · media frosted glass · radius ladder · interactive cursor glint · press scale" width={760}>
             <GlassDemo />
+          </GalleryCard>
+          <GalleryCard title="Glass Pill 玻璃胶囊" hint="floating capsule · icon slot · accent-soft badge chip · custom badge · selected ring · hover / press glint" width={760}>
+            <GlassPillDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

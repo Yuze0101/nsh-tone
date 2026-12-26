@@ -42,6 +42,7 @@ import {
   GLASS_GLINT_PRESS_OPACITY,
   glassGlintAllowsHover,
   glassGlintAllowsPress,
+  focusRing,
   glassLook,
   resolveGlassGlintPoint,
   resolveGlassRole,
@@ -227,6 +228,7 @@ export function ToneGlass(props: ToneGlassProps): JSX.Element {
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
       onBlur={clearGlint}
+      focusVisibleStyle={{ boxShadow: focusRing() }}
     >
       {interactive() ? (
         <View
