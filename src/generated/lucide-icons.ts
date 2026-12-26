@@ -11,7 +11,7 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "cpu", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "wrench", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "cpu", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "wrench", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
   "arrow-down": [{"tag":"path","d":"M12 5v14"},{"tag":"path","d":"m19 12-7 7-7-7"}],
@@ -25,6 +25,7 @@ export const LUCIDE_ICONS = {
   "chevron-down": [{"tag":"path","d":"m6 9 6 6 6-6"}],
   "chevron-left": [{"tag":"path","d":"m15 18-6-6 6-6"}],
   "chevron-right": [{"tag":"path","d":"m9 18 6-6-6-6"}],
+  "chevron-up": [{"tag":"path","d":"m18 15-6-6-6 6"}],
   "circle-alert": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"line","x1":12,"y1":8,"x2":12,"y2":12},{"tag":"line","x1":12,"y1":16,"x2":12.01,"y2":16}],
   "circle-check": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"m16 9-5.5 5.5L8 12"}],
   "circle-x": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"m15 9-6 6"},{"tag":"path","d":"m9 9 6 6"}],
