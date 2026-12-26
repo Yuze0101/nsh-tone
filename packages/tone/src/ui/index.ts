@@ -171,3 +171,5 @@ export * from "./selection-toolbar";
 export * from "./spatial-stage";
 
 export * from "./slide-to-confirm";
+
+export * from "./mobile-header";
