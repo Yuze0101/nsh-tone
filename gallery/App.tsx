@@ -134,6 +134,7 @@ import { FunnelChartDemo } from "./src/demos/funnel-chart";
 import { RadialGaugeDemo } from "./src/demos/radial-gauge";
 import { ChartCardDemo } from "./src/demos/chart-card";
 import { ChartSyncProviderDemo } from "./src/demos/chart-sync-provider";
+import { StreamMarkdownDemo } from "./src/demos/stream-markdown";
 import {
   ToneApp,
   ToneInput,
@@ -767,6 +768,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Chart Sync Provider 多图联动" hint="shared crosshair · line + bar syncId · controlled & callback readout" width={760}>
             <ChartSyncProviderDemo />
+          </GalleryCard>
+          <GalleryCard title="Stream Markdown 流式 Markdown" hint="streaming repair · inline citations · code block controls · caret · replay" width={760}>
+            <StreamMarkdownDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
