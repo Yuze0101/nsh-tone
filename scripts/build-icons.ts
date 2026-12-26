@@ -8,8 +8,9 @@
  *
  * Lucide is ISC licensed (theme/icons/lucide/LICENSE); the initial 41 icons
  * were pinned to lucide-static 1.61.0 (the version NSH's gallery generator
- * uses); code-2, file-diff, list-tree, monitor, smartphone, maximize-2 and
- * minimize-2 were added from lucide-static 1.96.0 for the AI canvas patterns.
+ * uses); code-2, file-diff, list-tree, monitor, smartphone, maximize-2,
+ * minimize-2, chevron-left, thumbs-up, thumbs-down, arrow-down and square
+ * were added from lucide-static 1.96.0 for the AI canvas and chat patterns.
  *
  * Usage: node scripts/build-icons.ts [--check]
  */
