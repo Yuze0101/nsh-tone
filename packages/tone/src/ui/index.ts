@@ -163,3 +163,5 @@ export * from "./progressive-blur";
 export * from "./scroll-header";
 
 export * from "./fluid-tray";
+
+export * from "./dynamic-pill";

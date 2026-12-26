@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 36600 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 37300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 36600 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 37300 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2361,5 +2361,19 @@ test("fluid-tray dark screenshot", async () => {
   const app = await open("../src/shots/fluid-tray.tsx", { colorScheme: "dark", width: 800, height: 434 });
   await app.waitFor("text:ToneFluidTray", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/fluid-tray/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("dynamic-pill light screenshot", async () => {
+  const app = await open("../src/shots/dynamic-pill.tsx", { colorScheme: "light", width: 800, height: 807 });
+  await app.waitFor("text:ToneDynamicPill", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/dynamic-pill/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("dynamic-pill dark screenshot", async () => {
+  const app = await open("../src/shots/dynamic-pill.tsx", { colorScheme: "dark", width: 800, height: 807 });
+  await app.waitFor("text:ToneDynamicPill", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/dynamic-pill/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

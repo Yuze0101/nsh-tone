@@ -152,6 +152,7 @@ import { GlassPillDemo } from "./src/demos/glass-pill";
 import { ProgressiveBlurDemo } from "./src/demos/progressive-blur";
 import { ScrollHeaderDemo } from "./src/demos/scroll-header";
 import { FluidTrayDemo } from "./src/demos/fluid-tray";
+import { DynamicPillDemo } from "./src/demos/dynamic-pill";
 import {
   ToneApp,
   ToneInput,
@@ -839,6 +840,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Fluid Tray 流体多级托盘" hint="single-surface view morph · inline card / bottom & centre glass trays · drag handle swipe · back reverse" width={760}>
             <FluidTrayDemo />
+          </GalleryCard>
+          <GalleryCard title="Dynamic Pill 灵动状态胶囊" hint="floating status capsule · morphing expand panel · hairline progress · task queue pager · auto-dismiss" width={760}>
+            <DynamicPillDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
