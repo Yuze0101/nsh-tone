@@ -129,3 +129,4 @@ export * from "./heatmap-grid";
 export * from "./breakdown-bar";
 export * from "./combo-chart";
 export * from "./matrix-heatmap";
+export * from "./funnel-chart";

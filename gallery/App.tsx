@@ -130,6 +130,7 @@ import { HeatmapGridDemo } from "./src/demos/heatmap-grid";
 import { BreakdownBarDemo } from "./src/demos/breakdown-bar";
 import { ComboChartDemo } from "./src/demos/combo-chart";
 import { MatrixHeatmapDemo } from "./src/demos/matrix-heatmap";
+import { FunnelChartDemo } from "./src/demos/funnel-chart";
 import {
   ToneApp,
   ToneInput,
@@ -751,6 +752,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Matrix Heatmap 二维矩阵热力图" hint="X × Y matrix · sequential intensity · cell values · custom tint · hover readout & keyboard" width={760}>
             <MatrixHeatmapDemo />
+          </GalleryCard>
+          <GalleryCard title="Funnel Chart 转化漏斗图" hint="conversion stages · step retention · overall rate · comparison tracks · clickable rows" width={760}>
+            <FunnelChartDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
