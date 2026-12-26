@@ -23,3 +23,5 @@ export * from "../looks/combo-chart";
 export * from "../ui/combo-chart";
 export * from "../looks/matrix-heatmap";
 export * from "../ui/matrix-heatmap";
+export * from "../looks/funnel-chart";
+export * from "../ui/funnel-chart";
