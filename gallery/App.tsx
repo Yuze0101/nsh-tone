@@ -138,6 +138,7 @@ import { StreamMarkdownDemo } from "./src/demos/stream-markdown";
 import { ReasoningPanelDemo } from "./src/demos/reasoning-panel";
 import { InlineReviewDemo } from "./src/demos/inline-review";
 import { DiffViewerDemo } from "./src/demos/diff-viewer";
+import { AgentTreeDemo } from "./src/demos/agent-tree";
 import {
   ToneApp,
   ToneInput,
@@ -783,6 +784,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Diff Viewer 代码差异视图" hint="multi-file tabs · word highlight · context folding · hunk review · unified / split" width={760}>
             <DiffViewerDemo />
+          </GalleryCard>
+          <GalleryCard title="Agent Tree 多智能体执行树" hint="nested agents · status glyphs · tokens · waterfall timing · JSON inspector · simulate" width={760}>
+            <AgentTreeDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
