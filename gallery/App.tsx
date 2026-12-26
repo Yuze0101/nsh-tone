@@ -150,6 +150,7 @@ import { AgentGraphDemo } from "./src/demos/agent-graph";
 import { GlassDemo } from "./src/demos/glass";
 import { GlassPillDemo } from "./src/demos/glass-pill";
 import { ProgressiveBlurDemo } from "./src/demos/progressive-blur";
+import { ScrollHeaderDemo } from "./src/demos/scroll-header";
 import {
   ToneApp,
   ToneInput,
@@ -831,6 +832,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Progressive Blur 渐进模糊" hint="4-slice edge feathering · top / bottom / left / right · subtle / regular / strong · wash fallback" width={760}>
             <ProgressiveBlurDemo />
+          </GalleryCard>
+          <GalleryCard title="Scroll Header 滚动吸顶玻璃栏" hint="flush at rest · solid bar paper when scrolled · plain / feather / bordered variants · sticky pin" width={760}>
+            <ScrollHeaderDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
