@@ -11,7 +11,7 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "corner-down-left", "cpu", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "wrench", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "wrench", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
   "arrow-down": [{"tag":"path","d":"M12 5v14"},{"tag":"path","d":"m19 12-7 7-7-7"}],
@@ -35,6 +35,7 @@ export const LUCIDE_ICONS = {
   "copy": [{"tag":"rect","x":8,"y":8,"width":14,"height":14,"rx":2},{"tag":"path","d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}],
   "corner-down-left": [{"tag":"path","d":"M20 4v7a4 4 0 0 1-4 4H4"},{"tag":"path","d":"m9 10-5 5 5 5"}],
   "cpu": [{"tag":"path","d":"M12 20v2"},{"tag":"path","d":"M12 2v2"},{"tag":"path","d":"M17 20v2"},{"tag":"path","d":"M17 2v2"},{"tag":"path","d":"M2 12h2"},{"tag":"path","d":"M2 17h2"},{"tag":"path","d":"M2 7h2"},{"tag":"path","d":"M20 12h2"},{"tag":"path","d":"M20 17h2"},{"tag":"path","d":"M20 7h2"},{"tag":"path","d":"M7 20v2"},{"tag":"path","d":"M7 2v2"},{"tag":"rect","x":4,"y":4,"width":16,"height":16,"rx":2},{"tag":"rect","x":8,"y":8,"width":8,"height":8,"rx":1}],
+  "crosshair": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"line","x1":22,"y1":12,"x2":18,"y2":12},{"tag":"line","x1":6,"y1":12,"x2":2,"y2":12},{"tag":"line","x1":12,"y1":6,"x2":12,"y2":2},{"tag":"line","x1":12,"y1":22,"x2":12,"y2":18}],
   "database": [{"tag":"ellipse","cx":12,"cy":5,"rx":9,"ry":3},{"tag":"path","d":"M3 5v14a9 3 0 0 0 18 0V5"},{"tag":"path","d":"M3 12a9 3 0 0 0 18 0"}],
   "download": [{"tag":"path","d":"M12 15V3"},{"tag":"path","d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"},{"tag":"path","d":"m7 10 5 5 5-5"}],
   "eye": [{"tag":"path","d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"},{"tag":"circle","cx":12,"cy":12,"r":3}],

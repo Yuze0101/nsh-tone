@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 37800 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 38200 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 37800 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 38200 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2389,5 +2389,19 @@ test("selection-toolbar dark screenshot", async () => {
   const app = await open("../src/shots/selection-toolbar.tsx", { colorScheme: "dark", width: 800, height: 374 });
   await app.waitFor("text:ToneSelectionToolbar", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/selection-toolbar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("spatial-stage light screenshot", async () => {
+  const app = await open("../src/shots/spatial-stage.tsx", { colorScheme: "light", width: 800, height: 420 });
+  await app.waitFor("text:ToneSpatialStage", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/spatial-stage/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("spatial-stage dark screenshot", async () => {
+  const app = await open("../src/shots/spatial-stage.tsx", { colorScheme: "dark", width: 800, height: 420 });
+  await app.waitFor("text:ToneSpatialStage", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/spatial-stage/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

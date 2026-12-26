@@ -154,6 +154,7 @@ import { ScrollHeaderDemo } from "./src/demos/scroll-header";
 import { FluidTrayDemo } from "./src/demos/fluid-tray";
 import { DynamicPillDemo } from "./src/demos/dynamic-pill";
 import { SelectionToolbarDemo } from "./src/demos/selection-toolbar";
+import { SpatialStageDemo } from "./src/demos/spatial-stage";
 import {
   ToneApp,
   ToneInput,
@@ -847,6 +848,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Selection Toolbar 划词悬浮工具栏" hint="floating glass action bar · selection anchored · inline input morph · shortcut chip · Escape back" width={760}>
             <SelectionToolbarDemo />
+          </GalleryCard>
+          <GalleryCard title="Spatial Stage 空间舞台" hint="pure-neutral stage · corner registration marks · glass pins · active accent ring · hover glint" width={760}>
+            <SpatialStageDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
