@@ -141,3 +141,5 @@ export * from "./agent-tree";
 export * from "./token-meter";
 
 export * from "./sources-bar";
+
+export * from "./agent-plan-card";

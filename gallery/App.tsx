@@ -141,6 +141,7 @@ import { DiffViewerDemo } from "./src/demos/diff-viewer";
 import { AgentTreeDemo } from "./src/demos/agent-tree";
 import { TokenMeterDemo } from "./src/demos/token-meter";
 import { SourcesBarDemo } from "./src/demos/sources-bar";
+import { AgentPlanCardDemo } from "./src/demos/agent-plan-card";
 import {
   ToneApp,
   ToneInput,
@@ -795,6 +796,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Sources Bar 引用来源条" hint="domain chips · disclosure header · source cards · hover arrow · select" width={760}>
             <SourcesBarDemo />
+          </GalleryCard>
+          <GalleryCard title="Agent Plan Card 任务规划清单" hint="hairline progress · status rows · running spinner · editable add / remove" width={760}>
+            <AgentPlanCardDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
