@@ -8,21 +8,30 @@
  * provider can be uncontrolled (`defaultActiveIndex`) or controlled
  * (`activeIndex` + `onActiveIndexChange`). NSH components render once, so
  * `useToneChartSync` returns reactive accessors (`activeIndex()`,
- * `activeLabel()`) instead of snapshotted values.
+ * `activeLabel()`) instead of snapshotted values. Channel bookkeeping lives
+ * in `looks/chart-sync.ts` as pure helpers.
  */
 import { context, signal, type JSX } from "nsh";
-import type { ToneChartSyncState } from "../looks";
+import type { ToneChartSyncState } from "../looks/chart";
+import {
+  chartSyncCallbackSyncId,
+  chartSyncChannelKey,
+  chartSyncInitialChannels,
+  chartSyncStateFrom,
+  updateChartSyncChannel,
+  type ChartSyncChannelEntry,
+  type ChartSyncChannelMap,
+} from "../looks/chart-sync";
 
-interface ChartSyncChannelEntry {
-  index: number | null;
-  label?: string;
-}
-
-/** Default channel used when a chart omits `syncId` (and the provider has no named channel). */
-export const TONE_CHART_DEFAULT_SYNC_CHANNEL = "__tone_chart_default__";
+export {
+  CHART_SYNC_DEFAULT_CHANNEL,
+  TONE_CHART_DEFAULT_SYNC_CHANNEL,
+  type ChartSyncChannelEntry,
+  type ChartSyncChannelMap,
+} from "../looks/chart-sync";
 
 export interface ToneChartSyncContextValue {
-  channels: () => Record<string, ChartSyncChannelEntry>;
+  channels: () => ChartSyncChannelMap;
   controlledIndex: () => number | null | undefined;
   setChannelActive: (channelKey: string, index: number | null, label?: string) => void;
 }
@@ -42,27 +51,13 @@ export interface ToneChartSyncProviderProps {
 
 /** Provides shared chart hover/crosshair channels to descendant charts. */
 export function ToneChartSyncProvider(props: ToneChartSyncProviderProps) {
-  const initial = (): Record<string, ChartSyncChannelEntry> => {
-    const out: Record<string, ChartSyncChannelEntry> = {};
-    const def = props.defaultActiveIndex;
-    if (def !== undefined && def !== null) {
-      out[TONE_CHART_DEFAULT_SYNC_CHANNEL] = { index: def };
-    }
-    return out;
-  };
-  const channels = signal<Record<string, ChartSyncChannelEntry>>(initial());
+  const channels = signal<ChartSyncChannelMap>(chartSyncInitialChannels(props.defaultActiveIndex));
 
   const setChannelActive = (channelKey: string, index: number | null, label?: string): void => {
     const prev = channels();
-    const cur = prev[channelKey];
-    if (!(cur && cur.index === index && cur.label === label)) {
-      channels.set({ ...prev, [channelKey]: { index, label } });
-    }
-    props.onActiveIndexChange?.(
-      index,
-      label,
-      channelKey === TONE_CHART_DEFAULT_SYNC_CHANNEL ? undefined : channelKey
-    );
+    const next = updateChartSyncChannel(prev, channelKey, index, label);
+    if (next !== prev) channels.set(next);
+    props.onActiveIndexChange?.(index, label, chartSyncCallbackSyncId(channelKey));
   };
 
   const value: ToneChartSyncContextValue = {
@@ -81,26 +76,12 @@ export function ToneChartSyncProvider(props: ToneChartSyncProviderProps) {
  */
 export function useToneChartSync(syncId?: string): ToneChartSyncState {
   const ctx = ToneChartSyncContext();
-  const channelKey = syncId ?? TONE_CHART_DEFAULT_SYNC_CHANNEL;
+  const channelKey = chartSyncChannelKey(syncId);
   const setActiveIndex = (index: number | null, label?: string): void => {
     ctx?.setChannelActive(channelKey, index, label);
   };
   if (!ctx) {
-    return {
-      activeIndex: () => null,
-      activeLabel: () => undefined,
-      setActiveIndex,
-      isSynced: false,
-    };
+    return chartSyncStateFrom(() => undefined, () => ({}), channelKey, setActiveIndex, false);
   }
-  return {
-    activeIndex: (): number | null => {
-      const controlled = ctx.controlledIndex();
-      if (controlled !== undefined) return controlled;
-      return ctx.channels()[channelKey]?.index ?? null;
-    },
-    activeLabel: (): string | undefined => ctx.channels()[channelKey]?.label,
-    setActiveIndex,
-    isSynced: true,
-  };
+  return chartSyncStateFrom(ctx.controlledIndex, ctx.channels, channelKey, setActiveIndex, true);
 }
