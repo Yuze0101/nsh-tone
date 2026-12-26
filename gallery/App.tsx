@@ -151,6 +151,7 @@ import { GlassDemo } from "./src/demos/glass";
 import { GlassPillDemo } from "./src/demos/glass-pill";
 import { ProgressiveBlurDemo } from "./src/demos/progressive-blur";
 import { ScrollHeaderDemo } from "./src/demos/scroll-header";
+import { FluidTrayDemo } from "./src/demos/fluid-tray";
 import {
   ToneApp,
   ToneInput,
@@ -835,6 +836,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Scroll Header 滚动吸顶玻璃栏" hint="flush at rest · solid bar paper when scrolled · plain / feather / bordered variants · sticky pin" width={760}>
             <ScrollHeaderDemo />
+          </GalleryCard>
+          <GalleryCard title="Fluid Tray 流体多级托盘" hint="single-surface view morph · inline card / bottom & centre glass trays · drag handle swipe · back reverse" width={760}>
+            <FluidTrayDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
