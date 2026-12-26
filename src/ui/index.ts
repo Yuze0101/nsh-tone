@@ -147,3 +147,5 @@ export * from "./agent-plan-card";
 export * from "./artifact-canvas";
 
 export * from "./chat-thread";
+
+export * from "./tool-call-card";
