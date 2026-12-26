@@ -11,7 +11,7 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "wrench", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "house", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
   "arrow-down": [{"tag":"path","d":"M12 5v14"},{"tag":"path","d":"m19 12-7 7-7-7"}],
@@ -32,6 +32,7 @@ export const LUCIDE_ICONS = {
   "circle-x": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"m15 9-6 6"},{"tag":"path","d":"m9 9 6 6"}],
   "clock": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 6v6l4 2"}],
   "code-2": [{"tag":"path","d":"m18 16 4-4-4-4"},{"tag":"path","d":"m6 8-4 4 4 4"},{"tag":"path","d":"m14.5 4-5 16"}],
+  "compass": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"}],
   "copy": [{"tag":"rect","x":8,"y":8,"width":14,"height":14,"rx":2},{"tag":"path","d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}],
   "corner-down-left": [{"tag":"path","d":"M20 4v7a4 4 0 0 1-4 4H4"},{"tag":"path","d":"m9 10-5 5 5 5"}],
   "cpu": [{"tag":"path","d":"M12 20v2"},{"tag":"path","d":"M12 2v2"},{"tag":"path","d":"M17 20v2"},{"tag":"path","d":"M17 2v2"},{"tag":"path","d":"M2 12h2"},{"tag":"path","d":"M2 17h2"},{"tag":"path","d":"M2 7h2"},{"tag":"path","d":"M20 12h2"},{"tag":"path","d":"M20 17h2"},{"tag":"path","d":"M20 7h2"},{"tag":"path","d":"M7 20v2"},{"tag":"path","d":"M7 2v2"},{"tag":"rect","x":4,"y":4,"width":16,"height":16,"rx":2},{"tag":"rect","x":8,"y":8,"width":8,"height":8,"rx":1}],
@@ -44,6 +45,7 @@ export const LUCIDE_ICONS = {
   "folder": [{"tag":"path","d":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"}],
   "globe": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"},{"tag":"path","d":"M2 12h20"}],
   "heart": [{"tag":"path","d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}],
+  "house": [{"tag":"path","d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"},{"tag":"path","d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}],
   "info": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 16v-4"},{"tag":"path","d":"M12 8h.01"}],
   "layers": [{"tag":"path","d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"},{"tag":"path","d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"},{"tag":"path","d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}],
   "link-2": [{"tag":"path","d":"M9 17H7A5 5 0 0 1 7 7h2"},{"tag":"path","d":"M15 7h2a5 5 0 1 1 0 10h-2"},{"tag":"line","x1":8,"y1":12,"x2":16,"y2":12}],
@@ -51,6 +53,7 @@ export const LUCIDE_ICONS = {
   "lock": [{"tag":"rect","x":3,"y":11,"width":18,"height":11,"rx":2},{"tag":"path","d":"M7 11V7a5 5 0 0 1 10 0v4"}],
   "maximize-2": [{"tag":"path","d":"M15 3h6v6"},{"tag":"path","d":"m21 3-7 7"},{"tag":"path","d":"m3 21 7-7"},{"tag":"path","d":"M9 21H3v-6"}],
   "menu": [{"tag":"path","d":"M4 5h16"},{"tag":"path","d":"M4 12h16"},{"tag":"path","d":"M4 19h16"}],
+  "message-square": [{"tag":"path","d":"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"}],
   "minimize-2": [{"tag":"path","d":"m14 10 7-7"},{"tag":"path","d":"M20 10h-6V4"},{"tag":"path","d":"m3 21 7-7"},{"tag":"path","d":"M4 14h6v6"}],
   "minus": [{"tag":"path","d":"M5 12h14"}],
   "monitor": [{"tag":"rect","x":2,"y":3,"width":20,"height":14,"rx":2},{"tag":"line","x1":8,"y1":21,"x2":16,"y2":21},{"tag":"line","x1":12,"y1":17,"x2":12,"y2":21}],
@@ -74,6 +77,7 @@ export const LUCIDE_ICONS = {
   "trash": [{"tag":"path","d":"M10 11v6"},{"tag":"path","d":"M14 11v6"},{"tag":"path","d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"},{"tag":"path","d":"M3 6h18"},{"tag":"path","d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}],
   "triangle-alert": [{"tag":"path","d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"},{"tag":"path","d":"M12 9v4"},{"tag":"path","d":"M12 17h.01"}],
   "upload": [{"tag":"path","d":"M12 3v12"},{"tag":"path","d":"m17 8-5-5-5 5"},{"tag":"path","d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],
+  "user": [{"tag":"path","d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"},{"tag":"circle","cx":12,"cy":7,"r":4}],
   "wrench": [{"tag":"path","d":"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"}],
   "x": [{"tag":"path","d":"M18 6 6 18"},{"tag":"path","d":"m6 6 12 12"}],
   "zap": [{"tag":"path","d":"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"}],

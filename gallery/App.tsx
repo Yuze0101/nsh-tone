@@ -157,6 +157,7 @@ import { SelectionToolbarDemo } from "./src/demos/selection-toolbar";
 import { SpatialStageDemo } from "./src/demos/spatial-stage";
 import { SlideToConfirmDemo } from "./src/demos/slide-to-confirm";
 import { MobileHeaderDemo } from "./src/demos/mobile-header";
+import { BottomTabBarDemo } from "./src/demos/bottom-tab-bar";
 import {
   ToneApp,
   ToneInput,
@@ -859,6 +860,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Mobile Header 移动端导航栏" hint="sticky top bar · back button · pressable title · trailing action · top edge feather" width={760}>
             <MobileHeaderDemo />
+          </GalleryCard>
+          <GalleryCard title="Bottom Tab Bar 底部标签栏" hint="floating glass capsule · traveling active pill · dot / count badges · sticky dock · bottom edge feather" width={760}>
+            <BottomTabBarDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
