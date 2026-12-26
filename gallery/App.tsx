@@ -158,6 +158,7 @@ import { SpatialStageDemo } from "./src/demos/spatial-stage";
 import { SlideToConfirmDemo } from "./src/demos/slide-to-confirm";
 import { MobileHeaderDemo } from "./src/demos/mobile-header";
 import { BottomTabBarDemo } from "./src/demos/bottom-tab-bar";
+import { FloatingDockDemo } from "./src/demos/floating-dock";
 import {
   ToneApp,
   ToneInput,
@@ -863,6 +864,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Bottom Tab Bar 底部标签栏" hint="floating glass capsule · traveling active pill · dot / count badges · sticky dock · bottom edge feather" width={760}>
             <BottomTabBarDemo />
+          </GalleryCard>
+          <GalleryCard title="Floating Dock 悬浮栏" hint="floating glass dock · icon / label tabs · dot and count badges · morphing search capsule · tooltips" width={760}>
+            <FloatingDockDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

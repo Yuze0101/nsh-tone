@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 39500 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 40100 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 39500 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 40100 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2445,5 +2445,19 @@ test("bottom-tab-bar dark screenshot", async () => {
   const app = await open("../src/shots/bottom-tab-bar.tsx", { colorScheme: "dark", width: 800, height: 480 });
   await app.waitFor("text:ToneBottomTabBar", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/bottom-tab-bar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("floating-dock light screenshot", async () => {
+  const app = await open("../src/shots/floating-dock.tsx", { colorScheme: "light", width: 800, height: 460 });
+  await app.waitFor("text:ToneFloatingDock", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/floating-dock/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("floating-dock dark screenshot", async () => {
+  const app = await open("../src/shots/floating-dock.tsx", { colorScheme: "dark", width: 800, height: 460 });
+  await app.waitFor("text:ToneFloatingDock", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/floating-dock/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
