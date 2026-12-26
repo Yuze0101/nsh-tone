@@ -149,6 +149,7 @@ import { ContextTrayDemo } from "./src/demos/context-tray";
 import { AgentGraphDemo } from "./src/demos/agent-graph";
 import { GlassDemo } from "./src/demos/glass";
 import { GlassPillDemo } from "./src/demos/glass-pill";
+import { ProgressiveBlurDemo } from "./src/demos/progressive-blur";
 import {
   ToneApp,
   ToneInput,
@@ -827,6 +828,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Glass Pill 玻璃胶囊" hint="floating capsule · icon slot · accent-soft badge chip · custom badge · selected ring · hover / press glint" width={760}>
             <GlassPillDemo />
+          </GalleryCard>
+          <GalleryCard title="Progressive Blur 渐进模糊" hint="4-slice edge feathering · top / bottom / left / right · subtle / regular / strong · wash fallback" width={760}>
+            <ProgressiveBlurDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

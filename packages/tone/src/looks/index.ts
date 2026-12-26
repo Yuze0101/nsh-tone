@@ -142,3 +142,5 @@ export * from "./agent-graph";
 export * from "./glass";
 
 export * from "./glass-pill";
+
+export * from "./progressive-blur";

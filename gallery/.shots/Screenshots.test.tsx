@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 34771 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 35500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 34771 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 35500 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2319,5 +2319,19 @@ test("glass-pill dark screenshot", async () => {
   const app = await open("../src/shots/glass-pill.tsx", { colorScheme: "dark", width: 800, height: 541 });
   await app.waitFor("text:ToneGlassPill", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/glass-pill/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("progressive-blur light screenshot", async () => {
+  const app = await open("../src/shots/progressive-blur.tsx", { colorScheme: "light", width: 800, height: 554 });
+  await app.waitFor("text:ToneProgressiveBlur", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/progressive-blur/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("progressive-blur dark screenshot", async () => {
+  const app = await open("../src/shots/progressive-blur.tsx", { colorScheme: "dark", width: 800, height: 554 });
+  await app.waitFor("text:ToneProgressiveBlur", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/progressive-blur/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
