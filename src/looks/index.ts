@@ -124,3 +124,5 @@ export * from "./diff-viewer";
 export * from "./agent-tree";
 
 export * from "./token-meter";
+
+export * from "./sources-bar";
