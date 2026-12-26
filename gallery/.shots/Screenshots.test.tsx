@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 30505 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 30834 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 30505 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 30834 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2179,5 +2179,21 @@ test("token-meter dark screenshot", async () => {
   await app.waitUntil(() => app.shows("id:demo-tm-meter-popover"), { timeout: 3000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/token-meter/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("sources-bar light screenshot", async () => {
+  const app = await open("../src/shots/sources-bar.tsx", { colorScheme: "light", width: 800, height: 343 });
+  await app.waitFor("text:ToneSourcesBar", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/sources-bar/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("sources-bar dark screenshot", async () => {
+  const app = await open("../src/shots/sources-bar.tsx", { colorScheme: "dark", width: 800, height: 343 });
+  await app.waitFor("text:ToneSourcesBar", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/sources-bar/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
