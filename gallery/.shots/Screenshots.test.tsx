@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 26896 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 27164 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 26896 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 27164 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2031,5 +2031,21 @@ test("funnel-chart dark screenshot", async () => {
   await app.waitFor("text:ToneFunnelChart", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/funnel-chart/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("radial-gauge light screenshot", async () => {
+  const app = await open("../src/shots/radial-gauge.tsx", { colorScheme: "light", width: 800, height: 302 });
+  await app.waitFor("text:ToneRadialGauge", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/radial-gauge/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("radial-gauge dark screenshot", async () => {
+  const app = await open("../src/shots/radial-gauge.tsx", { colorScheme: "dark", width: 800, height: 302 });
+  await app.waitFor("text:ToneRadialGauge", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/radial-gauge/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
