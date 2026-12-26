@@ -139,6 +139,7 @@ import { ReasoningPanelDemo } from "./src/demos/reasoning-panel";
 import { InlineReviewDemo } from "./src/demos/inline-review";
 import { DiffViewerDemo } from "./src/demos/diff-viewer";
 import { AgentTreeDemo } from "./src/demos/agent-tree";
+import { TokenMeterDemo } from "./src/demos/token-meter";
 import {
   ToneApp,
   ToneInput,
@@ -787,6 +788,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Agent Tree 多智能体执行树" hint="nested agents · status glyphs · tokens · waterfall timing · JSON inspector · simulate" width={760}>
             <AgentTreeDemo />
+          </GalleryCard>
+          <GalleryCard title="Token Meter Token 用量条" hint="context window · progress ring · segmented breakdown · telemetry · budget tray" width={760}>
+            <TokenMeterDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
