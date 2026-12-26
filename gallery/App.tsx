@@ -135,6 +135,7 @@ import { RadialGaugeDemo } from "./src/demos/radial-gauge";
 import { ChartCardDemo } from "./src/demos/chart-card";
 import { ChartSyncProviderDemo } from "./src/demos/chart-sync-provider";
 import { StreamMarkdownDemo } from "./src/demos/stream-markdown";
+import { ReasoningPanelDemo } from "./src/demos/reasoning-panel";
 import {
   ToneApp,
   ToneInput,
@@ -771,6 +772,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Stream Markdown 流式 Markdown" hint="streaming repair · inline citations · code block controls · caret · replay" width={760}>
             <StreamMarkdownDemo />
+          </GalleryCard>
+          <GalleryCard title="Reasoning Panel 推理过程面板" hint="thinking spinner & elapsed · numbered steps · collapsible · auto open/close" width={760}>
+            <ReasoningPanelDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
