@@ -19,9 +19,9 @@ test("generated icon artifacts on disk are up to date", () => {
   }
 });
 
-test("Lucide subset has 41 icons, each with non-empty drawable elements", () => {
-  assert.equal(Object.keys(icons).length, 41);
-  assert.equal(built.stats.icons, 41);
+test("Lucide subset has 48 icons, each with non-empty drawable elements", () => {
+  assert.equal(Object.keys(icons).length, 48);
+  assert.equal(built.stats.icons, 48);
   assert.equal(built.stats.nativeKeys, 42);
   const tags = new Set(["path", "circle", "ellipse", "rect", "line", "polyline", "polygon"]);
   for (const [name, elements] of Object.entries(icons)) {
@@ -71,5 +71,5 @@ test("icon sizes are exactly 12/14/16/20/24 and source ships the Lucide license"
   assert.ok(existsSync(join(ROOT, "theme/icons/lucide/LICENSE")));
   assert.match(readFileSync(join(ROOT, "theme/icons/lucide/LICENSE"), "utf8"), /ISC License/);
   const svgFiles = readdirSync(join(ROOT, "theme/icons/lucide")).filter((f) => f.endsWith(".svg"));
-  assert.equal(svgFiles.length, 41);
+  assert.equal(svgFiles.length, 48);
 });

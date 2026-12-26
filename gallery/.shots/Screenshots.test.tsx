@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 31230 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 31786 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 31230 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 31786 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2211,5 +2211,21 @@ test("agent-plan-card dark screenshot", async () => {
   await app.waitFor("text:ToneAgentPlanCard", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/agent-plan-card/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("artifact-canvas light screenshot", async () => {
+  const app = await open("../src/shots/artifact-canvas.tsx", { colorScheme: "light", width: 800, height: 570 });
+  await app.waitFor("text:ToneArtifactCanvas", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/artifact-canvas/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("artifact-canvas dark screenshot", async () => {
+  const app = await open("../src/shots/artifact-canvas.tsx", { colorScheme: "dark", width: 800, height: 570 });
+  await app.waitFor("text:ToneArtifactCanvas", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/artifact-canvas/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

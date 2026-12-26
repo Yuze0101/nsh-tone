@@ -6,8 +6,10 @@
  *     -> packages/tone/src/generated/lucide-icons.ts   (Canvas element lists)
  *     -> packages/tone/src/generated/icon-map.ts        (Tone native icon keys -> Lucide)
  *
- * Lucide is ISC licensed (theme/icons/lucide/LICENSE); icons pinned to
- * lucide-static 1.61.0, the same version NSH's gallery generator uses.
+ * Lucide is ISC licensed (theme/icons/lucide/LICENSE); the initial 41 icons
+ * were pinned to lucide-static 1.61.0 (the version NSH's gallery generator
+ * uses); code-2, file-diff, list-tree, monitor, smartphone, maximize-2 and
+ * minimize-2 were added from lucide-static 1.96.0 for the AI canvas patterns.
  *
  * Usage: node scripts/build-icons.ts [--check]
  */

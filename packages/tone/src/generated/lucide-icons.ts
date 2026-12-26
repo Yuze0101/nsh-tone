@@ -11,7 +11,7 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["arrow-down-right", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-right", "circle-alert", "circle-check", "circle-x", "clock", "copy", "cpu", "download", "eye", "file-text", "folder", "heart", "info", "layers", "link-2", "lock", "menu", "pause", "plug", "plus", "refresh-cw", "search", "send", "settings", "shield-check", "sliders-horizontal", "sun-moon", "terminal", "trash", "triangle-alert", "upload", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["arrow-down-right", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-right", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "cpu", "download", "eye", "file-diff", "file-text", "folder", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "monitor", "pause", "plug", "plus", "refresh-cw", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "sun-moon", "terminal", "trash", "triangle-alert", "upload", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
   "arrow-down-right": [{"tag":"path","d":"m7 7 10 10"},{"tag":"path","d":"M17 7v10H7"}],
@@ -27,18 +27,24 @@ export const LUCIDE_ICONS = {
   "circle-check": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"m16 9-5.5 5.5L8 12"}],
   "circle-x": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"m15 9-6 6"},{"tag":"path","d":"m9 9 6 6"}],
   "clock": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 6v6l4 2"}],
+  "code-2": [{"tag":"path","d":"m18 16 4-4-4-4"},{"tag":"path","d":"m6 8-4 4 4 4"},{"tag":"path","d":"m14.5 4-5 16"}],
   "copy": [{"tag":"rect","x":8,"y":8,"width":14,"height":14,"rx":2},{"tag":"path","d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}],
   "cpu": [{"tag":"path","d":"M12 20v2"},{"tag":"path","d":"M12 2v2"},{"tag":"path","d":"M17 20v2"},{"tag":"path","d":"M17 2v2"},{"tag":"path","d":"M2 12h2"},{"tag":"path","d":"M2 17h2"},{"tag":"path","d":"M2 7h2"},{"tag":"path","d":"M20 12h2"},{"tag":"path","d":"M20 17h2"},{"tag":"path","d":"M20 7h2"},{"tag":"path","d":"M7 20v2"},{"tag":"path","d":"M7 2v2"},{"tag":"rect","x":4,"y":4,"width":16,"height":16,"rx":2},{"tag":"rect","x":8,"y":8,"width":8,"height":8,"rx":1}],
   "download": [{"tag":"path","d":"M12 15V3"},{"tag":"path","d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"},{"tag":"path","d":"m7 10 5 5 5-5"}],
   "eye": [{"tag":"path","d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"},{"tag":"circle","cx":12,"cy":12,"r":3}],
+  "file-diff": [{"tag":"path","d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"},{"tag":"path","d":"M9 10h6"},{"tag":"path","d":"M12 13V7"},{"tag":"path","d":"M9 17h6"}],
   "file-text": [{"tag":"path","d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"},{"tag":"path","d":"M14 2v5a1 1 0 0 0 1 1h5"},{"tag":"path","d":"M10 9H8"},{"tag":"path","d":"M16 13H8"},{"tag":"path","d":"M16 17H8"}],
   "folder": [{"tag":"path","d":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"}],
   "heart": [{"tag":"path","d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}],
   "info": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 16v-4"},{"tag":"path","d":"M12 8h.01"}],
   "layers": [{"tag":"path","d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"},{"tag":"path","d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"},{"tag":"path","d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}],
   "link-2": [{"tag":"path","d":"M9 17H7A5 5 0 0 1 7 7h2"},{"tag":"path","d":"M15 7h2a5 5 0 1 1 0 10h-2"},{"tag":"line","x1":8,"y1":12,"x2":16,"y2":12}],
+  "list-tree": [{"tag":"path","d":"M8 5h13"},{"tag":"path","d":"M13 12h8"},{"tag":"path","d":"M13 19h8"},{"tag":"path","d":"M3 10a2 2 0 0 0 2 2h3"},{"tag":"path","d":"M3 5v12a2 2 0 0 0 2 2h3"}],
   "lock": [{"tag":"rect","x":3,"y":11,"width":18,"height":11,"rx":2},{"tag":"path","d":"M7 11V7a5 5 0 0 1 10 0v4"}],
+  "maximize-2": [{"tag":"path","d":"M15 3h6v6"},{"tag":"path","d":"m21 3-7 7"},{"tag":"path","d":"m3 21 7-7"},{"tag":"path","d":"M9 21H3v-6"}],
   "menu": [{"tag":"path","d":"M4 5h16"},{"tag":"path","d":"M4 12h16"},{"tag":"path","d":"M4 19h16"}],
+  "minimize-2": [{"tag":"path","d":"m14 10 7-7"},{"tag":"path","d":"M20 10h-6V4"},{"tag":"path","d":"m3 21 7-7"},{"tag":"path","d":"M4 14h6v6"}],
+  "monitor": [{"tag":"rect","x":2,"y":3,"width":20,"height":14,"rx":2},{"tag":"line","x1":8,"y1":21,"x2":16,"y2":21},{"tag":"line","x1":12,"y1":17,"x2":12,"y2":21}],
   "pause": [{"tag":"rect","x":14,"y":3,"width":5,"height":18,"rx":1},{"tag":"rect","x":5,"y":3,"width":5,"height":18,"rx":1}],
   "plug": [{"tag":"path","d":"M12 22v-5"},{"tag":"path","d":"M15 8V2"},{"tag":"path","d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"},{"tag":"path","d":"M9 8V2"}],
   "plus": [{"tag":"path","d":"M5 12h14"},{"tag":"path","d":"M12 5v14"}],
@@ -48,6 +54,7 @@ export const LUCIDE_ICONS = {
   "settings": [{"tag":"path","d":"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"},{"tag":"circle","cx":12,"cy":12,"r":3}],
   "shield-check": [{"tag":"path","d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"},{"tag":"path","d":"m9 12 2 2 4-4"}],
   "sliders-horizontal": [{"tag":"path","d":"M10 5H3"},{"tag":"path","d":"M12 19H3"},{"tag":"path","d":"M14 3v4"},{"tag":"path","d":"M16 17v4"},{"tag":"path","d":"M21 12h-9"},{"tag":"path","d":"M21 19h-5"},{"tag":"path","d":"M21 5h-7"},{"tag":"path","d":"M8 10v4"},{"tag":"path","d":"M8 12H3"}],
+  "smartphone": [{"tag":"rect","x":6,"y":2,"width":12,"height":20,"rx":2},{"tag":"path","d":"M12 18h.01"}],
   "sun-moon": [{"tag":"path","d":"M12 2v2"},{"tag":"path","d":"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"},{"tag":"path","d":"M16 12a4 4 0 0 0-4-4"},{"tag":"path","d":"m19 5-1.256 1.256"},{"tag":"path","d":"M20 12h2"}],
   "terminal": [{"tag":"path","d":"M12 19h8"},{"tag":"path","d":"m4 17 6-6-6-6"}],
   "trash": [{"tag":"path","d":"M10 11v6"},{"tag":"path","d":"M14 11v6"},{"tag":"path","d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"},{"tag":"path","d":"M3 6h18"},{"tag":"path","d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}],
