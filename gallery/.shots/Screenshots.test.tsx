@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 29437 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 29805 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 29437 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 29805 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2127,5 +2127,21 @@ test("inline-review dark screenshot", async () => {
   await app.waitFor("text:ToneInlineReview", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/inline-review/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("diff-viewer light screenshot", async () => {
+  const app = await open("../src/shots/diff-viewer.tsx", { colorScheme: "light", width: 800, height: 402 });
+  await app.waitFor("text:ToneDiffViewer", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/diff-viewer/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("diff-viewer dark screenshot", async () => {
+  const app = await open("../src/shots/diff-viewer.tsx", { colorScheme: "dark", width: 800, height: 402 });
+  await app.waitFor("text:ToneDiffViewer", { timeout: 10000 });
+  await app.wait(500);
+  const png = await app.screenshot("docs/screenshots/diff-viewer/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

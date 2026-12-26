@@ -137,6 +137,7 @@ import { ChartSyncProviderDemo } from "./src/demos/chart-sync-provider";
 import { StreamMarkdownDemo } from "./src/demos/stream-markdown";
 import { ReasoningPanelDemo } from "./src/demos/reasoning-panel";
 import { InlineReviewDemo } from "./src/demos/inline-review";
+import { DiffViewerDemo } from "./src/demos/diff-viewer";
 import {
   ToneApp,
   ToneInput,
@@ -779,6 +780,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Inline Review 行内修订审阅" hint="word diff · confidence & source · accept / instant undo · rationale" width={760}>
             <InlineReviewDemo />
+          </GalleryCard>
+          <GalleryCard title="Diff Viewer 代码差异视图" hint="multi-file tabs · word highlight · context folding · hunk review · unified / split" width={760}>
+            <DiffViewerDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
