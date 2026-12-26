@@ -121,3 +121,4 @@ export * from "./stream-markdown";
 export * from "./reasoning-panel";
 export * from "./inline-review";
 export * from "./diff-viewer";
+export * from "./agent-tree";
