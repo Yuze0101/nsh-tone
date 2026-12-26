@@ -159,3 +159,5 @@ export * from "./glass";
 export * from "./glass-pill";
 
 export * from "./progressive-blur";
+
+export * from "./scroll-header";
