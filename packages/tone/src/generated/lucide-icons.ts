@@ -11,9 +11,10 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "house", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["archive", "arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "house", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
+  "archive": [{"tag":"rect","x":2,"y":3,"width":20,"height":5,"rx":1},{"tag":"path","d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"},{"tag":"path","d":"M10 12h4"}],
   "arrow-down": [{"tag":"path","d":"M12 5v14"},{"tag":"path","d":"m19 12-7 7-7-7"}],
   "arrow-down-right": [{"tag":"path","d":"m7 7 10 10"},{"tag":"path","d":"M17 7v10H7"}],
   "arrow-left": [{"tag":"path","d":"m12 19-7-7 7-7"},{"tag":"path","d":"M19 12H5"}],

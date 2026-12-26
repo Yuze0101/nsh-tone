@@ -5320,3 +5320,114 @@ test("floating-dock demo dark scheme: dark capsule paper, border-strong edge and
   expect(app.spanStyle("id:demo-fdock-bar-tab-home-label >> text:Home >> nth=0").color).toBe("#fafafaff");
   expect(app.spanStyle("id:demo-fdock-bar-tab-explore-label >> text:Explore >> nth=0").color).toBe("#d4d4d8ff");
 });
+
+test("action-sheet demo: contained sheet pick/close, disabled none, modal open/pick/close, locale and reset", async () => {
+  const app = await open("./App.tsx", {
+    colorScheme: "light",
+    width: 1100,
+    height: 40100,
+    platform: "linux",
+  });
+  await app.waitFor("id:demo-acts", { timeout: 3000 });
+  await app.wait(300);
+  // Closed at rest: file card stage 340×300 with the Actions trigger; no sheet mounted.
+  expect(app.texts("id:demo-acts-caption")).toEqual(["Bottom action sheet · action group · destructive row · Cancel button"]);
+  expect(app.texts("id:demo-acts-status")).toEqual(["en · open:false · modal:false · last:-"]);
+  expect(b(app.layout("id:demo-acts-stage"))!.slice(2)).toEqual([340, 380]);
+  expect(app.layout("id:demo-acts-contained")).toBeNull();
+  // Press Actions: contained sheet inside the stage — panel bottom-aligned, group 298×146, dialog named File actions.
+  await app.press("id:demo-acts-open");
+  await app.waitFor("id:demo-acts-contained", { timeout: 3000 });
+  await app.wait(300);
+  expect(app.texts("id:demo-acts-status")).toEqual(["en · open:true · modal:false · last:-"]);
+  expect(app.layout("id:demo-acts-contained")).not.toBeNull();
+  expect(b(app.layout("id:demo-acts-contained-group"))!.slice(2)).toEqual([298, 146]);
+  expect(app.accessibility("id:demo-acts-contained-panel")).toMatchObject({ role: "dialog", label: "File actions" });
+  expect(app.texts("id:demo-acts-contained").join("|")).toContain("Copy link");
+  // Panel paper light: popover, xl top corners, popover shadow.
+  const panel = app.viewStyle("id:demo-acts-contained-panel")!;
+  expect(panel.backgroundColor).toBe("#ffffffff");
+  expect(panel.cornerRadii).toEqual([22, 22, 0, 0]);
+  expect(panel.borderColors?.[0]).toBe("#e8e8ebff");
+  expect(app.viewStyle("id:demo-acts-contained-backdrop")!.backgroundColor).toBe("#09090b3d");
+
+  // Pick Copy link: closes the sheet and reports "Link copied" in the card.
+  await app.press("id:demo-acts-contained-action-copy");
+  await app.waitUntil(() => !app.shows("id:demo-acts-contained"), { timeout: 3000 });
+  expect(app.texts("id:demo-acts-last")).toEqual(["Link copied"]);
+  expect(app.texts("id:demo-acts-status")).toEqual(["en · open:false · modal:false · last:Link copied"]);
+
+  // Reopen: destructive row reports "Deleted"; Cancel closes without changing the last action.
+  await app.press("id:demo-acts-open");
+  await app.waitFor("id:demo-acts-contained", { timeout: 3000 });
+  await app.wait(200);
+  await app.press("id:demo-acts-contained-action-delete");
+  await app.waitUntil(() => !app.shows("id:demo-acts-contained"), { timeout: 3000 });
+  expect(app.texts("id:demo-acts-last")).toEqual(["Deleted"]);
+  await app.press("id:demo-acts-open");
+  await app.waitFor("id:demo-acts-contained", { timeout: 3000 });
+  await app.wait(200);
+  await app.press("id:demo-acts-contained-cancel");
+  await app.waitUntil(() => !app.shows("id:demo-acts-contained"), { timeout: 3000 });
+  expect(app.texts("id:demo-acts-last")).toEqual(["Deleted"]);
+  expect(app.texts("id:demo-acts-status")).toEqual(["en · open:false · modal:false · last:Deleted"]);
+
+  // Modal variant: opens as a modal Sheet dialog named File actions with the grabber; Archive file closes + reports.
+  await app.press("id:demo-acts-open-modal");
+  await app.waitFor("role:dialog[File actions]", { timeout: 3000 });
+  await app.wait(300);
+  expect(app.texts("role:dialog[File actions]").join("|")).toContain("Delete permanently");
+  await app.press("id:demo-acts-modal-action-archive");
+  await app.waitUntil(() => !app.shows("role:dialog[File actions]"), { timeout: 3000 });
+  expect(app.texts("id:demo-acts-last")).toEqual(["Archived"]);
+  expect(app.texts("id:demo-acts-status")).toEqual(["en · open:false · modal:false · last:Archived"]);
+
+  // zh copy: title 文件操作, labels 复制下载链接 / 永久删除 / 取消, caption zh.
+  await app.press("id:demo-acts-locale", { position: { x: 1, y: 1 } });
+  await app.waitUntil(() => app.texts("id:demo-acts-status")[0]!.startsWith("zh ·"), { timeout: 3000 });
+  expect(app.texts("id:demo-acts-caption")).toEqual(["底部操作表 · 操作组 · 危险项 · 取消按钮"]);
+  await app.press("id:demo-acts-open");
+  await app.waitFor("id:demo-acts-contained", { timeout: 3000 });
+  await app.wait(200);
+  expect(app.accessibility("id:demo-acts-contained-panel")!.label).toBe("文件操作");
+  expect(app.texts("id:demo-acts-contained").join("|")).toContain("复制下载链接");
+  expect(app.accessibility("id:demo-acts-contained-cancel")).toMatchObject({ role: "button", label: "取消" });
+  await app.press("id:demo-acts-contained-action-copy");
+  await app.waitUntil(() => !app.shows("id:demo-acts-contained"), { timeout: 3000 });
+  expect(app.texts("id:demo-acts-last")).toEqual(["已复制链接"]);
+
+  // Reset: closed, no last action.
+  await app.press("id:demo-acts-reset", { position: { x: 1, y: 1 } });
+  await app.waitUntil(() => app.texts("id:demo-acts-status")[0] === "zh · open:false · modal:false · last:-", { timeout: 3000 });
+  expect(app.layout("id:demo-acts-last")).toBeNull();
+});
+
+test("action-sheet demo dark scheme: dark paper, border-strong edge, dark group and Cancel", async () => {
+  const app = await open("./App.tsx", {
+    colorScheme: "dark",
+    width: 1100,
+    height: 40100,
+    platform: "linux",
+  });
+  await app.waitFor("id:demo-acts", { timeout: 3000 });
+  await app.wait(300);
+  await app.press("id:demo-acts-open");
+  await app.waitFor("id:demo-acts-contained", { timeout: 3000 });
+  await app.wait(300);
+  const panel = app.viewStyle("id:demo-acts-contained-panel")!;
+  expect(panel.backgroundColor).toBe("#1d1d20ff");
+  expect(panel.borderColors?.[0]).toBe("#3f3f44ff");
+  expect(panel.boxShadow).toEqual([
+    { x: 0, y: 12, blur: 32, spread: -8, color: "#0000008f", inset: false },
+    { x: 0, y: 4, blur: 10, spread: -2, color: "#00000057", inset: false },
+  ]);
+  expect(app.viewStyle("id:demo-acts-contained-backdrop")!.backgroundColor).toBe("#00000094");
+  expect(app.viewStyle("id:demo-acts-contained-group")!.backgroundColor).toBe("#171719ff");
+  expect(app.viewStyle("id:demo-acts-contained-group")!.borderColors![0]).toBe("#262629ff");
+  expect(app.viewStyle("id:demo-acts-contained-action-archive")!.borderWidths).toEqual([1, 0, 0, 0]);
+  expect(app.viewStyle("id:demo-acts-contained-action-archive")!.borderColors![0]).toBe("#ffffff0f");
+  expect(app.viewStyle("id:demo-acts-contained-cancel")!.backgroundColor).toBe("#171719ff");
+  expect(app.viewStyle("id:demo-acts-contained-cancel")!.borderColors).toEqual(["#3f3f44ff", "#3f3f44ff", "#3f3f44ff", "#3f3f44ff"]);
+  expect(app.spanStyle("id:demo-acts-contained-title >> text:File actions >> nth=0").color).toBe("#fafafaff");
+  expect(app.spanStyle("id:demo-acts-contained-action-delete-label >> text:Delete permanently >> nth=0").color).toBe("#ff9592ff");
+});

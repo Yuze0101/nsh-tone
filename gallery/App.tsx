@@ -159,6 +159,7 @@ import { SlideToConfirmDemo } from "./src/demos/slide-to-confirm";
 import { MobileHeaderDemo } from "./src/demos/mobile-header";
 import { BottomTabBarDemo } from "./src/demos/bottom-tab-bar";
 import { FloatingDockDemo } from "./src/demos/floating-dock";
+import { ActionSheetDemo } from "./src/demos/action-sheet";
 import {
   ToneApp,
   ToneInput,
@@ -867,6 +868,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Floating Dock 悬浮栏" hint="floating glass dock · icon / label tabs · dot and count badges · morphing search capsule · tooltips" width={760}>
             <FloatingDockDemo />
+          </GalleryCard>
+          <GalleryCard title="Action Sheet 底部操作表" hint="bottom action sheet · action group · destructive row · Cancel · contained and modal" width={760}>
+            <ActionSheetDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

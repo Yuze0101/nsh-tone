@@ -162,3 +162,4 @@ export * from "./mobile-header";
 export * from "./bottom-tab-bar";
 
 export * from "./floating-dock";
+export * from "./action-sheet";

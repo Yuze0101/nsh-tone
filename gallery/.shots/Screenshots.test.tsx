@@ -2449,15 +2449,29 @@ test("bottom-tab-bar dark screenshot", async () => {
 });
 
 test("floating-dock light screenshot", async () => {
-  const app = await open("../src/shots/floating-dock.tsx", { colorScheme: "light", width: 800, height: 460 });
+  const app = await open("../src/shots/floating-dock.tsx", { colorScheme: "light", width: 800, height: 578 });
   await app.waitFor("text:ToneFloatingDock", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/floating-dock/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("floating-dock dark screenshot", async () => {
-  const app = await open("../src/shots/floating-dock.tsx", { colorScheme: "dark", width: 800, height: 460 });
+  const app = await open("../src/shots/floating-dock.tsx", { colorScheme: "dark", width: 800, height: 578 });
   await app.waitFor("text:ToneFloatingDock", { timeout: 10000 });
   const png = await app.screenshot("docs/screenshots/floating-dock/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("action-sheet light screenshot", async () => {
+  const app = await open("../src/shots/action-sheet.tsx", { colorScheme: "light", width: 800, height: 578 });
+  await app.waitFor("text:ToneActionSheet", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/action-sheet/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("action-sheet dark screenshot", async () => {
+  const app = await open("../src/shots/action-sheet.tsx", { colorScheme: "dark", width: 800, height: 578 });
+  await app.waitFor("text:ToneActionSheet", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/action-sheet/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
