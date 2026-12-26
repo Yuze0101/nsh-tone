@@ -55,6 +55,7 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
     assert.match(src, /export \* from "\.\.\/looks\/chart"/);
     assert.match(src, /export \* from "\.\.\/looks\/line-area-chart"/);
     assert.match(src, /export \* from "\.\.\/ui\/chart-sync"/);
+    assert.match(src, /export \* from "\.\.\/looks\/chart-sync"/);
     assert.match(src, /export \* from "\.\.\/ui\/line-area-chart"/);
     assert.match(src, /export \* from "\.\.\/looks\/bar-chart"/);
     assert.match(src, /export \* from "\.\.\/ui\/bar-chart"/);
