@@ -134,3 +134,5 @@ export * from "./artifact-canvas";
 export * from "./chat-thread";
 
 export * from "./tool-call-card";
+
+export * from "./context-tray";
