@@ -27,3 +27,5 @@ export * from "../looks/funnel-chart";
 export * from "../ui/funnel-chart";
 export * from "../looks/radial-gauge";
 export * from "../ui/radial-gauge";
+export * from "../looks/chart-card";
+export * from "../ui/chart-card";

@@ -132,6 +132,7 @@ import { ComboChartDemo } from "./src/demos/combo-chart";
 import { MatrixHeatmapDemo } from "./src/demos/matrix-heatmap";
 import { FunnelChartDemo } from "./src/demos/funnel-chart";
 import { RadialGaugeDemo } from "./src/demos/radial-gauge";
+import { ChartCardDemo } from "./src/demos/chart-card";
 import {
   ToneApp,
   ToneInput,
@@ -759,6 +760,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Radial Gauge 环形仪表盘" hint="semi & full arcs · threshold colours · min/max bounds · formatted readout" width={760}>
             <RadialGaugeDemo />
+          </GalleryCard>
+          <GalleryCard title="Chart Card 图表卡片" hint="metric header · controls · Chart / Table toggle · CSV export · empty & loading" width={760}>
+            <ChartCardDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
