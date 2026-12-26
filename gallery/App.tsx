@@ -155,6 +155,7 @@ import { FluidTrayDemo } from "./src/demos/fluid-tray";
 import { DynamicPillDemo } from "./src/demos/dynamic-pill";
 import { SelectionToolbarDemo } from "./src/demos/selection-toolbar";
 import { SpatialStageDemo } from "./src/demos/spatial-stage";
+import { SlideToConfirmDemo } from "./src/demos/slide-to-confirm";
 import {
   ToneApp,
   ToneInput,
@@ -851,6 +852,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Spatial Stage 空间舞台" hint="pure-neutral stage · corner registration marks · glass pins · active accent ring · hover glint" width={760}>
             <SpatialStageDemo />
+          </GalleryCard>
+          <GalleryCard title="Slide to Confirm 滑动确认" hint="pill track · rubber-banded drag · arm at 82% · pending / success / reset · keyboard confirm" width={760}>
+            <SlideToConfirmDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
