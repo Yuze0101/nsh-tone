@@ -132,3 +132,4 @@ export * from "./matrix-heatmap";
 export * from "./funnel-chart";
 export * from "./radial-gauge";
 export * from "./chart-card";
+export * from "./stream-markdown";
