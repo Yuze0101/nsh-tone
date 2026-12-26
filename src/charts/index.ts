@@ -25,3 +25,5 @@ export * from "../looks/matrix-heatmap";
 export * from "../ui/matrix-heatmap";
 export * from "../looks/funnel-chart";
 export * from "../ui/funnel-chart";
+export * from "../looks/radial-gauge";
+export * from "../ui/radial-gauge";
