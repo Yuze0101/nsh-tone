@@ -136,6 +136,7 @@ import { ChartCardDemo } from "./src/demos/chart-card";
 import { ChartSyncProviderDemo } from "./src/demos/chart-sync-provider";
 import { StreamMarkdownDemo } from "./src/demos/stream-markdown";
 import { ReasoningPanelDemo } from "./src/demos/reasoning-panel";
+import { InlineReviewDemo } from "./src/demos/inline-review";
 import {
   ToneApp,
   ToneInput,
@@ -775,6 +776,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Reasoning Panel 推理过程面板" hint="thinking spinner & elapsed · numbered steps · collapsible · auto open/close" width={760}>
             <ReasoningPanelDemo />
+          </GalleryCard>
+          <GalleryCard title="Inline Review 行内修订审阅" hint="word diff · confidence & source · accept / instant undo · rationale" width={760}>
+            <InlineReviewDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
