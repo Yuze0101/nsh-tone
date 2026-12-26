@@ -131,3 +131,4 @@ export * from "./combo-chart";
 export * from "./matrix-heatmap";
 export * from "./funnel-chart";
 export * from "./radial-gauge";
+export * from "./chart-card";
