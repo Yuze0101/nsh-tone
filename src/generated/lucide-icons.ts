@@ -11,9 +11,10 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["arrow-down-right", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-right", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "cpu", "download", "eye", "file-diff", "file-text", "folder", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "monitor", "pause", "plug", "plus", "refresh-cw", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "sun-moon", "terminal", "trash", "triangle-alert", "upload", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["arrow-down", "arrow-down-right", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "copy", "cpu", "download", "eye", "file-diff", "file-text", "folder", "heart", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "minimize-2", "monitor", "pause", "plug", "plus", "refresh-cw", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
+  "arrow-down": [{"tag":"path","d":"M12 5v14"},{"tag":"path","d":"m19 12-7 7-7-7"}],
   "arrow-down-right": [{"tag":"path","d":"m7 7 10 10"},{"tag":"path","d":"M17 7v10H7"}],
   "arrow-right": [{"tag":"path","d":"M5 12h14"},{"tag":"path","d":"m12 5 7 7-7 7"}],
   "arrow-up-right": [{"tag":"path","d":"M7 7h10v10"},{"tag":"path","d":"M7 17 17 7"}],
@@ -22,6 +23,7 @@ export const LUCIDE_ICONS = {
   "calendar": [{"tag":"path","d":"M8 2v3"},{"tag":"path","d":"M16 2v3"},{"tag":"rect","x":3,"y":3,"width":18,"height":18,"rx":2},{"tag":"path","d":"M3 9h18"}],
   "check": [{"tag":"path","d":"M20 6 9 17l-5-5"}],
   "chevron-down": [{"tag":"path","d":"m6 9 6 6 6-6"}],
+  "chevron-left": [{"tag":"path","d":"m15 18-6-6 6-6"}],
   "chevron-right": [{"tag":"path","d":"m9 18 6-6-6-6"}],
   "circle-alert": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"line","x1":12,"y1":8,"x2":12,"y2":12},{"tag":"line","x1":12,"y1":16,"x2":12.01,"y2":16}],
   "circle-check": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"m16 9-5.5 5.5L8 12"}],
@@ -55,8 +57,11 @@ export const LUCIDE_ICONS = {
   "shield-check": [{"tag":"path","d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"},{"tag":"path","d":"m9 12 2 2 4-4"}],
   "sliders-horizontal": [{"tag":"path","d":"M10 5H3"},{"tag":"path","d":"M12 19H3"},{"tag":"path","d":"M14 3v4"},{"tag":"path","d":"M16 17v4"},{"tag":"path","d":"M21 12h-9"},{"tag":"path","d":"M21 19h-5"},{"tag":"path","d":"M21 5h-7"},{"tag":"path","d":"M8 10v4"},{"tag":"path","d":"M8 12H3"}],
   "smartphone": [{"tag":"rect","x":6,"y":2,"width":12,"height":20,"rx":2},{"tag":"path","d":"M12 18h.01"}],
+  "square": [{"tag":"rect","x":3,"y":3,"width":18,"height":18,"rx":2}],
   "sun-moon": [{"tag":"path","d":"M12 2v2"},{"tag":"path","d":"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"},{"tag":"path","d":"M16 12a4 4 0 0 0-4-4"},{"tag":"path","d":"m19 5-1.256 1.256"},{"tag":"path","d":"M20 12h2"}],
   "terminal": [{"tag":"path","d":"M12 19h8"},{"tag":"path","d":"m4 17 6-6-6-6"}],
+  "thumbs-down": [{"tag":"path","d":"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88"},{"tag":"path","d":"M17 14V2"}],
+  "thumbs-up": [{"tag":"path","d":"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88"},{"tag":"path","d":"M7 10v12"}],
   "trash": [{"tag":"path","d":"M10 11v6"},{"tag":"path","d":"M14 11v6"},{"tag":"path","d":"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"},{"tag":"path","d":"M3 6h18"},{"tag":"path","d":"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"}],
   "triangle-alert": [{"tag":"path","d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"},{"tag":"path","d":"M12 9v4"},{"tag":"path","d":"M12 17h.01"}],
   "upload": [{"tag":"path","d":"M12 3v12"},{"tag":"path","d":"m17 8-5-5-5 5"},{"tag":"path","d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],
