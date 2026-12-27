@@ -70,7 +70,7 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 
 ## 8 渠道编译器（第 4 步）
 
-`packages/tone/src/genui/channels/`（11 文件 10,172 行，严格零外部依赖，仅复用 `../core/` 与本地 `theme/schema/palettes.ts`）自上游 `channels/` 逐文件移植：
+`packages/tone/src/genui/channels/`（11 文件 10,172 行，严格零外部依赖，仅复用 `../core/` 与包内生成的 `src/generated/email-palettes.ts`）自上游 `channels/` 逐文件移植：
 
 | 模块 | 文件 | 内容 |
 |---|---|---|
@@ -79,7 +79,7 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 | 8 渠道 | `feishu.ts`（1,457）、`dingtalk.ts`（976）、`wecom.ts`（757）、`slack.ts`（961）、`discord.ts`（858）、`teams.ts`（924）、`telegram.ts`（774）、`email.ts`（926） | 飞书 Interactive Card JSON 2.0（native VChart 映射 + 校验）；钉钉 Interactive Card（校验）；企微 Template Card（字段上限截断 warning：horizontal 6 / buttons 6 / jump 3 / select 3）；Slack Block Kit + 自动 Modal View 提取 + 500ms 流防抖；Discord Components V2（flags 32768）+ 1200ms 防抖；Teams Adaptive Card 1.5；Telegram Bot Rich Message + Inline Keyboard + 64 字节 callback_data 无状态编解码；Email 纯表格 + 内联 CSS 静态 HTML（light/dark 单源调色板 + XSS/URL 防护） |
 | 统一入口 | `index.ts`（299） | `TONE_CHANNEL_COMPILERS`、`getToneChannelCompiler`、8 个编译器与全部辅助/类型导出（91 运行时导出） |
 
-- **Email 调色板单源**：`email.ts` 的上游 `@tone-ui/tokens` import 改指仓库唯一事实源 `../../../../../theme/schema/palettes.ts`（与上游 `packages/tokens/src/schema/palettes.ts` 字节一致），保持 light/dark 色彩零漂移。
+- **Email 调色板单源**：`email.ts` 的上游 `@tone-ui/tokens` import 改指包内生成的 `src/generated/email-palettes.ts`（`scripts/build-theme.ts` 从仓库唯一事实源 `theme/schema/palettes.ts` 取出 sand 画布 light/dark、`TONE_DEFAULT_ACCENT_SCHEMA`、`TONE_STATUS_SCHEMA`；W-16 发现原 import 用 `../../../../../theme/schema/palettes.ts` 越出 nshm 包目录，装成 crates.io/Git nshm 后 `nsh check` 报 TS2307，故改为包内生成模块），保持 light/dark 色彩零漂移。
 - **审计豁免**：渠道编译器输出外部协议载荷（卡片 JSON/SVG/HTML），内含协议必需颜色字面量、`prompt()` 方法名、守卫文本中的禁用字段名及渠道消息 emoji 标记（非 NSH UI 图标）→ 11 个渠道文件加入 `scripts/tone.mjs` `ENGINE_FILES`，TONE-013 同步对引擎文件跳过（原因记录于 `docs/decisions.md` D-120）。
 
 ## 协议适配（第 5 步）
@@ -177,7 +177,7 @@ Tone 的 `@tone-ui/json-render`（52.4k 行，MIT）在 NSH Tone 中作为独立
 - **零 Zod / 零 React**：上游 `core/` 已与 Zod/React 解耦；catalog 的上游 Zod 4 定义改由 `schema.ts` 手写 builder 承载，`catalog-extended.ts` 仅改 import；`defineToneCatalog` / `toA2UICatalog` / `toJsonSchema` / `prompt` / `extend` 为本地 TS 实现并保持与上游 API/语义一致（包括 prompt 过滤并集、A2UI 1.0 结构）。上游 `catalog-extended.ts` 的组件定义与 `catalog.ts` 的组件/动作/rules 声明逐字沿用，避免语义漂移。
 - **A2UI 适配器**：`a2ui/` 3 文件逐文件移植（2,603 行），零源码改动；测试从 vitest 移植到 `node:test` + `tests/helpers/expect.ts`。
 - **AG-UI 适配器**：`ag-ui/` 3 文件逐文件移植（1,490 行），零源码改动；测试取上游 `openui-agui.test.ts` Layer 3（6 测试）移植到 `node:test` + 共享 helper。
-- **渠道编译器**：`channels/` 11 个文件逐文件移植（10,172 行），唯一源码改动是 `email.ts` 调色板 import 指向本地 `theme/schema/palettes.ts`（与上游 tokens schema 字节等同）；测试从 vitest 改为 `node:test`，协议载荷/交互语义不变。
+- **渠道编译器**：`channels/` 11 个文件逐文件移植（10,172 行），唯一源码改动是 `email.ts` 调色板 import 指向包内生成的 `src/generated/email-palettes.ts`（值来自 `theme/schema/palettes.ts`，与上游 tokens schema 一致）；测试从 vitest 改为 `node:test`，协议载荷/交互语义不变。
 - **prompt 体积**：上游 compact prompt 未做 10k 约束；本地实现将组件与动作压行并缩短 `whenToUse`/`avoidWhen`，核心 catalog compact 9,725 字符（verbose 28,179，ratio 0.345），仍保留 7 条 rules 与全部动作风险提示。
 - **v1.3.0 元数据**：catalog 版本沿用上游 `1.3.0` 与 `Tone UI Generative Catalog` 名称（`docs/decisions.md` 的占位命名 P-001 不影响 catalog 版本字段）。
 - **OpenUI 适配器**：`openui/` 4 文件移植（6,128 行）并将上游 Zod 4 schema 构造替换为本地零 Zod `schema.ts`（见第 5c 步）；测试取上游 Layer 1 + Layer 2 并增 NSH `$ref` 适配验证。
