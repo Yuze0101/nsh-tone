@@ -1,6 +1,6 @@
 import { expect, open, test } from "nsh/test";
 
-const workstreamsUri = new URL("../../docs/registry/workstreams.tsv", import.meta.url).href;
+const workstreamsUri = new URL("./fixtures/workstreams.tsv", import.meta.url).href;
 
 test("ToneFileDropzone light structure, queue states, hints, invalid, disabled and drag look", async () => {
   const app = await open("./entries/file-dropzone.tsx", { colorScheme: "light", width: 900, height: 2800, platform: "linux" });
@@ -240,7 +240,7 @@ test("ToneFileDropzone picker selection and accept/maxSize/maxFiles rejection", 
 test("ToneFileDropzone native drops: stat sizes, accept/maxSize/maxFiles, single and links", async () => {
   const app = await open("./entries/file-dropzone.tsx", { colorScheme: "light", width: 900, height: 2800, platform: "linux" });
 
-  // Native drop: URI names decoded, MIME from the event, real size from fs/promises stat (8914 B).
+  // Native drop: URI names decoded, MIME from the event, real size from fs/promises stat (fixed 8914 B fixture).
   await app.dropFiles("id:fd-drop-zone", ["file:///tmp/shot%201.png", workstreamsUri]);
   await app.waitFor("text:Drop shot 1.png:0 B,workstreams.tsv:8914 B · log start | selected shot 1.png:0:image/png:read+workstreams.tsv:8914:text/tab-separated-values:read | added shot 1.png+workstreams.tsv");
   expect(app.texts("id:fd-drop-item-d0-0-meta")[0]).toBe("Queued");

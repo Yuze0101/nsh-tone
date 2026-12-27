@@ -4,18 +4,19 @@
 
 ## 快照（更新于 2026-12-27）
 
-- **当前阶段**：P4 生态与交付 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；W-12 文档站完成，下一步 `W-13` Skill；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过）
-- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 14/18（W-01..W-12、W-14、W-15 已完成；P4 余 W-13 Skill、W-16 发布、W-17 多端验收与 P5 W-18 打磨）；P0 35/35、P1 92/92、P2 45/45、P3 12/44、P4 1/4，总完成 185/222；**剩余可做：4 个 workstream（W-13、W-16、W-17、W-18）**
-- **上一个完成**：`W-12` 文档站（D-182）—— `docs-site/` Astro 7.5.3 静态站（zh/en，354 页：171 组件页 ×2 + 171 `.md` ×2 + 索引 / tokens / guide / genui / playground ×2 + `llms.txt` / `llms-full.txt`），`scripts/gen-docs.mjs`（TSV + frontmatter → `catalog.ts`）、`scripts/build-demos.mjs`（`nsh build --release` 171 个 gallery demo 模块 + `lib/nsh-tone.js` → `public/play/`，不入库）、自有 web player + Playground（`nsh-playground.wasm` 编译 TSX 并以 import map 运行 `nsh-tone`，headless Chrome 实测）、140 篇文档 frontmatter description 加引号修复 YAML
-- **下一个**：P4 `W-13` Skill（`skills/nsh-tone/SKILL.md` + references，zh/en 起步）→ `W-16` 发布 → `W-17` 多端验收 → P5 `W-18` 打磨
+- **当前阶段**：P4 生态与交付 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；W-13 Skill 完成（D-183），下一步 `W-16` 发布；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过）
+- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 15/18（W-01..W-15 已完成；P4 余 W-16 发布、W-17 多端验收与 P5 W-18 打磨）；P0 35/35、P1 92/92、P2 45/45、P3 12/44、P4 2/4，总完成 186/222；**剩余可做：3 个 workstream（W-16、W-17、W-18）**
+- **上一个完成**：`W-13` Skill（D-183）—— `skills/nsh-tone/` 自包含包：`SKILL.md` + `SKILL.zh.md`（11 原则、三路径 Triage、安装、CLI/URL 地图、171 组件家族、24 红线、token 速查、配方）、生成器 `scripts/build-skill.mjs` 产出 9 文件（离线 CLI `scripts/tone.mjs` 1.24 MB、references 6 篇、data 2 份）、`build-theme.ts` 新增 `packages/tone/theme/token-values.json`（362 token 全部解析 light/dark/family/source；`TONE_THUMB_SHADOW_TOKENS` 补 2 个缺失 token）、`tests/skill.test.ts` 7/7
+- **下一个**：P4 `W-16` 发布（版本策略 / Git tag / crates.io 存根 / 变更日志）→ `W-17` 多端验收 → P5 `W-18` 打磨
 - **阻塞**：无（33 条 blocked 均为用户裁剪 / 推迟项：32 条 user-cut pattern / editorial-blocks + `animated-icon` user-deferred）
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/`、站点 `https://nsh-tone.nsh.dev` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，185/222 done；33 blocked = 用户裁剪 / 推迟项）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，186/222 done；33 blocked = 用户裁剪 / 推迟项）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
+| W-13 Skill | 2026-12-28 | `skills/nsh-tone/`（`SKILL.md`、`SKILL.zh.md`、`scripts/tone.mjs`、`references/{principles,audit,components,components.zh,tokens,recipes}.md`、`data/{components,tokens}.json`）、`scripts/build-skill.mjs`、`scripts/build-theme.ts`、`theme/schema/semantic.ts`、`packages/tone/theme/token-values.json`、`tests/skill.test.ts`、`docs/skill.md`、D-183 | P4 workstream：自包含 AI skill 包（中英入口页 + 9 个生成文件）；离线 CLI 与仓库 CLI 同源规则/数据（`--list-rules` 一致；在 /tmp 审计仓库 727 文件 0 违规）；`token-values.json` 让 362 token 全部可解析；skill 7/7、theme 7/7、audit-cli 7/7 |
 | W-12 文档站 | 2026-12-28 | `docs-site/`（`astro.config.mjs`、`package.json`、`bun.lock`、`src/`、`player/`、`tests/docs.test.ts`、`.gitignore`）、`scripts/gen-docs.mjs`、`scripts/build-demos.mjs`、`tests/docs-site.test.ts`、`docs/docs-site.md`、`docs/screenshots/docs-site/*.png`（8 张）、D-182 | P4 workstream：Astro 7 静态文档站 zh/en（354 页）；171 组件页含实时 demo iframe（自有 web player，高度/t 主题同步）+ Shiki 源码；每页 `.md` 孪生与 `llms.txt` / `llms-full.txt`；Playground（`nsh-playground.wasm` 编译 TSX，`nsh-tone` import map）；tokens / guide / genui 页；bun test 11/11、node 6/6 |
 | empty-state | 2026-12-28 | `packages/tone/src/looks/empty-state.ts`、`packages/tone/src/ui/empty-state.tsx`、`tests/components/{empty-state.test.tsx,entries/empty-state.tsx}`、`gallery/src/{demos,shots}/empty-state.tsx`、`docs/screenshots/empty-state/{light,dark}.png`（800×560）、`docs/screenshots/gallery/{light,dark}.png`（1100×45660）、`docs-site/src/content/api/empty-state.{zh,en}.md`、D-176 | P3 pattern：ToneEmptyState 无边框空状态卡片（subtle 填充、radii.lg 16pt 连续圆角、24/40 或 compact 16/24 内距、role status/alert/region/none）、40×40 图标盒或 8 种 96×64 Path2D 线稿插画（实时 token 调色板、深色重绘）、15pt/600 标题、14pt muted 描述、操作行；4/4 测试 |
 | split-pane | 2026-12-28 | `packages/tone/src/looks/split-pane.ts`、`packages/tone/src/ui/split-pane.tsx`、`tests/components/{split-pane.test.tsx,entries/split-pane.tsx}`、`gallery/src/{demos,shots}/split-pane.tsx`、`docs/screenshots/split-pane/{light,dark}.png`（800×540）、`docs/screenshots/gallery/{light,dark}.png`（1100×45660）、`docs-site/src/content/api/split-pane.{zh,en}.md`、D-177 | P3 pattern：ToneSplitPane 2/3 栏比例分栏（默认 0.42 / 三栏 0.24 + 0.26、最小 150/150/160pt）、1pt 发丝分隔线 + 12pt 命中区 + 纸面握把、PanResponder 拖拽 / 双击复位 / 键盘 ±0.02 与 Home/End、折叠按钮 + 浮动恢复胶囊、stackBelow 600 竖排、受控/非受控、zh/en；5/5 测试 |
@@ -200,6 +201,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-28 — P4 `W-13` Skill 完成（D-183）
+- 条目：`W-13` Skill（workstream）→ done；strict gate 185/222 → **186/222**，workstreams 15/18。
+- 新增：`skills/nsh-tone/SKILL.md`（英文入口页）、`skills/nsh-tone/SKILL.zh.md`（中文）、`scripts/build-skill.mjs`（生成器，`--check` 校验 9 个生成文件）、`tests/skill.test.ts`（7 项）、`docs/skill.md`；生成物 `skills/nsh-tone/scripts/tone.mjs`（离线 CLI 1.24 MB，内嵌 171 组件 / 362 token / 11 原则 / 24 规则 / 5 配方 / 5 scaffold）、`skills/nsh-tone/references/{principles,audit,components,components.zh,tokens,recipes}.md`、`skills/nsh-tone/data/{components,tokens}.json`。
+- 主题管线：`scripts/build-theme.ts` 新增 `buildTokenValues()` → `packages/tone/theme/token-values.json`（362 token 全部解析 `light`/`dark`/`family`/`source`；color 149、typography 37、motion 34、glass 26、elevation 19、layout 97）；`theme/schema/semantic.ts` 新增 `TONE_THUMB_SHADOW_TOKENS`（Tone `--tone-control-thumb-shadow` / `--tone-switch-thumb-checked-shadow` light/dark 原值）；`scripts/tone.mjs` `sliceTokens()` 读 token-values 兜底并输出 `family`/`source`、新增 `--family` 过滤（全部 362 token 不再 `undefined`）。
+- 提交：`f2c36d1 feat(theme): generate token-values.json resolving all 362 Tone tokens`、`da7b97b test(audit-cli): tolerate fewer than 5 actionable queue items in handoff`（队列只剩 4 项时原 `=== 5` 断言失败）。
+- 验证：`node --test tests/skill.test.ts` 7/7；`tests/theme.test.ts` 7/7；`tests/audit-cli.test.ts` 7/7；合并 8 个 Node 套件 43/43；`node scripts/build-theme.ts --check` / `build-skill.mjs --check` / `gen-docs.mjs --check` 通过；`node scripts/tone.mjs audit` 727 文件 0 违规；skill CLI 在 `/tmp` 审计仓库 `packages/tone/src` + `gallery` `--strict` 727 文件 0 违规、坏文件命中与仓库 `auditSource` 一致；`scaffold` 5 类输出与仓库字节一致且 audit 零违规；全量 `node scripts/run-tests.ts` 结果见下一行（本轮追加）。
+- 环境发现：`node scripts/run-tests.ts` 全量约数分钟（后台运行）；skill CLI 引擎文件豁免需嵌入 `ENGINE_FILES`（仓库 CLI 的路径相对仓库根，从 `/tmp` 审计需按绝对路径后缀匹配）。
 
 ### 2026-12-28 — P4 `W-12` 文档站完成（D-182）
 - 条目：`W-12` 文档站（workstream）→ done；strict gate 184/222 → **185/222**，workstreams 14/18。
