@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-27）
 
 - **当前阶段**：P3 剩余模式与表单件 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45 已完成；2026-12-27 起推进 P3；沿用分支 `work/p0`；`animated-icon` 按用户决定不做并移至 P5 最后）
-- **进度**：entries 162/204（116/116 component）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35、P1 92/92、P2 45/45 已完成，P3 6/44（其余 38 条 pattern 按用户决定全部砍掉，置 `blocked` 登记；`animated-icon` 同列），总完成 178/222；**剩余可做仅 P4/P5 的 5 个 workstream（W-12、W-13、W-16、W-17、W-18）**
+- **进度**：entries 161/204（116/116 component）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35、P1 92/92、P2 45/45 已完成，P3 7/44（`image-compare` 恢复并完成；用户 2026-12-28 追加恢复 `empty-state`、`split-pane`、`app-shell`、`page-header`、`settings-section` 待做；其余 38 条 pattern 按用户决定砍掉置 `blocked`，`animated-icon` 跳过），总完成 179/222；**本轮剩余可做：5 个 P3 条目 + P4/P5 的 5 个 workstream（W-12、W-13、W-16、W-17、W-18）**
 - **上一个完成**：`shortcut-sheet` P3 pattern「快捷键速查表」——`ToneShortcutProvider` / `useToneShortcut` / `useToneShortcutRegistry` / `ToneShortcutSheet`（`looks/shortcut-sheet.ts`：常量 `SHORTCUT_SHEET_DIALOG_WIDTH = 448`、`SHORTCUT_SHEET_LIST_MAX_HEIGHT = 340`、`SHORTCUT_SHEET_CHORD_TIMEOUT_MS = 800`、`SHORTCUT_SHEET_TOGGLE_ID = "tone-sheet-toggle"`；纯函数 `resolveShortcutSheetLabels` / `normalizeShortcutKeyToken` / `shortcutStrokes` / `formatToneShortcutTokens` / `isMacPlatform` / `toNshKeystroke` / `resolveShortcutSheetEntries` / `filterShortcutGroups` 与 `shortcutSheetLook` 全部样式；`ui/shortcut-sheet.tsx`：Provider 注册表按 id 原位替换、版本信号驱动 NSH `keymap` 单键与 800ms 双键和弦绑定、`when: "notEditing"`（`allowInInput` 为 `always`）、默认 `shift+?` / `mod+/` 开关末尾绑定优先、try/catch 保留无法解析 keystroke；`ToneShortcutSheet` 448pt `ToneDialog` + `ToneInput` 搜索框（search 图标 / clearable）+ 340pt `Scroll` 分组列表（13pt/600 弱化标题、subtle 16pt 圆角行容器、12×8pt 行首行后 1pt `tone-border-subtle` 分隔、14pt ink 标签、右对齐 `ToneKbd` md 22pt 键帽、`then` / `后` 连接词、空态）、受控 / Provider / 内部打开、`onClose` / `onOpenChange`、重开清空查询、独立模式；后缀 `-card`/`-title`/`-close`/`-body`/`-search`/`-search-clear`/`-list`/`-empty`/`-group-<i>`/`-group-<i>-heading`/`-rows-<i>`/`-row-<id>`/`-tokens-<id>`/`-token-<id>-<i>`/`-then-<id>-<i>`）；测试 4/4、800×600 双色截图、gallery 新卡片与 2 条测试（gallery 视口高度 43250 → 43560）、`node scripts/tone.mjs audit` 703 文件 0 违规、strict gate 178/222。
 - **下一个**：P3 pattern 已按用户决定全部砍掉（D-174）；下一批可做项为 P4 `W-12` 文档站、`W-13` Skill、`W-16` 发布、`W-17` 多端验收与 P5 `W-18` 打磨（均为 workstream）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，178/222 done；39 blocked = 39 条用户裁剪项）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，179/222 done；33 blocked = 用户裁剪项）
 
 ## 已完成
 
