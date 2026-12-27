@@ -2587,3 +2587,19 @@ test("date-time-picker dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/date-time-picker/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("cascader light screenshot", async () => {
+  const app = await open("../src/shots/cascader.tsx", { colorScheme: "light", width: 800, height: 460 });
+  await app.waitFor("text:ToneCascader", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/cascader/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("cascader dark screenshot", async () => {
+  const app = await open("../src/shots/cascader.tsx", { colorScheme: "dark", width: 800, height: 460 });
+  await app.waitFor("text:ToneCascader", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/cascader/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

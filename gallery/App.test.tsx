@@ -6231,3 +6231,89 @@ test("date-time-picker demo: mobile sheet tabs and dark tokens", async () => {
   await app.waitUntil(() => app.shows("id:demo-dtp-sheet-sheet-content") === false, { timeout: 2000 });
   expect(app.texts("id:demo-dtp-last")[0]).toBe("Sheet closed");
 });
+
+test("cascader demo: hairline columns, changeOnSelect, hover expand and locale toggle", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43250, platform: "linux" });
+  await app.waitFor("id:demo-cas", { timeout: 5000 });
+  await app.wait(300);
+  const status = () => app.texts("id:demo-cas-status")[0];
+  const last = () => app.texts("id:demo-cas-last")[0];
+  expect(app.texts("id:demo-cas-main-value")).toEqual(["Asia Pacific / Hong Kong / Hong Kong Island"]);
+  expect(status()).toBe("en · Hong Kong Island · Bankenviertel · Marina Bay");
+  expect(last()).toBe("none");
+  // Open the controlled region finder: three columns (root, Hong Kong, children).
+  await app.press("id:demo-cas-main-trigger");
+  await app.waitFor("id:demo-cas-main-panel", { timeout: 3000 });
+  await app.wait(150);
+  expect(last()).toBe("Region open");
+  expect(app.texts("id:demo-cas-main-col-0")).toEqual(["Asia PacificEuropeLatin America"]);
+  expect(app.texts("id:demo-cas-main-col-1")).toEqual(["Hong KongSingaporeTokyo"]);
+  expect(app.texts("id:demo-cas-main-col-2")).toEqual(["Hong Kong IslandKowloon"]);
+  expect(app.accessibility("id:demo-cas-main-col-1-opt-tyo")!.disabled).toBe(true);
+  // Pick Europe > London (leaf): commits and closes.
+  await app.press("id:demo-cas-main-col-0-opt-eu");
+  await app.waitUntil(() => app.texts("id:demo-cas-main-col-1").join("") === "FrankfurtLondon", { timeout: 2000 });
+  await app.press("id:demo-cas-main-col-1-opt-lon");
+  await app.waitUntil(() => app.shows("id:demo-cas-main-panel") === false, { timeout: 2000 });
+  expect(app.texts("id:demo-cas-main-value")).toEqual(["Europe / London"]);
+  expect(last()).toBe("Picked Europe / London");
+  expect(status()).toBe("en · London · Bankenviertel · Marina Bay");
+  // changeOnSelect: clicking a branch commits without closing.
+  await app.press("id:demo-cas-change-trigger");
+  await app.waitFor("id:demo-cas-change-panel", { timeout: 3000 });
+  await app.wait(150);
+  await app.press("id:demo-cas-change-col-0-opt-apac");
+  await app.waitUntil(() => app.texts("id:demo-cas-change-value")[0] === "Asia Pacific", { timeout: 2000 });
+  expect(app.shows("id:demo-cas-change-panel")).toBe(true);
+  expect(app.texts("id:demo-cas-change-col-1")).toEqual(["Hong KongSingaporeTokyo"]);
+  await app.keyboard.press("escape");
+  await app.waitUntil(() => app.shows("id:demo-cas-change-panel") === false, { timeout: 2000 });
+  // Hover expand: hovering Europe opens Frankfurt/London without committing.
+  await app.press("id:demo-cas-hover-trigger");
+  await app.waitFor("id:demo-cas-hover-panel", { timeout: 3000 });
+  await app.wait(150);
+  await app.hover("id:demo-cas-hover-col-0-opt-eu");
+  await app.waitUntil(() => app.texts("id:demo-cas-hover-col-1").join("") === "FrankfurtLondon", { timeout: 2000 });
+  expect(app.texts("id:demo-cas-hover-value")).toEqual(["Asia Pacific / Singapore / Marina Bay"]);
+  await app.press("id:demo-cas-hover-col-1-opt-fra");
+  await app.waitUntil(() => app.texts("id:demo-cas-hover-col-2").join("") === "Bankenviertel", { timeout: 2000 });
+  await app.press("id:demo-cas-hover-col-2-opt-fra-01");
+  await app.waitUntil(() => app.texts("id:demo-cas-hover-value")[0] === "Europe / Frankfurt / Bankenviertel", { timeout: 2000 });
+  expect(status()).toBe("en · London · Asia Pacific · Bankenviertel");
+  // Locale toggle swaps to Chinese labels and status.
+  await app.press("id:demo-cas-locale");
+  await app.waitUntil(() => status()!.startsWith("zh · "), { timeout: 2000 });
+  expect(status()).toBe("zh · 伦敦 · 亚太 · 银行区");
+  await app.press("id:demo-cas-main-trigger");
+  await app.waitFor("id:demo-cas-main-panel", { timeout: 3000 });
+  await app.wait(120);
+  expect(app.texts("id:demo-cas-main-col-0")).toEqual(["亚太欧洲拉丁美洲"]);
+  expect(app.accessibility("id:demo-cas-main-col-0")!.label).toBe("第 1 级选项");
+  await app.keyboard.press("escape");
+});
+
+test("cascader demo: bottom sheet with breadcrumbs and dark tokens", async () => {
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43250, platform: "linux" });
+  await app.waitFor("id:demo-cas", { timeout: 5000 });
+  await app.wait(300);
+  // Dark trigger tokens.
+  expect(app.viewStyle("id:demo-cas-main-trigger")!.backgroundColor).toBe("#121213ff");
+  expect(app.viewStyle("id:demo-cas-main-trigger")!.borderColors?.[0]).toBe("#6d6d73ff");
+  expect(app.spanStyle("id:demo-cas-main-value >> text:Asia Pacific / Hong Kong / Hong Kong Island")!.color).toBe("#fafafaff");
+  // Bottom sheet opens drilled to the committed leaf level.
+  await app.press("id:demo-cas-sheet-trigger");
+  await app.waitFor("id:demo-cas-sheet-sheet-content", { timeout: 3000 });
+  await app.wait(220);
+  expect(app.texts("id:demo-cas-sheet-sheet-title")).toEqual(["Select..."]);
+  expect(app.accessibility("id:demo-cas-sheet-back")!.label).toBe("Back");
+  expect(app.accessibility("id:demo-cas-sheet-crumb-all")!.label).toBe("All");
+  expect(app.viewStyle("id:demo-cas-sheet-sheet-opt-hkg-01")!.backgroundColor).toBe("#ffffff1a");
+  await app.press("id:demo-cas-sheet-back");
+  await app.waitUntil(() => app.texts("id:demo-cas-sheet-sheet-panel").join("") === "Hong KongSingaporeTokyo", { timeout: 2500 });
+  await app.press("id:demo-cas-sheet-sheet-opt-sin");
+  await app.waitUntil(() => app.texts("id:demo-cas-sheet-sheet-opt-sin-01") !== undefined && app.shows("id:demo-cas-sheet-sheet-opt-sin-01"), { timeout: 2500 });
+  await app.press("id:demo-cas-sheet-sheet-opt-sin-01");
+  await app.waitUntil(() => app.shows("id:demo-cas-sheet-sheet-content") === false, { timeout: 2500 });
+  expect(app.texts("id:demo-cas-last")).toEqual(["Picked Asia Pacific / Singapore / Marina Bay"]);
+  expect(app.texts("id:demo-cas-sheet-value")).toEqual(["Asia Pacific / Singapore / Marina Bay"]);
+});

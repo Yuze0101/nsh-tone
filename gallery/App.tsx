@@ -167,6 +167,7 @@ import { DateRangePickerDemo } from "./src/demos/date-range-picker";
 import { FieldGroupDemo } from "./src/demos/field-group";
 import { FilterBarDemo } from "./src/demos/filter-bar";
 import { DateTimePickerDemo } from "./src/demos/date-time-picker";
+import { CascaderDemo } from "./src/demos/cascader";
 import {
   ToneApp,
   ToneInput,
@@ -899,6 +900,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Date Time Picker 日期时间选择器" hint="embedded calendar · wheel time columns · 15-min steps · presets · 12h · mobile sheet" width={760}>
             <DateTimePickerDemo />
+          </GalleryCard>
+          <GalleryCard title="Cascader 级联选择器" hint="multi-column hairline panel · click or hover expand · change on select · breadcrumb sheet" width={760}>
+            <CascaderDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
