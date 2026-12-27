@@ -1,3 +1,9 @@
+# STATUS.md — 进度快照
+
+> 每次循环结束必须更新本文件顶部「快照」与「本轮记录」。机器可读进度以 `node scripts/progress.mjs` 为准。
+
+## 快照（更新于 2026-12-27）
+
 - **当前阶段**：P3 剩余模式与表单件 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45 已完成；2026-12-27 起推进 P3；沿用分支 `work/p0`；`animated-icon` 按用户决定不做并移至 P5 最后）
 - **进度**：entries 161/204（116/116 component、P3 pattern 已开始）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，P2 45/45 已完成，P3 2/44（`animated-icon` 移至 P5 最后），总完成 174/222
 - **上一个完成**：`field-group` P3 pattern「表单项分组」——`ToneFieldGroup`（`looks/field-group.ts`：常量 `FIELD_GROUP_SM_BREAKPOINT = 640`、`FIELD_GROUP_GAP = 16`、`FIELD_GROUP_HEADER_GAP = 2`、`FIELD_GROUP_HEADER_PAD_BOTTOM = 10`，纯函数 `resolveFieldGroupColumns(columns, windowWidth)` 与 `fieldGroupLook`：根无边框/无内边距/16pt 间距/禁用 45% 不透明度、`-header` 2pt 间距 + 10pt 底部内边距 + 1pt `tone-border` 底线、15pt/600 `tone-ink` 标题、14pt muted 说明、`-body` 单列或 `display: grid` 两等分 `minmax(0, 1fr)` 轨道 16pt 行列间距；`ui/field-group.tsx`：`role="group"` 根（`accessibleLabel`/`accessibilityLabel`/`aria-label` 或字符串 `legend` 名称、`accessibilityState.disabled`）、仅在 `legend`/`description` 可渲染时显示的标题区（字符串套 token 样式、JSX 原样渲染）、640pt `sm` 断点读 `windowSize().width` 或 `viewportWidth`、`disabled` 通过 `ToneFieldsetContext` 禁用嵌套 `ToneField`/`ToneInput`/`ToneButton` 且继承外层 `ToneFieldset` 锁定；`-header`/`-legend`/`-description`/`-body` 后缀）；测试 4/4、800×760 双色截图、gallery 新卡片与 2 条测试（gallery 视口高度 41000→41500）、`node scripts/tone.mjs audit` 687 文件 0 违规、strict gate 174/222。
