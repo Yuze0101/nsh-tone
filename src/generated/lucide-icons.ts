@@ -11,7 +11,7 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["archive", "arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "folder", "globe", "heart", "house", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["archive", "arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "filter", "folder", "globe", "heart", "house", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "save", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
   "archive": [{"tag":"rect","x":2,"y":3,"width":20,"height":5,"rx":1},{"tag":"path","d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"},{"tag":"path","d":"M10 12h4"}],
@@ -43,6 +43,7 @@ export const LUCIDE_ICONS = {
   "eye": [{"tag":"path","d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"},{"tag":"circle","cx":12,"cy":12,"r":3}],
   "file-diff": [{"tag":"path","d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"},{"tag":"path","d":"M9 10h6"},{"tag":"path","d":"M12 13V7"},{"tag":"path","d":"M9 17h6"}],
   "file-text": [{"tag":"path","d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"},{"tag":"path","d":"M14 2v5a1 1 0 0 0 1 1h5"},{"tag":"path","d":"M10 9H8"},{"tag":"path","d":"M16 13H8"},{"tag":"path","d":"M16 17H8"}],
+  "filter": [{"tag":"path","d":"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"}],
   "folder": [{"tag":"path","d":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"}],
   "globe": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"},{"tag":"path","d":"M2 12h20"}],
   "heart": [{"tag":"path","d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}],
@@ -63,6 +64,7 @@ export const LUCIDE_ICONS = {
   "plug": [{"tag":"path","d":"M12 22v-5"},{"tag":"path","d":"M15 8V2"},{"tag":"path","d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"},{"tag":"path","d":"M9 8V2"}],
   "plus": [{"tag":"path","d":"M5 12h14"},{"tag":"path","d":"M12 5v14"}],
   "refresh-cw": [{"tag":"path","d":"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"},{"tag":"path","d":"M21 3v5h-5"},{"tag":"path","d":"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"},{"tag":"path","d":"M8 16H3v5"}],
+  "save": [{"tag":"path","d":"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"},{"tag":"path","d":"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"},{"tag":"path","d":"M7 3v4a1 1 0 0 0 1 1h7"}],
   "scissors": [{"tag":"circle","cx":6,"cy":6,"r":3},{"tag":"path","d":"M8.12 8.12 12 12"},{"tag":"path","d":"M20 4 8.12 15.88"},{"tag":"circle","cx":6,"cy":18,"r":3},{"tag":"path","d":"M14.8 14.8 20 20"}],
   "search": [{"tag":"path","d":"m21 21-4.34-4.34"},{"tag":"circle","cx":11,"cy":11,"r":8}],
   "send": [{"tag":"path","d":"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"},{"tag":"path","d":"m21.854 2.147-10.94 10.939"}],
