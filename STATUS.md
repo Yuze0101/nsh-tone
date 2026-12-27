@@ -2,20 +2,21 @@
 
 > 每次循环结束必须更新本文件顶部「快照」与「本轮记录」。机器可读进度以 `node scripts/progress.mjs` 为准。
 
-## 快照（更新于 2026-12-27）
+## 快照（更新于 2026-12-28）
 
-- **当前阶段**：P4 生态与交付 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；W-13 Skill 完成（D-183），下一步 `W-16` 发布；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过）
-- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 15/18（W-01..W-15 已完成；P4 余 W-16 发布、W-17 多端验收与 P5 W-18 打磨）；P0 35/35、P1 92/92、P2 45/45、P3 12/44、P4 2/4，总完成 186/222；**剩余可做：3 个 workstream（W-16、W-17、W-18）**
-- **上一个完成**：`W-13` Skill（D-183）—— `skills/nsh-tone/` 自包含包：`SKILL.md` + `SKILL.zh.md`（11 原则、三路径 Triage、安装、CLI/URL 地图、171 组件家族、24 红线、token 速查、配方）、生成器 `scripts/build-skill.mjs` 产出 9 文件（离线 CLI `scripts/tone.mjs` 1.24 MB、references 6 篇、data 2 份）、`build-theme.ts` 新增 `packages/tone/theme/token-values.json`（362 token 全部解析 light/dark/family/source；`TONE_THUMB_SHADOW_TOKENS` 补 2 个缺失 token）、`tests/skill.test.ts` 7/7
-- **下一个**：P4 `W-16` 发布（版本策略 / Git tag / crates.io 存根 / 变更日志）→ `W-17` 多端验收 → P5 `W-18` 打磨
+- **当前阶段**：P4 生态与交付 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；W-13 Skill（D-183）与 W-16 发布（D-184）完成，下一步 `W-17` 多端验收；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过）
+- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 16/18（W-01..W-16 已完成；P4 余 W-17 多端验收与 P5 W-18 打磨）；P0 35/35、P1 92/92、P2 45/45、P3 12/44、P4 3/4，总完成 187/222；**剩余可做：2 个 workstream（W-17、W-18）**
+- **上一个完成**：`W-16` 发布（D-184）—— `CHANGELOG.md`（Keep a Changelog，`[0.1.0] - 2026-12-28`）、`docs/release.md`（版本策略 / Git tag / crates.io 存根 / 10 MiB 上限讨论 / 发版步骤）、`scripts/release.mjs`（`check | stage | tag`，零依赖）、`tests/release.test.ts` 7/7；本地附注 tag `v0.1.0` + 分支 `release/nsh-tonenote`（`git subtree split --prefix=packages/tone`，未推送）；crates.io 存根 crate 实测 415 文件 1.78 MiB（完整包 44.1 MiB 超 10 MiB 上限 → 存根省略 `nsh-tone/fonts/{misans,harmony,oppo}`，保留 latin/system）；随 W-16 修复 nshm 自包含缺陷（`4776828`）：`email.ts` 原越界 import `../../../../../theme/schema/palettes.ts` 改为包内生成 `src/generated/email-palettes.ts`（`scripts/build-theme.ts` 第 10 个生成文件），装成 nshm 后 `nsh check` TS2307 消失
+- **下一个**：P4 `W-17` 多端验收（Windows / Linux / iOS / Android / GPUI / TUI 的降级与巡检）→ P5 `W-18` 打磨
 - **阻塞**：无（33 条 blocked 均为用户裁剪 / 推迟项：32 条 user-cut pattern / editorial-blocks + `animated-icon` user-deferred）
-- **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/`、站点 `https://nsh-tone.nsh.dev` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，186/222 done；33 blocked = 用户裁剪 / 推迟项）
+- **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/`、站点 `https://nsh-tone.nsh.dev` 推进；发布相关的占位 owner/repo、`cargo publish`、推送到远端也等它）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，187/222 done；33 blocked = 用户裁剪 / 推迟项）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
+| W-16 发布 | 2026-12-28 | `CHANGELOG.md`、`scripts/release.mjs`、`docs/release.md`、`tests/release.test.ts`、`packages/tone/src/generated/email-palettes.ts`、`scripts/build-theme.ts`、`packages/tone/src/genui/channels/email.ts`、`docs/packaging.md`、D-184、本地 tag `v0.1.0` + 分支 `release/nsh-tonenote` | P4 workstream：SemVer 策略 + Keep a Changelog；Git tag 走完整包（`release/nsh-tonenote` 分支根即 nshm，附注 tag `v0.1.0`，未推送）；crates.io 存根 crate（10 MiB 上限 → 省略 CJK 三个字体子路径，415 文件 1.78 MiB，`cargo package` 通过）；`cargo publish` 与推送未执行（P-001 仓库未公开）；修复 `email.ts` 越界 import（装成 nshm 后 `nsh check` TS2307）；release 7/7、相关 65/65、文档站 11/11 |
 | W-13 Skill | 2026-12-28 | `skills/nsh-tone/`（`SKILL.md`、`SKILL.zh.md`、`scripts/tone.mjs`、`references/{principles,audit,components,components.zh,tokens,recipes}.md`、`data/{components,tokens}.json`）、`scripts/build-skill.mjs`、`scripts/build-theme.ts`、`theme/schema/semantic.ts`、`packages/tone/theme/token-values.json`、`tests/skill.test.ts`、`docs/skill.md`、D-183 | P4 workstream：自包含 AI skill 包（中英入口页 + 9 个生成文件）；离线 CLI 与仓库 CLI 同源规则/数据（`--list-rules` 一致；在 /tmp 审计仓库 727 文件 0 违规）；`token-values.json` 让 362 token 全部可解析；skill 7/7、theme 7/7、audit-cli 7/7 |
 | W-12 文档站 | 2026-12-28 | `docs-site/`（`astro.config.mjs`、`package.json`、`bun.lock`、`src/`、`player/`、`tests/docs.test.ts`、`.gitignore`）、`scripts/gen-docs.mjs`、`scripts/build-demos.mjs`、`tests/docs-site.test.ts`、`docs/docs-site.md`、`docs/screenshots/docs-site/*.png`（8 张）、D-182 | P4 workstream：Astro 7 静态文档站 zh/en（354 页）；171 组件页含实时 demo iframe（自有 web player，高度/t 主题同步）+ Shiki 源码；每页 `.md` 孪生与 `llms.txt` / `llms-full.txt`；Playground（`nsh-playground.wasm` 编译 TSX，`nsh-tone` import map）；tokens / guide / genui 页；bun test 11/11、node 6/6 |
 | empty-state | 2026-12-28 | `packages/tone/src/looks/empty-state.ts`、`packages/tone/src/ui/empty-state.tsx`、`tests/components/{empty-state.test.tsx,entries/empty-state.tsx}`、`gallery/src/{demos,shots}/empty-state.tsx`、`docs/screenshots/empty-state/{light,dark}.png`（800×560）、`docs/screenshots/gallery/{light,dark}.png`（1100×45660）、`docs-site/src/content/api/empty-state.{zh,en}.md`、D-176 | P3 pattern：ToneEmptyState 无边框空状态卡片（subtle 填充、radii.lg 16pt 连续圆角、24/40 或 compact 16/24 内距、role status/alert/region/none）、40×40 图标盒或 8 种 96×64 Path2D 线稿插画（实时 token 调色板、深色重绘）、15pt/600 标题、14pt muted 描述、操作行；4/4 测试 |
@@ -201,6 +202,16 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-28 — P4 `W-16` 发布完成（D-184）
+- 条目：`W-16` 发布（workstream）→ done；strict gate 186/222 → **187/222**，workstreams 16/18。
+- 新增：`CHANGELOG.md`（Keep a Changelog；`[Unreleased]` + `[0.1.0] - 2026-12-28`，含 Added ×13 组、Known limitations 3 条）、`docs/release.md`（版本策略、Git tag、crates.io 存根与 10 MiB 上限、发版步骤、验证、证据）、`scripts/release.mjs`（`check | stage [--out DIR] [--no-package] | tag [--dry-run] | --version | help`；导出 `checkSource/changelogProblems/checkTag/checkRelease/parseChangelog/escapingImports/stagePackage/packageCrate/runCli`）、`tests/release.test.ts`（7 项）、`packages/tone/src/generated/email-palettes.ts`（`scripts/build-theme.ts` 第 10 个生成文件）、`.gitignore` 增 `dist/`；文档更新 `docs/packaging.md`、`packages/tone/README.md`（Releasing）、`tests/README.md`、`docs/genui.md`、`docs-site/src/content/pages/genui.zh.md`、`docs/decisions.md`（D-184 + W-14 修正注）。
+- 发布机制：库版本唯一事实源 `packages/tone/nsh.json` `version` `0.1.0`；Git tag 为附注 tag `v<version>`，打在 `release/nsh-tonenote` 分支（`git subtree split --prefix=packages/tone HEAD` 的提交，根即 nshm），本地已建（未推送；仓库无 remote）。crates.io 存根 crate 由 `release.mjs stage` 在 `dist/nsh-tone-crate/`（gitignore）生成：受版本控制文件去掉 `nsh-tone/fonts/{misans,harmony,oppo}` 与 6 个 CJK 源文件，保留 `fonts/latin`、`fonts/system`，加 `Cargo.toml` + 空 `src/lib.rs`（无 `native_module`）。
+- 实测：完整包 `cargo package` 422 文件 44.1 MiB 压缩 / 61.2 MiB 解压（CJK 字体 base64 模块 ~43 MiB 压缩）→ 超 crates.io 默认 10 MiB 上限（`crates.io` `publish_limits.rs` `upload_size = 10 * 1024 * 1024`）；存根 crate 415 文件 1.78 MiB（1,862,175 B）压缩，`cargo package` 通过。`git subtree split` → 本地裸仓（推 `release/nsh-tonenote`→`main` + `v0.1.0`）→ 临时应用 `NSH_HOME=<tmp> nsh add file://…` 安装 `nsh-tone 0.1.0`（12 子路径）→ `nsh check` + `nsh test`（`ToneApp`/`ToneButton`/`ToneIcon`/`genui.toneRegistry` 59/`behaviors`/`charts`/`fonts`）1/1 通过；解包存根目录 `nsh add --path` 后同样 1/1 通过（9 子路径）。
+- 随 W-16 发现并修复的缺陷（提交 `4776828 fix(package): generate email channel palettes inside the nshm`）：`packages/tone/src/genui/channels/email.ts` 原 `import … from "../../../../../theme/schema/palettes.ts"` 越出 `packages/tone/`——仓库内 `nsh check` 正常，但 nshm 装到 `~/.nsh/nshms` 后包外文件不存在，`nsh check` 报 TS2307 `Cannot find module '../../../../../theme/schema/palettes.ts'`（半成品物被停在半路：只剩 email 一处越界 import）。修法：`build-theme.ts` 生成 `src/generated/email-palettes.ts`（sand 画布 light/dark + `TONE_DEFAULT_ACCENT_SCHEMA` light/dark + `TONE_STATUS_SCHEMA`，自带接口类型、无 import），`email.ts` 改指 `../../generated/email-palettes.ts`；`release.mjs check` 与 `tests/release.test.ts` 守卫「包内无越界相对 import」。`docs/genui.md`、`docs-site/src/content/pages/genui.zh.md` 同步并 `bun run build` 重建（354 页，bun test 11/11）。
+- 提交：`4776828 fix(package): generate email channel palettes inside the nshm`、`660647d feat(release): add version policy, CHANGELOG and release helper with carrier crate`；本地 tag `v0.1.0` → `d6f33fb`（`release/nsh-tonenote` 分支同）。
+- 验证：`tests/release.test.ts` 7/7；`node scripts/release.mjs check` 通过；合并 Node 套件（package/theme/genui-channels/skill/audit-cli/docs-site/fonts/gallery + release）65/65；`tests/package-check` `nsh check` + `nsh test` 1/1；`tests/genui-check`、`gallery` `nsh check` 通过；`build-theme --check`（10 文件）、`build-skill --check`、`gen-docs --check`、`build-fonts --check` 通过；`node scripts/tone.mjs audit` 727 文件 0 违规；文档站 `bun run build` 354 页、`bun test tests` 11/11。
+- 未做/留给后续：`cargo publish` 与推送 tag/分支（仓库未公开、P-001 占位名）；从 crates.io 单独分发 CJK 字体（独立 nshm，未纳入）；macOS 原生验收截图与多端矩阵（W-17）。
 
 ### 2026-12-28 — P4 `W-13` Skill 完成（D-183）
 - 条目：`W-13` Skill（workstream）→ done；strict gate 185/222 → **186/222**，workstreams 15/18。
