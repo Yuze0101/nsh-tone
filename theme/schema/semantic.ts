@@ -97,6 +97,24 @@ export const TONE_SECONDARY_SCHEMA = {
   dark: { secondary: "#222225", hover: "#2d2d32", ink: "#fafafa" },
 } as const;
 
+/**
+ * Thumb shadow tokens literal in Tone's `build-tokens.ts` / `01-tokens.generated.css`
+ * (not part of the elevation schema). Kept here so every manifest token resolves.
+ */
+export const TONE_THUMB_SHADOW_TOKENS = {
+  light: {
+    controlThumbShadow: "0 1px 2px rgba(9, 9, 11, 0.09), 0 0.5px 1px rgba(9, 9, 11, 0.05)",
+    switchThumbCheckedShadow:
+      "0 1px 2.5px rgba(9, 9, 11, 0.22), 0 0.5px 1px rgba(9, 9, 11, 0.12), 0 0 0 0.5px rgba(9, 9, 11, 0.08), inset 0 0.5px 0 rgba(255, 255, 255, 0.92)",
+  },
+  dark: {
+    controlThumbShadow: "0 1px 3px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09)",
+    switchThumbCheckedShadow:
+      "0 1px 2.5px rgba(0, 0, 0, 0.28), 0 0.5px 1px rgba(0, 0, 0, 0.16), inset 0 0.5px 0 rgba(255, 255, 255, 0.14)",
+  },
+} as const;
+
+
 export interface ToneChartSeriesTokens {
   chart1: string;
   chart2: string;

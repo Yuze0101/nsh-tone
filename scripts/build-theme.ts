@@ -49,6 +49,7 @@ import {
   TONE_STATUS_SCHEMA,
   TONE_STATUS_SEED_SCHEMA,
   TONE_SWITCH_SCHEMA,
+  TONE_THUMB_SHADOW_TOKENS,
   TONE_TYPOGRAPHY_SCHEMA,
   TONE_WEIGHT_SCHEMA,
   TONE_Z_INDEX_SCHEMA,
@@ -67,6 +68,7 @@ const PRESETS_FILE = join(ROOT, "packages/tone/src/generated/theme-presets.ts");
 const BASE_THEME_FILE = join(ROOT, "packages/tone/src/generated/base-theme.ts");
 const FINISHES_FILE = join(ROOT, "packages/tone/src/generated/finishes-data.ts");
 const MOTION_FILE = join(ROOT, "packages/tone/src/generated/motion-data.ts");
+const TOKEN_VALUES_FILE = join(OUT_DIR, "token-values.json");
 
 export const SOURCE = {
   tone: "realchendahuang/tonenote@95cdb924accd12f6c476fc4a340bee9fd6238240",
@@ -701,6 +703,176 @@ function computeCoverage(
   return out;
 }
 
+
+/** `shadowXs` → `shadow-xs`, `shadowLg` → `shadow-lg`, `barBg` → `bar-bg`. */
+function kebabKey(key: string): string {
+  return key.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
+/** Follow `var(--x)` chains up to 6 deep inside one appearance's colour map. */
+function resolveColourChain(value: string, vars: ColorMap): string {
+  let out = value;
+  for (let i = 0; i < 6; i++) {
+    const m = /^var\(--([a-z0-9-]+)\)$/.exec(out.trim());
+    if (!m) break;
+    const next = vars[m[1]!];
+    if (next === undefined) break;
+    out = next;
+  }
+  return out;
+}
+
+type TokenFamily = "color" | "typography" | "motion" | "elevation" | "glass" | "layout";
+
+export interface ToneTokenValue {
+  light: string | number;
+  dark: string | number;
+  family: TokenFamily;
+  /** Where the value is authored: theme colour, theme number, tailwind scale, schema or finishes. */
+  source: string;
+}
+
+function tokenFamily(name: string, isColour: boolean): TokenFamily {
+  if (isColour) return "color";
+  if (/^tone-(?:font-|text-|leading-|tracking-|weight-|ui-font-size)/.test(name)) return "typography";
+  if (/^tone-(?:dur-|ease-|press-scale|page-travel|marquee-duration)/.test(name)) return "motion";
+  if (/^tone-(?:shadow|bevel|specular-top|input-trough|control-thumb-shadow|switch-thumb-checked-shadow)/.test(name)) return "elevation";
+  if (/^tone-glass-/.test(name)) return "glass";
+  return "layout";
+}
+
+/**
+ * Resolves every manifest token (`--tone-*`) to its concrete light/dark value,
+ * including the ones that live outside `tone.theme.json` (elevation/glass
+ * finishes, Tailwind ease/leading/tracking scales, responsive formulas, fonts).
+ * Written to `packages/tone/theme/token-values.json` for the CLI and skill.
+ */
+function buildTokenValues(
+  tokens: string[],
+  light: ColorMap,
+  dark: ColorMap,
+  theme: Record<string, string | number>,
+  tailwind: TailwindLike
+): { tokens: Record<string, ToneTokenValue>; unresolved: string[] } {
+  const scales = tailwind as Record<string, Record<string, unknown>>;
+  // Elevation keys → token names.
+  const elevation: Record<string, { light: string; dark: string }> = {};
+  for (const polarity of ["light", "dark"] as const) {
+    const el = TONE_ELEVATION_SCHEMA[polarity] as unknown as Record<string, string>;
+    for (const key of Object.keys(el)) {
+      const name = `tone-${kebabKey(key)}`;
+      elevation[name] = elevation[name] ?? { light: el[key]!, dark: el[key]! };
+      elevation[name]![polarity] = el[key]!;
+    }
+  }
+  // Glass schema keys → token names (fill/shadow tokens live in finishes).
+  const glass: Record<string, { light: string; dark: string }> = {};
+  for (const polarity of ["light", "dark"] as const) {
+    const g = TONE_GLASS_SCHEMA[polarity] as unknown as Record<string, unknown>;
+    for (const key of Object.keys(g)) {
+      if (key === "clarity") continue;
+      const v = g[key];
+      if (typeof v === "string") {
+        const name = `tone-glass-${kebabKey(key)}`;
+        glass[name] = glass[name] ?? { light: v, dark: v };
+        glass[name]![polarity] = v;
+      } else if (v && typeof v === "object") {
+        for (const sub of Object.keys(v as Record<string, unknown>)) {
+          const sv = (v as Record<string, unknown>)[sub];
+          if (typeof sv !== "string") continue;
+          const name = `tone-glass-${kebabKey(key)}-${kebabKey(sub)}`;
+          glass[name] = glass[name] ?? { light: sv, dark: sv };
+          glass[name]![polarity] = sv;
+        }
+      }
+    }
+  }
+  const out: Record<string, ToneTokenValue> = {};
+  const unresolved: string[] = [];
+  for (const name of tokens) {
+    if (name in light && name in dark) {
+      out[name] = {
+        light: resolveColourChain(light[name]!, light),
+        dark: resolveColourChain(dark[name]!, dark),
+        family: "color",
+        source: "theme color",
+      };
+      continue;
+    }
+    if (name in theme) {
+      out[name] = { light: theme[name]!, dark: theme[name]!, family: tokenFamily(name, false), source: "theme value" };
+      continue;
+    }
+    const suffix = name.slice("tone-".length);
+    const fontKey = `font-${suffix.slice("font-".length)}`;
+    if (suffix.startsWith("font-") && fontKey in theme) {
+      out[name] = { light: theme[fontKey]!, dark: theme[fontKey]!, family: "typography", source: "theme font" };
+      continue;
+    }
+    let m: RegExpExecArray | null;
+    if ((m = /^ease-(.+)$/.exec(suffix)) && Array.isArray(scales.ease?.[m[1]!])) {
+      const v = `cubic-bezier(${(scales.ease![m[1]!] as number[]).join(", ")})`;
+      out[name] = { light: v, dark: v, family: "motion", source: "tailwind ease" };
+      continue;
+    }
+    if ((m = /^leading-(.+)$/.exec(suffix)) && scales.leading?.[m[1]!] !== undefined) {
+      const v = scales.leading[m[1]!] as number;
+      out[name] = { light: v, dark: v, family: "typography", source: "tailwind leading" };
+      continue;
+    }
+    if ((m = /^tracking-(.+)$/.exec(suffix)) && scales.tracking?.[m[1]!] !== undefined) {
+      const v = `${scales.tracking[m[1]!] as number}em`;
+      out[name] = { light: v, dark: v, family: "typography", source: "tailwind tracking" };
+      continue;
+    }
+    if ((m = /^text-display-(.+)$/.exec(suffix))) {
+      const v = (TONE_TYPOGRAPHY_SCHEMA.displayText as Record<string, string>)[m[1]!];
+      if (v !== undefined) {
+        out[name] = { light: v, dark: v, family: "typography", source: "responsive display formula" };
+        continue;
+      }
+    }
+    if (suffix in TONE_RESPONSIVE_REFERENCE) {
+      const v = (TONE_RESPONSIVE_REFERENCE as Record<string, string>)[suffix]!;
+      out[name] = { light: v, dark: v, family: "layout", source: "responsive reference" };
+      continue;
+    }
+    if (suffix === "corner-shape") {
+      const v = TONE_RADIUS_PRESET_SCHEMA.md.cornerShape;
+      out[name] = { light: v, dark: v, family: "layout", source: "radius preset (md)" };
+      continue;
+    }
+    if (name in elevation) {
+      out[name] = { light: elevation[name]!.light, dark: elevation[name]!.dark, family: "elevation", source: "elevation finishes" };
+      continue;
+    }
+    if (name in glass) {
+      out[name] = { light: glass[name]!.light, dark: glass[name]!.dark, family: "glass", source: "glass finishes" };
+      continue;
+    }
+    if (name === "tone-control-thumb-shadow") {
+      out[name] = {
+        light: TONE_THUMB_SHADOW_TOKENS.light.controlThumbShadow,
+        dark: TONE_THUMB_SHADOW_TOKENS.dark.controlThumbShadow,
+        family: "elevation",
+        source: "thumb shadow finishes",
+      };
+      continue;
+    }
+    if (name === "tone-switch-thumb-checked-shadow") {
+      out[name] = {
+        light: TONE_THUMB_SHADOW_TOKENS.light.switchThumbCheckedShadow,
+        dark: TONE_THUMB_SHADOW_TOKENS.dark.switchThumbCheckedShadow,
+        family: "elevation",
+        source: "thumb shadow finishes",
+      };
+      continue;
+    }
+    unresolved.push(name);
+  }
+  return { tokens: out, unresolved };
+}
+
 export function buildTheme() {
   // 1. Schema invariants (same validator as Tone's build-tokens.ts).
   const validation = validateToneTokenSchema();
@@ -752,6 +924,10 @@ export function buildTheme() {
   // 4. Coverage of every Tone token name (theme, tailwind scale, or explicit exclusion).
   const manifest = readTokenManifest();
   const coverage = computeCoverage(manifest, themeSection, light, dark, tailwind);
+  const tokenValues = buildTokenValues(manifest.tokens, sortedLight, sortedDark, themeSection, tailwind);
+  if (tokenValues.unresolved.length > 0) {
+    throw new Error(`unresolved Tone tokens: ${tokenValues.unresolved.join(", ")}`);
+  }
   const byDestination: Record<string, number> = {};
   for (const c of coverage) byDestination[c.destination] = (byDestination[c.destination] ?? 0) + 1;
   const excluded = coverage
@@ -869,6 +1045,8 @@ export function buildTheme() {
       [BASE_THEME_FILE]: baseThemeTs,
       [FINISHES_FILE]: finishesTs,
       [MOTION_FILE]: motionTs,
+      [TOKEN_VALUES_FILE]:
+        JSON.stringify({ source: SOURCE.tone, count: Object.keys(tokenValues.tokens).length, tokens: tokenValues.tokens }, null, 2) + "\n",
     } as Record<string, string>,
   };
 }

@@ -1281,9 +1281,15 @@ function parseTsv(file) {
   });
 }
 
-export function sliceTokens(query, { limit } = {}) {
+export function sliceTokens(query, { limit, family } = {}) {
   const theme = JSON.parse(readFileSync(join(ROOT, "packages/tone/theme/tone.theme.json"), "utf8"));
   const names = JSON.parse(readFileSync(join(ROOT, "theme/schema/tone-token-names.json"), "utf8")).tokens;
+  let values = {};
+  try {
+    values = JSON.parse(readFileSync(join(ROOT, "packages/tone/theme/token-values.json"), "utf8")).tokens ?? {};
+  } catch {
+    values = {};
+  }
   let match;
   if (query === undefined || query === null || query === "") {
     match = () => true;
@@ -1300,13 +1306,19 @@ export function sliceTokens(query, { limit } = {}) {
   const vars = theme.cssVars ?? {};
   let rows = names
     .filter(match)
-    .map((name) => ({
-      name,
-      cssVar: `--${name}`,
-      light: vars.light?.[name] ?? vars.theme?.[name],
-      dark: vars.dark?.[name] ?? vars.theme?.[name],
-      theme: vars.theme?.[name],
-    }));
+    .map((name) => {
+      const tv = values[name];
+      return {
+        name,
+        cssVar: `--${name}`,
+        light: vars.light?.[name] ?? vars.theme?.[name] ?? tv?.light,
+        dark: vars.dark?.[name] ?? vars.theme?.[name] ?? tv?.dark,
+        theme: vars.theme?.[name],
+        family: tv?.family,
+        source: tv?.source,
+      };
+    })
+    .filter((row) => !family || row.family === family);
   if (limit && Number.isFinite(Number(limit)) && Number(limit) > 0) rows = rows.slice(0, Number(limit));
   return rows;
 }
