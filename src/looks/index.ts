@@ -163,3 +163,4 @@ export * from "./bottom-tab-bar";
 
 export * from "./floating-dock";
 export * from "./action-sheet";
+export * from "./swipe-row";
