@@ -123,6 +123,16 @@ embedded WOFF2 base64 + runtime `registerFont` (D-020).
   `--force`, `--dependency <dir>`, `--no-dependency`, `--no-scaffold`,
   `--dry-run`, `--json`.
 
+## Releasing
+
+`nsh.json` `version` is the library's semver source of truth; the Git tag is
+`v<version>` (annotated, on the `release/nsh-tonenote` subtree branch whose root
+is this package). `node scripts/release.mjs check | tag | stage` verifies and
+builds the releases: the full Git tag (Latin + bundled CJK font subpaths) and
+the crates.io carrier crate (Cargo.toml + empty `src/lib.rs`; omits
+`nsh-tone/fonts/{misans,harmony,oppo}` to fit crates.io's 10 MiB `.crate`
+limit). See `docs/release.md` and `CHANGELOG.md`.
+
 ## Verification
 
 ```sh
