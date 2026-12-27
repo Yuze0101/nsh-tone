@@ -5557,3 +5557,138 @@ test("swipe-row demo dark scheme: dark cards, accent / destructive action tones 
   expect(app.viewStyle("id:demo-srow-row-1-leading-action-read")!.backgroundColor).toBe("#ffffff13");
   expect(app.spanStyle("id:demo-srow-row-1-leading-action-read >> text:Read >> nth=0").color).toBe("#fafafaff");
 });
+
+test("pull-refresh demo: short pull springs back, pull past threshold refreshes, header Sync button, button/locale/disabled toggles", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 40100, platform: "linux" });
+  await app.waitFor("id:demo-pull", { timeout: 5000 });
+  await app.wait(300);
+  const status = () => app.texts("id:demo-pull-status")[0];
+  const pullLabel = () => app.texts("id:demo-pull-pr-indicator-label")[0];
+  // Touch deltas are in the list's scroll viewport frame: 30/70 stays below the 64pt threshold, 60/120/190 crosses it.
+  const touch = (deltas: number[], lift = true) => {
+    const actions: any[] = [{ type: "down", target: "id:demo-pull-pr-scroll", position: { x: 150, y: 20 } }];
+    for (const d of deltas) {
+      actions.push({ type: "move", position: { x: 150, y: 20 + d } });
+      actions.push({ type: "pause", duration: 60 });
+    }
+    actions.push({ type: "pause", duration: 150 });
+    if (lift) actions.push({ type: "up" });
+    return app.touch([{ id: 1, actions }]);
+  };
+  // Static: card 384 wide; the pull frame is 382 wide (1pt card border) and its list viewport is 168 tall.
+  const card = app.layout("id:demo-pull-card")!;
+  expect(card.width).toBe(384);
+  const pr = app.layout("id:demo-pull-pr")!;
+  expect(pr).toMatchObject({ x: card.x + 1, width: 382, height: 168 });
+  expect(app.texts("id:demo-pull-heading")).toEqual(["Workspace Sync"]);
+  expect(app.texts("id:demo-pull-status")).toEqual(["en · refreshing:false · pulls:0 · rows:3"]);
+  expect(app.texts("id:demo-pull-pr-indicator-label")).toEqual(["Pull to refresh"]);
+  expect(app.texts("id:demo-pull-row-1")).toEqual(["docs-sync · HKG"]);
+  // Fallback refresh button is collapsed (sr-only) at rest.
+  expect(app.layout("id:demo-pull-pr-refresh")!.width).toBe(1);
+  expect(app.viewStyle("id:demo-pull-pr-refresh")!.opacity).toBe(0);
+
+  // Short pull (damped ≈ 38.8 < 64): the copy stays "Pull to refresh"; lifting without a refresh call leaves the list at rest.
+  await touch([30, 70], false);
+  await app.wait(100);
+  expect(pullLabel()).toBe("Pull to refresh");
+  await app.touch([{ id: 1, actions: [{ type: "up" }] }]);
+  await app.wait(400);
+  expect(pullLabel()).toBe("Pull to refresh");
+  expect(status()).toBe("en · refreshing:false · pulls:0 · rows:3");
+  expect(app.texts("id:demo-pull-row-1")).toEqual(["docs-sync · HKG"]);
+
+  // Pull past the threshold: the copy switches to "Release to refresh" while held; releasing runs the 550ms refresh,
+  // prepending "sync-#4 · 46 workspaces" and dropping the oldest row (3 rows kept), then returns to idle.
+  await touch([60, 120, 190], false);
+  expect(pullLabel()).toBe("Release to refresh");
+  await app.touch([{ id: 1, actions: [{ type: "up" }] }]);
+  await app.waitUntil(() => status() === "en · refreshing:false · pulls:1 · rows:3", { timeout: 4000 });
+  expect(app.texts("id:demo-pull-row-4")).toEqual(["sync-#4 · 46 workspaces"]);
+  expect(app.layout("id:demo-pull-row-3")).toBeNull();
+  expect(pullLabel()).toBe("Pull to refresh");
+  expect(app.layout("id:demo-pull-pr-spinner")).toBeNull();
+  expect(app.enabled("id:demo-pull-sync")).toBe(true);
+
+  // Locale zh: status prefix, heading, copy 下拉刷新 and the collapsed fallback button's name 刷新内容.
+  await app.press("id:demo-pull-locale");
+  await app.wait(200);
+  expect(status()).toBe("zh · refreshing:false · pulls:1 · rows:3");
+  expect(app.texts("id:demo-pull-heading")).toEqual(["工作区同步流"]);
+  expect(pullLabel()).toBe("下拉刷新");
+  expect(app.accessibility("id:demo-pull-pr-refresh")).toMatchObject({ role: "button", label: "刷新内容" });
+
+  // Header Sync (刷新) button drives the same list refresh (pulls:2, sync-#5 prepended).
+  await app.press("id:demo-pull-sync");
+  await app.waitUntil(() => status() === "zh · refreshing:false · pulls:2 · rows:3", { timeout: 4000 });
+  expect(app.texts("id:demo-pull-row-5")).toEqual(["sync-#5 · 46 workspaces"]);
+  expect(app.layout("id:demo-pull-row-4")).not.toBeNull();
+  expect(app.layout("id:demo-pull-row-5")).not.toBeNull();
+  expect(pullLabel()).toBe("下拉刷新");
+
+  // Show refresh button: the button sits in flow above the scroll viewport, 13pt/500 label 刷新内容; the scroll moves down.
+  const scrollBefore = app.layout("id:demo-pull-pr-scroll")!;
+  await app.press("id:demo-pull-button-toggle");
+  await app.wait(200);
+  const shown = app.layout("id:demo-pull-pr-refresh")!;
+  expect(shown.width).toBeGreaterThan(60);
+  expect(shown.height).toBeGreaterThan(20);
+  expect(shown.y + shown.height).toBeLessThanOrEqual(app.layout("id:demo-pull-pr-scroll")!.y);
+  expect(app.layout("id:demo-pull-pr-scroll")!.y).toBeGreaterThan(scrollBefore.y);
+  expect(app.texts("id:demo-pull-pr-refresh")).toEqual(["刷新内容"]);
+  expect(app.spanStyle("id:demo-pull-pr-refresh >> text:刷新内容 >> nth=0").fontWeight).toBe(500);
+  // Pressing the visible refresh button runs the refresh (pulls:3, sync-#6).
+  await app.press("id:demo-pull-pr-refresh");
+  await app.waitUntil(() => status() === "zh · refreshing:false · pulls:3 · rows:3", { timeout: 4000 });
+  expect(app.texts("id:demo-pull-row-6")).toEqual(["sync-#6 · 46 workspaces"]);
+
+  // Disabled: both the header Sync button and the visible refresh button refuse.
+  await app.press("id:demo-pull-disabled-toggle");
+  await app.wait(200);
+  expect(app.enabled("id:demo-pull-sync")).toBe(false);
+  expect(app.enabled("id:demo-pull-pr-refresh")).toBe(false);
+  expect(app.viewStyle("id:demo-pull-pr-refresh")!.opacity).toBeCloseTo(0.45, 2);
+  let refused = "";
+  try {
+    await app.press("id:demo-pull-pr-refresh");
+  } catch (e) {
+    refused = String((e as { code?: string }).code ?? e);
+  }
+  expect(refused).toBe("ERR_NSH_TEST_DISABLED");
+  // Touch pull while disabled is refused.
+  await touch([60, 120, 190]);
+  await app.wait(700);
+  expect(status()).toBe("zh · refreshing:false · pulls:3 · rows:3");
+  expect(pullLabel()).toBe("下拉刷新");
+  await app.press("id:demo-pull-disabled-toggle");
+  await app.wait(200);
+  expect(app.enabled("id:demo-pull-pr-refresh")).toBe(true);
+}, 90000);
+
+test("pull-refresh demo dark scheme: dark card, dark refresh button and indicator copy", async () => {
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 40100, platform: "linux" });
+  await app.waitFor("id:demo-pull", { timeout: 5000 });
+  await app.wait(300);
+  const card = app.viewStyle("id:demo-pull-card")!;
+  expect(card.backgroundColor).toBe("#171719ff");
+  expect(card.borderColors).toEqual(["#262629ff", "#262629ff", "#262629ff", "#262629ff"]);
+  expect(card.cornerRadii).toEqual([22, 22, 22, 22]);
+  // Indicator copy in dark: secondary muted #b4b4baff, 13pt/500.
+  const ind = app.spanStyle("id:demo-pull-pr-indicator-label >> text:Pull to refresh");
+  expect(ind.color).toBe("#b4b4baff");
+  expect(ind.fontWeight).toBe(500);
+  // Header subtle row in dark + row text ink #fafafaff.
+  expect(app.viewStyle("id:demo-pull-header")!.backgroundColor).toBe("#121213ff");
+  expect(app.spanStyle("id:demo-pull-row-1 >> text:docs-sync · HKG").color).toBe("#fafafaff");
+  // Show the refresh button: surface fill #171719ff, 1pt #262629ff border, ink #fafafaff label.
+  await app.press("id:demo-pull-button-toggle");
+  await app.wait(200);
+  const btn = app.viewStyle("id:demo-pull-pr-refresh")!;
+  expect(btn.backgroundColor).toBe("#171719ff");
+  expect(btn.borderColors).toEqual(["#262629ff", "#262629ff", "#262629ff", "#262629ff"]);
+  expect(btn.cornerRadii).toEqual([10, 10, 10, 10]);
+  const label = app.spanStyle("id:demo-pull-pr-refresh >> text:Refresh content >> nth=0");
+  expect(label.color).toBe("#fafafaff");
+  expect(label.fontSize).toBe(13);
+  expect(label.fontWeight).toBe(500);
+});

@@ -161,6 +161,7 @@ import { BottomTabBarDemo } from "./src/demos/bottom-tab-bar";
 import { FloatingDockDemo } from "./src/demos/floating-dock";
 import { ActionSheetDemo } from "./src/demos/action-sheet";
 import { SwipeRowDemo } from "./src/demos/swipe-row";
+import { PullRefreshDemo } from "./src/demos/pull-refresh";
 import {
   ToneApp,
   ToneInput,
@@ -875,6 +876,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Swipe Row 滑动操作行" hint="swipe to reveal actions · leading and trailing rails · toned actions · sibling close · keyboard" width={760}>
             <SwipeRowDemo />
+          </GalleryCard>
+          <GalleryCard title="Pull Refresh 下拉刷新" hint="damped pull-to-refresh · custom indicator · refresh button · keyboard-revealed fallback · disabled" width={760}>
+            <PullRefreshDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

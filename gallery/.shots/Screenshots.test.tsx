@@ -2489,3 +2489,19 @@ test("swipe-row dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/swipe-row/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("pull-refresh light screenshot", async () => {
+  const app = await open("../src/shots/pull-refresh.tsx", { colorScheme: "light", width: 800, height: 430 });
+  await app.waitFor("text:TonePullRefresh", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/pull-refresh/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("pull-refresh dark screenshot", async () => {
+  const app = await open("../src/shots/pull-refresh.tsx", { colorScheme: "dark", width: 800, height: 430 });
+  await app.waitFor("text:TonePullRefresh", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/pull-refresh/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
