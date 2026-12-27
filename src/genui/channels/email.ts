@@ -2,8 +2,9 @@
  * Email Inline-CSS safe static HTML compiler (`theme: "light" | "dark"`).
  *
  * Single-source palette guarantee:
- * - Directly imports Pure Architectural Neutral canvas & semantic status palettes from
- *   `theme/schema/palettes.ts` (zero hand-typed color drift).
+ * - Reads the Pure Architectural Neutral canvas & semantic status palettes from
+ *   `src/generated/email-palettes.ts` (emitted by `scripts/build-theme.ts` from
+ *   `theme/schema/palettes.ts`; zero hand-typed color drift, and inside the nshm).
  * - Strictly honors Tone polarity discipline (`onPrimary` on inverting primary,
  *   `onSolid` on non-inverting status surfaces).
  *
@@ -15,13 +16,12 @@
  */
 
 import {
-  TONE_DEFAULT_ACCENT_SCHEMA,
-  TONE_SAND_CANVAS_SCHEMA,
-  TONE_STATUS_SCHEMA,
-  type ToneSchemaCanvasPolarity,
-  type ToneStatusGroupTokens,
-  type ToneStatusPolaritySchema,
-} from "../../../../../theme/schema/palettes.ts";
+  TONE_EMAIL_PALETTES,
+  type ToneEmailAccentPalette,
+  type ToneEmailCanvasPalette,
+  type ToneEmailStatusGroupTokens,
+  type ToneEmailStatusPolarity,
+} from "../../generated/email-palettes.ts";
 import { isPlainObject, type ToneResolvedNode, type ToneSpec } from "../core/index.ts";
 import {
   asNumber,
@@ -68,9 +68,9 @@ export interface EmailCompileOptions extends ToneChannelCompileOptions {
 
 interface EmailPalette {
   readonly theme: ToneChannelTheme;
-  readonly canvas: ToneSchemaCanvasPolarity;
-  readonly status: ToneStatusPolaritySchema;
-  readonly accent: (typeof TONE_DEFAULT_ACCENT_SCHEMA)[ToneChannelTheme];
+  readonly canvas: ToneEmailCanvasPalette;
+  readonly status: ToneEmailStatusPolarity;
+  readonly accent: ToneEmailAccentPalette;
 }
 
 const FONT_SANS =
@@ -81,16 +81,16 @@ const FONT_MONO =
 export function getEmailThemePalette(theme: ToneChannelTheme = "light"): EmailPalette {
   return {
     theme,
-    canvas: TONE_SAND_CANVAS_SCHEMA[theme],
-    status: TONE_STATUS_SCHEMA[theme],
-    accent: TONE_DEFAULT_ACCENT_SCHEMA[theme],
+    canvas: TONE_EMAIL_PALETTES.canvas[theme],
+    status: TONE_EMAIL_PALETTES.status[theme],
+    accent: TONE_EMAIL_PALETTES.accent[theme],
   };
 }
 
 function resolveStatusTokens(
   palette: EmailPalette,
   tone: string | undefined
-): ToneStatusGroupTokens | null {
+): ToneEmailStatusGroupTokens | null {
   switch (tone) {
     case "success":
       return palette.status.success;
