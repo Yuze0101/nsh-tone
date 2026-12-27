@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 40600 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 41000 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 40600 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 41000 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2519,5 +2519,23 @@ test("desktop-titlebar dark screenshot", async () => {
   await app.waitFor("text:ToneDesktopTitlebar", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/desktop-titlebar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("date-range-picker light screenshot", async () => {
+  const app = await open("../src/shots/date-range-picker.tsx", { colorScheme: "light", width: 800, height: 500 });
+  await app.waitFor("text:ToneDateRangePicker", { timeout: 10000 });
+  await app.waitFor("text:Select Date Range", { timeout: 10000 }).catch(() => undefined);
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/date-range-picker/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("date-range-picker dark screenshot", async () => {
+  const app = await open("../src/shots/date-range-picker.tsx", { colorScheme: "dark", width: 800, height: 500 });
+  await app.waitFor("text:ToneDateRangePicker", { timeout: 10000 });
+  await app.waitFor("text:Select Date Range", { timeout: 10000 }).catch(() => undefined);
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/date-range-picker/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
