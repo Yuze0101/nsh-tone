@@ -2475,3 +2475,17 @@ test("action-sheet dark screenshot", async () => {
   const png = await app.screenshot("docs/screenshots/action-sheet/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
+
+test("swipe-row light screenshot", async () => {
+  const app = await open("../src/shots/swipe-row.tsx", { colorScheme: "light", width: 800, height: 478 });
+  await app.waitFor("text:ToneSwipeRow", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/swipe-row/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("swipe-row dark screenshot", async () => {
+  const app = await open("../src/shots/swipe-row.tsx", { colorScheme: "dark", width: 800, height: 478 });
+  await app.waitFor("text:ToneSwipeRow", { timeout: 10000 });
+  const png = await app.screenshot("docs/screenshots/swipe-row/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});

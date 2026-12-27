@@ -5431,3 +5431,129 @@ test("action-sheet demo dark scheme: dark paper, border-strong edge, dark group 
   expect(app.spanStyle("id:demo-acts-contained-title >> text:File actions >> nth=0").color).toBe("#fafafaff");
   expect(app.spanStyle("id:demo-acts-contained-action-delete-label >> text:Delete permanently >> nth=0").color).toBe("#ff9592ff");
 });
+
+test("swipe-row demo: open row actions, sibling close, remove/empty/restore, locale and reset", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 40100, platform: "linux" });
+  await app.waitFor("id:demo-srow", { timeout: 3000 });
+  await app.wait(300);
+  // Closed at rest: stage 372 wide, three rows, count 3 / 3, status line.
+  expect(app.texts("id:demo-srow-count")).toEqual(["3 / 3"]);
+  expect(app.texts("id:demo-srow-status")).toEqual(["en · opened:- · last:none"]);
+  expect(b(app.layout("id:demo-srow-stage"))!.slice(2)).toEqual([372, 259]);
+  expect(app.layout("id:demo-srow-row-1-trailing")).not.toBeNull();
+  expect(app.accessibility("id:demo-srow-row-1-trailing")).toBeNull();
+  // Swipe row 1 open by drag: trailing rail (Pin accent + Remove destructive) is revealed and a11y-exposed.
+  await app.dragAndHold("id:demo-srow-row-1-foreground", { x: -100, y: 0 });
+  await app.wait(100);
+  await app.drop();
+  await app.wait(500);
+  expect(app.accessibility("id:demo-srow-row-1-trailing")).toMatchObject({
+    children: [
+      { role: "button", label: "Pin", disabled: false },
+      { role: "button", label: "Remove", disabled: false },
+    ],
+  });
+  expect(app.viewStyle("id:demo-srow-row-1-action-pin")!.backgroundColor).toBe("#09090bff");
+  expect(app.viewStyle("id:demo-srow-row-1-action-delete")!.backgroundColor).toBe("#ce2d32ff");
+  expect(app.texts("id:demo-srow-status")[0]).toContain("opened:1:right");
+  // Swipe row 2 open: sibling auto-close row 1.
+  await app.dragAndHold("id:demo-srow-row-2-foreground", { x: -100, y: 0 });
+  await app.wait(100);
+  await app.drop();
+  await app.wait(500);
+  expect(app.accessibility("id:demo-srow-row-1-trailing")).toBeNull();
+  expect(app.accessibility("id:demo-srow-row-2-trailing")).not.toBeNull();
+  expect(app.texts("id:demo-srow-status")[0]).toContain("opened:2:right");
+  // Pin row 2: fires and closes, status reports Pinned:2.
+  await app.press("id:demo-srow-row-2-action-pin");
+  await app.wait(400);
+  expect(app.texts("id:demo-srow-status")[0]).toBe("en · opened:- · last:Pinned:2");
+  // Remove row 2: the row leaves, count 2 / 3, inline Restore appears.
+  await app.dragAndHold("id:demo-srow-row-2-foreground", { x: -100, y: 0 });
+  await app.wait(100);
+  await app.drop();
+  await app.wait(500);
+  await app.press("id:demo-srow-row-2-action-delete");
+  await app.wait(400);
+  expect(app.layout("id:demo-srow-row-2")).toBeNull();
+  expect(app.texts("id:demo-srow-count")).toEqual(["2 / 3"]);
+  expect(app.texts("id:demo-srow-status")[0]).toBe("en · opened:- · last:Removed:Homepage copy update");
+  expect(app.layout("id:demo-srow-inline-restore")).not.toBeNull();
+  // Remove remaining rows → empty state (All cleared + Restore button).
+  for (const id of ["1", "3"]) {
+    await app.dragAndHold(`id:demo-srow-row-${id}-foreground`, { x: -100, y: 0 });
+    await app.wait(100);
+    await app.drop();
+    await app.wait(500);
+    await app.press(`id:demo-srow-row-${id}-action-delete`);
+    await app.wait(400);
+  }
+  expect(app.texts("id:demo-srow-count")).toEqual(["0 / 3"]);
+  expect(app.texts("id:demo-srow-empty")).toEqual(["All clearedRestore"]);
+  expect(app.accessibility("id:demo-srow-empty-restore")).toMatchObject({ role: "button", label: "Restore" });
+  // Empty-state Restore brings all three back.
+  await app.press("id:demo-srow-empty-restore");
+  await app.wait(400);
+  expect(app.texts("id:demo-srow-count")).toEqual(["3 / 3"]);
+  expect(app.texts("id:demo-srow-status")[0]).toBe("en · opened:- · last:Restored");
+  // Leading actions reveal on a rightward drag and fire: Read (neutral) on row 1.
+  await app.dragAndHold("id:demo-srow-row-1-foreground", { x: 140, y: 0 });
+  await app.wait(100);
+  await app.drop();
+  await app.wait(500);
+  expect(app.accessibility("id:demo-srow-row-1-leading")).toMatchObject({
+    children: [
+      { role: "button", label: "Read", disabled: false },
+      { role: "button", label: "Archive", disabled: false },
+    ],
+  });
+  expect(app.viewStyle("id:demo-srow-row-1-leading-action-read")!.backgroundColor).toBe("#09090b0b");
+  await app.press("id:demo-srow-row-1-leading-action-read");
+  await app.wait(400);
+  expect(app.texts("id:demo-srow-status")[0]).toBe("en · opened:- · last:Marked read:1");
+  // Locale zh: labels and the row copy switch; the rails stay live (RTL mirrored layout for the zh-CN card direction stays LTR; copy only).
+  await app.press("id:demo-srow-locale", { position: { x: 1, y: 1 } });
+  await app.waitUntil(() => app.texts("id:demo-srow-status")[0]!.startsWith("zh ·"), { timeout: 3000 });
+  expect(app.texts("id:demo-srow-heading")).toEqual(["已同步资源"]);
+  expect(app.texts("id:demo-srow-row-1").join("|")).toContain("发布 v1.0");
+  await app.dragAndHold("id:demo-srow-row-1-foreground", { x: -100, y: 0 });
+  await app.wait(100);
+  await app.drop();
+  await app.wait(500);
+  expect(app.accessibility("id:demo-srow-row-1-trailing")).toMatchObject({
+    children: [
+      { role: "button", label: "置顶", disabled: false },
+      { role: "button", label: "移除", disabled: false },
+    ],
+  });
+  // Restore all resets the list/opened state.
+  await app.press("id:demo-srow-restore", { position: { x: 1, y: 1 } });
+  await app.wait(400);
+  expect(app.texts("id:demo-srow-status")[0]).toBe("zh · opened:- · last:已恢复");
+  expect(app.texts("id:demo-srow-count")).toEqual(["3 / 3"]);
+});
+
+test("swipe-row demo dark scheme: dark cards, accent / destructive action tones and neutral leading", async () => {
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 40100, platform: "linux" });
+  await app.waitFor("id:demo-srow", { timeout: 3000 });
+  await app.wait(300);
+  const row = app.viewStyle("id:demo-srow-row-1")!;
+  expect(row.backgroundColor).toBe("#171719ff");
+  expect(row.borderColors).toEqual(["#262629ff", "#262629ff", "#262629ff", "#262629ff"]);
+  expect(row.cornerRadii).toEqual([22, 22, 22, 22]);
+  await app.dragAndHold("id:demo-srow-row-1-foreground", { x: -100, y: 0 });
+  await app.wait(100);
+  await app.drop();
+  await app.wait(500);
+  expect(app.viewStyle("id:demo-srow-row-1-action-pin")!.backgroundColor).toBe("#fafafaff");
+  expect(app.spanStyle("id:demo-srow-row-1-action-pin >> text:Pin >> nth=0").color).toBe("#0a0a0bff");
+  expect(app.viewStyle("id:demo-srow-row-1-action-delete")!.backgroundColor).toBe("#c6292eff");
+  expect(app.spanStyle("id:demo-srow-row-1-action-delete >> text:Remove >> nth=0").color).toBe("#ffffffff");
+  // Leading neutral Read on dark: white@7.5% fill, ink label.
+  await app.dragAndHold("id:demo-srow-row-1-foreground", { x: 140, y: 0 });
+  await app.wait(100);
+  await app.drop();
+  await app.wait(500);
+  expect(app.viewStyle("id:demo-srow-row-1-leading-action-read")!.backgroundColor).toBe("#ffffff13");
+  expect(app.spanStyle("id:demo-srow-row-1-leading-action-read >> text:Read >> nth=0").color).toBe("#fafafaff");
+});

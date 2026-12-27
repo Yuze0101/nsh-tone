@@ -160,6 +160,7 @@ import { MobileHeaderDemo } from "./src/demos/mobile-header";
 import { BottomTabBarDemo } from "./src/demos/bottom-tab-bar";
 import { FloatingDockDemo } from "./src/demos/floating-dock";
 import { ActionSheetDemo } from "./src/demos/action-sheet";
+import { SwipeRowDemo } from "./src/demos/swipe-row";
 import {
   ToneApp,
   ToneInput,
@@ -871,6 +872,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Action Sheet 底部操作表" hint="bottom action sheet · action group · destructive row · Cancel · contained and modal" width={760}>
             <ActionSheetDemo />
+          </GalleryCard>
+          <GalleryCard title="Swipe Row 滑动操作行" hint="swipe to reveal actions · leading and trailing rails · toned actions · sibling close · keyboard" width={760}>
+            <SwipeRowDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
