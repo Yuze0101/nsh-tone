@@ -11,7 +11,7 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["archive", "arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "filter", "folder", "globe", "heart", "house", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "pause", "pin", "plug", "plus", "refresh-cw", "save", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["archive", "arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "filter", "folder", "globe", "heart", "house", "image-off", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "move-horizontal", "pause", "pin", "plug", "plus", "refresh-cw", "save", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
   "archive": [{"tag":"rect","x":2,"y":3,"width":20,"height":5,"rx":1},{"tag":"path","d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"},{"tag":"path","d":"M10 12h4"}],
@@ -48,6 +48,7 @@ export const LUCIDE_ICONS = {
   "globe": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"},{"tag":"path","d":"M2 12h20"}],
   "heart": [{"tag":"path","d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}],
   "house": [{"tag":"path","d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"},{"tag":"path","d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}],
+  "image-off": [{"tag":"line","x1":2,"y1":2,"x2":22,"y2":22},{"tag":"path","d":"M10.41 10.41a2 2 0 1 1-2.83-2.83"},{"tag":"line","x1":13.5,"y1":13.5,"x2":6,"y2":21},{"tag":"line","x1":18,"y1":12,"x2":21,"y2":15},{"tag":"path","d":"M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59"},{"tag":"path","d":"M21 15V5a2 2 0 0 0-2-2H9"}],
   "info": [{"tag":"circle","cx":12,"cy":12,"r":10},{"tag":"path","d":"M12 16v-4"},{"tag":"path","d":"M12 8h.01"}],
   "layers": [{"tag":"path","d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"},{"tag":"path","d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"},{"tag":"path","d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}],
   "link-2": [{"tag":"path","d":"M9 17H7A5 5 0 0 1 7 7h2"},{"tag":"path","d":"M15 7h2a5 5 0 1 1 0 10h-2"},{"tag":"line","x1":8,"y1":12,"x2":16,"y2":12}],
@@ -59,6 +60,7 @@ export const LUCIDE_ICONS = {
   "minimize-2": [{"tag":"path","d":"m14 10 7-7"},{"tag":"path","d":"M20 10h-6V4"},{"tag":"path","d":"m3 21 7-7"},{"tag":"path","d":"M4 14h6v6"}],
   "minus": [{"tag":"path","d":"M5 12h14"}],
   "monitor": [{"tag":"rect","x":2,"y":3,"width":20,"height":14,"rx":2},{"tag":"line","x1":8,"y1":21,"x2":16,"y2":21},{"tag":"line","x1":12,"y1":17,"x2":12,"y2":21}],
+  "move-horizontal": [{"tag":"path","d":"m18 8 4 4-4 4"},{"tag":"path","d":"M2 12h20"},{"tag":"path","d":"m6 8-4 4 4 4"}],
   "pause": [{"tag":"rect","x":14,"y":3,"width":5,"height":18,"rx":1},{"tag":"rect","x":5,"y":3,"width":5,"height":18,"rx":1}],
   "pin": [{"tag":"path","d":"M12 17v5"},{"tag":"path","d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}],
   "plug": [{"tag":"path","d":"M12 22v-5"},{"tag":"path","d":"M15 8V2"},{"tag":"path","d":"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"},{"tag":"path","d":"M9 8V2"}],

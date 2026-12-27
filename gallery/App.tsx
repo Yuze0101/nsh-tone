@@ -169,6 +169,7 @@ import { FilterBarDemo } from "./src/demos/filter-bar";
 import { DateTimePickerDemo } from "./src/demos/date-time-picker";
 import { CascaderDemo } from "./src/demos/cascader";
 import { ShortcutSheetDemo } from "./src/demos/shortcut-sheet";
+import { ImageCompareDemo } from "./src/demos/image-compare";
 import {
   ToneApp,
   ToneInput,
@@ -907,6 +908,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Shortcut Sheet 快捷键速查表" hint="shortcut registry provider · press ? or mod+/ · live filter · grouped keycap rows · system toggle" width={760}>
             <ShortcutSheetDemo />
+          </GalleryCard>
+          <GalleryCard title="Image Compare 图像对比滑块" hint="hairline split · drag or arrow keys · corner labels · vertical · disabled" width={760}>
+            <ImageCompareDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
