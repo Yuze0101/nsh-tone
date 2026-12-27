@@ -13,7 +13,7 @@ P0 runtime layer: theme controller, finishes, motion and scopes.
 | `src/finishes.ts` | `toneFinishes`, `toneFocusShadow`, `toneInputFocusShadow`, `toneDangerFocusShadow`, `toneGlassStyle`, `toneBackdropFilter` |
 | `src/motion.ts` | `TONE_DURATIONS`, `TONE_EASINGS`, `TONE_SPRINGS`, `resolveTransition`, `toneTransitionStyle`, `resolveMotion` |
 | `src/runtime.tsx` | `ToneThemeScope`, `ToneApp`, `useToneScope`, `useToneMetrics`, `useToneMotion` |
-| `src/icons.tsx` | `ToneIcon` + 24 named `ToneIcon*` components (Canvas + Path2D over 70 Lucide icons) |
+| `src/icons.tsx` | `ToneIcon` + 24 named `ToneIcon*` components (Canvas + Path2D over 72 Lucide icons) |
 | `src/fonts/` | feature modules + family stacks: Latin default (`latin.ts`), CJK opt-ins (`misans.ts`, `harmony.ts`, `oppo.ts`, `system.ts`), `register.ts` |
 | `src/generated/fonts/` | build-emitted embedded WOFF2 base64 data (from `scripts/build-fonts.ts`) |
 | `fonts/` | `manifest.json` (provenance + SHA-256), `licenses/` (OFL + MiSans/HarmonyOS/OPPO notices), `README.md` |
