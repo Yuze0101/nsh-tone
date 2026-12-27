@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 40100 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 40600 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 40100 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 40600 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2503,5 +2503,21 @@ test("pull-refresh dark screenshot", async () => {
   await app.waitFor("text:TonePullRefresh", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/pull-refresh/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("desktop-titlebar light screenshot", async () => {
+  const app = await open("../src/shots/desktop-titlebar.tsx", { colorScheme: "light", width: 800, height: 400 });
+  await app.waitFor("text:ToneDesktopTitlebar", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/desktop-titlebar/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("desktop-titlebar dark screenshot", async () => {
+  const app = await open("../src/shots/desktop-titlebar.tsx", { colorScheme: "dark", width: 800, height: 400 });
+  await app.waitFor("text:ToneDesktopTitlebar", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/desktop-titlebar/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

@@ -6,7 +6,7 @@
 import type { TextStyle, ViewStyle } from "nsh";
 import { read, toneColor, toneFinishes, useLookAxis, type Live } from "./common";
 
-export type ToneKbdVariant = "keycap" | "outline" | "flat";
+export type ToneKbdVariant = "keycap" | "outline" | "flat" | "plain";
 export type ToneKbdSize = "sm" | "md" | "lg";
 
 export interface KbdLookOptions {
@@ -44,6 +44,17 @@ export function kbdLook(options: KbdLookOptions = {}) {
         borderRadius: axis.metrics().radii.sm,
         borderCurve: "continuous",
       };
+      if (variant() === "plain") {
+        // Tone's `plain` (ToneKbd variant): no chrome at all — transparent, unmounted text of the kbd role, faint ink.
+        return {
+          height: "auto",
+          minWidth: 0,
+          paddingHorizontal: 0,
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+        };
+      }
       if (variant() === "flat") {
         return { ...base, backgroundColor: toneColor("tone-bg-muted") };
       }
@@ -63,7 +74,13 @@ export function kbdLook(options: KbdLookOptions = {}) {
       return {
         fontSize: s.fontSize,
         fontWeight: 500,
-        color: toneColor(variant() === "flat" ? "tone-ink-muted" : "tone-ink-secondary"),
+        color: toneColor(
+          variant() === "plain"
+            ? "tone-ink-faint"
+            : variant() === "flat"
+              ? "tone-ink-muted"
+              : "tone-ink-secondary"
+        ),
         fontVariant: ["tabular-nums"],
       };
     },

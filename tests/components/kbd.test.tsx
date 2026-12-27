@@ -40,6 +40,15 @@ test("ToneKbd renders single and combined keycaps with variants and sizes", asyn
   expect(flat.backgroundColor).toBe("#09090b0b");
   expect(flat.borderWidths).toBeUndefined();
   expect(app.spanStyle("text:Tab").color).toBe("#505056ff");
+  // Plain variant: no chrome (transparent, no border, auto height), faint kbd text (Tone's ToneKbd variant="plain").
+  const plain = app.viewStyle("id:kbd-plain-cap-0")!;
+  expect(plain.backgroundColor).toBeUndefined();
+  expect(plain.borderWidths).toBeUndefined();
+  expect(plain.boxShadow).toBeUndefined();
+  expect(app.layout("id:kbd-plain-cap-0")!.height).toBeLessThan(18);
+  expect(app.spanStyle("text:⌘K").color).toBe("#64646bff");
+  expect(app.spanStyle("text:⌘K").fontSize).toBe(12);
+  expect(app.spanStyle("text:⌘K").fontWeight).toBe(500);
 
   // Sizes: 18 / 26pt caps with 11 / 13pt text.
   expect(app.layout("id:kbd-sm-cap-0")!.height).toBe(18);

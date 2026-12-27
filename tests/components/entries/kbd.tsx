@@ -13,6 +13,7 @@ function KbdFixture() {
         <ToneKbd testID="kbd-ctrl" keys={["Ctrl", "Shift", "K"]} separator="+" accessibilityLabel="Command Shift K" />
         <ToneKbd testID="kbd-outline" variant="outline" label="Enter" />
         <ToneKbd testID="kbd-flat" variant="flat" label="Tab" />
+        <ToneKbd testID="kbd-plain" variant="plain" label="⌘K" />
         <ToneKbd testID="kbd-sm" size="sm" label="A" />
         <ToneKbd testID="kbd-lg" size="lg" label="Esc" />
         <ToneKbd testID="kbd-styled" label="F1" style={{ marginLeft: 12 }} />
