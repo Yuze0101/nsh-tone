@@ -183,3 +183,4 @@ export * from "./pull-refresh";
 export * from "./desktop-titlebar";
 export * from './date-range-picker';
 export * from "./field-group";
+export * from "./filter-bar";

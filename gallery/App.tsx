@@ -165,6 +165,7 @@ import { PullRefreshDemo } from "./src/demos/pull-refresh";
 import { DesktopTitlebarDemo } from "./src/demos/desktop-titlebar";
 import { DateRangePickerDemo } from "./src/demos/date-range-picker";
 import { FieldGroupDemo } from "./src/demos/field-group";
+import { FilterBarDemo } from "./src/demos/filter-bar";
 import {
   ToneApp,
   ToneInput,
@@ -539,7 +540,7 @@ function App() {
           <NavigationSection />
           <OverlaySection />
           <SurfaceScopeSection />
-          <GalleryCard title="Status & Icons 图标集" hint="41 Lucide icons · tone-ink reactive">
+          <GalleryCard title="Status & Icons 图标集" hint="70 Lucide icons · tone-ink reactive">
             <BadgeDemo />
             <SeparatorDemo />
             <KbdDemo />
@@ -891,6 +892,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Field Group 表单项分组" hint="ruled legend header · responsive two-column grid from 640pt · disabled group context" width={760}>
             <FieldGroupDemo />
+          </GalleryCard>
+          <GalleryCard title="Filter Bar 条件筛选条" hint="saved views · rule chips · AND / OR · add popover · inline edit · zh/en" width={760}>
+            <FilterBarDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

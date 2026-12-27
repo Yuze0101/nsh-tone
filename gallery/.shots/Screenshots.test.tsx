@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 41500 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 41900 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 41500 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 41900 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2553,5 +2553,21 @@ test("field-group dark screenshot", async () => {
   await app.waitFor("text:ToneFieldGroup", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/field-group/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("filter-bar light screenshot", async () => {
+  const app = await open("../src/shots/filter-bar.tsx", { colorScheme: "light", width: 800, height: 460 });
+  await app.waitFor("text:ToneFilterBar", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/filter-bar/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("filter-bar dark screenshot", async () => {
+  const app = await open("../src/shots/filter-bar.tsx", { colorScheme: "dark", width: 800, height: 460 });
+  await app.waitFor("text:ToneFilterBar", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/filter-bar/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
