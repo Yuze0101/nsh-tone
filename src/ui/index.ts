@@ -181,3 +181,4 @@ export * from "./action-sheet";
 export * from "./swipe-row";
 export * from "./pull-refresh";
 export * from "./desktop-titlebar";
+export * from './date-range-picker';
