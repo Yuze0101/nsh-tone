@@ -168,6 +168,7 @@ import { FieldGroupDemo } from "./src/demos/field-group";
 import { FilterBarDemo } from "./src/demos/filter-bar";
 import { DateTimePickerDemo } from "./src/demos/date-time-picker";
 import { CascaderDemo } from "./src/demos/cascader";
+import { ShortcutSheetDemo } from "./src/demos/shortcut-sheet";
 import {
   ToneApp,
   ToneInput,
@@ -903,6 +904,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Cascader 级联选择器" hint="multi-column hairline panel · click or hover expand · change on select · breadcrumb sheet" width={760}>
             <CascaderDemo />
+          </GalleryCard>
+          <GalleryCard title="Shortcut Sheet 快捷键速查表" hint="shortcut registry provider · press ? or mod+/ · live filter · grouped keycap rows · system toggle" width={760}>
+            <ShortcutSheetDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
