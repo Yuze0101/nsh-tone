@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 43680 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2633,5 +2633,85 @@ test("image-compare dark screenshot", async () => {
   await app.waitFor("text:ToneImageCompare", { timeout: 10000 });
   await app.wait(500);
   const png = await app.screenshot("docs/screenshots/image-compare/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("empty-state light screenshot", async () => {
+  const app = await open("../src/shots/empty-state.tsx", { colorScheme: "light", width: 800, height: 560 });
+  await app.waitFor("text:ToneEmptyState", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/empty-state/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("empty-state dark screenshot", async () => {
+  const app = await open("../src/shots/empty-state.tsx", { colorScheme: "dark", width: 800, height: 560 });
+  await app.waitFor("text:ToneEmptyState", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/empty-state/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("split-pane light screenshot", async () => {
+  const app = await open("../src/shots/split-pane.tsx", { colorScheme: "light", width: 800, height: 540 });
+  await app.waitFor("text:ToneSplitPane", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/split-pane/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("split-pane dark screenshot", async () => {
+  const app = await open("../src/shots/split-pane.tsx", { colorScheme: "dark", width: 800, height: 540 });
+  await app.waitFor("text:ToneSplitPane", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/split-pane/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("page-header light screenshot", async () => {
+  const app = await open("../src/shots/page-header.tsx", { colorScheme: "light", width: 800, height: 260 });
+  await app.waitFor("text:TonePageHeader", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/page-header/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("page-header dark screenshot", async () => {
+  const app = await open("../src/shots/page-header.tsx", { colorScheme: "dark", width: 800, height: 260 });
+  await app.waitFor("text:TonePageHeader", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/page-header/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("settings-section light screenshot", async () => {
+  const app = await open("../src/shots/settings-section.tsx", { colorScheme: "light", width: 800, height: 360 });
+  await app.waitFor("text:ToneSettingsSection", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/settings-section/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("settings-section dark screenshot", async () => {
+  const app = await open("../src/shots/settings-section.tsx", { colorScheme: "dark", width: 800, height: 360 });
+  await app.waitFor("text:ToneSettingsSection", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/settings-section/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("app-shell light screenshot", async () => {
+  const app = await open("../src/shots/app-shell.tsx", { colorScheme: "light", width: 800, height: 460 });
+  await app.waitFor("text:ToneAppShell", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/app-shell/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("app-shell dark screenshot", async () => {
+  const app = await open("../src/shots/app-shell.tsx", { colorScheme: "dark", width: 800, height: 460 });
+  await app.waitFor("text:ToneAppShell", { timeout: 10000 });
+  await app.wait(400);
+  const png = await app.screenshot("docs/screenshots/app-shell/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });

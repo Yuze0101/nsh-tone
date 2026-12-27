@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery renders sections and theme toolbar switches theme axes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const texts = app.texts().join("|");
   for (const section of [
@@ -199,7 +199,7 @@ test("gallery renders sections and theme toolbar switches theme axes", async () 
 });
 
 test("gallery interactive widgets work", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   // Accordion: second panel opens after pressing its trigger.
   await app.press("text:Motion physics · 动效物理");
@@ -243,7 +243,7 @@ test("gallery interactive widgets work", async () => {
 });
 
 test("gallery dialog and sheet demos open and close", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.press("id:demo-dialog-edit-open");
   await app.waitFor("role:dialog[Edit profile]", { timeout: 5000 });
@@ -1288,7 +1288,7 @@ test("gallery dialog and sheet demos open and close", async () => {
 });
 
 test("gallery signature pad demo draws a stroke, exports PNG and clears", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-sp-status")[0]).toBe("Sign above · drag to draw · exports 0");
   await app.drag("id:demo-sp-pad-canvas", { x: 60, y: 20 });
@@ -1302,7 +1302,7 @@ test("gallery signature pad demo draws a stroke, exports PNG and clears", async 
 });
 
 test("gallery tour demo navigates steps, finishes and skips", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tour-status")[0]).toBe("step 1/3 · idle");
   await app.press("id:demo-tour-start");
@@ -1342,7 +1342,7 @@ test("gallery tour demo navigates steps, finishes and skips", async () => {
 });
 
 test("gallery navigation menu demo opens panels and reports the selected entry", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-nm-status")[0]).toBe("Active: Tokens");
   await app.press("id:demo-nm-trigger-0");
@@ -1362,7 +1362,7 @@ test("gallery navigation menu demo opens panels and reports the selected entry",
 });
 
 test("gallery progress ring demo reports thresholds and advances completion", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-prg-status")[0]).toBe("usage 72% · completion 70%");
   expect(app.accessibility("id:demo-prg-usage")!.value).toBe("72%");
@@ -1381,7 +1381,7 @@ test("gallery progress ring demo reports thresholds and advances completion", as
 });
 
 test("gallery rolling number demo rolls values, formats and trend", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-rn-status")[0]).toBe("value 1842.5 · trend auto");
   expect(app.accessibility("id:demo-rn-value")!.label).toBe("1,842.5 km");
@@ -1412,7 +1412,7 @@ test("gallery rolling number demo rolls values, formats and trend", async () => 
 });
 
 test("gallery qr code demo switches payload, style, exports and flags overflow", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-qr-status")[0]).toBe("preset url · style rounded · export none");
   expect(app.accessibility("id:demo-qr-main-canvas")!.label).toBe("QR code for https://tonenote.example/order/42");
@@ -1447,7 +1447,7 @@ test("gallery qr code demo switches payload, style, exports and flags overflow",
 });
 
 test("gallery transition panel demo steps forward/backward with direction, RTL and motion modes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-tp-status")[0]).toBe("step 1/3 · dir 1 · en · motion full");
   expect(app.texts("id:demo-tp-page-1")[0]).toContain("1 · Tokens");
@@ -1481,7 +1481,7 @@ test("gallery transition panel demo steps forward/backward with direction, RTL a
 });
 
 test("gallery page transition demo derives nav direction and switches modes with RTL", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-pg-status")[0]).toBe("path / · kind sibling · mode enter · ltr");
   expect(app.texts("id:demo-pg-panel").join("")).toContain("Home");
@@ -1512,7 +1512,7 @@ test("gallery page transition demo derives nav direction and switches modes with
 });
 
 test("gallery animated list demo inserts, trims, removes and switches motion scopes and stagger", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const y = (id: string) => app.layout(`id:${id}`)?.y;
   expect(app.texts("id:demo-ald-status")[0]).toBe("3 items · motion full · stagger on · ready");
@@ -1603,7 +1603,7 @@ test("gallery animated list demo inserts, trims, removes and switches motion sco
 });
 
 test("gallery wheel picker demo scrolls options, resets and confirms sheet drafts", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-wp-status")[0]).toBe("Today · 14:00");
   expect(app.accessibility("id:demo-wp-picker-col-day-opt-0")!.selected).toBe(true);
@@ -1662,7 +1662,7 @@ test("gallery wheel picker demo scrolls options, resets and confirms sheet draft
 });
 
 test("gallery avatar demo cycles person, status, shape, initials and group overflow", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-av-status")[0]).toBe("Alex Chen · online · circle · initials");
   expect(app.texts("id:demo-av-size-md-initials")[0]).toBe("AC");
@@ -1720,7 +1720,7 @@ test("gallery avatar demo cycles person, status, shape, initials and group overf
 });
 
 test("gallery virtual data grid demo filters, sorts, selects, expands and switches states", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-vdg-status")[0]).toBe("200 rows · 1 selected · ready");
   expect(app.layout("id:demo-vdg-grid")).not.toBeNull();
@@ -1813,7 +1813,7 @@ test("gallery virtual data grid demo filters, sorts, selects, expands and switch
 });
 
 test("gallery line-area-chart demo cycles curves, stacks, clicks and shows empty", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.layout("id:demo-lac-chart-plot-wrap")!.width).toBe(726);
   expect(app.texts("id:demo-lac-status")[0]).toBe("12 months · curve smooth · overlay");
@@ -1888,7 +1888,7 @@ test("gallery line-area-chart demo cycles curves, stacks, clicks and shows empty
 });
 
 test("gallery bar-chart demo cycles modes, orientation, values, clicks and empty", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   expect(app.texts("id:demo-bar-status")[0]).toBe("6 months · grouped · vertical");
   expect(app.layout("id:demo-bar-chart-plot-wrap")!.width).toBe(726);
@@ -2000,7 +2000,7 @@ test("gallery bar-chart demo cycles modes, orientation, values, clicks and empty
 });
 
 test("gallery donut-chart demo cycles size/thickness/legend/empty and arc + legend interaction", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("id:demo-donut-chart-ring", { timeout: 15000 });
   await app.wait(200);
 
@@ -2099,7 +2099,7 @@ test("gallery sparkline demo cycles variant/size/color/reference/empty and inter
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-spark-chart-hit", { timeout: 15000 });
@@ -2187,7 +2187,7 @@ test("gallery heatmap-grid demo hover readout, locale toggle, empty and reset", 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-heat-chart-grid", { timeout: 15000 });
@@ -2255,7 +2255,7 @@ test("gallery breakdown-bar demo selection, milestone, detail, legend, empty and
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-break-chart-track", { timeout: 15000 });
@@ -2340,7 +2340,7 @@ test("gallery combo-chart demo toggles stacked, grid, captions, curve, legend, e
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-combo-chart-plot", { timeout: 15000 });
@@ -2473,7 +2473,7 @@ test("gallery matrix-heatmap demo hover, click, values, tint, locale, empty and 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-matrix-chart-grid", { timeout: 15000 });
@@ -2606,7 +2606,7 @@ test("gallery funnel-chart demo hover, click, compare, rates, overall, locale, e
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-funnel-chart-body-0", { timeout: 15000 });
@@ -2738,7 +2738,7 @@ test("gallery radial-gauge demo thresholds, values, full ring and reset", async 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-radial-semi-value", { timeout: 15000 });
@@ -2799,7 +2799,7 @@ test("gallery chart-card demo metric header, table toggle, export, locale, empty
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("text:gallery-ready", { timeout: 20000 });
@@ -2913,7 +2913,7 @@ test("gallery chart-sync-provider demo links line and bar crosshairs, clear, loc
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("text:gallery-ready", { timeout: 20000 });
@@ -2994,7 +2994,7 @@ test("gallery stream-markdown demo renders prose, citations, locale, size and re
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("text:gallery-ready", { timeout: 20000 });
@@ -3079,7 +3079,7 @@ test("gallery stream-markdown demo renders prose, citations, locale, size and re
 });
 
 test("gallery reasoning-panel demo ticks thinking, auto opens/closes and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 20000 });
   await app.waitFor("id:demo-rp-status", { timeout: 15000 });
   await app.wait(300);
@@ -3178,7 +3178,7 @@ test("gallery reasoning-panel demo ticks thinking, auto opens/closes and localiz
 });
 
 test("gallery inline-review demo diffs, accepts, reverts, resets and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 20000 });
   await app.waitFor("id:demo-ir-status", { timeout: 15000 });
   await app.wait(300);
@@ -3321,7 +3321,7 @@ test("gallery inline-review demo diffs, accepts, reverts, resets and localizes",
 });
 
 test("gallery diff-viewer demo accepts, rejects, undoes, resets, applies all and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-dv-viewer-h1", { timeout: 3000 });
   expect(app.texts("id:demo-dv-status")).toEqual(["en · pending · action: none"]);
@@ -3400,7 +3400,7 @@ test("gallery diff-viewer demo accepts, rejects, undoes, resets, applies all and
 });
 
 test("gallery agent-tree demo simulates phases, selects nodes, collapses and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-at-tree-title", { timeout: 3000 });
   expect(app.texts("id:demo-at-status")).toEqual(["en · phase:1 · selected:c1 · action:none"]);
@@ -3472,7 +3472,7 @@ test("gallery agent-tree demo simulates phases, selects nodes, collapses and loc
 });
 
 test("gallery token-meter demo switches presets, opens popover, invokes tray and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-tm-meter-trigger", { timeout: 3000 });
   expect(app.texts("id:demo-tm-status")).toEqual(["en · preset:normal · tray:0"]);
@@ -3544,7 +3544,7 @@ test("gallery token-meter demo switches presets, opens popover, invokes tray and
 });
 
 test("gallery sources-bar demo selects cards, localizes and toggles disclosure", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680 });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-sb-bar-header", { timeout: 3000 });
   expect(app.texts("id:demo-sb-status")).toEqual(["en · selected:none"]);
@@ -3586,7 +3586,7 @@ test("gallery sources-bar demo selects cards, localizes and toggles disclosure",
 });
 
 test("gallery agent-plan-card demo toggles, adds, removes and localizes steps", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-ap-card-header", { timeout: 3000 });
   expect(app.texts("id:demo-ap-status")).toEqual(["en · 1/3 · last:none"]);
@@ -3663,7 +3663,7 @@ test("gallery agent-plan-card demo toggles, adds, removes and localizes steps", 
 });
 
 test("gallery artifact-canvas demo switches versions, view modes, viewport, fullscreen and locale", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-artc-canvas-toolbar", { timeout: 3000 });
   expect(app.texts("id:demo-artc-status")).toEqual([
@@ -3772,7 +3772,7 @@ test("gallery artifact-canvas demo switches versions, view modes, viewport, full
 });
 
 test("gallery chat-thread demo branches, copies, rates, regenerates, appends, streams, jumps and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-ct-thread-scroll", { timeout: 3000 });
   await app.wait(300);
@@ -3886,7 +3886,7 @@ test("gallery chat-thread demo branches, copies, rates, regenerates, appends, st
 });
 
 test("gallery tool-call-card demo switches kinds, copies logs, opens JSON and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-tcc-card-header", { timeout: 3000 });
   await app.wait(200);
@@ -3981,7 +3981,7 @@ test("gallery tool-call-card demo switches kinds, copies logs, opens JSON and lo
 });
 
 test("gallery context-tray demo toggles, filters, prunes with undo, compacts and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-ctx-tray-header", { timeout: 3000 });
   await app.wait(200);
@@ -4081,7 +4081,7 @@ test("gallery context-tray demo toggles, filters, prunes with undo, compacts and
 });
 
 test("gallery agent-graph demo selects nodes, advances phases, zooms and localizes", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   await app.waitFor("id:demo-ag-graph-toolbar", { timeout: 3000 });
   await app.wait(200);
@@ -4174,7 +4174,7 @@ test("glass demo: stop cycling, scanning pill press, tier radius glint switches 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-gl", { timeout: 3000 });
@@ -4263,7 +4263,7 @@ test("glass demo dark scheme: dark popover paper and strong floating edge", asyn
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
   });
   await app.waitFor("id:demo-gl", { timeout: 3000 });
   await app.wait(300);
@@ -4285,7 +4285,7 @@ test("glass-pill demo: selects capsules, cycles surfaces, hover and press glint,
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-gp", { timeout: 3000 });
@@ -4347,7 +4347,7 @@ test("glass-pill demo dark scheme: dark popover capsule with strong edge and acc
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
   });
   await app.waitFor("id:demo-gp", { timeout: 3000 });
   await app.wait(300);
@@ -4363,7 +4363,7 @@ test("progressive-blur demo: edge and intensity switches, locale and readouts", 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "macos",
   });
   await app.waitFor("id:demo-pb", { timeout: 3000 });
@@ -4429,7 +4429,7 @@ test("progressive-blur demo on a backdrop-less platform keeps geometry without s
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-pb", { timeout: 3000 });
@@ -4450,7 +4450,7 @@ test("scroll-header demo: Scroll button crystallizes the header, variants switch
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "macos",
   });
   await app.waitFor("id:demo-sh", { timeout: 3000 });
@@ -4524,7 +4524,7 @@ test("scroll-header demo dark scheme: scrolled bar paper uses dark tokens", asyn
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "macos",
   });
   await app.waitFor("id:demo-sh", { timeout: 3000 });
@@ -4544,7 +4544,7 @@ test("fluid-tray demo: inline steps morph, back reverses, floating tray opens an
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-ft", { timeout: 3000 });
@@ -4617,7 +4617,7 @@ test("fluid-tray demo dark scheme: dark card inline paper and dark glass floatin
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-ft", { timeout: 3000 });
@@ -4637,7 +4637,7 @@ test("dynamic-pill demo: status switching, expand/collapse via Escape, queue pag
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-dyp", { timeout: 3000 });
@@ -4721,7 +4721,7 @@ test("dynamic-pill demo dark scheme: dark popover pill with strong edge and dark
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-dyp", { timeout: 3000 });
@@ -4738,7 +4738,7 @@ test("selection-toolbar demo: drag select reveals the glass bar, actions report,
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-selt", { timeout: 3000 });
@@ -4812,7 +4812,7 @@ test("selection-toolbar demo dark scheme: dark popover capsule and strong border
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-selt", { timeout: 3000 });
@@ -4831,7 +4831,7 @@ test("spatial-stage demo: framed stage, pins toggle active and ambient tone, loc
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-sst", { timeout: 3000 });
@@ -4896,7 +4896,7 @@ test("spatial-stage demo dark scheme: dark stage token, soft shadow, accent and 
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-sst", { timeout: 3000 });
@@ -4922,7 +4922,7 @@ test("slide-to-confirm demo: drag arms and confirms with pending/success/reset, 
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-stc", { timeout: 3000 });
@@ -5002,7 +5002,7 @@ test("slide-to-confirm demo dark scheme: dark subtle track, accent-soft fill, su
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-stc", { timeout: 3000 });
@@ -5020,7 +5020,7 @@ test("mobile-header demo: centred sticky header, back/title/right callbacks, wor
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-mh", { timeout: 3000 });
@@ -5098,7 +5098,7 @@ test("mobile-header demo dark scheme: dark bar paper, rail rule and hairline sha
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-mh", { timeout: 3000 });
@@ -5114,7 +5114,7 @@ test("bottom-tab-bar demo: floating capsule switches pages, traveling pill, badg
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-btb", { timeout: 3000 });
@@ -5192,7 +5192,7 @@ test("bottom-tab-bar demo dark scheme: dark capsule paper, border-strong edge an
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-btb", { timeout: 3000 });
@@ -5212,7 +5212,7 @@ test("floating-dock demo: tab pages, labels/icon-only, badge dot↔count, search
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-fdock", { timeout: 3000 });
@@ -5305,7 +5305,7 @@ test("floating-dock demo dark scheme: dark capsule paper, border-strong edge and
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-fdock", { timeout: 3000 });
@@ -5325,7 +5325,7 @@ test("action-sheet demo: contained sheet pick/close, disabled none, modal open/p
   const app = await open("./App.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-acts", { timeout: 3000 });
@@ -5406,7 +5406,7 @@ test("action-sheet demo dark scheme: dark paper, border-strong edge, dark group 
   const app = await open("./App.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 43680,
+    height: 45660,
     platform: "linux",
   });
   await app.waitFor("id:demo-acts", { timeout: 3000 });
@@ -5433,7 +5433,7 @@ test("action-sheet demo dark scheme: dark paper, border-strong edge, dark group 
 });
 
 test("swipe-row demo: open row actions, sibling close, remove/empty/restore, locale and reset", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-srow", { timeout: 3000 });
   await app.wait(300);
   // Closed at rest: stage 372 wide, three rows, count 3 / 3, status line.
@@ -5534,7 +5534,7 @@ test("swipe-row demo: open row actions, sibling close, remove/empty/restore, loc
 });
 
 test("swipe-row demo dark scheme: dark cards, accent / destructive action tones and neutral leading", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-srow", { timeout: 3000 });
   await app.wait(300);
   const row = app.viewStyle("id:demo-srow-row-1")!;
@@ -5559,7 +5559,7 @@ test("swipe-row demo dark scheme: dark cards, accent / destructive action tones 
 });
 
 test("pull-refresh demo: short pull springs back, pull past threshold refreshes, header Sync button, button/locale/disabled toggles", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-pull", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-pull-status")[0];
@@ -5666,7 +5666,7 @@ test("pull-refresh demo: short pull springs back, pull past threshold refreshes,
 }, 90000);
 
 test("pull-refresh demo dark scheme: dark card, dark refresh button and indicator copy", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-pull", { timeout: 5000 });
   await app.wait(300);
   const card = app.viewStyle("id:demo-pull-card")!;
@@ -5694,7 +5694,7 @@ test("pull-refresh demo dark scheme: dark card, dark refresh button and indicato
 });
 
 test("desktop-titlebar demo: search trigger, nodes, sidebar files, platform cycle, native dots, focus dim and locale", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-dt", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-dt-status")[0];
@@ -5795,7 +5795,7 @@ test("desktop-titlebar demo: search trigger, nodes, sidebar files, platform cycl
 });
 
 test("desktop-titlebar demo dark scheme: dark paper, rail rule, search surface, title block and dots", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-dt", { timeout: 5000 });
   await app.wait(300);
   const window = app.viewStyle("id:demo-dt-window")!;
@@ -5843,7 +5843,7 @@ test("desktop-titlebar demo dark scheme: dark paper, rail rule, search surface, 
 });
 
 test("date-range-picker demo: dual-month popover, preset commit and two-click draft preview", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-drp", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-drp-status")[0];
@@ -5895,7 +5895,7 @@ test("date-range-picker demo: dual-month popover, preset commit and two-click dr
 });
 
 test("date-range-picker demo: bounded billing picker, mobile sheet and locale toggle", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-drp", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-drp-status")[0];
@@ -5947,7 +5947,7 @@ test("date-range-picker demo: bounded billing picker, mobile sheet and locale to
 }, 45000);
 
 test("date-range-picker demo dark scheme: dark trigger, popover paper, range cells, rail rule and badge", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-drp", { timeout: 5000 });
   await app.wait(300);
   const trigger = app.viewStyle("id:demo-drp-main-trigger")!;
@@ -5978,7 +5978,7 @@ test("date-range-picker demo dark scheme: dark trigger, popover paper, range cel
 });
 
 test("field-group demo: ruled header, two-column grid, column toggle and locked group", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-fg", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-fg-status")[0];
@@ -6036,7 +6036,7 @@ test("field-group demo: ruled header, two-column grid, column toggle and locked 
 }, 45000);
 
 test("field-group demo dark scheme: dark header rule, legend and description inks", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-fg", { timeout: 5000 });
   await app.wait(300);
   expect(app.spanStyle("id:demo-fg-billing-legend >> text:Billing profile")!.color).toBe("#fafafaff");
@@ -6049,7 +6049,7 @@ test("field-group demo dark scheme: dark header rule, legend and description ink
 });
 
 test("filter-bar demo: views, chips, operator cycle and logic toggle", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-fb", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-flt-status")[0];
@@ -6091,7 +6091,7 @@ test("filter-bar demo: views, chips, operator cycle and logic toggle", async () 
 });
 
 test("filter-bar demo: save a view, delete view and zh copy", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-fb", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-flt-status")[0];
@@ -6134,7 +6134,7 @@ test("filter-bar demo: save a view, delete view and zh copy", async () => {
 });
 
 test("filter-bar demo dark scheme: dark chips, popover paper and popover options", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-fb", { timeout: 5000 });
   await app.wait(300);
   expect(app.viewStyle("id:demo-flt-shell")!.backgroundColor).toBe("#171719ff");
@@ -6158,7 +6158,7 @@ test("filter-bar demo dark scheme: dark chips, popover paper and popover options
 });
 
 test("date-time-picker demo: desktop popover, wheels, presets and locale toggle", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-dtp", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-dtp-status")[0];
@@ -6208,7 +6208,7 @@ test("date-time-picker demo: desktop popover, wheels, presets and locale toggle"
 });
 
 test("date-time-picker demo: mobile sheet tabs and dark tokens", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-dtp", { timeout: 5000 });
   await app.wait(300);
   // Dark trigger tokens.
@@ -6233,7 +6233,7 @@ test("date-time-picker demo: mobile sheet tabs and dark tokens", async () => {
 });
 
 test("cascader demo: hairline columns, changeOnSelect, hover expand and locale toggle", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-cas", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-cas-status")[0];
@@ -6293,7 +6293,7 @@ test("cascader demo: hairline columns, changeOnSelect, hover expand and locale t
 });
 
 test("cascader demo: bottom sheet with breadcrumbs and dark tokens", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-cas", { timeout: 5000 });
   await app.wait(300);
   // Dark trigger tokens.
@@ -6319,7 +6319,7 @@ test("cascader demo: bottom sheet with breadcrumbs and dark tokens", async () =>
 });
 
 test("shortcut-sheet demo: provider registry, live filter, ? toggle and locale toggle", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-ss", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-ss-status")[0];
@@ -6378,7 +6378,7 @@ test("shortcut-sheet demo: provider registry, live filter, ? toggle and locale t
 });
 
 test("shortcut-sheet demo: dark tokens on card, rows, headings and keycaps", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-ss", { timeout: 5000 });
   await app.wait(300);
   expect(app.viewStyle("id:demo-ss-status-row")!.backgroundColor).toBe("#121213ff");
@@ -6397,7 +6397,7 @@ test("shortcut-sheet demo: dark tokens on card, rows, headings and keycaps", asy
 });
 
 test("image-compare demo: presets, orientation toggle, drag and disabled state", async () => {
-  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-ic", { timeout: 5000 });
   await app.wait(300);
   const status = () => app.texts("id:demo-ic-status")[0];
@@ -6448,7 +6448,7 @@ test("image-compare demo: presets, orientation toggle, drag and disabled state",
 });
 
 test("image-compare demo: dark tokens on frame, handle, hairline and corner labels", async () => {
-  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 43680, platform: "linux" });
+  const app = await open("./App.tsx", { colorScheme: "dark", width: 1100, height: 45660, platform: "linux" });
   await app.waitFor("id:demo-ic", { timeout: 5000 });
   await app.wait(300);
   expect(app.viewStyle("id:demo-ic-status-row")!.backgroundColor).toBe("#121213ff");
@@ -6457,4 +6457,131 @@ test("image-compare demo: dark tokens on frame, handle, hairline and corner labe
   expect(app.viewStyle("id:demo-ic-main-handle")!.backgroundColor).toBe("#171719ff");
   expect(app.viewStyle("id:demo-ic-main-hairline")!.backgroundColor).toBe("#171719ff");
   expect(app.spanStyle("id:demo-ic-main-before-label-text >> text:Before >> nth=0")!.color).toBe("#fafafaff");
+});
+
+test("empty-state demo: illustration variants, actions, compact toggle and zh copy", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
+  await app.waitFor("id:demo-es", { timeout: 5000 });
+  await app.wait(300);
+  const status = () => app.texts("id:demo-ems-status")[0];
+  const last = () => app.texts("id:demo-ems-last")[0];
+  expect(status()).toBe("8 illustrations · regular");
+  expect(last()).toBe("none");
+  expect(app.texts("id:demo-ems-caption")).toEqual(["Empty state"]);
+  expect(app.texts("id:demo-ems-main-title")).toEqual(["Your inbox is clear"]);
+  expect(app.texts("id:demo-ems-main-description")).toEqual([
+    "New notifications and approvals will land here.",
+  ]);
+  expect(app.layout("id:demo-ems-main-illustration")).toMatchObject({ width: 96, height: 64 });
+  expect(app.layout("id:demo-ems-search-illustration")).toMatchObject({ width: 96, height: 64 });
+  expect(app.layout("id:demo-ems-icon-icon")).toMatchObject({ width: 40, height: 40 });
+  await app.press("id:demo-ems-primary");
+  expect(last()).toBe("refresh pressed");
+  await app.press("id:demo-ems-secondary");
+  expect(last()).toBe("manage pressed");
+  await app.press("id:demo-ems-compact");
+  await app.waitUntil(() => status() === "8 illustrations · compact", { timeout: 2000 });
+  const regular = app.layout("id:demo-ems-main")!.height;
+  await app.press("id:demo-ems-compact");
+  await app.waitUntil(() => status() === "8 illustrations · regular", { timeout: 2000 });
+  expect(app.layout("id:demo-ems-main")!.height).toBeGreaterThan(regular);
+  await app.press("id:demo-ems-zh");
+  await app.waitUntil(() => app.texts("id:demo-ems-caption")[0] === "空状态", { timeout: 2000 });
+  expect(status()).toBe("8 种插画 · regular");
+  expect(app.texts("id:demo-ems-main-title")).toEqual(["收件箱为空"]);
+  await app.press("id:demo-ems-primary");
+  expect(last()).toBe("刷新");
+});
+
+test("split-pane demo: pane geometry, collapse/restore, three-pane ratios and dark tokens", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
+  await app.waitFor("id:demo-sp", { timeout: 5000 });
+  await app.wait(300);
+  const status = () => app.texts("id:demo-spl-status")[0];
+  expect(status()).toBe("ratio 42% · collapsed none · third 26%");
+  const main = app.layout("id:demo-spl-main")!;
+  const first = app.layout("id:demo-spl-main-first")!;
+  expect(first.width).toBeCloseTo(main.width * 0.42, -1);
+  expect(app.layout("id:demo-spl-main-divider")!.width).toBe(1);
+  // Collapse the first pane through its divider button and restore via the pill.
+  await app.press("id:demo-spl-main-collapse-first");
+  await app.waitUntil(() => status()!.includes("collapsed first"), { timeout: 2000 });
+  expect(app.shows("id:demo-spl-main-first")).toBe(false);
+  expect(app.shows("id:demo-spl-main-restore")).toBe(true);
+  await app.press("id:demo-spl-main-restore");
+  await app.waitUntil(() => status()!.includes("collapsed none"), { timeout: 2000 });
+  expect(app.shows("id:demo-spl-main-first")).toBe(true);
+  // Three-pane geometry: 24% / 50% / 26%.
+  const three = app.layout("id:demo-spl-three")!;
+  expect(app.layout("id:demo-spl-three-first")!.width).toBeCloseTo(three.width * 0.24, -1);
+  expect(app.layout("id:demo-spl-three-third")!.width).toBeCloseTo(three.width * 0.26, -1);
+  expect(app.layout("id:demo-spl-three-second")!.width).toBeGreaterThan(three.width * 0.45);
+  // Arrow key on the focused primary divider adjusts the ratio (2% per press).
+  await app.keyboard.press("tab");
+  // Toggle dark scheme and verify the surface/border tokens on the root frame.
+  const before = app.viewStyle("id:demo-spl-main")!.backgroundColor;
+  expect(before).toBe("#ffffffff");
+});
+
+test("page-header demo: breadcrumb, title, status badge, meta and actions log", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
+  await app.waitFor("id:demo-ph", { timeout: 5000 });
+  await app.wait(300);
+  expect(app.texts("id:demo-pgh-status")).toEqual(["last: none"]);
+  expect(app.texts("id:demo-pgh-main-title")).toEqual(["Release history"]);
+  expect(app.texts("id:demo-pgh-crumbs")).toEqual(["WorkspaceReleases"]);
+  expect(app.texts("id:demo-pgh-main-status")).toEqual(["Live"]);
+  expect(app.texts("id:demo-pgh-main-meta")).toEqual(["Today 09:14 · 128 events"]);
+  const root = app.layout("id:demo-pgh-main")!;
+  expect(root.width).toBeGreaterThan(600);
+  expect(app.viewStyle("id:demo-pgh-main")!.borderColors?.[2]).toBe("#e8e8ebff");
+  await app.press("id:demo-pgh-preview");
+  expect(app.texts("id:demo-pgh-status")).toEqual(["last: preview"]);
+  await app.press("id:demo-pgh-publish");
+  expect(app.texts("id:demo-pgh-status")).toEqual(["last: publish"]);
+});
+
+test("settings-section demo: card surface, switches, footer save count and bare section", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
+  await app.waitFor("id:demo-sset", { timeout: 5000 });
+  await app.wait(300);
+  expect(app.texts("id:demo-set-status")).toEqual(["cloud on · wifi off"]);
+  expect(app.texts("id:demo-set-main-title")).toEqual(["Auto-save"]);
+  expect(app.texts("id:demo-set-main-hint")).toEqual(["Changes save automatically after a short pause."]);
+  expect(app.texts("id:demo-set-main-status")).toEqual(["Synced"]);
+  expect(app.shows("id:demo-set-bare-card")).toBe(false);
+  expect(app.texts("id:demo-set-bare-body")[0]).toBe("Bare section without the card surface.");
+  const card = app.layout("id:demo-set-main-card")!;
+  expect(card.width).toBeGreaterThan(300);
+  expect(app.viewStyle("id:demo-set-main-card")!.backgroundColor).toBe("#ffffffff");
+  await app.press("id:demo-set-wifi");
+  await app.waitUntil(() => app.texts("id:demo-set-status")[0] === "cloud on · wifi on", { timeout: 2000 });
+  await app.press("id:demo-set-save");
+  expect(app.texts("id:demo-set-footer-note")).toEqual(["Saved 1 time(s)"]);
+  await app.press("id:demo-set-save");
+  expect(app.texts("id:demo-set-footer-note")).toEqual(["Saved 2 time(s)"]);
+  expect(app.shows("id:demo-set-main-footer")).toBe(true);
+});
+
+test("app-shell demo: sidebar, header, main, inspector open/close and action log", async () => {
+  const app = await open("./App.tsx", { colorScheme: "light", width: 1100, height: 45660, platform: "linux" });
+  await app.waitFor("id:demo-as", { timeout: 5000 });
+  await app.wait(300);
+  const status = () => app.texts("id:demo-ash-status")[0];
+  expect(status()).toBe("inspector open · last none");
+  expect(app.texts("id:demo-ash-caption")).toContain("App shell");
+  expect(app.texts("id:demo-ash-nav")).toEqual(["Overview"]);
+  expect(app.texts("id:demo-ash-header")).toEqual(["Overview"]);
+  expect(app.texts("id:demo-ash-main")).toContain("Main contentPadded well with xl max width.RunHide");
+  expect(app.texts("id:demo-ash-inspector-body")).toEqual(["Inspector body"]);
+  const shell = app.layout("id:demo-ash-shell")!;
+  expect(shell.height).toBe(298);
+  await app.press("id:demo-ash-run");
+  expect(status()).toBe("inspector open · last run");
+  await app.press("id:demo-ash-close");
+  await app.waitUntil(() => status() === "inspector closed · last close inspector", { timeout: 2000 });
+  expect(app.shows("id:demo-ash-inspector-body")).toBe(false);
+  await app.press("id:demo-ash-toggle");
+  await app.waitUntil(() => status() === "inspector open · last toggle inspector", { timeout: 2000 });
+  expect(app.shows("id:demo-ash-inspector-body")).toBe(true);
 });

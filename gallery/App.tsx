@@ -170,6 +170,11 @@ import { DateTimePickerDemo } from "./src/demos/date-time-picker";
 import { CascaderDemo } from "./src/demos/cascader";
 import { ShortcutSheetDemo } from "./src/demos/shortcut-sheet";
 import { ImageCompareDemo } from "./src/demos/image-compare";
+import { EmptyStateDemo } from "./src/demos/empty-state";
+import { SplitPaneDemo } from "./src/demos/split-pane";
+import { PageHeaderDemo } from "./src/demos/page-header";
+import { SettingsSectionDemo } from "./src/demos/settings-section";
+import { AppShellDemo } from "./src/demos/app-shell";
 import {
   ToneApp,
   ToneInput,
@@ -911,6 +916,21 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Image Compare 图像对比滑块" hint="hairline split · drag or arrow keys · corner labels · vertical · disabled" width={760}>
             <ImageCompareDemo />
+          </GalleryCard>
+          <GalleryCard title="Empty State 空状态" hint="illustration variants · actions · compact · icon box" width={760}>
+            <EmptyStateDemo />
+          </GalleryCard>
+          <GalleryCard title="Split Pane 可拖拽分栏" hint="drag or arrow keys · collapsible edges · three panes · vertical" width={760}>
+            <SplitPaneDemo />
+          </GalleryCard>
+          <GalleryCard title="Page Header 页头" hint="breadcrumb · title · status · meta · actions · hairline rule" width={760}>
+            <PageHeaderDemo />
+          </GalleryCard>
+          <GalleryCard title="Settings Section 设置区块" hint="title and hint column · card surface · footer save row · bare section" width={760}>
+            <SettingsSectionDemo />
+          </GalleryCard>
+          <GalleryCard title="App Shell 应用框架" hint="sidebar · header · main well · inspector · contained desktop shell" width={760}>
+            <AppShellDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

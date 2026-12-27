@@ -355,6 +355,16 @@ const EXPECTED: Array<[string, string]> = [
   ["shortcut-sheet", "dark"],
   ["image-compare", "light"],
   ["image-compare", "dark"],
+  ["empty-state", "light"],
+  ["empty-state", "dark"],
+  ["split-pane", "light"],
+  ["split-pane", "dark"],
+  ["page-header", "light"],
+  ["page-header", "dark"],
+  ["settings-section", "light"],
+  ["settings-section", "dark"],
+  ["app-shell", "light"],
+  ["app-shell", "dark"],
 ];
 for (const [dir] of EXPECTED) mkdirSync(join(ROOT, "docs/screenshots", dir), { recursive: true });
 console.log(`capturing screenshots (target ${target}): ${EXPECTED.map(([d, n]) => `${d}/${n}.png`).join(", ")}`);
