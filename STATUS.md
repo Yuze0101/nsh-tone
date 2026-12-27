@@ -1,21 +1,16 @@
-# STATUS.md — 进度快照
-
-> 每次循环结束必须更新本文件顶部「快照」与「本轮记录」。机器可读进度以 `node scripts/progress.mjs` 为准。
-
-## 快照（更新于 2026-12-27）
-
 - **当前阶段**：P3 剩余模式与表单件 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45 已完成；2026-12-27 起推进 P3；沿用分支 `work/p0`；`animated-icon` 按用户决定不做并移至 P5 最后）
-- **进度**：entries 160/204（116/116 component、P3 pattern 已开始）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，P2 45/45 已完成，P3 1/44（`animated-icon` 移至 P5 最后），总完成 173/222
-- **上一个完成**：`date-range-picker` P3 pattern「日期范围选择」——`ToneDateRangePicker`（`looks/date-range-picker.ts` 常量与纯函数：`DATE_RANGE_*`、ISO 解析/加减/天数、默认/自定义预设（近 7/30/90 天/本月至今）、初始区间、排序、最小/最大/禁用列表/谓词、月份偏移、键盘目标与禁用日跳过、中英文案、月网格构建与日角色、面板判定与 `dateRangePickerLook` 全部样式；`ui/date-range-picker.tsx`：可选按压 `View` 触发器（14pt calendar 图标 muted、14pt/500 等宽区间文案或占位、中性 `ToneBadge` 天数）、桌面 `TonePopover`（128pt 预设栏 + 1pt 结束分隔线、双月 216pt×2、24pt 导航箭头 + 提示、30pt 日期行与端点/区间/今天/禁用/悬停状态）、窄于 768pt 或 `forceMobile` 的底部 `ToneSheet`（横向滚动 44pt 预设、44px 导航、单月 44pt 日期、草稿状态页脚 + 主色 `完成`/`Done`）、两次点击草稿与悬停/聚焦有序预览、预设提交、关闭清草稿、键盘漫游焦点（方向键/Home/End/PageUp/PageDown 翻月/跳过禁用日/Space/Enter）、受控/非受控与 `open`/`defaultOpen`/`onOpenChange`；`-trigger`/`-value`/`-badge`/`-popover`/`-presets`/`-preset-<id>`/`-prev`/`-next`/`-hint`/`-month-0/-1`/`-cell-<iso>`/`-day-<iso>`/`-sheet`/`-sheet-footer`/`-footer-text`/`-done` 后缀）；测试 8/8、800×500 双色截图、gallery 新卡片与 3 条测试（gallery 视口高度 40600→41000）、`node scripts/tone.mjs audit` 683 文件 0 违规、strict gate 173/222。
-- **下一个**：`field-group`（P3 表单项分组；随后 `filter-bar`、`date-time-picker`、`cascader` 等 P3 条目；`animated-icon` 已按用户要求移至 P5 最后）
+- **进度**：entries 161/204（116/116 component、P3 pattern 已开始）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，P2 45/45 已完成，P3 2/44（`animated-icon` 移至 P5 最后），总完成 174/222
+- **上一个完成**：`field-group` P3 pattern「表单项分组」——`ToneFieldGroup`（`looks/field-group.ts`：常量 `FIELD_GROUP_SM_BREAKPOINT = 640`、`FIELD_GROUP_GAP = 16`、`FIELD_GROUP_HEADER_GAP = 2`、`FIELD_GROUP_HEADER_PAD_BOTTOM = 10`，纯函数 `resolveFieldGroupColumns(columns, windowWidth)` 与 `fieldGroupLook`：根无边框/无内边距/16pt 间距/禁用 45% 不透明度、`-header` 2pt 间距 + 10pt 底部内边距 + 1pt `tone-border` 底线、15pt/600 `tone-ink` 标题、14pt muted 说明、`-body` 单列或 `display: grid` 两等分 `minmax(0, 1fr)` 轨道 16pt 行列间距；`ui/field-group.tsx`：`role="group"` 根（`accessibleLabel`/`accessibilityLabel`/`aria-label` 或字符串 `legend` 名称、`accessibilityState.disabled`）、仅在 `legend`/`description` 可渲染时显示的标题区（字符串套 token 样式、JSX 原样渲染）、640pt `sm` 断点读 `windowSize().width` 或 `viewportWidth`、`disabled` 通过 `ToneFieldsetContext` 禁用嵌套 `ToneField`/`ToneInput`/`ToneButton` 且继承外层 `ToneFieldset` 锁定；`-header`/`-legend`/`-description`/`-body` 后缀）；测试 4/4、800×760 双色截图、gallery 新卡片与 2 条测试（gallery 视口高度 41000→41200）、`node scripts/tone.mjs audit` 687 文件 0 违规、strict gate 174/222。
+- **下一个**：`filter-bar`（P3 条件筛选条；随后 `date-time-picker`、`cascader` 等 P3 条目；`animated-icon` 已按用户要求移至 P5 最后）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，173/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，174/222 done）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
+| field-group | 2026-12-27 | `packages/tone/src/looks/field-group.ts`、`packages/tone/src/ui/field-group.tsx`、`tests/components/{field-group.test.tsx,entries/field-group.tsx}`、`gallery/src/{demos,shots}/field-group.tsx`、`docs/screenshots/field-group/{light,dark}.png`（800×760）、`docs/screenshots/gallery/{light,dark}.png`（1100×41200）、`docs-site/src/content/api/field-group.{zh,en}.md` | P3 pattern：ToneFieldGroup 无边框 role=group 分组、可选带底线标题区（15pt/600 标题 + 14pt muted 说明，2pt 间距、10pt 底部内边距、1pt tone-border 底线）、单列或 640pt 起响应式两列网格、disabled 45% 不透明度并经 ToneFieldsetContext 禁用嵌套控件（继承外层 ToneFieldset 锁定）、字符串或 JSX 标题/说明；4/4 组件测试、gallery 2 条测试（D-169） |
 | date-range-picker | 2026-12-27 | `packages/tone/src/looks/date-range-picker.ts`、`packages/tone/src/ui/date-range-picker.tsx`、`tests/components/{date-range-picker.test.tsx,entries/date-range-picker.tsx}`、`gallery/src/{demos,shots}/date-range-picker.tsx`、`docs/screenshots/date-range-picker/{light,dark}.png`（800×500）、`docs/screenshots/gallery/{light,dark}.png`（1100×41000）、`docs-site/src/content/api/date-range-picker.{zh,en}.md` | P3 pattern：ToneDateRangePicker 触发器 + 天数徽章、桌面双月弹层（128pt 预设栏）、窄屏底部 ToneSheet（44pt 预设/日期行）、两次点击草稿预览与有序提交、最小/最大/禁用日期、键盘漫游焦点、中英文案；8/8 组件测试、gallery 3 条测试（D-168） |
 | desktop-titlebar | 2026-12-27 | `packages/tone/src/looks/desktop-titlebar.ts`、`packages/tone/src/ui/desktop-titlebar.tsx`、`packages/tone/src/looks/kbd.ts`、`tests/components/{desktop-titlebar.test.tsx,entries/desktop-titlebar.tsx,kbd.test.tsx}`、`gallery/src/{demos,shots}/desktop-titlebar.tsx`、`docs-site/src/content/api/desktop-titlebar.{zh,en}.md`、`docs/screenshots/desktop-titlebar/{light,dark}.png`（800×400）、D-167 | P2 pattern 桌面端标题栏：ToneDesktopTitlebar 38pt 玻璃栏 + macOS 红绿灯（原生占位/模拟圆点）/ Windows 控制组 + 标题块与副标题（sm）+ 命令搜索触发器（无边框 ToneKbd 快捷键）+ 聚焦变暗 + 平台循环；4/4 测试、800×400 双色截图、gallery 新卡片与交互测试（1100×40600）、audit 679 文件 0 违规 |
 | pull-refresh | 2026-12-27 | `packages/tone/src/looks/pull-refresh.ts`、`packages/tone/src/ui/pull-refresh.tsx`、`tests/components/{pull-refresh.test.tsx,entries/pull-refresh.tsx}`、`gallery/src/{demos,shots}/pull-refresh.tsx`、`docs-site/src/content/api/pull-refresh.{zh,en}.md`、`docs/screenshots/pull-refresh/{light,dark}.png`（800×430）、`gallery/src/demos/pull-refresh.tsx` | P2 pattern 下拉刷新：TonePullRefresh 阻尼下拉 + 原生插值指示器 + 刷新按钮（常显/聚焦露出兜底）+ 受控 refreshing |
@@ -189,6 +184,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-27 — P3 `field-group`（表单项分组）完成
+- 条目：`field-group`（P3 pattern，ToneFieldGroup，bucket form）→ done；strict gate 174/222。
+- 新增：`packages/tone/src/looks/field-group.ts`、`packages/tone/src/ui/field-group.tsx`（looks/ui barrel 导出）、`tests/components/field-group.test.tsx`（4/4）、`tests/components/entries/field-group.tsx`、`gallery/src/demos/field-group.tsx`、`gallery/src/shots/field-group.tsx`、`docs-site/src/content/api/field-group.{zh,en}.md`（order 161，group form）、`docs/screenshots/field-group/{light,dark}.png`（800×760）。
+- Gallery/截图：新卡片置于 Date Range Picker 之后（两列 "Billing profile" 带底线标题、单列 "Shipping address"、可锁定 "Archived contact" 分组、列数 `ToneToggleGroup` 2/1 与锁定 `ToneSwitch`，前缀 `demo-fg-`）；gallery 截图高度与测试视口由 41000 统一提到 41200（`gallery/App.test.tsx` 77 处、`gallery/.shots/Screenshots.test.tsx`、`tests/gallery.test.ts`），重拍 `docs/screenshots/gallery/{light,dark}.png`（1100×41200，底部目检浅/深色新卡片与 footer 完整无裁切）；`gallery/App.test.tsx` 新增 2 条聚焦测试（浅色交互、深色 token）。
+- 测试：`field-group.test.tsx` 4/4（foundation 常量/响应式列数/look 样式；标题区与几何/两列网格/JSX/禁用上下文/继承 fieldset 锁定/列数切换；`setViewport(500)` 640pt 断点响应；深色 token）。
+- 验证：`nsh check tests/components`、`nsh check gallery` 通过；`node scripts/tone.mjs audit` 687 文件 0 违规；look-guard/gallery/icons 12/12；gallery field-group 2 条 web 测试通过；gallery 视图探针发现 41000pt 视口下卡片底部被裁切（状态行不可见），提高视口至 41200 后 footer 位于 y=41145 完整可见。
+- 关键发现（详见 D-169）：look getter 作为 `style={look.rootStyle}` 直接传 prop 时只在挂载求值一次、不跟踪信号；需在 JSX 表达式里调用访问器 `style={rootStyle()}`（`const rootStyle = () => look.rootStyle`），而 `style={() => look.rootStyle}` 在 NSH 挂载时被提前求值得到错误值；`ToneFieldset` 的 `disabled` prop 根不透明度在挂载后不响应（上下文是响应的）；`viewStyle` 读回的不透明度为 float（0.449999988），断言用 `toBeCloseTo(0.45, 2)`；测试探针必须放在 `tests/components/` 或 `gallery/.shots/` 目录内才能被 `nsh test` 打包。
 
 ### 2026-12-27 — P3 `date-range-picker`（日期范围选择）完成
 - 条目：`date-range-picker`（P3 pattern，ToneDateRangePicker，bucket form）→ done；strict gate 173/222；`animated-icon` 按用户要求不做原生微动效、已从 P3 队列移至 P5 最后（notes 记录原因：Tone 为 Framer Motion SVG pathLength/`d` 变形，NSH Canvas Path2D 不支持动画路径）。

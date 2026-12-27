@@ -164,6 +164,7 @@ import { SwipeRowDemo } from "./src/demos/swipe-row";
 import { PullRefreshDemo } from "./src/demos/pull-refresh";
 import { DesktopTitlebarDemo } from "./src/demos/desktop-titlebar";
 import { DateRangePickerDemo } from "./src/demos/date-range-picker";
+import { FieldGroupDemo } from "./src/demos/field-group";
 import {
   ToneApp,
   ToneInput,
@@ -887,6 +888,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Date Range Picker 日期范围选择" hint="two-click range · preset rail · dual-month calendar · day-count badge · bottom sheet" width={760}>
             <DateRangePickerDemo />
+          </GalleryCard>
+          <GalleryCard title="Field Group 表单项分组" hint="ruled legend header · responsive two-column grid from 640pt · disabled group context" width={760}>
+            <FieldGroupDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
