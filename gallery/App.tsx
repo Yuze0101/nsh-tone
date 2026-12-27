@@ -166,6 +166,7 @@ import { DesktopTitlebarDemo } from "./src/demos/desktop-titlebar";
 import { DateRangePickerDemo } from "./src/demos/date-range-picker";
 import { FieldGroupDemo } from "./src/demos/field-group";
 import { FilterBarDemo } from "./src/demos/filter-bar";
+import { DateTimePickerDemo } from "./src/demos/date-time-picker";
 import {
   ToneApp,
   ToneInput,
@@ -895,6 +896,9 @@ function App() {
           </GalleryCard>
           <GalleryCard title="Filter Bar 条件筛选条" hint="saved views · rule chips · AND / OR · add popover · inline edit · zh/en" width={760}>
             <FilterBarDemo />
+          </GalleryCard>
+          <GalleryCard title="Date Time Picker 日期时间选择器" hint="embedded calendar · wheel time columns · 15-min steps · presets · 12h · mobile sheet" width={760}>
+            <DateTimePickerDemo />
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>

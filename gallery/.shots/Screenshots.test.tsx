@@ -1,14 +1,14 @@
 import { expect, open, test } from "nsh/test";
 
 test("gallery light screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 41900 });
+  const app = await open("../App.tsx", { colorScheme: "light", width: 1100, height: 43250 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/light.png");
   expect(png.length).toBeGreaterThan(1000);
 });
 
 test("gallery dark screenshot", async () => {
-  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 41900 });
+  const app = await open("../App.tsx", { colorScheme: "dark", width: 1100, height: 43250 });
   await app.waitFor("text:gallery-ready", { timeout: 15000 });
   const png = await app.screenshot("docs/screenshots/gallery/dark.png");
   expect(png.length).toBeGreaterThan(1000);
@@ -2569,5 +2569,21 @@ test("filter-bar dark screenshot", async () => {
   await app.waitFor("text:ToneFilterBar", { timeout: 10000 });
   await app.wait(300);
   const png = await app.screenshot("docs/screenshots/filter-bar/dark.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("date-time-picker light screenshot", async () => {
+  const app = await open("../src/shots/date-time-picker.tsx", { colorScheme: "light", width: 800, height: 600 });
+  await app.waitFor("text:ToneDateTimePicker", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/date-time-picker/light.png");
+  expect(png.length).toBeGreaterThan(1000);
+});
+
+test("date-time-picker dark screenshot", async () => {
+  const app = await open("../src/shots/date-time-picker.tsx", { colorScheme: "dark", width: 800, height: 600 });
+  await app.waitFor("text:ToneDateTimePicker", { timeout: 10000 });
+  await app.wait(300);
+  const png = await app.screenshot("docs/screenshots/date-time-picker/dark.png");
   expect(png.length).toBeGreaterThan(1000);
 });
