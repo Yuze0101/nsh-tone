@@ -186,3 +186,4 @@ export * from "./field-group";
 export * from "./filter-bar";
 export * from "./date-time-picker";
 export * from "./cascader";
+export * from "./shortcut-sheet";
