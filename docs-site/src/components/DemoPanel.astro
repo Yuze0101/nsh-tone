@@ -1,0 +1,92 @@
+---
+/**
+ * Demo panel: a live preview (the NSH web player running `play/demos/<id>.js`
+ * in a same-origin iframe that reports its content height) beside the demo's
+ * TSX source. Renders a static placeholder when the player hasn't been built.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { codeToHtml } from "shiki";
+import { COPY, url } from "../lib/site";
+
+export interface Props {
+  id: string;
+  lang: "en" | "zh";
+}
+
+const { id, lang } = Astro.props;
+const t = COPY[lang];
+const root = process.cwd();
+const playDir = join(root, "public/play");
+const hasPlayer = existsSync(join(playDir, "index.html")) && existsSync(join(playDir, "demos", `${id}.js`));
+const demoFile = join(root, "../gallery/src/demos", `${id}.tsx`);
+const isZh = lang === "zh";
+const source = existsSync(demoFile) ? readFileSync(demoFile, "utf8").trimEnd() : null;
+let highlighted = source ? `<pre><code>${source.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>` : "";
+if (source) {
+  try {
+    highlighted = await codeToHtml(source, {
+      lang: "tsx",
+      themes: { light: "github-light", dark: "github-dark" },
+      defaultColor: "light",
+    });
+  } catch {}
+}
+// Same-origin player: the docs site embeds the page's own `play/` directory.
+const playerSrc = `${import.meta.env.BASE_URL}play/index.html#${encodeURIComponent(id)}`;
+---
+
+<section class="demo" data-demo={id} aria-label={`${t.demo} · ${id}`}>
+  <div class="demo-bar">
+    <div class="demo-tabs" role="tablist" aria-label={t.demo}>
+      <button type="button" role="tab" aria-selected="true" data-demo-tab="preview">{t.demo}</button>
+      <button type="button" role="tab" aria-selected="false" data-demo-tab="source">{t.source}</button>
+    </div>
+    <span class="demo-file">{id}.tsx</span>
+  </div>
+  <div class="demo-body" data-demo-body data-view="preview">
+    <div class="demo-stage" data-demo-stage>
+      {hasPlayer ? (
+        <iframe
+          data-demo-frame
+          src={playerSrc}
+          title={`${t.demo}: ${id}`}
+          loading="lazy"
+          style="height: 360px"
+          allow="clipboard-write"
+        ></iframe>
+      ) : (
+        <div class="demo-placeholder">{lang === "zh" ? "本地尚未构建在线播放器（运行 node scripts/build-demos.mjs）。" : "The live player isn't built here yet (run node scripts/build-demos.mjs)."}</div>
+      )}
+    </div>
+    <div class="demo-source" data-demo-source>
+      {source ? <Fragment set:html={highlighted} /> : <p class="demo-placeholder">{id}.tsx</p>}
+    </div>
+  </div>
+</section>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>("[data-demo]")) {
+    const body = panel.querySelector<HTMLElement>("[data-demo-body]")!;
+    for (const tab of panel.querySelectorAll<HTMLButtonElement>("[data-demo-tab]")) {
+      tab.addEventListener("click", () => {
+        const view = tab.dataset.demoTab!;
+        body.dataset.view = view;
+        for (const other of panel.querySelectorAll<HTMLButtonElement>("[data-demo-tab]")) {
+          other.setAttribute("aria-selected", other === tab ? "true" : "false");
+        }
+        if (view === "preview") {
+          panel.querySelector<HTMLIFrameElement>("iframe[data-demo-frame]")?.contentWindow?.postMessage({ type: "measure" }, location.origin);
+        }
+      });
+    }
+  }
+</script>
+<style is:global>
+  .demo-source .shiki { background: var(--bg-code) !important; }
+  .demo-source .shiki span { color: var(--shiki-light); }
+  :root[data-theme="dark"] .demo-source .shiki span { color: var(--shiki-dark); }
+  /* Light theme: the docs always start light (`data-theme="light"`), so the
+     light palette shows the light-theme colors (github-light in dark is dim). */
+  :root[data-theme="light"] .demo-source .shiki span { color: var(--shiki-light); }
+  :root[data-theme="dark"] .demo-source .shiki { background: #171719 !important; }
+</style>

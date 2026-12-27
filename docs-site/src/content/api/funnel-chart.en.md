@@ -1,6 +1,6 @@
 ---
 title: Funnel Chart
-description: ToneFunnelChart — Tone UI's conversion funnel chart adapted to NSH: a role="region" column of native View stage rows (radii.lg, 8pt padding, 6pt gap) with a monospaced 2-digit index, label, optional detail, semibold value, optional vs-compare text, a bordered overall-rate badge, a 24pt primary track (3%–100% bar in chart-1..8 or colorVar, radii.md) and an optional 8pt pill comparison track (chart-2), an optional 8pt-dot comparison legend above, per-stage step-retention rows (↓ Step retention <pct>) after the first stage, hover/focus highlighting with 0.52 dimming of the other stages, clickable focusable role="button" rows firing onStageClick(stage, index) on pointer press and Enter/Space, and a 140pt empty box.
+description: "ToneFunnelChart — Tone UI's conversion funnel chart adapted to NSH: a role=\"region\" column of native View stage rows (radii.lg, 8pt padding, 6pt gap) with a monospaced 2-digit index, label, optional detail, semibold value, optional vs-compare text, a bordered overall-rate badge, a 24pt primary track (3%–100% bar in chart-1..8 or colorVar, radii.md) and an optional 8pt pill comparison track (chart-2), an optional 8pt-dot comparison legend above, per-stage step-retention rows (↓ Step retention <pct>) after the first stage, hover/focus highlighting with 0.52 dimming of the other stages, clickable focusable role=\"button\" rows firing onStageClick(stage, index) on pointer press and Enter/Space, and a 140pt empty box."
 order: 127
 group: core
 ---

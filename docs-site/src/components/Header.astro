@@ -1,0 +1,44 @@
+---
+import { COPY, url } from "../lib/site";
+import { componentRoute } from "../lib/site";
+
+export interface Props {
+  lang: "en" | "zh";
+  current: "home" | "components" | "playground" | "tokens" | "genui";
+  alternate: string;
+}
+const { lang, current, alternate } = Astro.props;
+const t = COPY[lang];
+const isZh = lang === "zh";
+const links = [
+  { key: "components", label: t.components, href: url(isZh ? "zh/components" : "components") },
+  { key: "playground", label: t.playground, href: url(isZh ? "zh/playground" : "playground") },
+  { key: "tokens", label: t.tokens, href: url(isZh ? "zh/tokens" : "tokens") },
+  { key: "genui", label: t.genui, href: url(isZh ? "zh/genui" : "genui") },
+];
+void componentRoute;
+---
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href={url(isZh ? "zh" : "")}>
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>NSH Tone</span>
+    </a>
+    <nav class="site-nav" aria-label={isZh ? "主导航" : "Main"}>
+      {links.map((l) => (
+        <a href={l.href} aria-current={current === l.key ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href={alternate} hreflang={isZh ? "en" : "zh-CN"} aria-label={t.language}>{t.language}</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label={isZh ? "切换深浅色" : "Toggle light / dark"}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon-light><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon-dark style="display:none"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  import "../lib/theme-toggle";
+</script>

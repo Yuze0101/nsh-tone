@@ -1,6 +1,6 @@
 ---
 title: Spinner
-description: ToneSpinner — Tone UI's circular loading indicator on a plain View: rotating ring with a 22% tint track and solid leading arc, 14/18/24pt sizes or explicit diameter, eight tones, labels beside or below and a busy progressbar role.
+description: "ToneSpinner — Tone UI's circular loading indicator on a plain View: rotating ring with a 22% tint track and solid leading arc, 14/18/24pt sizes or explicit diameter, eight tones, labels beside or below and a busy progressbar role."
 order: 25
 group: feedback
 ---

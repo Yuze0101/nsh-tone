@@ -1,6 +1,6 @@
 ---
 title: Timeline
-description: ToneTimeline — Tone UI's chronological event stream (bucket B: View/Text + ToneIcon): accessible list landmark, 14pt-gap column, 32pt start-padded items, 24×24 round tone nodes (neutral 8pt ring, success check, info, warning triangle, destructive/danger circle-x, ai cpu, or custom icon), 1pt per-item connectors that meet the next node and stop before the last, wrapping baseline header with 14pt/500 ink title, badge, 13pt tabular muted time, 14pt muted detail at body leading, optional 13pt meta slot, reactive item updates, dark tokens and narrow wrapping.
+description: "ToneTimeline — Tone UI's chronological event stream (bucket B: View/Text + ToneIcon): accessible list landmark, 14pt-gap column, 32pt start-padded items, 24×24 round tone nodes (neutral 8pt ring, success check, info, warning triangle, destructive/danger circle-x, ai cpu, or custom icon), 1pt per-item connectors that meet the next node and stop before the last, wrapping baseline header with 14pt/500 ink title, badge, 13pt tabular muted time, 14pt muted detail at body leading, optional 13pt meta slot, reactive item updates, dark tokens and narrow wrapping."
 order: 88
 group: core
 ---

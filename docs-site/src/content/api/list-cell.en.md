@@ -1,6 +1,6 @@
 ---
 title: List Cell
-description: ToneListGroup and ToneListCell — Tone UI's iOS Inset Grouped / Settings list (bucket B: View + Text with base Link): an inset `.tone-card` (or plain rail) group with 13pt muted header/footnote and hairline dividers between rows, and 40/52/64pt-density rows with optional 32×32 leading tile, 15pt/500 title + 13pt/400 muted description (truncate or wrap), 14pt tabular value, custom trailing sibling and 15pt chevron; interactive rows stretch a transparent absolute action layer (View button or safe-href Link) with hover/active fills and focus ring, destructive danger-ink, 45% disabled, RTL mirroring, zh/en-neutral tokens.
+description: "ToneListGroup and ToneListCell — Tone UI's iOS Inset Grouped / Settings list (bucket B: View + Text with base Link): an inset `.tone-card` (or plain rail) group with 13pt muted header/footnote and hairline dividers between rows, and 40/52/64pt-density rows with optional 32×32 leading tile, 15pt/500 title + 13pt/400 muted description (truncate or wrap), 14pt tabular value, custom trailing sibling and 15pt chevron; interactive rows stretch a transparent absolute action layer (View button or safe-href Link) with hover/active fills and focus ring, destructive danger-ink, 45% disabled, RTL mirroring, zh/en-neutral tokens."
 order: 99
 group: core
 ---

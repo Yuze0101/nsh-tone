@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: ToneToggleGroup — Tone UI's toggle button group on nsh/base ToggleGroup + ToneToggle + looks/toggle.ts: single/collapsible/multiple selection, controlled and uncontrolled values, declarative items, ghost recessed track or outline row, horizontal/vertical, sm/md/lg, group and item disable, toolbar semantics and arrow keys.
+description: "ToneToggleGroup — Tone UI's toggle button group on nsh/base ToggleGroup + ToneToggle + looks/toggle.ts: single/collapsible/multiple selection, controlled and uncontrolled values, declarative items, ghost recessed track or outline row, horizontal/vertical, sm/md/lg, group and item disable, toolbar semantics and arrow keys."
 order: 30
 group: core
 ---

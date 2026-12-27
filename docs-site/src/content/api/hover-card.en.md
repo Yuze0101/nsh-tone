@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: ToneHoverCard — Tone UI's hover preview card on nsh/base HoverCard + looks/hover-card.ts: 256pt paper card (16pt corners, hairline edge, matte shadow), 160ms open / 140ms close delays, bottom/start placement with 6pt offset, a 360pt-capped scrollable body, controlled/uncontrolled state and touch press toggling.
+description: "ToneHoverCard — Tone UI's hover preview card on nsh/base HoverCard + looks/hover-card.ts: 256pt paper card (16pt corners, hairline edge, matte shadow), 160ms open / 140ms close delays, bottom/start placement with 6pt offset, a 360pt-capped scrollable body, controlled/uncontrolled state and touch press toggling."
 order: 45
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: Breadcrumb
-description: ToneBreadcrumb — Tone UI's trail navigation (bucket B: View + Link/Button): navigation landmark, 13/14pt wrapping trail, 13pt hairline chevrons mirrored in RTL, safe-href filtering (sanitizeBreadcrumbHref), base Link / Button / static text / current-page aria-current, 4/2pt padded hover/press/focus crumbs, 75% icons, 45% disabled, maxItems≥3 collapsing middle crumbs into a 24pt ellipsis + ToneDropdownMenu menu (onNavigate / onClick / openUrl); every colour from tone-* tokens.
+description: "ToneBreadcrumb — Tone UI's trail navigation (bucket B: View + Link/Button): navigation landmark, 13/14pt wrapping trail, 13pt hairline chevrons mirrored in RTL, safe-href filtering (sanitizeBreadcrumbHref), base Link / Button / static text / current-page aria-current, 4/2pt padded hover/press/focus crumbs, 75% icons, 45% disabled, maxItems≥3 collapsing middle crumbs into a 24pt ellipsis + ToneDropdownMenu menu (onNavigate / onClick / openUrl); every colour from tone-* tokens."
 order: 78
 group: core
 ---

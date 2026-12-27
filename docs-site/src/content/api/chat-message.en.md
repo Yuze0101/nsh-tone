@@ -1,6 +1,6 @@
 ---
 title: Chat Message
-description: ToneChatMessage — Tone UI's conversation message (bucket B: View/Text + ToneBadge + ToneAlert + ToneButton + ToneCopyButton): centred subtle system pill, end-aligned user header + max-w-xl 22pt bubble + copy/actions/tabular-time footer, assistant header + meta slot + 15pt/1.7 content with inline streaming caret (animate-pulse 1.5×15.75pt ink bar) + aborted badge + destructive error alert with Retry/Regenerate + citations slot + copy/actions/time footer, localized zh/en copy and dark tokens.
+description: "ToneChatMessage — Tone UI's conversation message (bucket B: View/Text + ToneBadge + ToneAlert + ToneButton + ToneCopyButton): centred subtle system pill, end-aligned user header + max-w-xl 22pt bubble + copy/actions/tabular-time footer, assistant header + meta slot + 15pt/1.7 content with inline streaming caret (animate-pulse 1.5×15.75pt ink bar) + aborted badge + destructive error alert with Retry/Regenerate + citations slot + copy/actions/time footer, localized zh/en copy and dark tokens."
 order: 90
 group: core
 ---

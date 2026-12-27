@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: ToneCarousel — Tone UI's slide gallery on the nsh/base Carousel family + looks/carousel.ts: declarative slides, subtle/surface/plain frames, raised circular arrows (28/32pt), dot pagination with a sliding ink pill, horizontal/vertical, looping, controlled index, onChange/onIndexChange, native swipe/wheel/keyboard, autoPlay paused on hover/focus/drag.
+description: "ToneCarousel — Tone UI's slide gallery on the nsh/base Carousel family + looks/carousel.ts: declarative slides, subtle/surface/plain frames, raised circular arrows (28/32pt), dot pagination with a sliding ink pill, horizontal/vertical, looping, controlled index, onChange/onIndexChange, native swipe/wheel/keyboard, autoPlay paused on hover/focus/drag."
 order: 34
 group: core
 ---

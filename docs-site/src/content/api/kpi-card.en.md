@@ -1,6 +1,6 @@
 ---
 title: KPI Card
-description: ToneKpiCard — Tone UI's KPI / metric readout card (bucket B: View/Text + Canvas + ToneSkeleton): raised/subtle card surface, 14pt/500 muted label with status/icon/arrow trailing group, 25pt/600 tabular value with locale-aware number formatting or light hero telemetry numerals, semantic trend deltas (success/destructive/neutral with arrow or dash), comparison subtitle, 96×28 Canvas sparkline (line + gradient area + ringed end dot), goal target readout with 4pt progress track, secondary metric and footer rows, busy loading skeletons, clickable button and sanitized link variants, dark tokens and narrow layouts.
+description: "ToneKpiCard — Tone UI's KPI / metric readout card (bucket B: View/Text + Canvas + ToneSkeleton): raised/subtle card surface, 14pt/500 muted label with status/icon/arrow trailing group, 25pt/600 tabular value with locale-aware number formatting or light hero telemetry numerals, semantic trend deltas (success/destructive/neutral with arrow or dash), comparison subtitle, 96×28 Canvas sparkline (line + gradient area + ringed end dot), goal target readout with 4pt progress track, secondary metric and footer rows, busy loading skeletons, clickable button and sanitized link variants, dark tokens and narrow layouts."
 order: 87
 group: core
 ---

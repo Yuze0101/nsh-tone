@@ -1,6 +1,6 @@
 ---
 title: Sticky Action Bar
-description: ToneStickyActionBar — Tone UI's mobile bottom action bar (bucket B: View + ToneButton + Overlay): a bar-glass surface with 1pt rail top, safe padding and a 672pt-max centered row pairing 44pt-min icon buttons (17pt glyph, 13pt/500 label in secondary/accent ink, dot/count/99+ badges, 0.98 press, hover fill, 45% disabled), an optional summary block and equal-width md CTA buttons (primary/secondary/accent/destructive, loading/disabled); fixed docks through Overlay above the software keyboard, sticky/static render in flow; zh/en region label, RTL direction and badge mirroring, light/dark tokens.
+description: "ToneStickyActionBar — Tone UI's mobile bottom action bar (bucket B: View + ToneButton + Overlay): a bar-glass surface with 1pt rail top, safe padding and a 672pt-max centered row pairing 44pt-min icon buttons (17pt glyph, 13pt/500 label in secondary/accent ink, dot/count/99+ badges, 0.98 press, hover fill, 45% disabled), an optional summary block and equal-width md CTA buttons (primary/secondary/accent/destructive, loading/disabled); fixed docks through Overlay above the software keyboard, sticky/static render in flow; zh/en region label, RTL direction and badge mirroring, light/dark tokens."
 order: 100
 group: core
 ---

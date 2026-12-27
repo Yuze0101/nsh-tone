@@ -1,6 +1,6 @@
 ---
 title: Input Group
-description: ToneInputGroup (+ Addon, Text, Button) — Tone UI's composite input frame on NSH View + context + looks/input-group.ts: recessed Tone well (sm 32 / md 36 / lg 42, accent focus-within halo, danger invalid ring, 50% disabled dim), flush tone-bg-subtle addon strips with 1pt dividers and 9pt outer corners, muted 500-weight labels, flush side buttons with align inline-start/inline-end, and ToneInput context integration that drops the inner well to fill the frame borderless.
+description: "ToneInputGroup (+ Addon, Text, Button) — Tone UI's composite input frame on NSH View + context + looks/input-group.ts: recessed Tone well (sm 32 / md 36 / lg 42, accent focus-within halo, danger invalid ring, 50% disabled dim), flush tone-bg-subtle addon strips with 1pt dividers and 9pt outer corners, muted 500-weight labels, flush side buttons with align inline-start/inline-end, and ToneInput context integration that drops the inner well to fill the frame borderless."
 order: 66
 group: form
 ---

@@ -1,6 +1,6 @@
 ---
 title: Number Field
-description: ToneNumberField — Tone UI's numeric stepper on nsh/base NumberInput + looks/number-field.ts: recessed well, flush −/+ steppers (28/32/38pt pointer, 44pt touch), controlsRight column, prefix/suffix, sm/md/lg, alignment, label/description/error, preserving native stepping, localized number typing, bounds clamping and spinbutton semantics.
+description: "ToneNumberField — Tone UI's numeric stepper on nsh/base NumberInput + looks/number-field.ts: recessed well, flush −/+ steppers (28/32/38pt pointer, 44pt touch), controlsRight column, prefix/suffix, sm/md/lg, alignment, label/description/error, preserving native stepping, localized number typing, bounds clamping and spinbutton semantics."
 order: 36
 group: core
 ---

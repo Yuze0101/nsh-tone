@@ -1,6 +1,6 @@
 ---
 title: Sidebar Nav
-description: ToneSidebarNav — Tone UI's sidebar navigation (bucket B: View + Scroll): group labels, 14pt/500 rows, 10pt-radius active/hover shared-element fills, icon + badge pill + turning chevron, collapsible submenu (base Collapsible spring reveal, active child auto-expands its parent), collapsed 32pt icon rail (right-side ToneTooltip + right TonePopover flyout), zh/RTL/dark tokens.
+description: "ToneSidebarNav — Tone UI's sidebar navigation (bucket B: View + Scroll): group labels, 14pt/500 rows, 10pt-radius active/hover shared-element fills, icon + badge pill + turning chevron, collapsible submenu (base Collapsible spring reveal, active child auto-expands its parent), collapsed 32pt icon rail (right-side ToneTooltip + right TonePopover flyout), zh/RTL/dark tokens."
 order: 80
 group: core
 ---

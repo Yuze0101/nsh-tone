@@ -1,6 +1,6 @@
 ---
 title: Separator
-description: ToneSeparator — Tone UI's divider on a plain View: horizontal or vertical hairlines in subtle/default/strong weights, adjustable thickness, an optional centered label between two growing lines, and theme-reactive tokens.
+description: "ToneSeparator — Tone UI's divider on a plain View: horizontal or vertical hairlines in subtle/default/strong weights, adjustable thickness, an optional centered label between two growing lines, and theme-reactive tokens."
 order: 21
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: Hover Highlight
-description: ToneHoverHighlight — Tone UI's shared-highlight list (bucket C: View/Text + bundled ToneIcon + NSH sharedElement): vertical or horizontal items with one highlight background that spring-glides between the hovered/focused row and the active row (selected fill tone-bg-selected, hover-only tone-bg-hover), 14pt labels (active 500 ink, hovered ink, rest 400 secondary), 13pt muted meta, 16pt 75% icons, role listbox/menu/group (option selected / button current), arrow-key + Home/End roving with RTL swap, 4.5pt touch hit slop, in-place placement under reduced/instant motion, light/dark tokens.
+description: "ToneHoverHighlight — Tone UI's shared-highlight list (bucket C: View/Text + bundled ToneIcon + NSH sharedElement): vertical or horizontal items with one highlight background that spring-glides between the hovered/focused row and the active row (selected fill tone-bg-selected, hover-only tone-bg-hover), 14pt labels (active 500 ink, hovered ink, rest 400 secondary), 13pt muted meta, 16pt 75% icons, role listbox/menu/group (option selected / button current), arrow-key + Home/End roving with RTL swap, 4.5pt touch hit slop, in-place placement under reduced/instant motion, light/dark tokens."
 order: 102
 group: core
 ---

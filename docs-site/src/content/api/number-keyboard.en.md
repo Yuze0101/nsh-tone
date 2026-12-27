@@ -1,6 +1,6 @@
 ---
 title: Number Keyboard
-description: ToneNumberKeyboard — Tone UI's custom mobile numeric keypad (bucket B: View + Button grid on NSH with Overlay): a 48pt-tall key grid in default 3-column or sidebar 4-column mode (right-hand Delete + primary bevel Confirm CTA), optional title/close header, extra key (default "."), hide-key fallback, Fisher–Yates digit shuffling for PIN entry, 420ms/75ms long-press backspace repeat, 45% disabled state, inline or bottom-docked overlay with safe-area padding, zh/en copy and light/dark tokens.
+description: "ToneNumberKeyboard — Tone UI's custom mobile numeric keypad (bucket B: View + Button grid on NSH with Overlay): a 48pt-tall key grid in default 3-column or sidebar 4-column mode (right-hand Delete + primary bevel Confirm CTA), optional title/close header, extra key (default \".\"), hide-key fallback, Fisher–Yates digit shuffling for PIN entry, 420ms/75ms long-press backspace repeat, 45% disabled state, inline or bottom-docked overlay with safe-area padding, zh/en copy and light/dark tokens."
 order: 98
 group: core
 ---

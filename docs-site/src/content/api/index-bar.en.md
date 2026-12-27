@@ -1,6 +1,6 @@
 ---
 title: Index Bar
-description: ToneIndexBar — Tone UI's A–Z / city / contacts indexed list (bucket B: View/Text + Scroll): a fixed-height card (360pt default), grouped sections with sticky headers (`position: sticky`), 46pt default rows (label + optional tabular meta, hover fill and focus ring) or a custom `renderItem`, a 24pt floating rail on the right (flex-distributed letter keys up to 20pt tall, current key accent-solid / on-accent, 12pt/600), press/drag and arrow/Home/End (clamped) jumps to section tops, scroll-following active highlight (top + 4pt, last section at the bottom), and a 56pt floating glass indicator bubble auto-hiding after 550/320ms (polite live region, pointer-off); zh/en copy, light/dark tokens and dynamic sections.
+description: "ToneIndexBar — Tone UI's A–Z / city / contacts indexed list (bucket B: View/Text + Scroll): a fixed-height card (360pt default), grouped sections with sticky headers (`position: sticky`), 46pt default rows (label + optional tabular meta, hover fill and focus ring) or a custom `renderItem`, a 24pt floating rail on the right (flex-distributed letter keys up to 20pt tall, current key accent-solid / on-accent, 12pt/600), press/drag and arrow/Home/End (clamped) jumps to section tops, scroll-following active highlight (top + 4pt, last section at the bottom), and a 56pt floating glass indicator bubble auto-hiding after 550/320ms (polite live region, pointer-off); zh/en copy, light/dark tokens and dynamic sections."
 order: 96
 group: core
 ---

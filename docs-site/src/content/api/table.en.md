@@ -1,6 +1,6 @@
 ---
 title: Table
-description: ToneTable — Tone UI's compound table on NSH base Table parts + looks/table.ts tableLook: bordered paper card or surface, compact/default/spacious density paddings via context, sortable headers with ↑/⇅ glyphs and a rotating arrow box, selectable rows with hover/active states, subtle header/footer bands and row dividers, sticky header under maxHeight, horizontal edge fades and tabular 13pt text.
+description: "ToneTable — Tone UI's compound table on NSH base Table parts + looks/table.ts tableLook: bordered paper card or surface, compact/default/spacious density paddings via context, sortable headers with ↑/⇅ glyphs and a rotating arrow box, selectable rows with hover/active states, subtle header/footer bands and row dividers, sticky header under maxHeight, horizontal edge fades and tabular 13pt text."
 order: 53
 group: core
 ---

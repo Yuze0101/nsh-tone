@@ -1,6 +1,6 @@
 ---
 title: Descriptions
-description: ToneDescriptions — Tone UI's structured key-value metadata list (bucket B: View/Text + ToneCopyButton): bordered card with hairline CSS grid or plain spaced grid, optional header title/extra, responsive columns (1 below 640pt, up to 2 at 640–1023pt, requested 1–4 from 1024pt), clamped spans (1–4 / full), vertical or horizontal cell layout, compact/default/spacious padding, 13pt/500 muted label + 14pt/500 tabular ink value with mono option, copyable values (ghost Copy/Copied button or zh 复制/已复制), empty fallback (—), dark tokens and narrow wrapping.
+description: "ToneDescriptions — Tone UI's structured key-value metadata list (bucket B: View/Text + ToneCopyButton): bordered card with hairline CSS grid or plain spaced grid, optional header title/extra, responsive columns (1 below 640pt, up to 2 at 640–1023pt, requested 1–4 from 1024pt), clamped spans (1–4 / full), vertical or horizontal cell layout, compact/default/spacious padding, 13pt/500 muted label + 14pt/500 tabular ink value with mono option, copyable values (ghost Copy/Copied button or zh 复制/已复制), empty fallback (—), dark tokens and narrow wrapping."
 order: 86
 group: core
 ---

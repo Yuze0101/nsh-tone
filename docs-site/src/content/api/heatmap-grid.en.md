@@ -1,6 +1,6 @@
 ---
 title: Heatmap Grid
-description: ToneHeatmapGrid — Tone UI's activity heatmap adapted to NSH: native View cells in a 7-row (Sunday–Saturday) calendar grid inside a horizontal Scroll (12×12pt cells, 4pt gap, half-small-radius corners, surface-muted fill, subtle border), five quantised intensity levels from the sequential chart palette, hover/focus readout (`count unit · date · label` or formatted total) beside a Less–More legend, roving keyboard focus (Tab enters the current cell; ArrowUp/Down step days, ArrowLeft/Right step weeks, Home/End jump), and a bordered subtle empty box.
+description: "ToneHeatmapGrid — Tone UI's activity heatmap adapted to NSH: native View cells in a 7-row (Sunday–Saturday) calendar grid inside a horizontal Scroll (12×12pt cells, 4pt gap, half-small-radius corners, surface-muted fill, subtle border), five quantised intensity levels from the sequential chart palette, hover/focus readout (`count unit · date · label` or formatted total) beside a Less–More legend, roving keyboard focus (Tab enters the current cell; ArrowUp/Down step days, ArrowLeft/Right step weeks, Home/End jump), and a bordered subtle empty box."
 order: 123
 group: core
 ---

@@ -1,0 +1,57 @@
+---
+import { CATALOG, localize, type Lang } from "../lib/catalog";
+import { COPY, GROUP_LABELS, url, componentRoute } from "../lib/site";
+
+export interface Props {
+  lang: Lang;
+  currentId?: string;
+}
+const { lang, currentId } = Astro.props;
+const t = COPY[lang];
+const groups: Array<"core" | "form" | "feedback"> = ["core", "form", "feedback"];
+const items = CATALOG.map((e) => localize(e, lang));
+---
+
+<aside class="docs-sidebar" data-sidebar>
+  <input class="sidebar-filter" type="search" placeholder={t.search} aria-label={t.search} data-sidebar-filter />
+  {groups.map((g) => (
+    <div class="sidebar-group" data-group={g}>
+      <h3>{GROUP_LABELS[g][lang]}</h3>
+      <ul>
+        {items.filter((it) => it.entry.group === g).map((it) => (
+          <li data-filter-key={`${it.id} ${it.title} ${it.name} ${it.entry.export}`.toLowerCase()}>
+            <a href={url(componentRoute(it.id, lang))} aria-current={currentId === it.id ? "page" : undefined}>
+              <span>{it.name}</span>
+              <span class="tag">{it.id}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <p class="sidebar-empty" data-sidebar-empty>{t.noResults}</p>
+</aside>
+<script>
+  const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");
+  if (sidebar) {
+    const input = sidebar.querySelector<HTMLInputElement>("[data-sidebar-filter]")!;
+    const empty = sidebar.querySelector<HTMLElement>("[data-sidebar-empty]")!;
+    const filter = () => {
+      const q = input.value.trim().toLowerCase();
+      sidebar.classList.toggle("filtering", q.length > 0);
+      let any = false;
+      for (const group of sidebar.querySelectorAll<HTMLElement>(".sidebar-group")) {
+        let groupHas = false;
+        for (const li of group.querySelectorAll<HTMLLIElement>("li")) {
+          const match = !q || (li.dataset.filterKey ?? "").includes(q);
+          li.style.display = match ? "" : "none";
+          if (match) groupHas = true;
+        }
+        group.classList.toggle("has-match", groupHas);
+        if (groupHas) any = true;
+      }
+      empty.style.display = q && !any ? "block" : "none";
+    };
+    input.addEventListener("input", filter);
+  }
+</script>

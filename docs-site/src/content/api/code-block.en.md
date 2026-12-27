@@ -1,6 +1,6 @@
 ---
 title: Code Block
-description: ToneCodeBlock — Tone UI's syntax-highlighted code viewer on NSH View/Text/Scroll + looks/code-block.ts codeBlockLook: subtle surface with 22pt continuous corners, language label or pill tabs (roving tablist), wrap toggle and copy button, line numbers and diff gutter, highlight and added/removed line bars, a lightweight tokenizer mapped to Tone's syntax palette, 48pt bottom scrim with expand/collapse bar, and maxHeight two-axis scrolling.
+description: "ToneCodeBlock — Tone UI's syntax-highlighted code viewer on NSH View/Text/Scroll + looks/code-block.ts codeBlockLook: subtle surface with 22pt continuous corners, language label or pill tabs (roving tablist), wrap toggle and copy button, line numbers and diff gutter, highlight and added/removed line bars, a lightweight tokenizer mapped to Tone's syntax palette, 48pt bottom scrim with expand/collapse bar, and maxHeight two-axis scrolling."
 order: 55
 group: core
 ---

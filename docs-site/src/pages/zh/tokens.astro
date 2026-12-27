@@ -1,0 +1,11 @@
+---
+import IndexSection from "../../components/IndexSection.astro";
+import TokensView from "../../components/TokensView.astro";
+import { COPY, url } from "../../lib/site";
+const lang = "zh" as const;
+const t = COPY[lang];
+---
+
+<IndexSection title={t.tokensTitle} description={t.tokensIntro} lang={lang} alternate={url("tokens")} current="tokens">
+  <TokensView lang={lang} />
+</IndexSection>

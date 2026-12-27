@@ -1,6 +1,6 @@
 ---
 title: Sound Provider
-description: ToneSoundProvider — Tone UI's micro-sound feedback layer on NSH Sound; six semantic tones (click/toggle/open/close/success/error) synthesized in memory as tiny WAVs with no binary assets, driven by the shared toneSound controller: preload, lazy-play queueing, mute, master/per-call volume and rate clamping, failure isolation and unmount disposal.
+description: "ToneSoundProvider — Tone UI's micro-sound feedback layer on NSH Sound; six semantic tones (click/toggle/open/close/success/error) synthesized in memory as tiny WAVs with no binary assets, driven by the shared toneSound controller: preload, lazy-play queueing, mute, master/per-call volume and rate clamping, failure isolation and unmount disposal."
 order: 35
 group: core
 ---

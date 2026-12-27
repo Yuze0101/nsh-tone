@@ -1,6 +1,6 @@
 ---
 title: Table of Contents
-description: ToneToc — Tone UI's table of contents (bucket B: View + Scroll + scrollValue considerations): explicit items, 10 + depth×12 indents, 13pt/400 rows (14pt / 44pt touch), active/hover fills with a sharedElement spring indicator, badge pills, desktop hidden-scrollbar Scroll + scrollspy (offsets + reactive scrollY + scrollRef jumps), narrow sticky glass trigger + ToneSheet touch outline, zh/en copy, RTL and dark tokens.
+description: "ToneToc — Tone UI's table of contents (bucket B: View + Scroll + scrollValue considerations): explicit items, 10 + depth×12 indents, 13pt/400 rows (14pt / 44pt touch), active/hover fills with a sharedElement spring indicator, badge pills, desktop hidden-scrollbar Scroll + scrollspy (offsets + reactive scrollY + scrollRef jumps), narrow sticky glass trigger + ToneSheet touch outline, zh/en copy, RTL and dark tokens."
 order: 81
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: 移动端导航栏
-description: ToneMobileHeader —— Tone UI 的移动端导航栏，适配到 NSH View（`View` + `nsh/base` Button）：顶栏（`role="header"`）使用实底栏纸面（`tone-bg` 底、栏细线阴影、可选 1pt `tone-rail` 底边）、最小高度 52pt（`tone-mobile-header-h`）、满宽、行居中且槽位间距 8pt、两侧安全区边距 `max(12, 安全区左右)`，默认吸顶（`zIndex: tone-z-header` 30），`sticky={false}` 为相对定位，`safeTop` 可选加顶部安全区内边距；内容之后有 `-edge` 顶部羽化层（`tone-bg` 渐变 82% → 52% 处 42% → 透明，加在支持背景模糊的平台上的四段阶梯背景切片 0.5 / 1.5 / 4+135% / 8+150%）；`onBack` 给出且未传 `left` 时渲染 `chevron-left` 返回按钮（44×44pt、`radii.md` 10pt 圆角、左右内边距 4pt、18pt 墨色图标且 RTL 镜像、悬停 `tone-hover` 填充、名称 返回 / Back）；标题块（15pt/600 墨色、−0.015em 字距、13pt muted 副标题、单行）在有前置槽位（或 `align="center"`）时居中、否则左对齐，传入 `onTitleClick` 后成为最小 44pt 的按压按钮；居中布局两侧各保留 44pt 最小槽位。
+description: "ToneMobileHeader —— Tone UI 的移动端导航栏，适配到 NSH View（`View` + `nsh/base` Button）：顶栏（`role=\"header\"`）使用实底栏纸面（`tone-bg` 底、栏细线阴影、可选 1pt `tone-rail` 底边）、最小高度 52pt（`tone-mobile-header-h`）、满宽、行居中且槽位间距 8pt、两侧安全区边距 `max(12, 安全区左右)`，默认吸顶（`zIndex: tone-z-header` 30），`sticky={false}` 为相对定位，`safeTop` 可选加顶部安全区内边距；内容之后有 `-edge` 顶部羽化层（`tone-bg` 渐变 82% → 52% 处 42% → 透明，加在支持背景模糊的平台上的四段阶梯背景切片 0.5 / 1.5 / 4+135% / 8+150%）；`onBack` 给出且未传 `left` 时渲染 `chevron-left` 返回按钮（44×44pt、`radii.md` 10pt 圆角、左右内边距 4pt、18pt 墨色图标且 RTL 镜像、悬停 `tone-hover` 填充、名称 返回 / Back）；标题块（15pt/600 墨色、−0.015em 字距、13pt muted 副标题、单行）在有前置槽位（或 `align=\"center\"`）时居中、否则左对齐，传入 `onTitleClick` 后成为最小 44pt 的按压按钮；居中布局两侧各保留 44pt 最小槽位。"
 order: 153
 group: core
 ---

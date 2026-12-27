@@ -1,6 +1,6 @@
 ---
 title: Aspect Ratio
-description: ToneAspectRatio — Tone UI's aspect-ratio frame on NSH View native aspectRatio + looks/aspect-ratio.ts aspectRatioLook: full-width shrinkable (minWidth 0) relative clipping frame, ratio defaulting to 16/9 (invalid values safely fall back to 16/9), rounded ladder (none/sm/md/lg/xl from theme radii), overflow-hidden clipping and absolute child anchoring, style merged last (overriding ratio/border/background/padding), aspectRatioFitStyle media helper, reactive ToneThemeScope radius axis.
+description: "ToneAspectRatio — Tone UI's aspect-ratio frame on NSH View native aspectRatio + looks/aspect-ratio.ts aspectRatioLook: full-width shrinkable (minWidth 0) relative clipping frame, ratio defaulting to 16/9 (invalid values safely fall back to 16/9), rounded ladder (none/sm/md/lg/xl from theme radii), overflow-hidden clipping and absolute child anchoring, style merged last (overriding ratio/border/background/padding), aspectRatioFitStyle media helper, reactive ToneThemeScope radius axis."
 order: 59
 group: core
 ---

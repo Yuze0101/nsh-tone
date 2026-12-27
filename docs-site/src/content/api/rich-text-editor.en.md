@@ -1,6 +1,6 @@
 ---
 title: Rich Text Editor
-description: ToneRichTextEditor — Tone UI's rich text editor on nsh/base RichEditor + looks/rich-text-editor.ts: recessed editor frame, wrapping formatting toolbar (marks, headings, lists, quote, code block, undo/redo), default StarterKit session, Markdown/HTML/text seed content, heading/body/quote/code typography, label/description/error/invalid/required, read-only/disabled and external editor sessions.
+description: "ToneRichTextEditor — Tone UI's rich text editor on nsh/base RichEditor + looks/rich-text-editor.ts: recessed editor frame, wrapping formatting toolbar (marks, headings, lists, quote, code block, undo/redo), default StarterKit session, Markdown/HTML/text seed content, heading/body/quote/code typography, label/description/error/invalid/required, read-only/disabled and external editor sessions."
 order: 42
 group: core
 ---

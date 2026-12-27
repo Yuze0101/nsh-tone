@@ -1,0 +1,11 @@
+---
+import IndexSection from "../components/IndexSection.astro";
+import Playground from "../components/Playground.astro";
+import { COPY, url } from "../lib/site";
+const lang = "en" as const;
+const t = COPY[lang];
+---
+
+<IndexSection title={t.playgroundTitle} description={t.playgroundIntro} lang={lang} alternate={url("zh/playground")} current="playground">
+  <Playground lang={lang} />
+</IndexSection>

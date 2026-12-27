@@ -1,6 +1,6 @@
 ---
 title: Tree View
-description: ToneTreeView — Tone UI's tree view on nsh View/Scroll + ToneCheckbox + ToneBadge + looks/tree-view.ts: 10pt rounded rows, 14pt per-level indent with 1pt guides, 12pt turning chevrons, 14pt/400-500 labels, selected bg-selected vertical-nav surface, a files variant (mono labels and folder/file icons), optional multi-select checkboxes (bottom-up leaf truth, parent/child cascade, mixed state, disabled subtrees excluded), controlled selection/expansion/checks, keyboard (Up/Down/Home/End/Left/Right/Enter/Space/typeahead) and 45% disabled.
+description: "ToneTreeView — Tone UI's tree view on nsh View/Scroll + ToneCheckbox + ToneBadge + looks/tree-view.ts: 10pt rounded rows, 14pt per-level indent with 1pt guides, 12pt turning chevrons, 14pt/400-500 labels, selected bg-selected vertical-nav surface, a files variant (mono labels and folder/file icons), optional multi-select checkboxes (bottom-up leaf truth, parent/child cascade, mixed state, disabled subtrees excluded), controlled selection/expansion/checks, keyboard (Up/Down/Home/End/Left/Right/Enter/Space/typeahead) and 45% disabled."
 order: 51
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: 浮层玻璃
-description: ToneGlass —— Tone UI 的实底优先浮层玻璃表面，适配为 NSH View（`nsh/base` View + `signal`）：`bar` 实底铬条纸面（`tone-bg`、1pt `tone-rail`、`barShadow`）、`floating` 实底 popover 纸面（`popover`、1pt `tone-border` / 深色 `tone-border-strong`、`shadowPopover`）、可选 `media` 磨砂玻璃（`tone-glass-media-bg` / `tone-glass-media-border` / media 阴影、`backdrop-filter: blur(16pt) saturate(145%)`、`clear` / `frosted` / `tinted` 清晰度预设、无背景滤镜平台回退为实底 popover）、none / md / lg / xl / pill 连续圆角阶梯，以及交互式中性光标高光（`tone-glass-glint` 170pt 径向光斑跟随指针、悬停透明度 0.55；`tone-glass-press-glow` 180pt 按压光晕、透明度 1；键盘 Enter / Space 居中于 50% / 50%）与 0.98 按压缩放（按下 90ms、释放 230ms），减弱与瞬时光效下两者均关闭。
+description: "ToneGlass —— Tone UI 的实底优先浮层玻璃表面，适配为 NSH View（`nsh/base` View + `signal`）：`bar` 实底铬条纸面（`tone-bg`、1pt `tone-rail`、`barShadow`）、`floating` 实底 popover 纸面（`popover`、1pt `tone-border` / 深色 `tone-border-strong`、`shadowPopover`）、可选 `media` 磨砂玻璃（`tone-glass-media-bg` / `tone-glass-media-border` / media 阴影、`backdrop-filter: blur(16pt) saturate(145%)`、`clear` / `frosted` / `tinted` 清晰度预设、无背景滤镜平台回退为实底 popover）、none / md / lg / xl / pill 连续圆角阶梯，以及交互式中性光标高光（`tone-glass-glint` 170pt 径向光斑跟随指针、悬停透明度 0.55；`tone-glass-press-glow` 180pt 按压光晕、透明度 1；键盘 Enter / Space 居中于 50% / 50%）与 0.98 按压缩放（按下 90ms、释放 230ms），减弱与瞬时光效下两者均关闭。"
 order: 144
 group: core
 ---

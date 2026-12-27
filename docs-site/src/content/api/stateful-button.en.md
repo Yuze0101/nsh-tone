@@ -1,6 +1,6 @@
 ---
 title: Stateful Button
-description: ToneStatefulButton — Tone UI's multi-state action button on nsh/base Button: runs async onPress through idle → loading → success / error with per-state labels, icons and variant overrides, timed reset to idle, controlled state for direct rendering and full accessibility semantics.
+description: "ToneStatefulButton — Tone UI's multi-state action button on nsh/base Button: runs async onPress through idle → loading → success / error with per-state labels, icons and variant overrides, timed reset to idle, controlled state for direct rendering and full accessibility semantics."
 order: 28
 group: core
 ---

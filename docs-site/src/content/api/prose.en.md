@@ -1,6 +1,6 @@
 ---
 title: Prose
-description: ToneProse — Tone UI's long-form Markdown and AI response typography on NSH nsh/base TextView + looks/prose.ts proseLook: Tone's 65ch reading measure (40ic for zh), 1.75 leading (1.82 for zh), heading scale and tracking, paragraphs with strong/emphasis/strikethrough/underline/mark, inline code, kbd, quotes and alerts, lists and task lists, code blocks, tables, rules and footnotes, sm/base/lg sizes and optional measure.
+description: "ToneProse — Tone UI's long-form Markdown and AI response typography on NSH nsh/base TextView + looks/prose.ts proseLook: Tone's 65ch reading measure (40ic for zh), 1.75 leading (1.82 for zh), heading scale and tracking, paragraphs with strong/emphasis/strikethrough/underline/mark, inline code, kbd, quotes and alerts, lists and task lists, code blocks, tables, rules and footnotes, sm/base/lg sizes and optional measure."
 order: 56
 group: core
 ---

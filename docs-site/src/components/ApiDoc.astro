@@ -1,0 +1,75 @@
+---
+/**
+ * Shared API documentation layout: sidebar + rendered Markdown body + on-page
+ * TOC + prev/next pager, with an optional demo panel placed after the page
+ * header. Used by both `/components/<id>` and `/zh/components/<id>`.
+ */
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Sidebar from "./Sidebar.astro";
+import Toc from "./Toc.astro";
+import DemoPanel from "./DemoPanel.astro";
+import { localize, neighbors, type CatalogEntry, type Lang } from "../lib/catalog";
+import { COPY, GROUP_LABELS, componentRoute, url } from "../lib/site";
+
+export interface Props {
+  entry: CatalogEntry;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const t = COPY[lang];
+const collection = lang === "zh" ? "api-zh" : "api-en";
+const record = await getEntry(collection as any, entry.id);
+if (!record) throw new Error(`no content entry for ${collection}/${entry.id}`);
+const { Content, headings } = await render(record as any);
+const loc = localize(entry, lang);
+const { prev, next } = neighbors(entry.id, lang);
+const base = import.meta.env.BASE_URL;
+const altLang = lang === "zh" ? "en" : "zh";
+const alternate = `${base}${componentRoute(entry.id, altLang)}`;
+const href = `${base}${componentRoute(entry.id, lang)}`;
+const componentsHref = `${base}${lang === "zh" ? "zh/components" : "components"}`;
+const altPrefix = lang === "zh" ? `${base}components/` : `${base}zh/components/`;
+---
+
+<Base title={loc.title} description={loc.description} lang={lang} alternate={alternate} current="components" canonical={`${url(componentRoute(entry.id, lang))}`}>
+  <div class="docs-shell">
+    <Sidebar lang={lang} currentId={entry.id} />
+    <main class="docs-main" id="main">
+      <article class="prose">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={componentsHref}>{t.components}</a>
+          <span class="sep">/</span>
+          <span>{GROUP_LABELS[entry.group][lang]}</span>
+        </nav>
+        <header class="page-head">
+          <h1>{loc.title}</h1>
+          <p class="lede">{loc.description}</p>
+          <div class="page-meta">
+            <code>{entry.export}</code>
+            <span>{entry.kind} · {entry.category} · P{entry.phase.slice(1)}</span>
+            <span>{lang === "zh" ? "顺序" : "order"} {entry.order}</span>
+            <a href={`${href}.md`}>{t.markdown}</a>
+          </div>
+        </header>
+        <DemoPanel id={entry.id} lang={lang} />
+        <Content />
+        <nav class="pager" aria-label="Pagination">
+          {prev ? (
+            <a href={`${altPrefix}${prev.id}`}>
+              <span class="dir">← {t.prev}</span>
+              <span class="title">{prev.name}</span>
+            </a>
+          ) : <span />}
+          {next ? (
+            <a class="next" href={`${altPrefix}${next.id}`}>
+              <span class="dir">{t.next} →</span>
+              <span class="title">{next.name}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      </article>
+    </main>
+    <Toc lang={lang} headings={headings as any} />
+  </div>
+</Base>

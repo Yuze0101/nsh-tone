@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: ToneAlert — Tone UI's inline notice surface (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai), three variants (default/outline/soft), 14/10pt padded paper with 16pt continuous corners, 15pt glyph + 14pt/600 title + 14pt/400 body, optional action and 28×28 ghost dismiss, base Collapsible spring close, controlled/uncontrolled open, alert/status roles (static omits role), Chinese dismiss copy and dark tokens.
+description: "ToneAlert — Tone UI's inline notice surface (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai), three variants (default/outline/soft), 14/10pt padded paper with 16pt continuous corners, 15pt glyph + 14pt/600 title + 14pt/400 body, optional action and 28×28 ghost dismiss, base Collapsible spring close, controlled/uncontrolled open, alert/status roles (static omits role), Chinese dismiss copy and dark tokens."
 order: 82
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: Split Button
-description: ToneSplitButton — Tone UI's split button made of two joined ToneButtons (main action + icon menu trigger) over ToneDropdownMenu / nsh/base Menu: primary/accent/secondary/ghost/destructive, xs/sm/md/lg, squared seam corners, 1pt overlap, 160ms chevron turn while open, loading/menuDisabled/disabled, end-aligned menu and full keyboard navigation.
+description: "ToneSplitButton — Tone UI's split button made of two joined ToneButtons (main action + icon menu trigger) over ToneDropdownMenu / nsh/base Menu: primary/accent/secondary/ghost/destructive, xs/sm/md/lg, squared seam corners, 1pt overlap, 160ms chevron turn while open, loading/menuDisabled/disabled, end-aligned menu and full keyboard navigation."
 order: 33
 group: core
 ---

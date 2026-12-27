@@ -1,0 +1,17 @@
+---
+import { COPY, REPO_URL, url } from "../lib/site";
+export interface Props { lang: "en" | "zh" }
+const { lang } = Astro.props;
+const t = COPY[lang];
+const isZh = lang === "zh";
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© {new Date().getFullYear()} NSH Tone · {isZh ? "Tone UI v1.3 的 NSH 原生重建（MIT）" : "Native rebuild of Tone UI v1.3 for Native Shell (MIT)"}</span>
+    <span>
+      <a href={url("llms.txt")}>llms.txt</a> · <a href={url("llms-full.txt")}>llms-full.txt</a> ·
+      <a href={REPO_URL} rel="noopener">Tone</a>
+    </span>
+  </div>
+</footer>

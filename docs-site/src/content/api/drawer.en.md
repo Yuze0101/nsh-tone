@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: ToneDrawer — Tone UI's bottom drawer on nsh/base Sheet + looks/drawer.ts: top-rounded paper panel, 88% default height cap, grabber, optional 36pt icon header + close button, scrollable body, fixed footer, swipe-to-close by default, detents and controlled/uncontrolled open state.
+description: "ToneDrawer — Tone UI's bottom drawer on nsh/base Sheet + looks/drawer.ts: top-rounded paper panel, 88% default height cap, grabber, optional 36pt icon header + close button, scrollable body, fixed footer, swipe-to-close by default, detents and controlled/uncontrolled open state."
 order: 44
 group: core
 ---

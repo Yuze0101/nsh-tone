@@ -1,6 +1,6 @@
 ---
 title: Locale Switcher
-description: ToneLocaleSwitcher — Tone UI's language and locale switcher on NSH (bucket B: Dialog/Popover/Menu + tile grid + nsh/i18n): outline / ghost / icon / glyph / segmented / inline forms, dialog / popover / menu surfaces, 10 common locales with native endonyms + monochrome script-glyph keycaps + optional subtitles, 1–3 column auto grid with wrapping arrow/Home/End focus that skips disabled, searchable filtering, segmented overflow popover, mobileSheet bottom sheet under 768pt, 45% disabled states, double-ring focus; selection calls NSH setLocale to sync locale()/t()/Intl and layout direction; every colour comes from tone-* tokens.
+description: "ToneLocaleSwitcher — Tone UI's language and locale switcher on NSH (bucket B: Dialog/Popover/Menu + tile grid + nsh/i18n): outline / ghost / icon / glyph / segmented / inline forms, dialog / popover / menu surfaces, 10 common locales with native endonyms + monochrome script-glyph keycaps + optional subtitles, 1–3 column auto grid with wrapping arrow/Home/End focus that skips disabled, searchable filtering, segmented overflow popover, mobileSheet bottom sheet under 768pt, 45% disabled states, double-ring focus; selection calls NSH setLocale to sync locale()/t()/Intl and layout direction; every colour comes from tone-* tokens."
 order: 76
 group: core
 ---

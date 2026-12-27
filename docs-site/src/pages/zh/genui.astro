@@ -1,0 +1,15 @@
+---
+import IndexSection from "../../components/IndexSection.astro";
+import { getEntry, render } from "astro:content";
+import { COPY, url } from "../../lib/site";
+const lang = "zh" as const;
+const t = COPY[lang];
+const record = await getEntry("pages-zh", "genui");
+const { Content } = await render(record!);
+---
+
+<IndexSection title={t.genuiTitle} description={t.genuiIntro} lang={lang} alternate={url("genui")} current="genui">
+  <div class="docs-shell" style="grid-template-columns: minmax(0, 1fr)">
+    <main class="docs-main"><article class="prose"><Content /></article></main>
+  </div>
+</IndexSection>

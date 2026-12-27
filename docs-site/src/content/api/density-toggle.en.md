@@ -1,6 +1,6 @@
 ---
 title: Density Toggle
-description: ToneDensityToggle — Tone UI's compact / default / spacious density switcher on ToneToggleGroup (ToggleGroup + ToneToggle ghost track) and theme density types: controlled density + onChange, showSpacious default, legacy comfortable latching (normalized to default, emitted back as comfortable), size sm/md, disabled, en/zh labels, Interface density group name, live reactive options/locale, dark tokens, pair with ToneThemeScope density or ToneThemeController.setDensity.
+description: "ToneDensityToggle — Tone UI's compact / default / spacious density switcher on ToneToggleGroup (ToggleGroup + ToneToggle ghost track) and theme density types: controlled density + onChange, showSpacious default, legacy comfortable latching (normalized to default, emitted back as comfortable), size sm/md, disabled, en/zh labels, Interface density group name, live reactive options/locale, dark tokens, pair with ToneThemeScope density or ToneThemeController.setDensity."
 order: 64
 group: core
 ---

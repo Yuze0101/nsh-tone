@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-description: ToneSkeleton — Tone UI's loading placeholder on a plain View: pulsing muted blocks with a shimmer sheen, text lines (last line shortened), rect / rounded / circle shapes, custom sizes and radii, pulse dropped under reduced motion and an optional busy progressbar role.
+description: "ToneSkeleton — Tone UI's loading placeholder on a plain View: pulsing muted blocks with a shimmer sheen, text lines (last line shortened), rect / rounded / circle shapes, custom sizes and radii, pulse dropped under reduced motion and an optional busy progressbar role."
 order: 26
 group: feedback
 ---

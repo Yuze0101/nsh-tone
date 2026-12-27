@@ -1,6 +1,6 @@
 ---
 title: Approval Card
-description: ToneApprovalCard — Tone UI's agent action-approval card (bucket B: View/Text + Button + Collapsible + Checkbox + Input): raised 20pt-padded card whose edge/ring/mix background follow the risk level (medium strong edge, high danger edge, critical danger edge + 1pt danger-border ring + 45% danger-soft mix background), shield icon + 15/600 title + risk/approved/declined badges, mono scope lines, divided subtle parameter rows (pending editable rows use sm mono end-aligned inputs), session-allow checkbox, required reject-reason panel with alert validation and Decline/Approve actions (destructive Approve for critical), internal state reset on returning to pending, localized zh/en copy and dark tokens.
+description: "ToneApprovalCard — Tone UI's agent action-approval card (bucket B: View/Text + Button + Collapsible + Checkbox + Input): raised 20pt-padded card whose edge/ring/mix background follow the risk level (medium strong edge, high danger edge, critical danger edge + 1pt danger-border ring + 45% danger-soft mix background), shield icon + 15/600 title + risk/approved/declined badges, mono scope lines, divided subtle parameter rows (pending editable rows use sm mono end-aligned inputs), session-allow checkbox, required reject-reason panel with alert validation and Decline/Approve actions (destructive Approve for critical), internal state reset on returning to pending, localized zh/en copy and dark tokens."
 order: 92
 group: core
 ---

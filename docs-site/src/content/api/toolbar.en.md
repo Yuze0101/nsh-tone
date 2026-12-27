@@ -1,6 +1,6 @@
 ---
 title: Toolbar
-description: ToneToolbar / ToneToolbarGroup / ToneToolbarSeparator — Tone UI's toolbar on nsh/base Toolbar + looks/toolbar.ts: raised/outline/ghost variants, sm/md/lg padding and gaps, horizontal/vertical, fullWidth/wrap, named groups, hairline rules, toolbar role and one-stop arrow-key roving, group disable.
+description: "ToneToolbar / ToneToolbarGroup / ToneToolbarSeparator — Tone UI's toolbar on nsh/base Toolbar + looks/toolbar.ts: raised/outline/ghost variants, sm/md/lg padding and gaps, horizontal/vertical, fullWidth/wrap, named groups, hairline rules, toolbar role and one-stop arrow-key roving, group disable."
 order: 31
 group: core
 ---

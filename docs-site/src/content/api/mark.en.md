@@ -1,6 +1,6 @@
 ---
 title: Brand Mark
-description: ToneMark + ToneSealDot — Tone UI's Brand House emblem (Monolith T / 分体丁字) on NSH Canvas paths (Path2D + roundRect fills) and looks/mark.ts markLook / sealDotLook: surface (ink T + accent cap) and mono (inverted squircle container) variants, default 28pt with live size/style, decorative or image-role title; ToneSealDot with seven semantic status tones (danger aliasing destructive), sm 6 / md 8 / lg 10 (or numeric), ping pulse dropped under reduced motion, 2pt surface cutout ring box-shadow, and status-role standalone labels.
+description: "ToneMark + ToneSealDot — Tone UI's Brand House emblem (Monolith T / 分体丁字) on NSH Canvas paths (Path2D + roundRect fills) and looks/mark.ts markLook / sealDotLook: surface (ink T + accent cap) and mono (inverted squircle container) variants, default 28pt with live size/style, decorative or image-role title; ToneSealDot with seven semantic status tones (danger aliasing destructive), sm 6 / md 8 / lg 10 (or numeric), ping pulse dropped under reduced motion, 2pt surface cutout ring box-shadow, and status-role standalone labels."
 order: 62
 group: core
 ---

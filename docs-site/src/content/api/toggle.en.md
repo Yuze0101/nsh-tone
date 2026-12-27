@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: ToneToggle — Tone UI's on/off button on nsh/base Toggle + looks/toggle.ts: ghost or outline variants, sm/md/lg pointer and touch sizes, icon + label or icon-only, controlled/uncontrolled pressed value, muted-off/ink-on styling, 45% disabled and 44pt hit slop.
+description: "ToneToggle — Tone UI's on/off button on nsh/base Toggle + looks/toggle.ts: ghost or outline variants, sm/md/lg pointer and touch sizes, icon + label or icon-only, controlled/uncontrolled pressed value, muted-off/ink-on styling, 45% disabled and 44pt hit slop."
 order: 29
 group: core
 ---

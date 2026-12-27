@@ -1,6 +1,6 @@
 ---
 title: Inline Edit
-description: ToneInlineEdit — Tone UI's click-to-edit inline text primitive on NSH Button + Input (keymap/effect/signal) and looks/inline-edit.ts inlineEditLook: transparent rest trigger (hover tint, edit cue, success flash), Tone input well while editing (1pt control-accent edge + double focus ring, danger edge when invalid), sm/md/lg/display type ladder, hidden mirror width for single-line, multiline rows minimum and onContentSizeChange auto-grow, validation/trim/allowEmpty, sync or async onSave (spinner lock + error pill), Escape/Cancel, Enter/Cmd+Ctrl+Enter/blur commit rules, IME composition guard, zh/en labels and accessibility, inline cancel/save pill (24pt pointer / 44pt touch).
+description: "ToneInlineEdit — Tone UI's click-to-edit inline text primitive on NSH Button + Input (keymap/effect/signal) and looks/inline-edit.ts inlineEditLook: transparent rest trigger (hover tint, edit cue, success flash), Tone input well while editing (1pt control-accent edge + double focus ring, danger edge when invalid), sm/md/lg/display type ladder, hidden mirror width for single-line, multiline rows minimum and onContentSizeChange auto-grow, validation/trim/allowEmpty, sync or async onSave (spinner lock + error pill), Escape/Cancel, Enter/Cmd+Ctrl+Enter/blur commit rules, IME composition guard, zh/en labels and accessibility, inline cancel/save pill (24pt pointer / 44pt touch)."
 order: 60
 group: core
 ---

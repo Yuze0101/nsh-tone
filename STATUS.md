@@ -4,18 +4,19 @@
 
 ## 快照（更新于 2026-12-27）
 
-- **当前阶段**：P3 已完成（用户 2026-12-28 恢复的 6 个 pattern 全部完成，D-175..D-181）—— **下一步进入 P4 文档站 / Skill / 发布 / 多端验收**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过）
-- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35、P1 92/92、P2 45/45、P3 12/44（`cascader`、`shortcut-sheet`、`image-compare`、`empty-state`、`split-pane`、`app-shell`、`page-header`、`settings-section` 等 12 条；其余 32 条 pattern + `animated-icon` 按用户决定置 `blocked`），总完成 184/222；**剩余可做：P4/P5 的 5 个 workstream（W-12、W-13、W-16、W-17、W-18）**
-- **上一个完成**：`settings-section` / `app-shell` / `page-header` / `split-pane` / `empty-state` 五个 P3 pattern 批次（D-176..D-181）——`ToneSettingsSection`（768pt 两栏设置行 + `.tone-card` 面板 / 页脚 / 裸渲染 / `bordered`）、`ToneAppShell`（侧栏 + 头部 + 主内容井 + 检查器列 + 移动头部 / 侧栏 sheet / 检查器 sheet / 底部标签栏）、`TonePageHeader`（面包屑 + 25pt 展示标题 + 状态 + 元信息 + 操作区，640pt 折行）、`ToneSplitPane`（2/3 栏比例分栏、1pt 发丝分隔线 + 12pt 命中区、纸面握把、PanResponder 拖拽 / 双击复位 / 键盘步进、折叠按钮与恢复胶囊、`<stackBelow` 竖排）、`ToneEmptyState`（无边框空状态卡片、8 种 96×64 `Path2D` 插画、40×40 图标盒、紧凑模式、操作行）；3 个并行子代理实现、主代理集成与截图校准；组件测试 19/19、gallery 演示测试 5/5
-- **下一个**：P4 `W-12` 文档站（Astro + NSH web player + Playground + llms.txt，zh/en）→ `W-13` Skill → `W-16` 发布 → `W-17` 多端验收 → P5 `W-18` 打磨
+- **当前阶段**：P4 生态与交付 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；W-12 文档站完成，下一步 `W-13` Skill；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过）
+- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 14/18（W-01..W-12、W-14、W-15 已完成；P4 余 W-13 Skill、W-16 发布、W-17 多端验收与 P5 W-18 打磨）；P0 35/35、P1 92/92、P2 45/45、P3 12/44、P4 1/4，总完成 185/222；**剩余可做：4 个 workstream（W-13、W-16、W-17、W-18）**
+- **上一个完成**：`W-12` 文档站（D-182）—— `docs-site/` Astro 7.5.3 静态站（zh/en，354 页：171 组件页 ×2 + 171 `.md` ×2 + 索引 / tokens / guide / genui / playground ×2 + `llms.txt` / `llms-full.txt`），`scripts/gen-docs.mjs`（TSV + frontmatter → `catalog.ts`）、`scripts/build-demos.mjs`（`nsh build --release` 171 个 gallery demo 模块 + `lib/nsh-tone.js` → `public/play/`，不入库）、自有 web player + Playground（`nsh-playground.wasm` 编译 TSX 并以 import map 运行 `nsh-tone`，headless Chrome 实测）、140 篇文档 frontmatter description 加引号修复 YAML
+- **下一个**：P4 `W-13` Skill（`skills/nsh-tone/SKILL.md` + references，zh/en 起步）→ `W-16` 发布 → `W-17` 多端验收 → P5 `W-18` 打磨
 - **阻塞**：无（33 条 blocked 均为用户裁剪 / 推迟项：32 条 user-cut pattern / editorial-blocks + `animated-icon` user-deferred）
-- **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，184/222 done；33 blocked = 用户裁剪 / 推迟项）
+- **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/`、站点 `https://nsh-tone.nsh.dev` 推进）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，185/222 done；33 blocked = 用户裁剪 / 推迟项）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
+| W-12 文档站 | 2026-12-28 | `docs-site/`（`astro.config.mjs`、`package.json`、`bun.lock`、`src/`、`player/`、`tests/docs.test.ts`、`.gitignore`）、`scripts/gen-docs.mjs`、`scripts/build-demos.mjs`、`tests/docs-site.test.ts`、`docs/docs-site.md`、`docs/screenshots/docs-site/*.png`（8 张）、D-182 | P4 workstream：Astro 7 静态文档站 zh/en（354 页）；171 组件页含实时 demo iframe（自有 web player，高度/t 主题同步）+ Shiki 源码；每页 `.md` 孪生与 `llms.txt` / `llms-full.txt`；Playground（`nsh-playground.wasm` 编译 TSX，`nsh-tone` import map）；tokens / guide / genui 页；bun test 11/11、node 6/6 |
 | empty-state | 2026-12-28 | `packages/tone/src/looks/empty-state.ts`、`packages/tone/src/ui/empty-state.tsx`、`tests/components/{empty-state.test.tsx,entries/empty-state.tsx}`、`gallery/src/{demos,shots}/empty-state.tsx`、`docs/screenshots/empty-state/{light,dark}.png`（800×560）、`docs/screenshots/gallery/{light,dark}.png`（1100×45660）、`docs-site/src/content/api/empty-state.{zh,en}.md`、D-176 | P3 pattern：ToneEmptyState 无边框空状态卡片（subtle 填充、radii.lg 16pt 连续圆角、24/40 或 compact 16/24 内距、role status/alert/region/none）、40×40 图标盒或 8 种 96×64 Path2D 线稿插画（实时 token 调色板、深色重绘）、15pt/600 标题、14pt muted 描述、操作行；4/4 测试 |
 | split-pane | 2026-12-28 | `packages/tone/src/looks/split-pane.ts`、`packages/tone/src/ui/split-pane.tsx`、`tests/components/{split-pane.test.tsx,entries/split-pane.tsx}`、`gallery/src/{demos,shots}/split-pane.tsx`、`docs/screenshots/split-pane/{light,dark}.png`（800×540）、`docs/screenshots/gallery/{light,dark}.png`（1100×45660）、`docs-site/src/content/api/split-pane.{zh,en}.md`、D-177 | P3 pattern：ToneSplitPane 2/3 栏比例分栏（默认 0.42 / 三栏 0.24 + 0.26、最小 150/150/160pt）、1pt 发丝分隔线 + 12pt 命中区 + 纸面握把、PanResponder 拖拽 / 双击复位 / 键盘 ±0.02 与 Home/End、折叠按钮 + 浮动恢复胶囊、stackBelow 600 竖排、受控/非受控、zh/en；5/5 测试 |
 | app-shell | 2026-12-28 | `packages/tone/src/looks/app-shell.ts`、`packages/tone/src/ui/app-shell.tsx`、`tests/components/{app-shell.test.tsx,entries/app-shell.tsx}`、`gallery/src/{demos,shots}/app-shell.tsx`、`docs/screenshots/app-shell/{light,dark}.png`（800×460）、`docs/screenshots/gallery/{light,dark}.png`（1100×45660）、`docs-site/src/content/api/app-shell.{zh,en}.md`、D-178 | P3 pattern：ToneAppShell 应用框架（桌面侧栏 240/64、48pt 头部栏、内容井 maxWidth 640..1280/full、右侧检查器列 300 可收起；<768pt 移动头部 + 侧栏左 sheet + <1024pt 检查器右 sheet + ToneBottomTabBar；contained、zh/en 读屏文案）；4/4 测试 |
@@ -199,6 +200,14 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-28 — P4 `W-12` 文档站完成（D-182）
+- 条目：`W-12` 文档站（workstream）→ done；strict gate 184/222 → **185/222**，workstreams 14/18。
+- 新增：`docs-site/`（Astro 7.5.3 项目：`astro.config.mjs`、`package.json`、`bun.lock`、`src/{content.config.ts,lib,layouts,components,pages,styles,generated,capture/pages,tests}`、`player/{index.html,player.js}`、`public/favicon.svg`、`.gitignore`、`tests/docs.test.ts`）、`scripts/gen-docs.mjs`、`scripts/build-demos.mjs`、`tests/docs-site.test.ts`、`docs/docs-site.md`、`docs/screenshots/docs-site/{home,components,tokens,playground,component-light,component-dark,component-zh,genui}.png`。
+- 内容修复：`docs-site/src/content/api/*.en.md` / `*.zh.md` 中 140 篇 `description` 未加引号且含 `: ` 导致 Astro YAML 解析失败 → 改为 JSON 双引号字符串（内容不变）。
+- 构建 / 验证：`node scripts/gen-docs.mjs --check`（171 entries）；`scripts/build-demos.mjs` 生成 171 demo + `lib/nsh-tone.js` → `public/play/`（~154 MB，不入库）；`bunx --bun astro build` 354 页（~5 s，`dist/` 约 194 MB）；`cd docs-site && bun test tests` 11/11（内容 + 产物）；`node --test tests/docs-site.test.ts tests/{gallery,look-guard,package,icons,audit-cli}.test.ts` 29/29；`node scripts/tone.mjs audit` 727 文件 0 违规；headless Chrome 实测组件页亮/暗与主题同步、中文页、Playground 编译运行与错误输出。
+- 环境发现：registry.npmjs.org 直连 TLS 不稳（`bun` 报证书错误），`bun install` 用 `NPM_CONFIG_REGISTRY=https://registry.npmmirror.com/` 并把 `bun.lock` URL 还原为 npmjs；`nsh build` 要求图片在应用目录内（复制 gallery 到 `.play-build/`）；`nsh_compile` 不改写模块说明符（Playground 经 `imports` 映射 `nsh-tone` → `play/lib/nsh-tone.js` 并用运行时 facade 解析 `nsh`/`nsh/base`）；`~/.nsh/runtime/web` 的 wasm 无 `nsh_compile`，`nsh-playground.wasm` 由 vendor fork `cargo build --profile web … --features compiler --target wasm32-unknown-unknown` 构建（~3 分钟）；`nsh-playground.wasm`（21 MB）与 `nsh.wasm` 由 `scripts/build-demos.mjs` 从 `NSH_DOCS_PLAYGROUND_WASM`/`NSH_DOCS_BROWSER_WASM` 复制，本地未构建时 Playground 显示提示。
+- 待办：`docs-site/public/play/` 与 `dist/` 需按 `docs/docs-site.md` 重新生成；未做 Pagefind、Edit on GitHub、中文 llms-full。
 
 ### 2026-12-28 — P3 恢复批次：`empty-state` / `split-pane` / `app-shell` / `page-header` / `settings-section`（D-176..D-181）
 - 条目：5 个恢复的 P3 pattern 全部 → done；strict gate 179/222 → **184/222**，P3 12/44，entries 166/204。

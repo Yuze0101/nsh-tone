@@ -1,6 +1,6 @@
 ---
 title: Command Dialog
-description: ToneCommandDialog — Tone UI's command palette on nsh/base Command + Dialog + looks/command-dialog.ts: 512pt floating paper card (22pt corners), search header (icon/filter field/clear/ESC close), a 288pt-capped grouped command list (icons, shortcuts, hints, checks, disabled), empty state and a Move/Run + count footer, with native filtering, arrow/Return/Escape keys and controlled/uncontrolled open state.
+description: "ToneCommandDialog — Tone UI's command palette on nsh/base Command + Dialog + looks/command-dialog.ts: 512pt floating paper card (22pt corners), search header (icon/filter field/clear/ESC close), a 288pt-capped grouped command list (icons, shortcuts, hints, checks, disabled), empty state and a Move/Run + count footer, with native filtering, arrow/Return/Escape keys and controlled/uncontrolled open state."
 order: 47
 group: core
 ---

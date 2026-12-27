@@ -1,6 +1,6 @@
 ---
 title: Donut Chart
-description: ToneDonutChart — Tone UI's donut breakdown chart adapted to NSH: an NSH Canvas draws the un-filled surface-muted track, clockwise 3pt-gapped arcs from twelve o'clock, 35% dimming of inactive arcs and a 1.02× active arc, while native Text/View overlays provide the centre readout (formatted total or centerValue over centerLabel, swapped to the active segment's value and "<label> · <pct>%") and interactive legend rows (10pt dot, label, formatted value, rounded percentage) that mirror hover and focus; supports pointer hit testing on the ring stroke band, arc click toggling, legend press/hover/focus, locale-aware copy and a bordered empty state.
+description: "ToneDonutChart — Tone UI's donut breakdown chart adapted to NSH: an NSH Canvas draws the un-filled surface-muted track, clockwise 3pt-gapped arcs from twelve o'clock, 35% dimming of inactive arcs and a 1.02× active arc, while native Text/View overlays provide the centre readout (formatted total or centerValue over centerLabel, swapped to the active segment's value and \"<label> · <pct>%\") and interactive legend rows (10pt dot, label, formatted value, rounded percentage) that mirror hover and focus; supports pointer hit testing on the ring stroke band, arc click toggling, legend press/hover/focus, locale-aware copy and a bordered empty state."
 order: 121
 group: core
 ---

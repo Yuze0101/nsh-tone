@@ -1,6 +1,6 @@
 ---
 title: Segmented Control
-description: ToneSegmentedControl — Tone UI's pill segmented switcher on NSH (bucket B: role=radiogroup + role=radio + shared-element capsule): floating (default; transparent host with a solid-paper active capsule) and track (control-track trough + inputTrough shadow) variants, sm/md/lg sizes (32/36/42pt), icon + string label, hidden bold sizer preventing layout shift, pointer/touch padding, 44pt touch hit slop, 45% disabled states, double-ring focus, equal-width fullWidth, horizontal overflow with native 12pt fading edges, arrow/Home/End wrapping that skips disabled segments and selects plus focuses, Space/Enter selection, English/Chinese group label; every colour comes from tone-* tokens.
+description: "ToneSegmentedControl — Tone UI's pill segmented switcher on NSH (bucket B: role=radiogroup + role=radio + shared-element capsule): floating (default; transparent host with a solid-paper active capsule) and track (control-track trough + inputTrough shadow) variants, sm/md/lg sizes (32/36/42pt), icon + string label, hidden bold sizer preventing layout shift, pointer/touch padding, 44pt touch hit slop, 45% disabled states, double-ring focus, equal-width fullWidth, horizontal overflow with native 12pt fading edges, arrow/Home/End wrapping that skips disabled segments and selects plus focuses, Space/Enter selection, English/Chinese group label; every colour comes from tone-* tokens."
 order: 75
 group: core
 ---

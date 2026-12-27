@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: TonePagination — Tone UI's pagination bar on nsh/base Button + ToneSelect + looks/pagination.ts: total rows and per-page picker on the left, First/Previous/numbered pills with smart ellipses/Next/Last on the right, a compact counter variant, controlled page, disabled bar and 32pt desktop / 44pt touch sizing.
+description: "TonePagination — Tone UI's pagination bar on nsh/base Button + ToneSelect + looks/pagination.ts: total rows and per-page picker on the left, First/Previous/numbered pills with smart ellipses/Next/Last on the right, a compact counter variant, controlled page, disabled bar and 32pt desktop / 44pt touch sizing."
 order: 49
 group: core
 ---

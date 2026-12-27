@@ -1,0 +1,22 @@
+---
+import { COPY } from "../lib/site";
+export interface Props {
+  lang: "en" | "zh";
+  headings: Array<{ depth: number; slug: string; text: string }>;
+}
+const { lang, headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{items.length > 0 && (
+  <aside class="docs-toc" aria-label={COPY[lang].onThisPage}>
+    <h4>{COPY[lang].onThisPage}</h4>
+    <ul>
+      {items.map((h) => (
+        <li class={`depth-${h.depth}`}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}

@@ -1,6 +1,6 @@
 ---
 title: Label
-description: ToneLabel — Tone UI's typographic label on View + Text: sm/md/lg sizes, default/muted ink, invalid and disabled states, a danger required asterisk, a localizable optional note, custom children and grouped reader names.
+description: "ToneLabel — Tone UI's typographic label on View + Text: sm/md/lg sizes, default/muted ink, invalid and disabled states, a danger required asterisk, a localizable optional note, custom children and grouped reader names."
 order: 23
 group: core
 ---

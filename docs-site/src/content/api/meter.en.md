@@ -1,6 +1,6 @@
 ---
 title: Meter
-description: ToneMeter — Tone UI's scalar gauge on NSH View + looks/meter.ts meterGaugeLook: a 13pt/500 label and 13pt/600 tabular readout, a 6/10/14pt pill track (tone-bg-muted), semantic fill families (neutral/accent/info/success/warning/destructive/ai plus usage/completion threshold maps), 2–24 segments cut by a transparent mask, threshold ticks extending 3pt above and below the track with a labelled legend, format/formatValue readouts, min/max clamping and a progressbar accessible value.
+description: "ToneMeter — Tone UI's scalar gauge on NSH View + looks/meter.ts meterGaugeLook: a 13pt/500 label and 13pt/600 tabular readout, a 6/10/14pt pill track (tone-bg-muted), semantic fill families (neutral/accent/info/success/warning/destructive/ai plus usage/completion threshold maps), 2–24 segments cut by a transparent mask, threshold ticks extending 3pt above and below the track with a labelled legend, format/formatValue readouts, min/max clamping and a progressbar accessible value."
 order: 52
 group: core
 ---

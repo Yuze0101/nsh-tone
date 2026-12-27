@@ -1,6 +1,6 @@
 ---
 title: Preset Tile
-description: TonePresetTile + TonePresetTileGroup — Tone UI's tactile squircle preset tiles on NSH Button / Radio + RadioGroup + looks/preset-tile.ts: 72pt-minimum centered icon / 14pt/500 label / optional 13pt tabular meta, 16pt corners and 1pt border, active surface overlay with shadowXs, neutral/accent/warm icon tint, idle hover surface/edge/ink, 2–4 equal-column grid with roving arrows, 45% disabled and zh/en default reader names; all colours from tone-* tokens.
+description: "TonePresetTile + TonePresetTileGroup — Tone UI's tactile squircle preset tiles on NSH Button / Radio + RadioGroup + looks/preset-tile.ts: 72pt-minimum centered icon / 14pt/500 label / optional 13pt tabular meta, 16pt corners and 1pt border, active surface overlay with shadowXs, neutral/accent/warm icon tint, idle hover surface/edge/ink, 2–4 equal-column grid with roving arrows, 45% disabled and zh/en default reader names; all colours from tone-* tokens."
 order: 68
 group: form
 ---

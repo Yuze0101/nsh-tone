@@ -1,0 +1,10 @@
+---
+import IndexSection from "../components/IndexSection.astro";
+import Home from "../components/Home.astro";
+import { COPY, SITE_DESCRIPTION, url } from "../lib/site";
+const lang = "en" as const;
+---
+
+<IndexSection title="NSH Tone" description={SITE_DESCRIPTION} lang={lang} alternate={`${import.meta.env.BASE_URL}zh/`} current="home">
+  <Home lang={lang} />
+</IndexSection>

@@ -1,6 +1,6 @@
 ---
 title: Mobile Search Bar
-description: ToneMobileSearchBar — Tone UI's mobile search bar (bucket B: View + `nsh/base` Input + Scroll + keymap): a 40pt pill field (surface fill, accent border and 3pt focus halo on focus), 15pt search glyph, 16pt zoom-safe input under 640pt / 14pt above, 20pt circular clear button, optional Cancel button (focus/always/never), and a floating panel 10pt below with a 240pt ceiling showing discovery pills or a `role="listbox"` suggestion list (44pt rows, wrapping arrow-key highlight, Enter select/submit, Escape cancel, IME composition guard), zh/en copy and light/dark tokens.
+description: "ToneMobileSearchBar — Tone UI's mobile search bar (bucket B: View + `nsh/base` Input + Scroll + keymap): a 40pt pill field (surface fill, accent border and 3pt focus halo on focus), 15pt search glyph, 16pt zoom-safe input under 640pt / 14pt above, 20pt circular clear button, optional Cancel button (focus/always/never), and a floating panel 10pt below with a 240pt ceiling showing discovery pills or a `role=\"listbox\"` suggestion list (44pt rows, wrapping arrow-key highlight, Enter select/submit, Escape cancel, IME composition guard), zh/en copy and light/dark tokens."
 order: 95
 group: core
 ---

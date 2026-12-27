@@ -1,6 +1,6 @@
 ---
 title: Context Menu
-description: ToneContextMenu — Tone UI's right-click/long-press menu on nsh/base ContextMenu + looks/context-menu.ts: cursor-anchored paper menu (192pt minimum width, 16pt corners, 6pt padding, 360pt-capped scrolling rows), declarative items (icons/shortcuts/checkable/disabled/destructive/groups), controlled/uncontrolled state and a touch bottom sheet presentation.
+description: "ToneContextMenu — Tone UI's right-click/long-press menu on nsh/base ContextMenu + looks/context-menu.ts: cursor-anchored paper menu (192pt minimum width, 16pt corners, 6pt padding, 360pt-capped scrolling rows), declarative items (icons/shortcuts/checkable/disabled/destructive/groups), controlled/uncontrolled state and a touch bottom sheet presentation."
 order: 46
 group: core
 ---

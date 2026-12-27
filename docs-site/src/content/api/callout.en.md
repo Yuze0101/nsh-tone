@@ -1,6 +1,6 @@
 ---
 title: Callout
-description: ToneCallout — Tone UI's knowledge-base callout (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai) + variant alias, shared notice paper with 16pt continuous corners, localized default headings (Note/Info/Tip/Warning/Critical/AI Note; 备注/信息/提示/警告/严重/智能建议), optional JSX title or title={null} untitled row, 14pt/600 tracked title + 14pt/400 body + 13pt/500 muted upright citation, collapsible heading trigger with rotating chevron (Collapsible reveal, controlled/uncontrolled open), header action and 28×28 ghost dismiss, alert/status roles and dark tokens.
+description: "ToneCallout — Tone UI's knowledge-base callout (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai) + variant alias, shared notice paper with 16pt continuous corners, localized default headings (Note/Info/Tip/Warning/Critical/AI Note; 备注/信息/提示/警告/严重/智能建议), optional JSX title or title={null} untitled row, 14pt/600 tracked title + 14pt/400 body + 13pt/500 muted upright citation, collapsible heading trigger with rotating chevron (Collapsible reveal, controlled/uncontrolled open), header action and 28×28 ghost dismiss, alert/status roles and dark tokens."
 order: 85
 group: core
 ---

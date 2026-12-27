@@ -1,6 +1,6 @@
 ---
 title: Font Size Control
-description: ToneFontSizeControl — Tone UI's base font-size switcher on NSH ToneToggleGroup (segmented 13/14/15/16px steps) and ToneButton stepper (A- / Npx / A+ pill, look in looks/font-size-control.ts): controlled size + onChange, custom steps, controlSize sm/md, disabled, en/zh reader names and stepper button labels, reactive size/steps/locale, tabular Npx readout, theme fontSize pairing.
+description: "ToneFontSizeControl — Tone UI's base font-size switcher on NSH ToneToggleGroup (segmented 13/14/15/16px steps) and ToneButton stepper (A- / Npx / A+ pill, look in looks/font-size-control.ts): controlled size + onChange, custom steps, controlSize sm/md, disabled, en/zh reader names and stepper button labels, reactive size/steps/locale, tabular Npx readout, theme fontSize pairing."
 order: 65
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: ToneDataTable — Tone UI's full data table on NSH nsh/base DataTable + looks/data-table.ts dataTableLook: paper-card surface, toolbar search and multiple facet comboboxes, sortable 13pt/500 headers, 14pt tabular cells, checkbox multi-select with select-page and bulk-action bar, column visibility popover, local/manual sorting-filtering-pagination, loading skeletons, error/empty states, responsive card layout and density-driven 32/40/48pt rows.
+description: "ToneDataTable — Tone UI's full data table on NSH nsh/base DataTable + looks/data-table.ts dataTableLook: paper-card surface, toolbar search and multiple facet comboboxes, sortable 13pt/500 headers, 14pt tabular cells, checkbox multi-select with select-page and bulk-action bar, column visibility popover, local/manual sorting-filtering-pagination, loading skeletons, error/empty states, responsive card layout and density-driven 32/40/48pt rows."
 order: 54
 group: core
 ---

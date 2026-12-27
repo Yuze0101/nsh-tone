@@ -1,6 +1,6 @@
 ---
 title: Animated List
-description: ToneAnimatedList / ToneAnimatedItem — Tone UI's popLayout spring list and animated item (bucket C: LayoutAnimation + Presence) adapted to NSH: a data-driven list manages row lifecycles by key; new rows enter from opacity 0, +6pt and scale 0.98 on the gentle spring (320/34/1); removed rows pin as absolute overlays at their last measured top offset and exit over 110ms on the exit curve (opacity→0, y −4, scale 0.98) before unmounting while remaining rows glide into place through NSH `animateLayout` on the gentle spring; `stagger` uses a 40ms step capped at 160ms; reduced motion fades opacity only over 120ms with no layout animation, instant cuts at 0ms, and the first render is settled; static children keep the upstream composition.
+description: "ToneAnimatedList / ToneAnimatedItem — Tone UI's popLayout spring list and animated item (bucket C: LayoutAnimation + Presence) adapted to NSH: a data-driven list manages row lifecycles by key; new rows enter from opacity 0, +6pt and scale 0.98 on the gentle spring (320/34/1); removed rows pin as absolute overlays at their last measured top offset and exit over 110ms on the exit curve (opacity→0, y −4, scale 0.98) before unmounting while remaining rows glide into place through NSH `animateLayout` on the gentle spring; `stagger` uses a 40ms step capped at 160ms; reduced motion fades opacity only over 120ms with no layout animation, instant cuts at 0ms, and the first render is settled; static children keep the upstream composition."
 order: 115
 group: core
 ---

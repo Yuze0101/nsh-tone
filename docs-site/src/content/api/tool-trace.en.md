@@ -1,6 +1,6 @@
 ---
 title: Tool Trace
-description: ToneToolTrace — Tone UI's collapsible tool-call trace (bucket B: View/Text + Button/Collapsible + ToneSpinner + ToneIcon + ToneCodeBlock): full-width trigger row (terminal glyph, 14/500 summary or pulsing running label, rotating chevron), 8pt-indented ruled steps panel with 1pt border, 14×14 status glyphs (running spinner / pending clock / cancelled slash / error circle-alert / done check), mono tool name, single-line 13pt label, tabular duration, input/output code wells revealed per step (160pt max height) and highlighted diff code block, localized zh/en copy and dark tokens.
+description: "ToneToolTrace — Tone UI's collapsible tool-call trace (bucket B: View/Text + Button/Collapsible + ToneSpinner + ToneIcon + ToneCodeBlock): full-width trigger row (terminal glyph, 14/500 summary or pulsing running label, rotating chevron), 8pt-indented ruled steps panel with 1pt border, 14×14 status glyphs (running spinner / pending clock / cancelled slash / error circle-alert / done check), mono tool name, single-line 13pt label, tabular duration, input/output code wells revealed per step (160pt max height) and highlighted diff code block, localized zh/en copy and dark tokens."
 order: 91
 group: core
 ---

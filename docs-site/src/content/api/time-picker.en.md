@@ -1,6 +1,6 @@
 ---
 title: Time Picker
-description: ToneTimePicker — Tone UI's time-of-day field built on nsh/base TimeField + looks/time-picker.ts: recessed time well, clock icon, sm/md/lg 32/36/42pt, primary focused segment pill, h23/h12, minute/second precision, label/description/error/invalid/required, controlled or own value, min/max and keyboard stepping.
+description: "ToneTimePicker — Tone UI's time-of-day field built on nsh/base TimeField + looks/time-picker.ts: recessed time well, clock icon, sm/md/lg 32/36/42pt, primary focused segment pill, h23/h12, minute/second precision, label/description/error/invalid/required, controlled or own value, min/max and keyboard stepping."
 order: 40
 group: core
 ---

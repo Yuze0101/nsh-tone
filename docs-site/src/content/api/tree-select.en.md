@@ -1,6 +1,6 @@
 ---
 title: Tree Select
-description: ToneTreeSelect — Tone UI's searchable hierarchical single/multi select on NSH (bucket B: View/Text tree + Combobox trigger + nsh/base Popover / ToneSheet): recessed field trigger (path display, multi chips +N, clear button, rotating chevron), 248pt-min paper popup on desktop and bottom Sheet on touch, inline search filter that auto-expands matching branches, 20/40pt chevron slots, 16pt checkbox indicators, badges, selected/hover/disabled states, multi footer count and Clear, keyboard arrows/Home/End/Right/Left/Enter/Space skipping disabled rows, ToneField/ToneFieldset/ToneForm context; all colours from tone-* tokens.
+description: "ToneTreeSelect — Tone UI's searchable hierarchical single/multi select on NSH (bucket B: View/Text tree + Combobox trigger + nsh/base Popover / ToneSheet): recessed field trigger (path display, multi chips +N, clear button, rotating chevron), 248pt-min paper popup on desktop and bottom Sheet on touch, inline search filter that auto-expands matching branches, 20/40pt chevron slots, 16pt checkbox indicators, badges, selected/hover/disabled states, multi footer count and Clear, keyboard arrows/Home/End/Right/Left/Enter/Space skipping disabled rows, ToneField/ToneFieldset/ToneForm context; all colours from tone-* tokens."
 order: 72
 group: form
 ---

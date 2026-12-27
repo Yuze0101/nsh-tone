@@ -1,6 +1,6 @@
 ---
 title: Field
-description: ToneField — Tone UI's form-field wrapper on View + ToneLabel: label row with required/optional/invalid/disabled states and trailing action, the control children, an alert error row with icon or a muted description line.
+description: "ToneField — Tone UI's form-field wrapper on View + ToneLabel: label row with required/optional/invalid/disabled states and trailing action, the control children, an alert error row with icon or a muted description line."
 order: 24
 group: form
 ---

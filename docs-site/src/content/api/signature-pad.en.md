@@ -1,6 +1,6 @@
 ---
 title: Signature Pad
-description: ToneSignaturePad — Tone UI's handwritten signature pad on NSH Canvas (bucket C: Canvas + pan): a recessed field-surface card with a 176pt drawing stage, optional dashed baseline, centered guide caption, signed-status/hint footer (hidden below 320pt) and Undo / Clear action buttons; responder-driven pressure strokes (1.2pt sampling, quadratic midpoint smoothing, round caps, 0.65–1.45× pressure weight), live ink in tone-ink, PNG data-URL export after each committed stroke via NSH OffscreenCanvas (headless pure-JS raster + PNG fallback), undo/clear reports null, invalid/disabled/readOnly states, ToneField/Fieldset/Form registration and inline ToneCollapse danger-ink errors.
+description: "ToneSignaturePad — Tone UI's handwritten signature pad on NSH Canvas (bucket C: Canvas + pan): a recessed field-surface card with a 176pt drawing stage, optional dashed baseline, centered guide caption, signed-status/hint footer (hidden below 320pt) and Undo / Clear action buttons; responder-driven pressure strokes (1.2pt sampling, quadratic midpoint smoothing, round caps, 0.65–1.45× pressure weight), live ink in tone-ink, PNG data-URL export after each committed stroke via NSH OffscreenCanvas (headless pure-JS raster + PNG fallback), undo/clear reports null, invalid/disabled/readOnly states, ToneField/Fieldset/Form registration and inline ToneCollapse danger-ink errors."
 order: 107
 group: core
 ---

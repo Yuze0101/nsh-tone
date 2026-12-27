@@ -1,6 +1,6 @@
 ---
 title: Prompt Composer
-description: TonePromptComposer — Tone UI's AI chat prompt card (bucket B: View/Text + Canvas + Input(multiline) + Button): 14pt-padded card, focus/drag edge and input-focus halo, in-flow slash/mention completion listbox (/ and @ filtered live at the caret, glass surface, heading and option rows), attachment chips (image preview/file/audio, name, size, remove), mention chips (neutral mono badges with kind icon and remove), borderless auto-growing multiline input (<640pt 16pt, 44–200pt, Enter sends / Shift+Enter newlines / IME commit does not send), footer ghost attach control, model picker menu, context-percent ring and primary send/stop button, with dark tokens and zh/en copy.
+description: "TonePromptComposer — Tone UI's AI chat prompt card (bucket B: View/Text + Canvas + Input(multiline) + Button): 14pt-padded card, focus/drag edge and input-focus halo, in-flow slash/mention completion listbox (/ and @ filtered live at the caret, glass surface, heading and option rows), attachment chips (image preview/file/audio, name, size, remove), mention chips (neutral mono badges with kind icon and remove), borderless auto-growing multiline input (<640pt 16pt, 44–200pt, Enter sends / Shift+Enter newlines / IME commit does not send), footer ghost attach control, model picker menu, context-percent ring and primary send/stop button, with dark tokens and zh/en copy."
 order: 89
 group: core
 ---

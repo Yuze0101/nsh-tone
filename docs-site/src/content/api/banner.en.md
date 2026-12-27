@@ -1,6 +1,6 @@
 ---
 title: Banner
-description: ToneBanner — Tone UI's full-width announcement bar (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai), default/accent/solid variants, sm/md padding, 1pt top and bottom edges with no corners, 15pt glyph + wrapping baseline row of 14pt/600 title and 14pt/400 body, trailing action and 28×28 ghost dismiss, sticky pinning, base Collapsible spring close, controlled/uncontrolled open, alert/region roles (untitled omits role), Chinese dismiss copy and dark tokens.
+description: "ToneBanner — Tone UI's full-width announcement bar (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai), default/accent/solid variants, sm/md padding, 1pt top and bottom edges with no corners, 15pt glyph + wrapping baseline row of 14pt/600 title and 14pt/400 body, trailing action and 28×28 ghost dismiss, sticky pinning, base Collapsible spring close, controlled/uncontrolled open, alert/region roles (untitled omits role), Chinese dismiss copy and dark tokens."
 order: 83
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: Lightbox
-description: ToneLightbox — Tone UI's fullscreen always-dark image viewer on NSH (bucket B: base Dialog + Image): dark 92% scrim, glass header with counter/title/caption and close button, centered stage with circular prev/next controls, computed image fit (90% width / 72% height) with 16pt corners and large shadow, loading ring and error alert fallback, floating glass control capsule (prev/next, zoom out, reset 1:1/%, zoom in, rotate 90°, download), thumbnail tab rail, 0.5–4× zoom, wheel/pinch/drag gestures, keyboard shortcuts, Chinese/English copy; all colours from dark-scheme Tone tokens regardless of the app scheme.
+description: "ToneLightbox — Tone UI's fullscreen always-dark image viewer on NSH (bucket B: base Dialog + Image): dark 92% scrim, glass header with counter/title/caption and close button, centered stage with circular prev/next controls, computed image fit (90% width / 72% height) with 16pt corners and large shadow, loading ring and error alert fallback, floating glass control capsule (prev/next, zoom out, reset 1:1/%, zoom in, rotate 90°, download), thumbnail tab rail, 0.5–4× zoom, wheel/pinch/drag gestures, keyboard shortcuts, Chinese/English copy; all colours from dark-scheme Tone tokens regardless of the app scheme."
 order: 74
 group: core
 ---

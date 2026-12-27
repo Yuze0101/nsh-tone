@@ -1,6 +1,6 @@
 ---
 title: File Dropzone
-description: ToneFileDropzone — Tone UI's file dropzone on NSH onFileDrop/onFileDragEnter/onFileDragLeave, Picker.pickFiles and looks/file-dropzone.ts: dashed drop surface (22pt corners, accent-soft fill and accent edge + 1.01 scale while dragging, danger edge when invalid, 45% disabled), 36pt upload badge, derived hint, click/Enter/Space picker with accept/maxSizeBytes/maxFiles/multiple validation and rejection message, controlled upload queue (queued/uploading/done/error + preview/kind/status badge, progress rail, error line, retry/remove buttons), English/Chinese copy and dark theme; all colours from tone-* tokens.
+description: "ToneFileDropzone — Tone UI's file dropzone on NSH onFileDrop/onFileDragEnter/onFileDragLeave, Picker.pickFiles and looks/file-dropzone.ts: dashed drop surface (22pt corners, accent-soft fill and accent edge + 1.01 scale while dragging, danger edge when invalid, 45% disabled), 36pt upload badge, derived hint, click/Enter/Space picker with accept/maxSizeBytes/maxFiles/multiple validation and rejection message, controlled upload queue (queued/uploading/done/error + preview/kind/status badge, progress rail, error line, retry/remove buttons), English/Chinese copy and dark theme; all colours from tone-* tokens."
 order: 70
 group: form
 ---

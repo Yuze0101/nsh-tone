@@ -1,6 +1,6 @@
 ---
 title: 滚动吸顶玻璃栏
-description: ToneScrollHeader —— Tone UI 的滚动感知吸顶玻璃栏，适配为 NSH View（`nsh/base` View）：`header` 地标在静止时贴齐透明（透明底与透明底线；`borderedAtRest` 时显示 `tone-border-subtle` 底线），一旦 `scrollY > threshold`（默认 8，取自模块源码）即凝为实底铬条纸面（`tone-bg`、1pt `tone-rail` 底线、bar 细线阴影），`blur={false}` 时改为素面 `tone-bg` + 1pt `tone-border`；`sticky`（默认）以 `position: sticky`、`top: 0`、`zIndex: tone-z-header`（30）吸顶，最小高 48pt；`progressiveBlur` 在滚动时挂载两层顶部羽化（blur 2.5pt saturate 135% 遮罩至 45%；blur 10pt saturate 150% 自 28% 渐隐至 74%），无背景滤镜平台改为 `tone-bg` 洗色。
+description: "ToneScrollHeader —— Tone UI 的滚动感知吸顶玻璃栏，适配为 NSH View（`nsh/base` View）：`header` 地标在静止时贴齐透明（透明底与透明底线；`borderedAtRest` 时显示 `tone-border-subtle` 底线），一旦 `scrollY > threshold`（默认 8，取自模块源码）即凝为实底铬条纸面（`tone-bg`、1pt `tone-rail` 底线、bar 细线阴影），`blur={false}` 时改为素面 `tone-bg` + 1pt `tone-border`；`sticky`（默认）以 `position: sticky`、`top: 0`、`zIndex: tone-z-header`（30）吸顶，最小高 48pt；`progressiveBlur` 在滚动时挂载两层顶部羽化（blur 2.5pt saturate 135% 遮罩至 45%；blur 10pt saturate 150% 自 28% 渐隐至 74%），无背景滤镜平台改为 `tone-bg` 洗色。"
 order: 147
 group: core
 ---

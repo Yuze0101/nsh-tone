@@ -1,0 +1,11 @@
+---
+import ApiDoc from "../../components/ApiDoc.astro";
+import { CATALOG } from "../../lib/catalog";
+
+export function getStaticPaths() {
+  return CATALOG.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: (typeof CATALOG)[number] };
+---
+
+<ApiDoc entry={entry} lang="en" />

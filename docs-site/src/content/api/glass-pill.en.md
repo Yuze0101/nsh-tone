@@ -1,6 +1,6 @@
 ---
 title: Glass Pill
-description: ToneGlassPill — Tone UI's floating glass capsule on NSH Views (`nsh/base` View + `signal`): a `ToneGlass` with `tier="floating"`, pill corners and optional interactive glint/press feedback wrapping a horizontal row (8pt gap, 14×6pt padding) with an optional leading icon slot (14pt glyph), a single-line 15pt/500 ink label, and an optional trailing badge — strings and numbers become a `tone-accent-soft` pill chip with `tone-accent-ink` text at 12pt/500 `tone-text-xs`, 6×2pt padding and 9999 corners; other nodes render as given; `selected` adds a 1pt `tone-accent` ring around the surface; `media` / `clarity` / `tier` / `glintMode` pass through to the glass surface.
+description: "ToneGlassPill — Tone UI's floating glass capsule on NSH Views (`nsh/base` View + `signal`): a `ToneGlass` with `tier=\"floating\"`, pill corners and optional interactive glint/press feedback wrapping a horizontal row (8pt gap, 14×6pt padding) with an optional leading icon slot (14pt glyph), a single-line 15pt/500 ink label, and an optional trailing badge — strings and numbers become a `tone-accent-soft` pill chip with `tone-accent-ink` text at 12pt/500 `tone-text-xs`, 6×2pt padding and 9999 corners; other nodes render as given; `selected` adds a 1pt `tone-accent` ring around the surface; `media` / `clarity` / `tier` / `glintMode` pass through to the glass surface."
 order: 145
 group: core
 ---

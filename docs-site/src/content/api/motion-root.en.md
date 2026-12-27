@@ -1,6 +1,6 @@
 ---
 title: Motion Root
-description: ToneMotionRoot — Tone UI's three-tier motion boundary on NSH ToneThemeScope context and motion runtime: full / reduced / instant tier resolution against system reduced motion, transparent zero-layout wrapper, live motion prop override, nested overrides, nearest ToneThemeScope inheritance, 220ms full vs 120ms ease-out faded reduced vs 0ms linear instant transition styles for every look reading useLookAxis().motion.
+description: "ToneMotionRoot — Tone UI's three-tier motion boundary on NSH ToneThemeScope context and motion runtime: full / reduced / instant tier resolution against system reduced motion, transparent zero-layout wrapper, live motion prop override, nested overrides, nearest ToneThemeScope inheritance, 220ms full vs 120ms ease-out faded reduced vs 0ms linear instant transition styles for every look reading useLookAxis().motion."
 order: 63
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: 环形仪表盘
-description: ToneRadialGauge —— Tone UI 的半圆/全圆径向仪表盘适配到 NSH：Canvas 绘制 surface-muted 轨道与圆头数值弧（全圆半径 (size − thickness − 6) / 2，居中于 size × size 盒并从十二点顺时针；或 180° 半圆顶弧，半径 (size − thickness − 8) / 2、圆心 (size / 2, r + thickness / 2 + 4)、盒高 ceil(cy + thickness / 2 + (showBounds ? 18 : 6))），颜色取 chart-1 / colorVar 或 ≤ clamped 的最高阈值，可选 12pt faint 最小/最大刻度绘制在 (cx ∓ r, height − 2)（半圆默认显示），以及原生居中读数——格式化 25pt / 600 / 等宽墨色数值（−0.025em 字距）、可选 13pt / 500 secondary 标签与可选 13pt 副标签（全圆 faint、半圆 muted）——以 role="progressbar" 及 min/max/now 数值暴露。
+description: "ToneRadialGauge —— Tone UI 的半圆/全圆径向仪表盘适配到 NSH：Canvas 绘制 surface-muted 轨道与圆头数值弧（全圆半径 (size − thickness − 6) / 2，居中于 size × size 盒并从十二点顺时针；或 180° 半圆顶弧，半径 (size − thickness − 8) / 2、圆心 (size / 2, r + thickness / 2 + 4)、盒高 ceil(cy + thickness / 2 + (showBounds ? 18 : 6))），颜色取 chart-1 / colorVar 或 ≤ clamped 的最高阈值，可选 12pt faint 最小/最大刻度绘制在 (cx ∓ r, height − 2)（半圆默认显示），以及原生居中读数——格式化 25pt / 600 / 等宽墨色数值（−0.025em 字距）、可选 13pt / 500 secondary 标签与可选 13pt 副标签（全圆 faint、半圆 muted）——以 role=\"progressbar\" 及 min/max/now 数值暴露。"
 order: 128
 group: core
 ---

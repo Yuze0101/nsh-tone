@@ -1,6 +1,6 @@
 ---
 title: Breakdown Bar
-description: ToneBreakdownBar — Tone UI's segmented proportion bar adapted to NSH: native Views draw a pill-cornered track (default 10pt high, 2pt gaps, surface-muted base) with proportional segment widths (min 4pt, 32% opacity while dimmed), a header with caption title and polite live status (active segment dot + label + value + share, or the formatted total / `sum / total (share%)` in milestone mode), and a dot legend with value + percentage (or per-segment `detail`), 55% dimming of non-highlighted rows, controlled/uncontrolled selection, click/hover/focus and Arrow/Home/End/Escape keyboard stepping with wrap-around.
+description: "ToneBreakdownBar — Tone UI's segmented proportion bar adapted to NSH: native Views draw a pill-cornered track (default 10pt high, 2pt gaps, surface-muted base) with proportional segment widths (min 4pt, 32% opacity while dimmed), a header with caption title and polite live status (active segment dot + label + value + share, or the formatted total / `sum / total (share%)` in milestone mode), and a dot legend with value + percentage (or per-segment `detail`), 55% dimming of non-highlighted rows, controlled/uncontrolled selection, click/hover/focus and Arrow/Home/End/Escape keyboard stepping with wrap-around."
 order: 124
 group: core
 ---

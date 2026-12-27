@@ -1,6 +1,6 @@
 ---
 title: QR Code
-description: ToneQrCode — Tone UI's vector QR code (bucket C: TS encoder + Canvas): a zero-dependency ISO/IEC 18004 byte-mode encoder (versions 1–10, ECC L/M/Q/H, Reed–Solomon interleaving, BCH format/version info, eight-mask penalty scoring, capacity check with overflow alert instead of truncation) drawn on an NSH Canvas inside a light-paper frame — rounded/dots/square modules, quiet zone 4 (at least 2), optional center logo badge with an ECC-H cutout of at most 22 % of the matrix, `invertOnDark` for dark paper, caption row, SVG export via `onExport` (or clipboard), localized accessible name and overflow copy.
+description: "ToneQrCode — Tone UI's vector QR code (bucket C: TS encoder + Canvas): a zero-dependency ISO/IEC 18004 byte-mode encoder (versions 1–10, ECC L/M/Q/H, Reed–Solomon interleaving, BCH format/version info, eight-mask penalty scoring, capacity check with overflow alert instead of truncation) drawn on an NSH Canvas inside a light-paper frame — rounded/dots/square modules, quiet zone 4 (at least 2), optional center logo badge with an ECC-H cutout of at most 22 % of the matrix, `invertOnDark` for dark paper, caption row, SVG export via `onExport` (or clipboard), localized accessible name and overflow copy."
 order: 112
 group: core
 ---

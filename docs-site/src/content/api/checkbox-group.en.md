@@ -1,6 +1,6 @@
 ---
 title: Checkbox Group
-description: ToneCheckboxGroup — Tone UI's multi-select checkbox group on NSH View (role group) + ToneCheckbox list rows and custom pressable cards + looks/checkbox-group.ts: list/cards variants, vertical/horizontal layouts, icons/descriptions/meta, controlled and uncontrolled value arrays, group/item disabled, required star, inline danger error row, zh/en default reader names and aria aliases; all colours from tone-* tokens.
+description: "ToneCheckboxGroup — Tone UI's multi-select checkbox group on NSH View (role group) + ToneCheckbox list rows and custom pressable cards + looks/checkbox-group.ts: list/cards variants, vertical/horizontal layouts, icons/descriptions/meta, controlled and uncontrolled value arrays, group/item disabled, required star, inline danger error row, zh/en default reader names and aria aliases; all colours from tone-* tokens."
 order: 67
 group: form
 ---

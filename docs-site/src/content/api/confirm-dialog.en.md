@@ -1,6 +1,6 @@
 ---
 title: Confirm Dialog
-description: ToneConfirmDialog — Tone UI's confirmation alertdialog on nsh/base Dialog role="alertdialog" + looks/confirm-dialog.ts: 360/440/560pt paper card, danger icon tile, destructive styling, Cancel/Confirm footer, loading/disabled gating, controlled or internal state, Escape cancel, backdrop/swipe off by default and alertdialog semantics.
+description: "ToneConfirmDialog — Tone UI's confirmation alertdialog on nsh/base Dialog role=\"alertdialog\" + looks/confirm-dialog.ts: 360/440/560pt paper card, danger icon tile, destructive styling, Cancel/Confirm footer, loading/disabled gating, controlled or internal state, Escape cancel, backdrop/swipe off by default and alertdialog semantics."
 order: 43
 group: core
 ---

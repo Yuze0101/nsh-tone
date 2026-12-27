@@ -1,6 +1,6 @@
 ---
 title: Transfer
-description: ToneTransfer — Tone UI's dual-pane transfer card on NSH (bucket B: two listbox panes of checkbox-indicator option rows around a middle action bar): 16pt-corner card surface with shadowCard, responsive two-column row at ≥420pt and stacked column below (search row, select-all header toggle with mixed state and count, 220pt scroll list, 45% disabled), 32pt recessed search well with accent focus ring, 32pt paper move buttons with rotated chevrons, keyboard arrows/Home/End wrapping past disabled rows, Space/Enter activation, live target ids registered with ToneForm; all colours from tone-* tokens.
+description: "ToneTransfer — Tone UI's dual-pane transfer card on NSH (bucket B: two listbox panes of checkbox-indicator option rows around a middle action bar): 16pt-corner card surface with shadowCard, responsive two-column row at ≥420pt and stacked column below (search row, select-all header toggle with mixed state and count, 220pt scroll list, 45% disabled), 32pt recessed search well with accent focus ring, 32pt paper move buttons with rotated chevrons, keyboard arrows/Home/End wrapping past disabled rows, Space/Enter activation, live target ids registered with ToneForm; all colours from tone-* tokens."
 order: 73
 group: form
 ---

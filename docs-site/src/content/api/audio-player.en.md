@@ -1,6 +1,6 @@
 ---
 title: Audio Player
-description: ToneAudioPlayer — Tone UI's audio waveform player (bucket C: View/Text + NSH AudioPlayer + local Canvas glyphs + PanResponder): a `.tone-card` surface in sm (compact 32pt play row with elapsed time) or md (title/subtitle/time header with a 36pt row), circular primary/accent play button (bevel shadow, 0.95 press), waveform scrubber of pill bars (played ink/accent, unplayed faint on hover, playing-bar pulse), seek by press/drag and keyboard (5s/10s, Home/End, Space), playback-rate cycle (1×/1.25×/1.5×/2×), md mute toggle and an alert error line; streams `src` through NSH AudioPlayer or runs a deterministic 100ms preview clock, zh/en labels, RTL mirroring, light/dark tokens.
+description: "ToneAudioPlayer — Tone UI's audio waveform player (bucket C: View/Text + NSH AudioPlayer + local Canvas glyphs + PanResponder): a `.tone-card` surface in sm (compact 32pt play row with elapsed time) or md (title/subtitle/time header with a 36pt row), circular primary/accent play button (bevel shadow, 0.95 press), waveform scrubber of pill bars (played ink/accent, unplayed faint on hover, playing-bar pulse), seek by press/drag and keyboard (5s/10s, Home/End, Space), playback-rate cycle (1×/1.25×/1.5×/2×), md mute toggle and an alert error line; streams `src` through NSH AudioPlayer or runs a deterministic 100ms preview clock, zh/en labels, RTL mirroring, light/dark tokens."
 order: 101
 group: core
 ---

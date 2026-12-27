@@ -1,6 +1,6 @@
 ---
 title: Rating
-description: ToneRating — Tone UI's monochrome-first star/circle rating on NSH Views + Canvas paths and looks/rating.ts ratingLook: 1.5pt geometric glyphs (empty 32% stroke, full fill, clipped half), sm 16 / md 20 / lg 26 sizes, 32pt pointer / 40pt touch targets, radiogroup + radio semantics with arrows/Home/End/digits, pointer half steps, clearable reset, hover preview, controlled/uncontrolled value, readOnly image role, disabled 45% dim, danger edge + alert row, tabular x / max readout and tier labels, zh/en labels.
+description: "ToneRating — Tone UI's monochrome-first star/circle rating on NSH Views + Canvas paths and looks/rating.ts ratingLook: 1.5pt geometric glyphs (empty 32% stroke, full fill, clipped half), sm 16 / md 20 / lg 26 sizes, 32pt pointer / 40pt touch targets, radiogroup + radio semantics with arrows/Home/End/digits, pointer half steps, clearable reset, hover preview, controlled/uncontrolled value, readOnly image role, disabled 45% dim, danger edge + alert row, tabular x / max readout and tier labels, zh/en labels."
 order: 61
 group: core
 ---

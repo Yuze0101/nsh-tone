@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: ToneMenubar — Tone UI's desktop application menubar on nsh/base Menu + looks/menubar.ts + shared menu paper: a horizontal title strip (32pt / 44pt touch titles, 13/500 labels, hover and selected states), a Tone menu under each title (icons/shortcuts/checkable/disabled/destructive groups, 192pt minimum, 16pt corners, capped scrolling body), one open menu at a time, hover switching and arrow navigation.
+description: "ToneMenubar — Tone UI's desktop application menubar on nsh/base Menu + looks/menubar.ts + shared menu paper: a horizontal title strip (32pt / 44pt touch titles, 13/500 labels, hover and selected states), a Tone menu under each title (icons/shortcuts/checkable/disabled/destructive groups, 192pt minimum, 16pt corners, capped scrolling body), one open menu at a time, hover switching and arrow navigation."
 order: 48
 group: core
 ---

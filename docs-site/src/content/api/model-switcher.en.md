@@ -1,6 +1,6 @@
 ---
 title: Model Switcher
-description: ToneModelSwitcher — Tone UI's searchable, grouped AI model selector (bucket B: Menu/Select on `nsh/base` Button/Input/Popover + ToneBadge/ToneIcon/ToneSlider/ToneSwitch/ToneSheet): secondary trigger with label, neutral badge and rotating chevron; 288pt popover or bottom sheet under 768pt with `mobileSheet`; sm search field with clear button; 240pt scrollable listbox of provider/group sections, 10pt rounded option rows with description, mono context window and selected check; temperature slider (0–2, 0.7 default) and extended-reasoning switch; focus-based Down/Up/Home/End/Enter/Escape keyboard navigation; zh/en copy, empty/no-match states and dark tokens.
+description: "ToneModelSwitcher — Tone UI's searchable, grouped AI model selector (bucket B: Menu/Select on `nsh/base` Button/Input/Popover + ToneBadge/ToneIcon/ToneSlider/ToneSwitch/ToneSheet): secondary trigger with label, neutral badge and rotating chevron; 288pt popover or bottom sheet under 768pt with `mobileSheet`; sm search field with clear button; 240pt scrollable listbox of provider/group sections, 10pt rounded option rows with description, mono context window and selected check; temperature slider (0–2, 0.7 default) and extended-reasoning switch; focus-based Down/Up/Home/End/Enter/Escape keyboard navigation; zh/en copy, empty/no-match states and dark tokens."
 order: 93
 group: core
 ---

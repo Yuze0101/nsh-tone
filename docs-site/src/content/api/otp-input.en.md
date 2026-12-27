@@ -1,6 +1,6 @@
 ---
 title: OTP Input
-description: ToneOtpInput — Tone UI's one-time-code input on nsh/base OtpInput + looks/otp.ts: recessed digit cells, even groups, accent focus outline, stronger filled cells, danger borders and error row, masked bullets, numeric/alphanumeric filtering, full-width normalisation, paste/autofill, onComplete and sm/md/lg sizes.
+description: "ToneOtpInput — Tone UI's one-time-code input on nsh/base OtpInput + looks/otp.ts: recessed digit cells, even groups, accent focus outline, stronger filled cells, danger borders and error row, masked bullets, numeric/alphanumeric filtering, full-width normalisation, paste/autofill, onComplete and sm/md/lg sizes."
 order: 37
 group: core
 ---

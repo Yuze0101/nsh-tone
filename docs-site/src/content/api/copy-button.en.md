@@ -1,6 +1,6 @@
 ---
 title: Copy Button
-description: ToneCopyButton — Tone UI's copy button on nsh/base Button + NSH Clipboard: copies text, flips to a check / Copied label (or circle-x / Copy failed) for a timed span, keeps the reader name in sync, supports icon-only use and a custom clipboard writer.
+description: "ToneCopyButton — Tone UI's copy button on nsh/base Button + NSH Clipboard: copies text, flips to a check / Copied label (or circle-x / Copy failed) for a timed span, keeps the reader name in sync, supports icon-only use and a custom clipboard writer."
 order: 27
 group: core
 ---

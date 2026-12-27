@@ -1,6 +1,6 @@
 ---
 title: Floating Bar
-description: ToneFloatingBar — Tone UI's bottom selection/action dock on NSH (bucket B: View + LayoutAnimation): floating glass pill, primary count pill + supporting label, wrapping action row, 24pt ghost clear button, spring enter/exit motion, native LayoutAnimation on count changes, inline / fixed bottom-centre dock above safe area and keyboard, opt-in Escape clear, all colours from tone-* tokens.
+description: "ToneFloatingBar — Tone UI's bottom selection/action dock on NSH (bucket B: View + LayoutAnimation): floating glass pill, primary count pill + supporting label, wrapping action row, 24pt ghost clear button, spring enter/exit motion, native LayoutAnimation on count changes, inline / fixed bottom-centre dock above safe area and keyboard, opt-in Escape clear, all colours from tone-* tokens."
 order: 77
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: Button Group
-description: ToneButtonGroup — Tone UI's button group on NSH View + context and looks/button-group.ts buttonGroupLook: attached paper host (tone-bg-card, 1pt tone-border, 10pt radius, 4pt padding, shadowXs), 1×16 hairline dividers between buttons (tone-border-strong, fading over 110ms next to an active button), horizontal/vertical orientation, detached gap-6 mode, group size/disabled propagation to ToneButton, attached variants and compact sizes, live dark palette.
+description: "ToneButtonGroup — Tone UI's button group on NSH View + context and looks/button-group.ts buttonGroupLook: attached paper host (tone-bg-card, 1pt tone-border, 10pt radius, 4pt padding, shadowXs), 1×16 hairline dividers between buttons (tone-border-strong, fading over 110ms next to an active button), horizontal/vertical orientation, detached gap-6 mode, group size/disabled propagation to ToneButton, attached variants and compact sizes, live dark palette."
 order: 58
 group: core
 ---

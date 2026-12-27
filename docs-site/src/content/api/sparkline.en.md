@@ -1,6 +1,6 @@
 ---
 title: Sparkline
-description: ToneSparkline — Tone UI's inline sparkline adapted to NSH: an NSH Canvas draws the optional dashed reference hairline, the 18%→0 area gradient / 1.6pt monotone line (or 1.25pt-radius bars with muted non-last bars and 40% hover dimming), the 2.4pt end dot with a 1.2pt surface ring, and the interactive dashed crosshair with a 2.8pt marker; native overlays provide the floating glass tooltip (label + semibold tabular value) and a polite live region; supports line/area/bars variants, colorVar, showEndDot, referenceValue, labels + valueFormatter, responsive/w-full width, pointer hover and Arrow/Home/End/Escape keyboard stepping.
+description: "ToneSparkline — Tone UI's inline sparkline adapted to NSH: an NSH Canvas draws the optional dashed reference hairline, the 18%→0 area gradient / 1.6pt monotone line (or 1.25pt-radius bars with muted non-last bars and 40% hover dimming), the 2.4pt end dot with a 1.2pt surface ring, and the interactive dashed crosshair with a 2.8pt marker; native overlays provide the floating glass tooltip (label + semibold tabular value) and a polite live region; supports line/area/bars variants, colorVar, showEndDot, referenceValue, labels + valueFormatter, responsive/w-full width, pointer hover and Arrow/Home/End/Escape keyboard stepping."
 order: 122
 group: core
 ---

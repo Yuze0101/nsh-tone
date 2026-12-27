@@ -1,6 +1,6 @@
 ---
 title: Mobile Nav Stack
-description: ToneMobileNavStack — Tone UI's mobile navigation stack on NSH createNavStack / NavStack / NavPage + looks/mobile-nav-stack.ts mobileNavStackLook: controlled stack entries (key/title/render), native push/pop, kept-alive pages, slide transitions, elevated foreground page, back keys/browser back/system swipe-back with onPop, tone-bg surfaces, contained mode and locale-aware accessibility label.
+description: "ToneMobileNavStack — Tone UI's mobile navigation stack on NSH createNavStack / NavStack / NavPage + looks/mobile-nav-stack.ts mobileNavStackLook: controlled stack entries (key/title/render), native push/pop, kept-alive pages, slide transitions, elevated foreground page, back keys/browser back/system swipe-back with onPop, tone-bg surfaces, contained mode and locale-aware accessibility label."
 order: 57
 group: core
 ---

@@ -1,6 +1,6 @@
 ---
 title: Line & Area Chart
-description: ToneLineAreaChart — Tone UI's line and area chart adapted to NSH: an NSH Canvas draws threshold bands, grid lines (with a strong zero line), gradient area fills, smooth monotone / linear / step curves, dashed series, reference lines, single-point markers and hover crosshair/halo/dots, while native Text/View overlays provide the Y ticks and thinned X labels, band/reference labels, toggleable legend, floating glass tooltip (per-series values + stacked Total row) and a polite live region; `ToneChartSyncProvider` synchronizes the active index across charts by `syncId`; built-in copy in `en`/`zh*`, every colour from tokens (`tone-chart-1..8`).
+description: "ToneLineAreaChart — Tone UI's line and area chart adapted to NSH: an NSH Canvas draws threshold bands, grid lines (with a strong zero line), gradient area fills, smooth monotone / linear / step curves, dashed series, reference lines, single-point markers and hover crosshair/halo/dots, while native Text/View overlays provide the Y ticks and thinned X labels, band/reference labels, toggleable legend, floating glass tooltip (per-series values + stacked Total row) and a polite live region; `ToneChartSyncProvider` synchronizes the active index across charts by `syncId`; built-in copy in `en`/`zh*`, every colour from tokens (`tone-chart-1..8`)."
 order: 119
 group: core
 ---

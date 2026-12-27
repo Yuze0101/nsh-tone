@@ -1,0 +1,48 @@
+---
+import { CATALOG } from "../lib/catalog";
+import { COPY, componentRoute, url } from "../lib/site";
+
+export interface Props { lang: "en" | "zh" }
+const { lang } = Astro.props;
+const t = COPY[lang];
+const isZh = lang === "zh";
+const comps = CATALOG.filter((e) => e.kind === "component").length;
+const patterns = CATALOG.filter((e) => e.kind === "pattern").length;
+const base = import.meta.env.BASE_URL;
+const link = (route: string) => `${base}${route}`;
+const showcase = ["button", "card", "input", "dialog", "data-table", "bar-chart", "chat-thread", "agent-graph"].map((id) => CATALOG.find((e) => e.id === id)).filter(Boolean) as typeof CATALOG;
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">{t.tagline}</div>
+    <h1>{isZh ? "一次书写，原生运行在每个平台" : "Written once, native on every platform"}</h1>
+    <p>{t.intro}</p>
+    <div class="hero-actions">
+      <a class="btn primary" href={link(isZh ? "zh/components" : "components")}>{t.browse} →</a>
+      <a class="btn" href={link(isZh ? "zh/playground" : "playground")} data-playground-link>{t.playground}</a>
+      <a class="btn" href={link(isZh ? "zh/guide" : "guide")}>{t.getStarted}</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><span class="num">{CATALOG.length}</span><span class="label">{isZh ? "已收录文档条目" : "documented entries"}</span></div>
+      <div class="stat"><span class="num">{comps}</span><span class="label">{isZh ? "原子组件" : "components"}</span></div>
+      <div class="stat"><span class="num">{patterns}</span><span class="label">{isZh ? "模式与图表 / AI 件" : "patterns, charts & AI"}</span></div>
+      <div class="stat"><span class="num">8</span><span class="label">{isZh ? "目标平台" : "target platforms"}</span></div>
+    </div>
+  </div>
+</section>
+<section class="home-section">
+  <div class="container">
+    <h2>{isZh ? "精选组件" : "Featured components"}</h2>
+    <p class="sub">{isZh ? "每个组件都有实时示例、源码、Props 表、无障碍说明与 Look 导出。" : "Every component ships a live demo, its source, a props table, accessibility notes and look exports."}</p>
+    <div class="card-grid">
+      {showcase.map((e) => (
+        <a class="card" href={link(componentRoute(e.id, lang))}>
+          <span class="name">{isZh ? e.titleZh : e.titleEn}</span>
+          <span class="desc">{isZh ? e.descriptionZh : e.descriptionEn}</span>
+          <span class="meta">{e.export}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: ToneTextarea — Tone UI's multi-line field on nsh/base Input (multiline): recessed/ghost surfaces, label/description/error, character counter (warning at 90%, danger at the limit), auto-grow clamped by maxHeight and an IME composition guard.
+description: "ToneTextarea — Tone UI's multi-line field on nsh/base Input (multiline): recessed/ghost surfaces, label/description/error, character counter (warning at 90%, danger at the limit), auto-grow clamped by maxHeight and an IME composition guard."
 order: 3
 group: core
 ---

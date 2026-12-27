@@ -1,6 +1,6 @@
 ---
 title: Kbd
-description: ToneKbd — Tone UI's keyboard shortcut keycaps on View + Text: keycap/outline/flat variants, 18/22/26pt sizes, key combinations with optional separators, kbd font role, tabular numerals and grouped reader labels.
+description: "ToneKbd — Tone UI's keyboard shortcut keycaps on View + Text: keycap/outline/flat variants, 18/22/26pt sizes, key combinations with optional separators, kbd font role, tabular numerals and grouped reader labels."
 order: 22
 group: core
 ---

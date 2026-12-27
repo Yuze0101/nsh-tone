@@ -1,6 +1,6 @@
 ---
 title: Form
-description: ToneForm + ToneFieldset + ToneFormField — Tone UI's form system on NSH signals (looks/form.ts + form-context.ts): 16pt-gap full-width form column with group semantics, errors map flowing by name into ToneField/ToneInput/ToneTextarea, 16pt-radius card or plain fieldset (15pt/600 legend, 13pt muted description, 12pt inner stack, 45% disabled propagating to controls), named-control value registration + Enter / type="submit" submit, onSubmit(preventDefault) and valid-only onFormSubmit(values), ToneFormField TanStack-shaped adapter and extractToneFieldError; all colours from tone-* tokens.
+description: "ToneForm + ToneFieldset + ToneFormField — Tone UI's form system on NSH signals (looks/form.ts + form-context.ts): 16pt-gap full-width form column with group semantics, errors map flowing by name into ToneField/ToneInput/ToneTextarea, 16pt-radius card or plain fieldset (15pt/600 legend, 13pt muted description, 12pt inner stack, 45% disabled propagating to controls), named-control value registration + Enter / type=\"submit\" submit, onSubmit(preventDefault) and valid-only onFormSubmit(values), ToneFormField TanStack-shaped adapter and extractToneFieldError; all colours from tone-* tokens."
 order: 71
 group: form
 ---

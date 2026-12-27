@@ -1,0 +1,57 @@
+---
+import IndexSection from "../../components/IndexSection.astro";
+import { CATALOG, localize } from "../../lib/catalog";
+import { COPY, GROUP_LABELS, componentRoute, url } from "../../lib/site";
+
+const lang = "en" as const;
+const t = COPY[lang];
+const groups: Array<"core" | "form" | "feedback"> = ["core", "form", "feedback"];
+const items = CATALOG.map((e) => localize(e, lang));
+const alt = `${import.meta.env.BASE_URL}zh/components`;
+const href = (id: string) => `${import.meta.env.BASE_URL}components/${id}`;
+---
+
+<IndexSection title={t.components} description={t.count(CATALOG.length)} lang={lang} alternate={alt} current="components">
+  <div class="container">
+    <header class="index-head">
+      <div>
+        <h1>{t.components}</h1>
+        <p>{t.count(CATALOG.length)} · {t.tagline}</p>
+      </div>
+      <input class="index-filter" type="search" placeholder={t.search} aria-label={t.search} data-index-filter />
+    </header>
+    {groups.map((g) => (
+      <section class="index-group" data-group={g}>
+        <h2>{GROUP_LABELS[g][lang]}</h2>
+        <div class="card-grid">
+          {items.filter((it) => it.entry.group === g).map((it) => (
+            <a class="card" data-index-card data-key={`${it.id} ${it.title} ${it.name} ${it.entry.export} ${it.description}`.toLowerCase()} href={href(it.id)}>
+              <span class="name">{it.name}</span>
+              <span class="desc">{it.description}</span>
+              <span class="meta">{it.entry.export}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="index-empty" data-index-empty>{t.noResults}</p>
+  </div>
+  <script>
+    const input = document.querySelector<HTMLInputElement>("[data-index-filter]");
+    const empty = document.querySelector<HTMLElement>("[data-index-empty]");
+    input?.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let any = false;
+      for (const card of document.querySelectorAll<HTMLElement>("[data-index-card]")) {
+        const match = !q || (card.dataset.key ?? "").includes(q);
+        card.style.display = match ? "" : "none";
+        if (match) any = true;
+      }
+      for (const group of document.querySelectorAll<HTMLElement>(".index-group")) {
+        const visible = [...group.querySelectorAll<HTMLElement>("[data-index-card]")].some((c) => c.style.display !== "none");
+        group.style.display = visible ? "" : "none";
+      }
+      if (empty) empty.style.display = q && !any ? "block" : "none";
+    });
+  </script>
+</IndexSection>

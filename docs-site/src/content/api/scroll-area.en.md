@@ -1,6 +1,6 @@
 ---
 title: Scroll Area
-description: ToneScrollArea — Tone UI's scroll container on nsh Scroll + nsh/base Scrollbar + looks/scroll.ts: plain/outline/raised/subtle surfaces, rounded clipping, content padding, Tone overlay scrollbar (tone-rail track + 6pt muted pill thumb), vertical/horizontal scrolling, scrolling/hover/always modes with fades, native wheel/drag/snap passthrough.
+description: "ToneScrollArea — Tone UI's scroll container on nsh Scroll + nsh/base Scrollbar + looks/scroll.ts: plain/outline/raised/subtle surfaces, rounded clipping, content padding, Tone overlay scrollbar (tone-rail track + 6pt muted pill thumb), vertical/horizontal scrolling, scrolling/hover/always modes with fades, native wheel/drag/snap passthrough."
 order: 32
 group: core
 ---

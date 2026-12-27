@@ -1,6 +1,6 @@
 ---
 title: Status View
-description: ToneStatusView — Tone UI's borderless status / empty well (bucket B: View/Text + Button): six presets (empty/404/403/500/offline/rate-limited) with 96×64 Canvas illustrations on theme tokens, compact 36×36 glyph mode, localized preset copy (zh/en), mono code, 15pt/600 title, 14pt/400 muted description, copyable trace-ID chip (clipboard + 1.5s check), secondary/primary actions, alert/region/status roles, dark tokens and narrow wrapping.
+description: "ToneStatusView — Tone UI's borderless status / empty well (bucket B: View/Text + Button): six presets (empty/404/403/500/offline/rate-limited) with 96×64 Canvas illustrations on theme tokens, compact 36×36 glyph mode, localized preset copy (zh/en), mono code, 15pt/600 title, 14pt/400 muted description, copyable trace-ID chip (clipboard + 1.5s check), secondary/primary actions, alert/region/status roles, dark tokens and narrow wrapping."
 order: 84
 group: core
 ---

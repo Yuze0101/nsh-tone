@@ -1,6 +1,6 @@
 ---
 title: Collapsible
-description: ToneCollapsible — Tone UI's single disclosure section on nsh/base Collapsible + Button + looks/collapsible.ts: a full-width Tone trigger row (14pt/500 ink label, py 10 / touch min-height 44, 10pt corners, hover/pressed fills, double-ring focus, 45% disabled), an optional 14pt turning chevron at start or end, and a spring-revealed panel (4pt top / 10pt bottom / matching horizontal inset), with plain and bordered (1px border + 16pt corners + surface paper) variants, controlled/uncontrolled open and disabled.
+description: "ToneCollapsible — Tone UI's single disclosure section on nsh/base Collapsible + Button + looks/collapsible.ts: a full-width Tone trigger row (14pt/500 ink label, py 10 / touch min-height 44, 10pt corners, hover/pressed fills, double-ring focus, 45% disabled), an optional 14pt turning chevron at start or end, and a spring-revealed panel (4pt top / 10pt bottom / matching horizontal inset), with plain and bordered (1px border + 16pt corners + surface paper) variants, controlled/uncontrolled open and disabled."
 order: 50
 group: core
 ---

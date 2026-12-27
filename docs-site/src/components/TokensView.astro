@@ -1,0 +1,49 @@
+---
+import { toneTokens, resolveVar, colorTokens } from "../lib/tokens";
+import { COPY } from "../lib/site";
+
+export interface Props { lang: "en" | "zh" }
+const { lang } = Astro.props;
+const t = COPY[lang];
+const tokens = toneTokens();
+const isZh = lang === "zh";
+// Raw theme JSON for resolving var() chains of the light scheme.
+const raw = (await import("../../../packages/tone/theme/tone.theme.json")).default as { cssVars: Record<string, Record<string, string>> };
+const radius = tokens.theme.filter(([k]) => k.startsWith("radius"));
+const rest = tokens.theme.filter(([k]) => !k.startsWith("radius"));
+const merged = { ...raw.cssVars.theme, ...raw.cssVars.light };
+const colors = colorTokens(raw.cssVars.light).map(([k, rawValue]) => [k, rawValue, resolveVar(rawValue, merged)] as const);
+---
+
+<div class="container">
+  <header class="index-head">
+    <div>
+      <h1>{t.tokensTitle}</h1>
+      <p>{t.tokensIntro}</p>
+    </div>
+  </header>
+  <h2 class="section-title">{isZh ? "圆角" : "Radius"}</h2>
+  <table class="token-table">
+    <tbody>
+      {radius.map(([k, v]) => <tr><td>{k}</td><td><code>{v}</code></td></tr>)}
+    </tbody>
+  </table>
+  <h2 class="section-title">{isZh ? "颜色 Token" : "Color tokens"} <span style="font-weight:400;color:var(--fg-faint);font-size:13px">({colors.length})</span></h2>
+  <div class="token-grid">
+    {colors.map(([name, rawValue, resolved]) => (
+      <div class="token-swatch" title={rawValue}>
+        <span class="token-chip" style={`background:${resolved}`}></span>
+        <span style="display:flex;flex-direction:column;min-width:0">
+          <span class="token-name">{name}</span>
+          <span class="token-val">{resolved}</span>
+        </span>
+      </div>
+    ))}
+  </div>
+  <h2 class="section-title">{isZh ? "尺寸与动效 Token" : "Size & motion tokens"} <span style="font-weight:400;color:var(--fg-faint);font-size:13px">({rest.length})</span></h2>
+  <table class="token-table">
+    <tbody>
+      {rest.map(([k, v]) => <tr><td>{k}</td><td><code>{v}</code></td></tr>)}
+    </tbody>
+  </table>
+</div>

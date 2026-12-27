@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: ToneCalendar — Tone UI's date and range calendar on nsh/base Calendar + looks/calendar.ts: paper-card and plain frames, a 304pt grid of 38×36 cells, primary selected pills, soft range band, today dot, month and year views, disabled matchers, keyboard navigation, custom weekday/month labels and renderItem.
+description: "ToneCalendar — Tone UI's date and range calendar on nsh/base Calendar + looks/calendar.ts: paper-card and plain frames, a 304pt grid of 38×36 cells, primary selected pills, soft range band, today dot, month and year views, disabled matchers, keyboard navigation, custom weekday/month labels and renderItem."
 order: 38
 group: core
 ---

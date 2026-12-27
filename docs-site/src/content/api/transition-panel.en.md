@@ -1,6 +1,6 @@
 ---
 title: Transition Panel
-description: ToneTransitionPanel — Tone UI's keyed view transition container (bucket C: sharedElement + presence): changing `activeKey` slides and cross-fades the incoming scene from 14pt (`--tone-page-travel`) on the gentle spring (320/34/1) while the outgoing scene slides to −offset × 0.65 and fades over 110ms on the exit curve; scenes pop out of layout as pointer-inert absolute overlays hidden from assistive technology; RTL locales mirror the travel; reduced motion fades both sides over 120ms, instant cuts with no animation, and the first render is settled; the root clips travel.
+description: "ToneTransitionPanel — Tone UI's keyed view transition container (bucket C: sharedElement + presence): changing `activeKey` slides and cross-fades the incoming scene from 14pt (`--tone-page-travel`) on the gentle spring (320/34/1) while the outgoing scene slides to −offset × 0.65 and fades over 110ms on the exit curve; scenes pop out of layout as pointer-inert absolute overlays hidden from assistive technology; RTL locales mirror the travel; reduced motion fades both sides over 120ms, instant cuts with no animation, and the first render is settled; the root clips travel."
 order: 113
 group: core
 ---

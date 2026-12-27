@@ -1,6 +1,6 @@
 ---
 title: Tag Input
-description: ToneTagInput — Tone UI's chip/tag editor on NSH Input + View + looks/tag-input.ts: recessed Tone field surface (sm 32 / md 36 / lg 42, accent focus-within halo, danger invalid ring, disabled fill), 10pt concentric chips (13pt/500, optional Backspace armed danger-soft state), 16pt remove button, Enter / comma / paste commit, duplicate and blank skipping, maxTags cap with n/max counter, stripHash, live-region announcements, zh/en placeholders and remove labels; all colours from tone-* tokens.
+description: "ToneTagInput — Tone UI's chip/tag editor on NSH Input + View + looks/tag-input.ts: recessed Tone field surface (sm 32 / md 36 / lg 42, accent focus-within halo, danger invalid ring, disabled fill), 10pt concentric chips (13pt/500, optional Backspace armed danger-soft state), 16pt remove button, Enter / comma / paste commit, duplicate and blank skipping, maxTags cap with n/max counter, stripHash, live-region announcements, zh/en placeholders and remove labels; all colours from tone-* tokens."
 order: 69
 group: form
 ---

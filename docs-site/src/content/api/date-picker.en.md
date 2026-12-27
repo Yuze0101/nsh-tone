@@ -1,6 +1,6 @@
 ---
 title: Date Picker
-description: ToneDatePicker — Tone UI's date, date-range and date-time picker on nsh/base DatePicker + looks/date-picker.ts, looks/calendar.ts and pickerLook: recessed trigger field, paper popup, Tone calendar (38×36 cells), presets column, clear button, time field, controlled values, Apply/Cancel footer and error framing.
+description: "ToneDatePicker — Tone UI's date, date-range and date-time picker on nsh/base DatePicker + looks/date-picker.ts, looks/calendar.ts and pickerLook: recessed trigger field, paper popup, Tone calendar (38×36 cells), presets column, clear button, time field, controlled values, Apply/Cancel footer and error framing."
 order: 39
 group: core
 ---

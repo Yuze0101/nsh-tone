@@ -1,6 +1,6 @@
 ---
 title: Color Picker
-description: ToneColorPicker — Tone UI's color picker built on the nsh/base ColorPicker parts with looks/color-picker.ts and pickerLook: swatch trigger field, popover paper panel, saturation/brightness area, hue and alpha sliders, channel and whole-color fields, preset swatches, optional eyedropper, hex/rgb/hsl/hsb/oklch formatting and controlled or own color.
+description: "ToneColorPicker — Tone UI's color picker built on the nsh/base ColorPicker parts with looks/color-picker.ts and pickerLook: swatch trigger field, popover paper panel, saturation/brightness area, hue and alpha sliders, channel and whole-color fields, preset swatches, optional eyedropper, hex/rgb/hsl/hsb/oklch formatting and controlled or own color."
 order: 41
 group: core
 ---

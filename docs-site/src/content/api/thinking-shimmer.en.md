@@ -1,6 +1,6 @@
 ---
 title: Thinking Shimmer
-description: ToneThinkingShimmer — Tone UI's inline reasoning/loading status label (bucket B: View (animate-pulse) + Text): 14pt/500 muted single-line truncated label plus optional 13pt muted tabular elapsed `N.Ns` duration in a 6pt-gap centered row, pulsing with `animate-pulse` unless reduced motion is on, inside a polite `role="status"` live region; negative/non-finite elapsed values hidden, localized-safe text, zh/en docs, dark muted tokens.
+description: "ToneThinkingShimmer — Tone UI's inline reasoning/loading status label (bucket B: View (animate-pulse) + Text): 14pt/500 muted single-line truncated label plus optional 13pt muted tabular elapsed `N.Ns` duration in a 6pt-gap centered row, pulsing with `animate-pulse` unless reduced motion is on, inside a polite `role=\"status\"` live region; negative/non-finite elapsed values hidden, localized-safe text, zh/en docs, dark muted tokens."
 order: 94
 group: core
 ---

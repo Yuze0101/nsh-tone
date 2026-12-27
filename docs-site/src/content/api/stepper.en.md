@@ -1,6 +1,6 @@
 ---
 title: Stepper
-description: ToneStepper — Tone UI's multi-step workflow indicator (bucket B: View/Text + base Button): horizontal hidden-scrollbar Scroll / vertical absolute rail, done/active/pending/error 24pt badges, 14pt labels + 13pt tabular meta + optional description, 1.5pt connector fill (done full / error half danger / else 0), clickable steps with onStepClick, aria-current="step", stateful accessible names, 45% disabled, step index/label/meta, Chinese copy and dark tokens.
+description: "ToneStepper — Tone UI's multi-step workflow indicator (bucket B: View/Text + base Button): horizontal hidden-scrollbar Scroll / vertical absolute rail, done/active/pending/error 24pt badges, 14pt labels + 13pt tabular meta + optional description, 1.5pt connector fill (done full / error half danger / else 0), clickable steps with onStepClick, aria-current=\"step\", stateful accessible names, 45% disabled, step index/label/meta, Chinese copy and dark tokens."
 order: 79
 group: core
 ---
