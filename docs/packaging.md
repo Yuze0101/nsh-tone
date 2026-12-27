@@ -10,7 +10,7 @@
 |---|---|---|
 | `nsh-tone` | `src/index.tsx` | 主题运行时（`ToneThemeController`、`ToneApp`、`ToneThemeScope`）、finishes/motion、looks、图标、字体元数据与全部 UI 组件 |
 | `nsh-tone/icons` | `src/icons.tsx` | `ToneIcon`、24 个 `ToneIcon*` 具名组件、`LUCIDE_ICON_NAMES`、`TONE_ICON_SIZES`、native key 映射 |
-| `nsh-tone/blocks` | `src/blocks/index.ts` | 预留：10 个整页 Blocks 于 P3 从这里导出（当前 `export {}`，仅稳定子路径） |
+| `nsh-tone/blocks` | `src/blocks/index.ts` | 预留空模块（`export {}`，仅稳定子路径）：10 个整页 Blocks 已按用户决定裁剪（D-174），不再从这里导出 |
 | `nsh-tone/charts` | `src/charts/index.ts` | 预留：13 个图表于 P2 从这里导出（当前 `export {}`） |
 | `nsh-tone/genui` | `src/genui/index.ts` | GenUI/json-render 移植（W-14 已完成）：导出纯 TS 核心运行时（spec/stream/validation/functions/runtime/events）、零 Zod Tone catalog（59 组件/8 动作、校验、prompt、JSON Schema/A2UI 导出、extend）、NSH 渲染器/组件注册表（`toneRegistry` 59 组件 = 核心 26 + 扩展 33 映射）、8 渠道编译器（Feishu/DingTalk/WeCom/Slack/Discord/Teams/Telegram/Email + Anti-LCD 交互引擎）、A2UI 1.0 双向适配器、AG-UI SSE 适配器与 OpenUI 兼容桥（Library Adapter + Compat Bridge） |
 | `nsh-tone/behaviors` | `src/behaviors/index.ts` | W-15 保留的 SDK 无头行为（纯 TS / 零 DOM）：`createApprovalGate`、`createGridFocus`、`createReorder`、`createFocusRecovery`（其余 10 个行为由 `nsh/base`/`nsh/core` 原生覆盖；见 `docs/sdk-behaviors.md`） |

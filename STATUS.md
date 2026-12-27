@@ -5,12 +5,12 @@
 ## 快照（更新于 2026-12-27）
 
 - **当前阶段**：P3 剩余模式与表单件 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45 已完成；2026-12-27 起推进 P3；沿用分支 `work/p0`；`animated-icon` 按用户决定不做并移至 P5 最后）
-- **进度**：entries 162/204（116/116 component、P3 pattern 已开始）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35 已完成，P1 92/92 已完成，P2 45/45 已完成，P3 6/44（`animated-icon` 移至 P5 最后），总完成 178/222
+- **进度**：entries 162/204（116/116 component）；workstreams 13/18（W-01..W-11、W-14、W-15 已完成）；P0 35/35、P1 92/92、P2 45/45 已完成，P3 6/44（其余 38 条 pattern 按用户决定全部砍掉，置 `blocked` 登记；`animated-icon` 同列），总完成 178/222；**剩余可做仅 P4/P5 的 5 个 workstream（W-12、W-13、W-16、W-17、W-18）**
 - **上一个完成**：`shortcut-sheet` P3 pattern「快捷键速查表」——`ToneShortcutProvider` / `useToneShortcut` / `useToneShortcutRegistry` / `ToneShortcutSheet`（`looks/shortcut-sheet.ts`：常量 `SHORTCUT_SHEET_DIALOG_WIDTH = 448`、`SHORTCUT_SHEET_LIST_MAX_HEIGHT = 340`、`SHORTCUT_SHEET_CHORD_TIMEOUT_MS = 800`、`SHORTCUT_SHEET_TOGGLE_ID = "tone-sheet-toggle"`；纯函数 `resolveShortcutSheetLabels` / `normalizeShortcutKeyToken` / `shortcutStrokes` / `formatToneShortcutTokens` / `isMacPlatform` / `toNshKeystroke` / `resolveShortcutSheetEntries` / `filterShortcutGroups` 与 `shortcutSheetLook` 全部样式；`ui/shortcut-sheet.tsx`：Provider 注册表按 id 原位替换、版本信号驱动 NSH `keymap` 单键与 800ms 双键和弦绑定、`when: "notEditing"`（`allowInInput` 为 `always`）、默认 `shift+?` / `mod+/` 开关末尾绑定优先、try/catch 保留无法解析 keystroke；`ToneShortcutSheet` 448pt `ToneDialog` + `ToneInput` 搜索框（search 图标 / clearable）+ 340pt `Scroll` 分组列表（13pt/600 弱化标题、subtle 16pt 圆角行容器、12×8pt 行首行后 1pt `tone-border-subtle` 分隔、14pt ink 标签、右对齐 `ToneKbd` md 22pt 键帽、`then` / `后` 连接词、空态）、受控 / Provider / 内部打开、`onClose` / `onOpenChange`、重开清空查询、独立模式；后缀 `-card`/`-title`/`-close`/`-body`/`-search`/`-search-clear`/`-list`/`-empty`/`-group-<i>`/`-group-<i>-heading`/`-rows-<i>`/`-row-<id>`/`-tokens-<id>`/`-token-<id>-<i>`/`-then-<id>-<i>`）；测试 4/4、800×600 双色截图、gallery 新卡片与 2 条测试（gallery 视口高度 43250 → 43560）、`node scripts/tone.mjs audit` 703 文件 0 违规、strict gate 178/222。
-- **下一个**：`image-compare`（P3 图像对比滑块；随后 `split-pane`、`app-shell`、`page-header` 等 P3 条目；`animated-icon` 已按用户要求移至 P5 最后）
+- **下一个**：P3 pattern 已按用户决定全部砍掉（D-174）；下一批可做项为 P4 `W-12` 文档站、`W-13` Skill、`W-16` 发布、`W-17` 多端验收与 P5 `W-18` 打磨（均为 workstream）
 - **阻塞**：无
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/` 推进）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，178/222 done）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，178/222 done；39 blocked = 39 条用户裁剪项）
 
 ## 已完成
 
@@ -194,6 +194,9 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-28 — 用户范围裁剪：全部 patterns / editorial-blocks 砍掉（D-174 追加）
+- 用户指示「block 部分都砍掉」「他文档页的 patterns 我都不想要」「editorial-blocks 里的我都不要 都砍掉」：P3 剩余 33 条可做 pattern（含进行中的 `image-compare`，及 `split-pane`、`app-shell`、`page-header`、`settings-section`、`empty-state`、`shortcut-recorder`、`property-inspector`、`master-detail`、`notification-center`、`activity-feed`、`kanban-board`、`permission-matrix`、`api-key-list`、`pricing-table`、`editorial-hero`、`indexed-list`、`feature-stage`、`directory-bar`、`showcase-card`、`action-tile`、`marquee`、`slash-menu`、`annotation-thread`、`document-header`、`bookmark-card`、`editorial-section`、`directory-header`）+ 10 个整页 Blocks 共 38 条统一置 `blocked`（notes `user-cut 2026-12-28`），`animated-icon` 并入；`image-compare` 进行中准备（新增 `move-horizontal`/`image-off` SVG 并重建的 `lucide-icons.ts`）已回滚，图标子集仍 70；`nsh-tone/blocks` 继续保留为空模块 + 注释；`PLAN.md`、`docs/packaging.md`、`packages/tone/README.md` 同步；`node scripts/progress.mjs --check --strict` → 0 违规（178/222 done，39 blocked）；audit 703 文件 0 违规；audit-cli/package/icons 16/16 通过。
 
 ### 2026-12-27 — P3 `shortcut-sheet`（快捷键速查表）完成
 - 条目：`shortcut-sheet`（P3 pattern，ToneShortcutSheet，bucket overlay）→ done；strict gate 178/222。

@@ -14,7 +14,7 @@
 | **P0 地基** | 跑通「token schema → theme/tailwind 生成 → look → `nsh/base` 包装 → 测试 → 截图 → 文档」完整链路，交付 26 个核心原子 | done | 26/26 P0 组件 `done`；`--check` 0 违规；macOS light/dark 截图齐全；`nsh test` 全绿；gallery 可运行；对比度校验通过 |
 | **P1 原子全覆盖** | 其余 90 个原子组件；审计 CLI v1；nshm 打包 + `nsh-tone init` 脚手架 | doing | 116/116 component `done`；每组件覆盖 default/hover/active/focus-visible/disabled/loading/invalid/dark/reduced 等适用状态 |
 | **P2 数据 / AI / 复杂件** | 图表 13、虚拟数据网格、AI 13、fluid-mobile 16（共 43 条）；GenUI 移植；SDK 行为对照 | todo | 43/43 pattern `done`；GenUI 引擎跑通 NSH 渲染 + 性能 trace 达标；`nsh/base` 已覆盖的 SDK behavior 去重完毕 |
-| **P3 模式与 Blocks** | editorial 13、整页 Blocks 10、patterns 9、form 5、navigation 4、overlay 2、core 1、feedback 1（共 45 条） | todo | 45/45 pattern `done`；1440×900 与 390×844 无溢出/错位 |
+| **P3 模式（已按用户决定整体裁剪）** | 原 45 条 pattern（editorial-blocks 23、patterns 9、form 5、navigation 4、overlay 2、core 1、feedback 1）已全部按用户决定砍掉，TSV 置 `blocked` 登记留痕（D-174）；已交付的 6 条 P3 pattern（cascader、shortcut-sheet、date-time-picker、filter-bar、field-group、date-range-picker）保留 | cut | 不可做条目：TSV 中 `user-cut` blocked 行即用户裁剪项 |
 | **P4 生态与交付** | 文档站（Astro + web player + Playground，zh/en）、Skill、发布（nshm tag / crates.io 存根）、多端验收 | todo | `nsh add` 30 分钟内可出 Tone 风格页面；文档站上线；strict gate 0 违规 |
 | **P5 打磨** | 全量截图逐项对照 Tone UI、性能 trace、a11y 实测、多端巡检、发布 checklist | todo | 发布 checklist 全绿；对照清单无未解释差异 |
 
@@ -86,7 +86,7 @@
 
 ## P3 模式与 Blocks
 
-- 45 条 pattern：editorial 13、blocks 10（整页）、patterns 9（Kanban / PermissionMatrix / ApiKeyList / PricingTable / PropertyInspector / MasterDetail / NotificationCenter / ActivityFeed / SplitPane）、form 5、navigation 4、overlay 2、core 1、feedback 1
+- 45 条 pattern 已按用户决定整体裁剪（D-174，TSV 保留登记置 blocked）：editorial-blocks 23（13 editorial + 10 整页 Blocks）、patterns 9（Kanban / PermissionMatrix / ApiKeyList / PricingTable / PropertyInspector / MasterDetail / NotificationCenter / ActivityFeed / SplitPane）、form 5、navigation 4、overlay 2、core 1、feedback 1
 
 ## P4 生态与交付
 

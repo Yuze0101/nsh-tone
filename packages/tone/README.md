@@ -108,8 +108,9 @@ embedded WOFF2 base64 + runtime `registerFont` (D-020).
 ## Packaging and init (W-11)
 
 - Manifest: `nsh.json` version `0.1.0`, `nsh: ">=0.11"`; subpaths `nsh-tone/icons`
-  (real: `ToneIcon` + icon data), `nsh-tone/blocks`, `nsh-tone/charts`
-  (reserved empty modules until P3 / P2), `nsh-tone/genui` (W-14 core runtime,
+  (real: `ToneIcon` + icon data), `nsh-tone/blocks` (reserved empty module; the
+  10 full-page Blocks are cut from scope by user decision), `nsh-tone/charts`
+  (real: chart foundation + chart components), `nsh-tone/genui` (W-14 core runtime,
   zero-Zod Tone catalog, NSH spec renderer, full 59-component registry, 8
   channel compilers, the A2UI 1.0 adapter, the AG-UI SSE adapter and the
   OpenUI library/compat bridge exported), `nsh-tone/behaviors` (W-15
