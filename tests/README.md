@@ -11,6 +11,7 @@
    - `gallery.test.ts` — gallery manifest sync, harness scripts, light/dark PNG evidence
    - `audit-cli.test.ts` — `tone.mjs` 24 static rules, content queries, scaffolds, plan/handoff
    - `package.test.ts` — `nsh.json` subpath exports + `tone.mjs init` scaffold/merge/idempotency
+   - `release.test.ts` — release invariants: manifest/CHANGELOG/local tag agreement, package self-containment, crates.io carrier crate under 10 MiB
 2. **NSH test apps** — each directory runs `nsh check` then `nsh test`:
    - `theme-check` — generated theme + tailwind resolve in a real NSH build (2 tests)
    - `runtime-check` — ThemeController, 4 canvas × 6 accent, light/dark, OKLCH custom, scope, finishes/motion (4 tests)

@@ -4,3 +4,4 @@ node_modules/
 docs/spikes/app/.nsh/
 .claude/scheduled_tasks.lock
 theme/fonts/source/
+dist/
