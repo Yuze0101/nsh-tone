@@ -16,7 +16,9 @@
  * (38% → 68% → 96% alpha). The 18pt thumb is `tone-control-thumb` with a
  * 1pt `tone-control-thumb-border` and `shadowXs`; while dragged it turns
  * translucent (`tone-bg-surface` / elevated 78%, `tone-border-control` /
- * `tone-border-hover`, `shadowSm`, 2pt backdrop blur). The drag tooltip is a
+ * `tone-border-hover`, `shadowSm`, 2pt backdrop blur on platforms that draw
+ * backdrops; elsewhere the lens stays solid thumb paper with the drag border).
+ * The drag tooltip is a
  * floating glass chip (`glassSurfaceLook("floating")`, 6pt corners, 8 / 2pt
  * padding, 13pt / 600 tabular ink) entering on the tactile 500/30/0.8 spring
  * (scale 0.84, 4pt rise) and exiting over 110ms; reduced motion fades 120ms
@@ -37,6 +39,7 @@ import {
   type Live,
 } from "./common";
 import { isChineseLocale } from "./mobile-search-bar";
+import { glassBackdropSupported } from "./glass";
 import { glassSurfaceLook } from "./surface";
 
 export type ToneArcSliderArc = "bottom" | "top";
@@ -267,7 +270,8 @@ export interface ArcSliderPalette {
   thumbBorder: string;
   dragFill: string;
   dragBorder: string;
-  dragBackdrop: string;
+  /** Drag-lens backdrop filter; omitted where the platform draws no backdrop (solid lens instead). */
+  dragBackdrop?: string;
 }
 
 /**
@@ -297,6 +301,7 @@ export function arcSliderLook(options: ArcSliderLookOptions = {}) {
   const palette = (): ArcSliderPalette => {
     const finishes = toneFinishes();
     const dark = finishes.polarity === "dark";
+    const backdropSupported = glassBackdropSupported();
     return {
       tickActive: alphaOf(toneColor("tone-ink-faint"), ARC_SLIDER_TICK_MAJOR_ALPHA),
       tickInactive: alphaOf(toneColor("tone-border-strong"), ARC_SLIDER_TICK_MINOR_ALPHA),
@@ -306,9 +311,14 @@ export function arcSliderLook(options: ArcSliderLookOptions = {}) {
       warm: toneColor("tone-spectrum-warm"),
       thumbFill: toneColor("tone-control-thumb"),
       thumbBorder: toneColor("tone-control-thumb-border"),
-      dragFill: alphaOf(toneColor(dark ? "tone-bg-elevated" : "tone-bg-surface"), 0.78),
+      // Tactile press lens: translucent 78% fill + 2pt backdrop blur where backdrops
+      // draw; solid thumb paper with the drag border where they do not (Tone's
+      // `[data-tone-surface="solid"]` rule: no bare translucency without a blur).
+      dragFill: backdropSupported
+        ? alphaOf(toneColor(dark ? "tone-bg-elevated" : "tone-bg-surface"), 0.78)
+        : toneColor("tone-control-thumb"),
       dragBorder: toneColor(dark ? "tone-border-hover" : "tone-border-control"),
-      dragBackdrop: toneBackdropFilter(2, dark ? 135 : 140),
+      ...(backdropSupported ? { dragBackdrop: toneBackdropFilter(2, dark ? 135 : 140) } : {}),
     };
   };
 
@@ -365,7 +375,7 @@ export function arcSliderLook(options: ArcSliderLookOptions = {}) {
       borderColor: dragging ? palette().dragBorder : palette().thumbBorder,
       backgroundColor: dragging ? palette().dragFill : palette().thumbFill,
       boxShadow: dragging ? toneFinishes().elevation.shadowSm : toneFinishes().elevation.shadowXs,
-      ...(dragging ? { backdropFilter: palette().dragBackdrop } : {}),
+      ...(dragging && palette().dragBackdrop ? { backdropFilter: palette().dragBackdrop } : {}),
       transform: "translate(-50%, -50%)",
       pointerEvents: "none",
       ...transitionStyle(axis, "background-color, border-color, box-shadow", { durationMs: 160 }),

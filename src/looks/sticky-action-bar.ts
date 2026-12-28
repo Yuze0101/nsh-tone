@@ -3,8 +3,8 @@
  * pairing 44pt icon actions / a price summary on the leading side with
  * width-locked CTA buttons on the trailing side.
  *
- * Root: a `glassSurfaceLook("bar")` bar (bar glass fill, backdrop blur, bar
- * shadow) with a 1pt `tone-rail` top hairline, 8pt top padding, start/end
+ * Root: a `glassSurfaceLook("bar")` bar (solid `tone-bg` chrome paper and bar
+ * hairline shadow, no backdrop blur) with a 1pt `tone-rail` top hairline, 8pt top padding, start/end
  * `max(14, safe-*)` and bottom `max(10, safe-bottom)` padding. `"sticky"` adds
  * `position: "sticky"`, bottom 0 and `tone-z-dock`; `"static"` is relative;
  * the default docked mode renders inside an `Overlay` anchored bottom above

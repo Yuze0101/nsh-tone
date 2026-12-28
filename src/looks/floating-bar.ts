@@ -1,9 +1,10 @@
 /**
  * Floating bar look: Tone's bottom selection/action dock.
  *
- * A single pill on the solid-first `floating` glass surface
- * (`glassSurfaceLook("floating")`: floating bg, edge, matte shadow and
- * backdrop blur), 12/6pt padding, 8pt gaps, wrapping content up to the
+ * A single pill on the solid-first `floating` paper surface
+ * (`glassSurfaceLook("floating")`: `popover` fill, 1pt `tone-border` /
+ * dark `tone-border-strong`, `shadowPopover`, no backdrop blur), 12/6pt
+ * padding, 8pt gaps, wrapping content up to the
  * viewport width minus 32pt. The primary count pill is 20pt tall with 6pt
  * side padding, `tone-primary` fill and 12pt/600 tabular numerals; the
  * supporting label is 13pt/500 ink. Fixed docks centre the bar over the

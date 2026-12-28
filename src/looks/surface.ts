@@ -2,8 +2,9 @@
  * Surface looks: cards, insets, list rows, dividers, text roles and the
  * solid-first glass surfaces (Tone `.tone-card`, `.tone-inset`, rows).
  */
-import type { TextStyle, ViewStyle } from "nsh";
+import { colorScheme, type TextStyle, type ViewStyle } from "nsh";
 import { toneGlassStyle, type ToneGlassClarity, type ToneGlassKind } from "../finishes";
+import { glassBackdropSupported } from "./glass";
 import { focusRing, hitSlopFor, read, toneColor, toneFinishes, toneFocusShadow, transitionStyle, useLookAxis, type Live } from "./common";
 
 export type ToneCardVariant = "raised" | "outline" | "subtle" | "ghost";
@@ -277,18 +278,72 @@ export function mutedTextStyle(): TextStyle {
   };
 }
 
-/** Solid-first glass surface for floating chrome or media overlays. */
+/**
+ * Solid-first glass surface for floating chrome, bars or media overlays
+ * (Tone `.tone-glass-floating` / `.tone-glass-bar` / `.tone-glass-media`).
+ *
+ * `bar` is crisp solid chrome paper (`tone-bg` fill, 1pt `tone-rail` edge,
+ * `barShadow`) on every platform. `floating`, `pill`, `pillActive` and `base`
+ * are solid popover paper (`tone-bg-popover` fill, 1pt `tone-border` — dark
+ * `tone-border-strong` — and `shadowPopover`), matching Tone's floating
+ * overlay chrome with no fake frost. `pillActive` uses the solid active
+ * capsule recipe instead (`tone-bg-surface` light / `tone-bg-elevated` dark,
+ * `tone-border` / `tone-border-strong`, `shadowXs`); `nested` stays opaque
+ * (`tone-bg-surface` / `tone-bg-elevated`) with its hairline and shadow.
+ *
+ * `media` is the only frosted surface: where the platform draws backdrops
+ * (`glassBackdropSupported()` true) it emits `toneGlassStyle("media", {
+ * clarity })` (frosted tint, media edge, media shadow and `backdropFilter`);
+ * where it does not (Linux, terminals, GPUI) it falls back to the opaque
+ * popover paper with `tone-border` and `shadowPopover`, no gradient fill and
+ * no `backdropFilter`, as Tone does outside `@supports (backdrop-filter)`.
+ */
 export function glassSurfaceLook(kind: ToneGlassKind = "floating", options: { clarity?: ToneGlassClarity } = {}): ViewStyle {
-  const g = toneGlassStyle(kind, options);
-  const out: ViewStyle = {
+  const dark = colorScheme() === "dark";
+  const base: ViewStyle = {
     borderRadius: kind === "pill" || kind === "pillActive" ? 9999 : 12,
     borderCurve: "continuous",
   };
-  if (g.backgroundColor) out.backgroundColor = g.backgroundColor;
-  if (g.borderColor) out.borderColor = g.borderColor;
-  if (g.backdropFilter) out.backdropFilter = g.backdropFilter;
-  if (g.boxShadow) out.boxShadow = g.boxShadow;
-  if (g.backgroundImage) out.backgroundImage = g.backgroundImage;
-  return out;
+  if (kind === "bar") {
+    return {
+      ...base,
+      backgroundColor: toneColor("tone-bg"),
+      borderColor: toneColor("tone-rail"),
+      boxShadow: toneFinishes().glass.barShadow,
+    };
+  }
+  if (kind === "pillActive") {
+    return {
+      ...base,
+      backgroundColor: toneColor(dark ? "tone-bg-elevated" : "tone-bg-surface"),
+      borderColor: toneColor(dark ? "tone-border-strong" : "tone-border"),
+      boxShadow: toneFinishes().elevation.shadowXs,
+    };
+  }
+  if (kind === "nested") {
+    const g = toneGlassStyle("nested");
+    return {
+      ...base,
+      backgroundColor: toneColor(dark ? "tone-bg-elevated" : "tone-bg-surface"),
+      ...(g.borderColor ? { borderColor: g.borderColor } : {}),
+      ...(g.boxShadow ? { boxShadow: g.boxShadow } : {}),
+    };
+  }
+  if (kind === "media" && glassBackdropSupported()) {
+    const g = toneGlassStyle("media", options);
+    const out: ViewStyle = { ...base };
+    if (g.backgroundColor) out.backgroundColor = g.backgroundColor;
+    if (g.borderColor) out.borderColor = g.borderColor;
+    if (g.backdropFilter) out.backdropFilter = g.backdropFilter;
+    if (g.boxShadow) out.boxShadow = g.boxShadow;
+    return out;
+  }
+  // floating, pill, base, and media where no backdrop draws: solid popover paper.
+  return {
+    ...base,
+    backgroundColor: toneColor("tone-bg-popover"),
+    borderColor: kind === "media" ? toneColor("tone-border") : toneColor(dark ? "tone-border-strong" : "tone-border"),
+    boxShadow: toneFinishes().elevation.shadowPopover,
+  };
 }
 export { alphaOf } from "./common";
