@@ -1,7 +1,0 @@
-{
-  "cssVars": {
-    "theme": { "radius": "10px" },
-    "light": { "primary": "oklch(0.55 0.2 250)" },
-    "dark": { "primary": "oklch(0.7 0.15 250)" }
-  }
-}

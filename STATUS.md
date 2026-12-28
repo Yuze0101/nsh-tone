@@ -26,7 +26,7 @@
 ### 2026-12-28 — 文档压缩（清理开发过程记录）
 - `docs/decisions.md`：916 KB → 80 KB。D-001..D-025、D-120、D-124、D-174、D-182..D-185 保留全文；其余 153 条逐组件 / 分步条目压缩为一行索引；修复 `## Pending` 表格错位（原夹在 D-091/D-092 之间，现移至文末）；移除对 `docs/spikes/*`、`docs/tonenote-to-nsh-analysis.md`、`docs/genui.md` 的失效引用。
 - `STATUS.md`：去掉重复的 `## 本轮记录` 标题与 18 条重复记录、删除过时的 `## 下一步队列（P0 顺序）`、更新 `## 进行中`。
-- 过程文档删除待用户确认：`docs/loop-prompt.md`、`docs/tonenote-to-nsh-analysis.md`、`docs/genui.md`（与 docs-site genui.zh.md 重复）、`docs/spikes/{gaps.md,fork-effects.md,app/}`（仍有证据 / 引用指向它们，自动模式阻止删除）。
+- 已按用户确认删除过程文档：`docs/loop-prompt.md`、`docs/tonenote-to-nsh-analysis.md`、`docs/genui.md`（与 docs-site `genui.zh.md` 重复）、`docs/spikes/`（`gaps.md`、`fork-effects.md`、`app/`）。保留功能/交付文档 `docs/{docs-site,tone-cli,skill,packaging,release,platforms,sdk-behaviors}.md`、`docs/registry/*.tsv` 与 `docs/screenshots/`（发布门禁证据）。
 
 ### 2026-12-28 — P4 `W-17` 多端验收完成（D-185）
 - 条目：`W-17` 多端验收（workstream）→ done；strict gate 187/222 → **188/222**，workstreams 17/18，P4 4/4 完成。
