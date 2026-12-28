@@ -3,7 +3,7 @@
 > 目标：把 ToneNote / Tone UI v1.3（116 原子 + 88 模式/块 + GenUI + 工具链）**完整重建**为 NSH 原生组件库（NSH 生态命名，具体库名待定，MIT）。
 > 范围与决策依据：`docs/decisions.md`。进度快照：`STATUS.md`。条目级状态：`docs/registry/components.tsv`（204 行）、`docs/registry/workstreams.tsv`（18 行）。
 
-**当前状态：P1 原子全覆盖进行中（P0 地基 35/35 已完成；2026-12-24 起，分支 `work/p0`）。**
+**当前状态：P4 生态与交付完成，P0–P2、P4 全部 done（188/222；33 条 blocked 为用户裁剪/推迟项）；余 P5 `W-18` 打磨（用户指示暂不打磨）。分支 `work/p0`。**
 
 ---
 
@@ -28,7 +28,7 @@
 
 | # | 工作流 | 任务 | 产出 | 验收 |
 |---|---|---|---|---|
-| P0-1 | W-02 | fork NSH 进 `vendor/nsh`；缺口验证 spike（IME `isComposing`、Listbox、FocusScope、Presence、环形 Progress、主题作用域、自定义 superellipse、渐进模糊、渐变文字） | `vendor/nsh`；`docs/spikes/gaps.md` | 每项给出「实测结论 + 补在 fork 的哪里 / 库内怎么绕」；决定记入 `decisions.md` |
+| P0-1 | W-02 | fork NSH 进 `vendor/nsh`；缺口验证 spike（IME `isComposing`、Listbox、FocusScope、Presence、环形 Progress、主题作用域、自定义 superellipse、渐进模糊、渐变文字） | `vendor/nsh`；`docs/decisions.md` D-015 | 每项给出「实测结论 + 补在 fork 的哪里 / 库内怎么绕」；决定记入 `decisions.md` |
 | P0-2 | W-03 | theme 生成管线 | `theme/schema/`（从 `packages/tokens/src/schema` 迁入）→ `scripts/build-theme.*` → `packages/tone/theme/tone.theme.json`、`tailwind.json`、对比度报告 | 生成物含全部 Tone 语义 token（映射到 NSH 内置名 + 自定义 token）；WCAG/APCA 校验与原版一致；`nsh check` 不报 unknown token |
 | P0-3 | W-04 | 主题运行时与 ThemeController | `packages/tone/src/theme.ts`、`finishes.ts`、`motion.ts`、`runtime.tsx` | 4 画布 × 6 强调 × light/dark 可切；OKLCH 自定义派生可用；密度/字号/圆角/动效轴可切；`ToneThemeScope` 局部覆盖可用（默认覆盖密度/字号/圆角/动效，深浅色全局） |
 | P0-4 | W-06 | 图标管线 | `scripts/build-icons.*`、`packages/tone/src/icons.tsx` | Tone 用到的 Lucide 子集 + 25 个 `ToneIcon*` 可渲染、可 tint、尺寸 12/14/16/20/24 |
@@ -140,7 +140,7 @@
 - 新问题先尝试按 `docs/decisions.md` 的既有决策与推荐默认推进；确有取舍的写入 `STATUS.md`「NEEDS INPUT」与 `decisions.md`「Pending」，暂停该条目（置 `blocked`），继续其它不阻塞条目。
 - 任何范围变更（加减条目、改阶段、改决策）必须先经用户确认并记入 `decisions.md`。
 
-## 已知风险 Top 5（详见 `docs/tonenote-to-nsh-analysis.md`）
+## 已知风险 Top 5
 
 1. `nsh/base` 缺口（IME、Listbox、FocusScope、Presence、环形 Progress）→ 进 `vendor/nsh` fork，稳定后回馈上游
 2. 多轴主题 / 局部作用域 → `ToneThemeScope` context 方案，P0 定 API

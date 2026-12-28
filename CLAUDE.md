@@ -4,16 +4,16 @@
 
 ## 当前状态（每次开工先看 `STATUS.md` 顶部）
 
-- **P0 进行中**：2026-12-24 用户以 `/loop` 指令要求按 PLAN 当前阶段持续推进（视为「开始 P0」授权）。W-01..W-09 已完成；P0-8 组件进行中（button、input、textarea、checkbox、radio-group、switch、slider、select 已完成，下一项 combobox）。
-- 协议已建：`PLAN.md`、`STATUS.md`、`docs/decisions.md`、`docs/registry/{components,workstreams}.tsv`、`scripts/progress.mjs`、`docs/tonenote-to-nsh-analysis.md`；`vendor/nsh` 为 fork（上游 `855df3a`，分支 `nsh-tone`）。
+- **P4 完成、P5 待定**：188/222 done（P0/P1/P2/P4 全部 done；33 条 blocked 为用户裁剪 / 推迟项）；仅余 P5 `W-18` 打磨（用户指示暂不打磨）。进度与最近记录以 `STATUS.md` 为准。
+- 协议：`PLAN.md`、`STATUS.md`、`docs/decisions.md`（D-001..D-025 与关键交付决策全文，其余条目压缩为文末索引）、`docs/registry/{components,workstreams}.tsv`、`scripts/progress.mjs`；`vendor/nsh` 为 fork（上游 `855df3a`，分支 `nsh-tone`）。
 
 ## 读档顺序
 
 1. `PLAN.md` — 路线图、P0–P5 任务与退出标准、DoD
-2. `STATUS.md` — 进度快照、下一步队列、本轮记录、NEEDS INPUT、假设
-3. `docs/decisions.md` — 已确认决策（D-001..D-014）与 Pending
+2. `STATUS.md` — 进度快照、本轮记录（近两日全文 + 归档索引）、NEEDS INPUT、假设
+3. `docs/decisions.md` — 已确认决策全文（基础架构与关键交付）+ 压缩索引 + Pending
 4. `node scripts/progress.mjs --next 5` — 机器算出的下一批条目
-5. 需要背景时读 `docs/tonenote-to-nsh-analysis.md`（Tone 清点 / NSH 能力矩阵 / 116 原子分类 / 依赖替换表）
+5. 组件级细节读 `docs-site/src/content/api/<id>.{zh,en}.md` 与 `docs/*.md`（docs-site / tone-cli / skill / packaging / release / platforms / sdk-behaviors）
 
 ## 常用命令
 
@@ -66,7 +66,7 @@ node scripts/progress.mjs --set <id> in_progress   # 改某条状态（todo|in_p
 
 ```
 CLAUDE.md PLAN.md STATUS.md
-docs/decisions.md docs/tonenote-to-nsh-analysis.md docs/registry/*.tsv docs/screenshots/ docs/spikes/
+docs/decisions.md docs/registry/*.tsv docs/screenshots/ docs/{docs-site,tone-cli,skill,packaging,release,platforms,sdk-behaviors}.md
 scripts/            progress.mjs、build-theme、build-icons、gen-docs、audit…
 theme/schema/       Tone token schema 迁入（唯一事实源）
 packages/tone/      单 nshm 库本体（nsh.json、src/{ui,looks,patterns,charts,ai,blocks,genui,…}、theme/）

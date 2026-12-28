@@ -9,7 +9,7 @@
 | `docs-site/astro.config.mjs` | Astro 静态输出配置（`site: https://nsh-tone.nsh.dev`、`base` 可由 `PUBLIC_SITE_BASE` 覆盖、`trailingSlash: "never"`） |
 | `docs-site/package.json` / `bun.lock` | 仅依赖 `astro@7.5.3`；`bun run build` → `astro build`；`bun test tests` |
 | `docs-site/src/content/api/<id>.{en,zh}.md` | 171 篇 done 条目的双语文档（frontmatter：`title` / `description` / `order` / `group`） |
-| `docs-site/src/content/pages/{guide,genui}.{en,zh}.md` | 指南与 GenUI 页；`genui.zh.md` 来自 `docs/genui.md` |
+| `docs-site/src/content/pages/{guide,genui}.{en,zh}.md` | 指南与 GenUI 页；`genui.zh.md` 是 GenUI 中文正文 |
 | `docs-site/src/generated/catalog.ts` | **生成文件**：`scripts/gen-docs.mjs` 从 `docs/registry/components.tsv`（唯一事实源）与各文档 frontmatter 产出 |
 | `docs-site/src/lib/` | `site.mjs`（站点文案 / URL）、`catalog.ts`（本地化 / 邻接）、`markdown.ts`（纯 Markdown 导出与链接改写）、`llms.ts`（索引与全文）、`theme-toggle.ts`（深浅色 + iframe 同步 + demo 高度）、`playground-client.ts`、`tokens.ts` |
 | `docs-site/src/layouts/Base.astro`、`src/components/*` | `Header` / `Footer` / `Sidebar`（筛选）/ `Toc` / `ApiDoc` / `DemoPanel` / `Playground` / `TokensView` / `Home` / `IndexSection` |

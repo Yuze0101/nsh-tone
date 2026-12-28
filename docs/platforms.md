@@ -52,15 +52,15 @@ NSH Tone 的目标平台是 NSH 的全部宿主：iOS / Android / macOS / Window
 | `ToneArcSlider` 拖动滑块镜头 | 78% 半透明 `surface`/`elevated` + 2pt 背景模糊 + `shadowSm` | 实底 `tone-control-thumb` 镜头 + 拖动边框 + `shadowSm`，无 `backdropFilter`（Tone `[data-tone-surface="solid"]` 规则） | `looks/arc-slider.ts`（W-17） |
 | `ToneProgressiveBlur` 纵向边缘 | 4 层背景模糊切片 + 遮罩 | 洗色渐变回退（无切片子节点） | `looks/progressive-blur.ts`（已有） |
 | `ToneScrollHeader` / `ToneMobileHeader` / `ToneBottomTabBar` 边缘羽化 | 模糊切片 | 渐变回退 | 各 look（已有） |
-| 圆角 superellipse 指数 | web（Chromium `corner-shape`）按 `cornerExponent` 绘制；native 为 continuous 0.6 平滑 | TUI 无圆角绘制（单元格框线） | `docs/spikes/fork-effects.md`（W-08） |
-| 渐变文字 `backgroundClip: "text"` | 全平台支持 | GPUI 取首色 | NSH 文档（`docs/spikes/gaps.md` §9） |
+| 圆角 superellipse 指数 | web（Chromium `corner-shape`）按 `cornerExponent` 绘制；native 为 continuous 0.6 平滑 | TUI 无圆角绘制（单元格框线） | `docs/decisions.md` D-021（W-08） |
+| 渐变文字 `backgroundClip: "text"` | 全平台支持 | GPUI 取首色 | NSH 文档 `vendor/nsh/website/docs/styling.md` |
 | `maskImage`（`ToneMeter` 分段遮罩、`ToneWheelPicker` 滚轮遮罩） | 支持 | **GPUI 不绘制 `maskImage`**：遮罩被忽略（分段轨道/滚轮窗口显示为完整遮挡），TUI 仅按字符渲染 | NSH 文档 `gpui.md`「Differences」；本页已知差异，未在库内补回退 |
 
 ## 平台差异与已知缺口（未在库内修复，如实记录）
 
 1. **gpui 不报告 `platform.name = "gpui"`**：上游 `nsh-platform-gpui/src/app.rs` 的 `initial_environment()` 未设 `Environment.platform`，`platform_name()` 回落到 OS 名（Linux 上实测 `linux`）。`glass.ts` 的 `platform.name === "gpui"` 判断因此永不命中：
    - Linux 上的 GPUI 宿主因 `os === "linux"` 仍正确降级（本机实测 `backdrop=false`）；
-   - **macOS / Windows 上的 GPUI 宿主**（未在本机验证）会报告 `os=macos|windows`，`glassBackdropSupported()` 将误判为 `true`。修复属 fork 范围：在 gpui host 的 `initial_environment()` 设 `platform: Some("gpui")` 并同步上游；本机 gpui 运行时为下载的预编译二进制（非 fork 构建），本次未重建，已记入 `docs/spikes/fork-effects.md` backlog。
+   - **macOS / Windows 上的 GPUI 宿主**（未在本机验证）会报告 `os=macos|windows`，`glassBackdropSupported()` 将误判为 `true`。修复属 fork 范围：在 gpui host 的 `initial_environment()` 设 `platform: Some("gpui")` 并同步上游；本机 gpui 运行时为下载的预编译二进制（非 fork 构建），本次未重建，已记入 `docs/decisions.md` D-021 backlog。
 2. **GPUI 不绘制** `filter: blur()`、`backdropFilter`、`mixBlendMode`、`maskImage`，`borderCurve: "continuous"` 画圆角，阴影穿过半透明填充，渐变只画一个颜色，画布文字近似（`vendor/nsh/website/docs/gpui.md`）。库内玻璃表面在无背景滤镜平台已是实底纸面，不依赖这些效果。
 3. **TUI**：图标尺寸画布不占格（`ToneIcon` 不绘制，纯图标按钮改显无障碍名）；`nsh/base` 控件用终端形态；测试 `app.viewStyle` 报告的边框色在终端宿主上为 `undefined`（终端不画 1pt 边框，矩阵断言已按 `idiom === "terminal"` 分支）；背景色仍按 token 报告。
 4. **Web 宿主 locale**：无头 Chrome 下 `locale()` 跟随浏览器/系统（本机为 `zh-CN`；`tests/genui-check/Extended.test.tsx:114` 在 `--target web` 下因中文文案 `高风险` 不匹配英文断言），不是 NSH 缺陷而是宿主语言环境差异；`tests/platform-check` 显式传 `locale: "en-US"` 固定断言文案。

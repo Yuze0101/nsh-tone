@@ -63,7 +63,7 @@ node scripts/tone.mjs handoff --out HANDOFF.md
 | TONE-023 | MUST | No raw blur/filter stacks | 禁内联 `filter/backdropFilter` 字符串里的 `blur()/saturate()/brightness()/contrast()`；用 glass finishes |
 | TONE-024 | MUST | Library code stays platform-agnostic | `packages/tone/src` 不得导入 `nsh/desktop|mobile|web|server`、`vendor/`、`gallery/`、`docs-site/` |
 
-**来源与范围**：Tone 的 24 条静态规则源码不在本仓库内，本实现按 `docs/tonenote-to-nsh-analysis.md` §4.7 给出的已知红线条目（TONE-001/003/007/009/011/015/019/020/023 等）加上 NSH 约束（无 DOM、无任意 CSS、主题引擎豁免、平台无关库）重写，共 24 条；16 条运行时视觉（TONE-VIS）与 12 条动效（TONE-MOT）规则留待后续（用 `nsh test` + 截图 + 动画值断言替代 CDP）。
+**来源与范围**：Tone 的 24 条静态规则源码不在本仓库内，本实现按分析梳理出的已知红线条目（TONE-001/003/007/009/011/015/019/020/023 等）加上 NSH 约束（无 DOM、无任意 CSS、主题引擎豁免、平台无关库）重写，共 24 条；16 条运行时视觉（TONE-VIS）与 12 条动效（TONE-MOT）规则留待后续（用 `nsh test` + 截图 + 动画值断言替代 CDP）。
 
 ## 内容查询
 

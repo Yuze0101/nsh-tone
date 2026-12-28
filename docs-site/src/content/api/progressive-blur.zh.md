@@ -7,7 +7,7 @@ group: core
 
 # 渐进模糊
 
-`ToneProgressiveBlur` 是 Tone 的**可选滚动边缘羽化辅助层**（目录名 Progressive Blur 渐进模糊，导出 `ToneProgressiveBlur`，注册项 `glass`；源码注释：*strictly an opt-in scroll-edge feathering helper, not default UI glass*）。把它作为 `position: relative` 且裁剪的滚动容器的最后一个子节点挂载，它位于内容之上，在某一贴边处把内容渐隐。在 NSH 上，`looks/progressive-blur.ts` 承载方向 / 强度归一化、切片表、遮罩、着色 / 洗色渐变与样式；`ui/progressive-blur.tsx` 渲染一个 `View` 根与最多四个切片 `View`（桶 A：View）。项目缺口实测（`docs/spikes/gaps.md` §8）已确认渐进模糊可由多层 `backdropFilter` + `maskImage` 组合实现、无背景滤镜平台用洗色回退，无需 fork 改动。此条目未新增图标（子集仍为 59）。
+`ToneProgressiveBlur` 是 Tone 的**可选滚动边缘羽化辅助层**（目录名 Progressive Blur 渐进模糊，导出 `ToneProgressiveBlur`，注册项 `glass`；源码注释：*strictly an opt-in scroll-edge feathering helper, not default UI glass*）。把它作为 `position: relative` 且裁剪的滚动容器的最后一个子节点挂载，它位于内容之上，在某一贴边处把内容渐隐。在 NSH 上，`looks/progressive-blur.ts` 承载方向 / 强度归一化、切片表、遮罩、着色 / 洗色渐变与样式；`ui/progressive-blur.tsx` 渲染一个 `View` 根与最多四个切片 `View`（桶 A：View）。项目缺口实测已确认渐进模糊可由多层 `backdropFilter` + `maskImage` 组合实现、无背景滤镜平台用洗色回退，无需 fork 改动。此条目未新增图标（子集仍为 59）。
 
 `looks/progressive-blur.ts` 导出类型、常量、纯函数与 `progressiveBlurLook`；`ui/progressive-blur.tsx` 渲染组件并重导出这些常量、函数与类型。两者均从 `nsh-tone`（以及 looks/ui barrel）导出。
 

@@ -4,7 +4,7 @@ Tone 的 `@tone-ui/sdk` 提供无头行为（headless behaviors）、primitive �
 
 ## 范围说明
 
-- 上游 `packages/sdk/src/behaviors/` 实测有 **14 个 behavior 模块**（`index.ts` 导出 14 个 `create*`；上游测试标题为 `@tone-ui/sdk — 14 Atomic Headless Behaviors`）。`docs/tonenote-to-nsh-analysis.md` 与 PLAN 写的「15 个」多出的 1 个未在 behaviors 目录出现（疑将 `agent.ts`/WebMCP 桥或 primitive 编译器计入）。本对照覆盖全部 14 个实际 behavior，无遗漏。
+- 上游 `packages/sdk/src/behaviors/` 实测有 **14 个 behavior 模块**（`index.ts` 导出 14 个 `create*`；上游测试标题为 `@tone-ui/sdk — 14 Atomic Headless Behaviors`）。早期分析报告与 PLAN 写的「15 个」多出的 1 个未在 behaviors 目录出现（疑将 `agent.ts`/WebMCP 桥或 primitive 编译器计入）。本对照覆盖全部 14 个实际 behavior，无遗漏。
 - 不移植到 `nsh-tone/behaviors`（范围外）：`agent.ts`（Runtime Agent + WebMCP 桥）、`primitive.ts` / `primitives/*`（React/Vue/Vanilla primitive 编译器）、`adapters/{react,vue,solid,vanilla}`。NSH 原生渲染/响应式取代前端框架适配器；GenUI 的协议/渲染已在 W-14 完成。
 - 保留工具零 DOM 依赖、零第三方依赖，可在 Node/Bun 测试与 NSH QuickJS 中直接运行。
 
