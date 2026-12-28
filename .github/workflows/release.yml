@@ -1,0 +1,131 @@
+name: Release
+
+# Publishes the nsh-tone crates.io carrier crate (docs/release.md) for a
+# release tag. The tag lives on the root-of-package split branch
+# (release/nsh-tonenote), so the job checks out main and proves the tag's
+# package tree is identical to packages/tone before staging and publishing.
+#
+# Pushing a v* tag publishes that tag; workflow_dispatch publishes the tag
+# named in `tag` (default: v<manifest version>). The token comes from the
+# `crates.io` environment secret CARGO_REGISTRY_TOKEN.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v0.1.3); defaults to v<manifest version>"
+        required: false
+        type: string
+
+concurrency:
+  group: release-crates-io
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  publish:
+    name: Publish crates.io carrier crate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: crates.io
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Resolve and verify the release tag
+        id: release
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          manifest_version="$(node -p 'require("./packages/tone/nsh.json").version')"
+          tag="$(printf '%s' "${INPUT_TAG:-}" | tr -d '[:space:]')"
+          if [ -z "$tag" ]; then
+            tag="v$manifest_version"
+          fi
+          if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.+-]+)?$'; then
+            echo "::error::Release tag must look like v0.1.3 (got '$tag')"
+            exit 1
+          fi
+          version="${tag#v}"
+          if [ "$version" != "$manifest_version" ]; then
+            echo "::error::Tag $tag does not match packages/tone/nsh.json version $manifest_version"
+            exit 1
+          fi
+          if ! git rev-parse --verify --quiet "refs/tags/$tag^{commit}" >/dev/null; then
+            echo "::error::Tag $tag does not exist in the repository; push the release branch and tags first"
+            exit 1
+          fi
+          tag_version="$(git show "$tag:nsh.json" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')"
+          if [ "$version" != "$tag_version" ]; then
+            echo "::error::$tag:nsh.json version $tag_version != $version"
+            exit 1
+          fi
+          if ! git diff --quiet "$tag^{commit}" "HEAD:packages/tone"; then
+            echo "::error::packages/tone on main differs from tag $tag; release from the tagged commit"
+            git diff --stat "$tag^{commit}" "HEAD:packages/tone"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag (nsh-tone $version)"
+
+      - name: Stage the carrier crate
+        run: node scripts/release.mjs stage
+
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
+            echo "::error::Add a crates.io API token as the CARGO_REGISTRY_TOKEN secret in the crates.io environment"
+            exit 1
+          fi
+          sha256sum "dist/nsh-tone-crate/target/package/nsh-tone-${VERSION}.crate"
+          if curl -fsS -A "nsh-tone-release-workflow" \
+            "https://crates.io/api/v1/crates/nsh-tone/${VERSION}" >/dev/null 2>&1; then
+            echo "nsh-tone ${VERSION} is already published on crates.io; skipping"
+          else
+            (cd dist/nsh-tone-crate && cargo publish --allow-dirty)
+          fi
+
+      - name: Verify the crates.io entry
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            body="$(curl -fsS -A "nsh-tone-release-workflow" "https://crates.io/api/v1/crates/nsh-tone/${VERSION}" || true)"
+            if printf '%s' "$body" | node -e '
+              let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
+                const d = JSON.parse(s);
+                if (d.version && d.version.num === process.argv[1]) process.exit(0);
+                // node -e: argv is [node, ...args], so the version passed after
+                // the script is process.argv[1].
+                process.exit(1);
+              });
+            ' "$VERSION"; then
+              echo "published: $TAG -> https://crates.io/crates/nsh-tone/${VERSION}"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::crates.io does not list nsh-tone ${VERSION} after publishing"
+          exit 1
