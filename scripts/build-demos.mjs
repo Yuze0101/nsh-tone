@@ -12,6 +12,10 @@
  *   NSH_DOCS_PLAYGROUND_WASM  path to a prebuilt `nsh-playground.wasm`
  *   NSH_DOCS_BROWSER_WASM     path to a prebuilt browser runtime wasm
  *   NSH_DOCS_RUNTIME          nsh runtime dir (default `~/.nsh/runtime/web`)
+ *   NSH_DOCS_WEB_DIR          fork `nsh-platform-web/web` dir whose `nsh.js` and
+ *                             `browser/` match the fork-built wasm (default
+ *                             `vendor/nsh/crates/nsh-platform-web/web` when the
+ *                             fork browser wasm is used)
  */
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -27,6 +31,14 @@ const WORK = join(ROOT, "docs-site/.play-build");
 // script from the nsh runtime + the compiled demos; not checked in).
 const GENERATED = ["index.html", "player.js", "nsh.js", "browser", "nsh.wasm", "nsh-playground.wasm", "nsh-syntaxes.bin", "lib", "demos", "assets", "demos.json"];
 const RUNTIME = process.env.NSH_DOCS_RUNTIME || join(homedir(), ".nsh/runtime/web");
+// The wasm runtimes come from the vendor fork (`nsh-platform-web` browser /
+// compiler features), so the JS host page must be the fork's `web/nsh.js` and
+// `web/browser/*`: the fork's FFI signature (e.g. `text_cluster_boxes` with
+// wordSpacing) differs from the installed CLI's runtime. Mixing the CLI's
+// older nsh.js with the fork wasm makes RichEditor's caret measurements throw
+// and panics (`RefCell already borrowed`).
+const FORK_WEB = process.env.NSH_DOCS_WEB_DIR || join(ROOT, "vendor/nsh/crates/nsh-platform-web/web");
+const WEB_DIR = existsSync(join(FORK_WEB, "nsh.js")) ? FORK_WEB : RUNTIME;
 
 function step(label, fn) {
   const started = Date.now();
@@ -121,6 +133,16 @@ for (const it of items) {
 }
 console.log(`✓ built ${built} demo modules`);
 
+// The browser host modules (without the fork's own `.test.mjs` / python checkers).
+function copyBrowser(from, to) {
+  rmSync(to, { recursive: true, force: true });
+  mkdirSync(to, { recursive: true });
+  for (const f of readdirSync(from)) {
+    if (f.endsWith(".test.mjs") || f.endsWith(".py") || f.startsWith("package-size")) continue;
+    if (f.endsWith(".js") || f === "LICENSES.txt") cpSync(join(from, f), join(to, f));
+  }
+}
+
 step("assemble public/play", () => {
   rmSync(PLAY, { recursive: true, force: true });
   mkdirSync(join(PLAY, "demos"), { recursive: true });
@@ -133,8 +155,8 @@ step("assemble public/play", () => {
   for (const f of required) if (!existsSync(join(runtime, f))) throw new Error(`missing ${join(runtime, f)}`);
   cpSync(join(ROOT, "docs-site/player/index.html"), join(PLAY, "index.html"));
   cpSync(join(ROOT, "docs-site/player/player.js"), join(PLAY, "player.js"));
-  cpSync(join(runtime, "nsh.js"), join(PLAY, "nsh.js"));
-  cpSync(join(runtime, "browser"), join(PLAY, "browser"), { recursive: true });
+  cpSync(join(WEB_DIR, "nsh.js"), join(PLAY, "nsh.js"));
+  copyBrowser(join(WEB_DIR, "browser"), join(PLAY, "browser"));
   cpSync(join(runtime, "nsh-syntaxes.bin"), join(PLAY, "nsh-syntaxes.bin"));
   // The browser runtime: prefer an explicit prebuilt artifact (the fork's
   // `nsh-platform-web` with feature `browser`), else the CLI's dev runtime.
