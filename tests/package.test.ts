@@ -21,7 +21,7 @@ test("nsh.json declares the nshm manifest and every subpath export", () => {
   const manifest = JSON.parse(readFileSync(join(PKG, "nsh.json"), "utf8"));
   assert.equal(manifest.name, "nsh-tone");
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
-  assert.equal(manifest.version, "0.1.2");
+  assert.equal(manifest.version, "0.1.3");
   assert.equal(manifest.nsh, ">=0.11");
   const exports = manifest.exports as Record<string, string>;
   assert.equal(exports["nsh-tone"], "src/index.tsx");

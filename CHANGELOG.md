@@ -11,6 +11,12 @@ helper keep their own `1.0.0` / `0.1.0` tool versions.
 
 - P5 `W-18` polish is in progress; no user-facing changes yet.
 
+## [0.1.3] - 2026-12-28
+
+### Changed
+
+- **Theme contrast report metadata**: `packages/tone/theme/contrast-report.json` and `.md` were regenerated after syncing the vendored NSH reference to upstream `0fbf258`; the `tone-corner-shape` exclusion destination now names NSH's default continuous corners (`superellipse(1.7)` on the web, 0.6 smoothing native). No token values or exports changed.
+
 ## [0.1.2] - 2026-12-28
 
 ### Added
