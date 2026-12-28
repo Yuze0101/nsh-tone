@@ -9,11 +9,15 @@ helper keep their own `1.0.0` / `0.1.0` tool versions.
 
 ## [Unreleased]
 
+- P5 `W-18` polish is in progress; no user-facing changes yet.
+
+## [0.1.1] - 2026-12-28
+
 ### Changed
 
 - **Solid-first glass surfaces (`glassSurfaceLook`, W-17)**: `glassSurfaceLook("floating" | "pill" | "base")` now expands Tone's `.tone-glass-floating` solid recipe — `popover` paper (`#ffffff` light / `#1d1d20` dark), 1pt `tone-border` (dark `tone-border-strong`) and two-layer `shadowPopover` — instead of the translucent `tone-glass-floating-bg` fill with gradient and `backdropFilter`. `glassSurfaceLook("bar")` is crisp `tone-bg` + `tone-rail` + `barShadow`, `pillActive` is solid `surface`/`elevated` + `shadowXs`, `nested` stays opaque; `media` is the only frosted surface and falls back to opaque popover paper where `glassBackdropSupported()` is false (Linux, terminals, GPUI). Affects floating bar, toc mobile trigger, tour card, prompt-composer menu, index-bar bubble, chart/tooltip popovers, navigation menu, mention input, arc-slider tooltip, sticky action bar, chat jump pill, `ToneLightbox` dark controls and `ToneGlass` media fallback.
 - **Arc slider drag lens (W-17)**: where no backdrop draws the dragged thumb stays solid `tone-control-thumb` with the drag border (`tone-border-control` / `tone-border-hover`) instead of a translucent 78% fill without blur (Tone's `[data-tone-surface="solid"]` rule).
-- **Multi-platform acceptance (W-17)**: `tests/platform-check` fixture + `scripts/platform-matrix.mjs` (`--only`, `--json`, `--write`, `--shots`), report `docs/platforms.md` with the tested matrix (headless, TUI, web, Linux, GPUI pass 4/4; macOS, Windows, iOS, Catalyst, Android listed as not run on this Linux host), degradation rules and known gaps (gpui host does not report `platform.name = "gpui"`; GPUI ignores `maskImage`). P5 `W-18` polish is still in progress.
+- **Multi-platform acceptance (W-17)**: `tests/platform-check` fixture + `scripts/platform-matrix.mjs` (`--only`, `--json`, `--write`, `--shots`), report `docs/platforms.md` with the tested matrix (headless, TUI, web, Linux, GPUI pass 4/4; macOS, Windows, iOS, Catalyst, Android listed as not run on this Linux host), degradation rules and known gaps (gpui host does not report `platform.name = "gpui"`; GPUI ignores `maskImage`).
 
 ## [0.1.0] - 2026-12-28
 
