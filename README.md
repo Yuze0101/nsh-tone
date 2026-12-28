@@ -1,4 +1,4 @@
-# packages/tone — NSH Tone library (placeholder name `nsh-tone`)
+# packages/tone — NSH Tone library (`nsh-tone`)
 
 A TSX nshm (`nsh.json`: exports `nsh-tone` → `src/index.tsx`, plus `nsh-tone/icons`,
 `nsh-tone/blocks`, `nsh-tone/charts`, `nsh-tone/genui` and the font subpaths).
@@ -107,7 +107,7 @@ embedded WOFF2 base64 + runtime `registerFont` (D-020).
 
 ## Packaging and init (W-11)
 
-- Manifest: `nsh.json` version `0.1.2`, `nsh: ">=0.11"`; subpaths `nsh-tone/icons`
+- Manifest: `nsh.json` version `0.1.3`, `nsh: ">=0.11"`; subpaths `nsh-tone/icons`
   (real: `ToneIcon` + icon data), `nsh-tone/blocks` (reserved empty module; the
   10 full-page Blocks are cut from scope by user decision), `nsh-tone/charts`
   (real: chart foundation + chart components), `nsh-tone/genui` (W-14 core runtime,
