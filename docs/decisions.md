@@ -4,7 +4,7 @@
 
 ## 已确认决策（2026-12-24 用户逐项确认）
 
-> 2026-12-28 精简：D-001..D-025（基础/架构）与关键交付决策（D-120、D-124、D-174、D-182..D-185）保留全文；其余逐组件 / 分步实现条目（D-026..D-181 中未列全文者）压缩为文末索引，编号与标题仍可检索，完整历史见 git 历史与 docs-site API 文档。
+> 2026-12-28 精简：D-001..D-025（基础/架构）与关键交付决策（D-120、D-124、D-174、D-182..D-186）保留全文；其余逐组件 / 分步实现条目（D-026..D-181 中未列全文者）压缩为文末索引，编号与标题仍可检索，完整历史见 git 历史与 docs-site API 文档。
 
 ### D-001 目标平台：全平台
 - **决定**：覆盖 NSH 全部目标（iOS / Android / macOS / Windows / Linux / GPUI / Web / TUI）。
@@ -29,7 +29,7 @@
 
 ### D-005 品牌命名：NSH 生态命名
 - **决定**：不沿用 Tone UI 官方品牌；采用 NSH 生态命名（如 NSH Tone / `nsh-tone`），设计语言源自 Tone UI 并在致谢中标注（MIT 归属保留）。
-- **待定**：精确库名、包名、仓库名（Pending P-001）。本文档暂以占位名 `nsh-tone` 指代。
+- **已定（D-186）**：沿用名字 `nsh-tone`，仓库 `Yuze0101/nsh-tone`（P-001 由此关闭）。
 - **来源**：用户选择"NSH 生态命名"。
 
 ### D-006 开源许可：MIT
@@ -279,6 +279,17 @@
 - **理由**：Tone 的 `.tone-glass-floating` 本来就是实底 popover 纸面（`03-surfaces-glass.css`），NSH 文档（`design-guides.md`、`linux.md`、`gpui.md`）也要求无 backdrop 的平台不画半透明表面；把 `glassSurfaceLook` 与 lightbox/arc-slider 统一到「有 backdrop 才磨砂、否则实底纸面」后，Linux/终端/GPUI 上不再出现无模糊的半透明浮层，且所有组件/文档/测试与 Tone 一致。
 - **证据**：`packages/tone/src/looks/{surface,lightbox,arc-slider,prompt-composer}.ts`、`tests/platform-check/{App.tsx,App.test.tsx,.shots/PlatformShots.test.tsx,nsh.json,nsh.lock,tsconfig.json}`、`tests/platform.test.ts`、`scripts/platform-matrix.mjs`、`docs/platforms.md`、`docs/screenshots/platform/{linux.png,gpui.png,web.png,tui-cells.json}`、`docs-site/src/content/api/*`（12 文件）、`tests/components/*`（8 文件）、`tests/README.md`、`CHANGELOG.md`、`docs/decisions.md`。回归：`node --test tests/*.test.ts` 139/139（提交后含 `release.test.ts` 的 tag 干净检查），组件 `nsh test` 688/688（697 中 1 条为并发/时序抖动，单跑 5/5），`node scripts/platform-matrix.mjs` 5/5 可用目标 + 5 个 not run，`node scripts/progress.mjs --check --strict` 188/222。
 
+### D-186 GitHub 发布：README / LICENSE / 文档站 GitHub Pages / 仓库推送（2026-12-28）
+- **决定**：仓库公开到 GitHub `Yuze0101/nsh-tone`（Apache/MIT 主体 MIT），根目录补 `README.md`（英文）+ `README.zh.md`（中文）与 `LICENSE`（MIT，`Copyright (c) 2026 Yuze0101`）；文档站作为 GitHub Pages 项目站点发布在 `https://yuze0101.github.io/nsh-tone/`。
+  - **命名**：P-001 此前为占位；本仓库沿用 `nsh-tone` 作为包名 / 仓库名 / 站点子路径（`nsh-glyph` 的同类命名习惯）。改名时需同步 `packages/tone/nsh.json` `name` / exports、站点 URL、安装文档。
+  - **站点 URL**：`docs-site/astro.config.mjs` `site: https://yuze0101.github.io`（Astro 的 `site` 是源站；`base` 由 `PUBLIC_SITE_BASE` 提供，Pages 传 `base_path`）；`docs-site/src/lib/site.mjs` `SITE_ORIGIN` / `SITE_BASE`（`/nsh-tone/`）/ `SITE_URL` = `https://yuze0101.github.io/nsh-tone`，`abs()` 统一拼 `SITE_URL`（项目子路径下 `new URL(url(path), SITE_ORIGIN)` 会丢掉 `/nsh-tone/`，已改）；`REPO_URL` 指向本仓库，`TONE_URL` 保留指向 ToneNote；Footer `GitHub · Tone UI`。`scripts/build-skill.mjs`（生成 skill 数据与 references）、`scripts/release.mjs`（Cargo.toml homepage/documentation）、`skills/nsh-tone/SKILL*.md` 同步。
+  - **GitHub Pages workflow** `.github/workflows/pages.yml`：`main` push / 手动触发；`actions/checkout@v7`（`submodules: recursive`）→ clang/llvm → rust stable + wasm32 → cargo cache（工作区 `vendor/nsh`）→ node 24 / bun 1.4.2 → `native-shell/setup-nsh@v1`（`v0.11.0`，`components: web`）→ 在 `vendor/nsh` 构建 `nsh-platform-web`（`--profile web --no-default-features --features compiler` 与 `browser`，`--target wasm32-unknown-unknown --target-dir target/web`）→ `bun install --frozen-lockfile` → `NSH_DOCS_RUNTIME` 取 setup-nsh 安装目录下的 `runtime/web`（含 `nsh.js` / `nsh-syntaxes.bin` / `nsh-dev.wasm`）→ `NSH_DOCS_BROWSER_WASM` / `NSH_DOCS_PLAYGROUND_WASM` 指向构建产物运行 `node scripts/build-demos.mjs` → `actions/configure-pages@v6` → `PUBLIC_SITE_BASE=${{ steps.pages.outputs.base_path }} bun run build` → `bun test tests` → `actions/upload-pages-artifact@v5` → `actions/deploy-pages@v5`。
+  - **README 安装说明**：`nsh add github:Yuze0101/nsh-tone@^0.1.3`；主题通过 `nsh.json` `"theme"` 指向应用内 `theme.json`（复制 `packages/tone/theme/tone.theme.json`）并合并 `packages/tone/theme/tailwind.json` 到 `"tailwind"`（与 `tone.mjs init` 写的内容一致，在临时应用里 `nsh check` + `nsh test` 实测通过）；或仓库内 `node scripts/tone.mjs init my-app`。
+  - **版本 0.1.3**：`fe8560a` 同步 `vendor/nsh` 到 `0fbf258` 后重新生成 `packages/tone/theme/contrast-report.{json,md}`（`nsh` pin 与 `tone-corner-shape` exclusion 文案），包内容与 `v0.1.2` tag 提交不一致；`release.mjs tag` 拒绝移动已有 tag，故按 patch 发 `0.1.3`（CHANGELOG `[0.1.3] - 2026-12-28` Changed；10 个 `nsh.lock`、`tests/package.test.ts` 同步）。`v0.1.3` 为新的 split 提交上的附注 tag。
+  - **推送**：`main` = 当前 `work/p0` 分支 HEAD；`release/nsh-tonenote` 与 tags `v0.1.0`..`v0.1.3` 一并推送；Pages 构建类型设为 workflow。
+- **理由**：用户要求把仓库推到 GitHub，并补项目介绍 / README / 文档页 / MIT 许可。项目主体许可为 MIT（D-006），文档站按 NSH 官方同样的 GitHub Pages 静态部署方式。
+- **证据**：`README.md`、`README.zh.md`、`LICENSE`、`.github/workflows/pages.yml`、`docs-site/astro.config.mjs`、`docs-site/src/lib/site.mjs`、`docs-site/src/components/Footer.astro`、`docs-site/src/content/pages/guide.{en,zh}.md`、`docs-site/tests/docs.test.ts`、`scripts/build-skill.mjs`、`scripts/release.mjs`、`docs/docs-site.md`、`docs/release.md`、`CHANGELOG.md` `[0.1.3]`、`packages/tone/nsh.json`、GitHub 仓库 `Yuze0101/nsh-tone`。
+
 ## 逐项决策索引（已压缩为一行）
 
 | 编号 | 决策 |
@@ -441,7 +452,7 @@
 
 | 编号 | 事项 | 影响 | 什么时候定 |
 |---|---|---|---|
-| P-001 | 精确库名 / 包名 / 仓库名（NSH 生态命名下） | 清单 `name`、exports、文档标题、`nsh-tone init` 命令名 | P0-1 之前 |
+| P-001 | 精确库名 / 包名 / 仓库名（NSH 生态命名下） | 清单 `name`、exports、文档标题、`nsh-tone init` 命令名 | **已定（D-186）**：沿用 `nsh-tone`，仓库 `Yuze0101/nsh-tone` |
 | P-002 | `ToneThemeScope` 是否也覆盖深浅色（局部切暗色） | look 层取色方式；文档站预览框 | P0-3（W-04） |
 | P-003 | fork 补效果的具体实现层面（样式引擎 vs 平台渲染） | fork 改动面、回馈上游难度 | **已判定（D-015）**：P0 不改 fork；W-08 候选为 superellipse 指数参数（样式层 + native 形状参数化） |
 | P-004 | 四套 CJK 字体的 feature 组织与打包 | 应用体积、构建配置 | **已解决（D-020）**：Latin 默认、CJK 以 `nsh-tone/fonts/*` 子路径 feature 按需；base64 注册因 NSH nshm 资产缺口 |

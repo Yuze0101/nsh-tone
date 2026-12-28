@@ -1,6 +1,6 @@
 # 打包与 init 脚手架（W-11）
 
-`packages/tone/` 是单 TSX nshm 包（占位包名 `nsh-tone`，版本 `0.1.2`，`nsh: ">=0.11"`），通过 `nsh.json` 的 `exports` 拆分子路径；`node scripts/tone.mjs init [DIR]` 为应用写 `nsh.json` 的 `theme` / `tailwind` 与依赖。
+`packages/tone/` 是单 TSX nshm 包（`nsh-tone`，版本 `0.1.3`，`nsh: ">=0.11"`），通过 `nsh.json` 的 `exports` 拆分子路径；`node scripts/tone.mjs init [DIR]` 为应用写 `nsh.json` 的 `theme` / `tailwind` 与依赖。
 
 ## nshm 清单与子路径
 
@@ -19,7 +19,7 @@
 
 - 预留子路径是**诚实的空模块**（注释说明归属阶段 + `export {}`），不提前发明 API；测试断言它们当前不导出符号（`tests/package.test.ts`）。
 - 所有 `exports` 键必须以 `nsh-tone` 开头（NSH 规则：导出 specifier 是包名本身或以其开头），入口必须在包内且文件存在。
-- `nsh.lock` 记录解析到的 `0.1.2` 与完整 exports 表；各测试应用在首次 `nsh check/test` 后更新锁文件。
+- `nsh.lock` 记录解析到的 `0.1.3` 与完整 exports 表；各测试应用在首次 `nsh check/test` 后更新锁文件。
 
 ## init 脚手架
 
@@ -58,7 +58,7 @@ node scripts/tone.mjs init my-app --dry-run
 ## 验证
 
 - `node --test tests/package.test.ts`（4/4）：
-  - 清单：版本 `0.1.2`、`nsh >=0.11`、主入口/`icons`/`blocks`/`charts`/`genui`/`behaviors`/全部 fonts 子路径存在、键前缀与路径边界；`blocks`/`charts` 预留模块确为 `export {}` 且不导出 API；`icons` 入口含 `ToneIcon`；`genui` 入口已导出 `./core/index.ts`、catalog（`catalog.ts`/`catalog-extended.ts`/`schema.ts`）、NSH 渲染器/注册表（`registry.tsx`/`registry-extended.tsx`/`renderer.tsx`）、8 渠道编译器（`channels/` 11 文件）、A2UI 适配器（`a2ui/` 3 文件）、AG-UI 适配器（`ag-ui/` 3 文件）与 OpenUI 兼容桥（`openui/` 4 文件）；`behaviors` 入口含 4 个保留行为与 6 个文件、测试与 `docs/sdk-behaviors.md` 存在，文件齐备。
+  - 清单：版本 `0.1.3`、`nsh >=0.11`、主入口/`icons`/`blocks`/`charts`/`genui`/`behaviors`/全部 fonts 子路径存在、键前缀与路径边界；`blocks`/`charts` 预留模块确为 `export {}` 且不导出 API；`icons` 入口含 `ToneIcon`；`genui` 入口已导出 `./core/index.ts`、catalog（`catalog.ts`/`catalog-extended.ts`/`schema.ts`）、NSH 渲染器/注册表（`registry.tsx`/`registry-extended.tsx`/`renderer.tsx`）、8 渠道编译器（`channels/` 11 文件）、A2UI 适配器（`a2ui/` 3 文件）、AG-UI 适配器（`ag-ui/` 3 文件）与 OpenUI 兼容桥（`openui/` 4 文件）；`behaviors` 入口含 4 个保留行为与 6 个文件、测试与 `docs/sdk-behaviors.md` 存在，文件齐备。
   - 全新应用 init：`nsh init --template ts` 生成骨架；`theme` 相对路径解析到 `packages/tone/theme/tone.theme.json`；`tailwind` 与生成文件完全一致；`dependencies["nsh-tone"]` 指向 `packages/tone`；第二次运行字节级不变；把 `App.tsx` 换成 `scaffold page` 后 `nsh check` 通过。
   - 已有应用 init：保留 `theme`（warn）/自定义 tailwind 键/其他依赖与字段；补齐库 tailwind 并添加依赖；`--force` 替换 theme、覆盖 `fontSize.base` 为 15 且保留 `colors.brand`；`--dependency` 更新已有依赖；`--no-dependency` 不写依赖；`--dry-run` 不落盘；`--no-scaffold` 对空目录退出 1。
   - `--help` 记录 init 与全部选项。
@@ -68,7 +68,7 @@ node scripts/tone.mjs init my-app --dry-run
 
 ## 证据
 
-- `packages/tone/nsh.json`（版本 `0.1.2` + 5 个子路径 exports）
+- `packages/tone/nsh.json`（版本 `0.1.3` + 5 个子路径 exports）
 - `packages/tone/src/{icons.tsx,blocks/index.ts,charts/index.ts,genui/index.ts}`
 - `scripts/tone.mjs`（`init` 子命令 + `initApp()`）
 - `tests/package.test.ts`、`tests/package-check/`（App.tsx、App.test.tsx、nsh.json、nsh.lock）
