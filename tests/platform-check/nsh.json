@@ -1,0 +1,10 @@
+{
+  "name": "NSH Tone Platform Check",
+  "id": "com.example.nsh-tone-platform-check",
+  "theme": "../../packages/tone/theme/tone.theme.json",
+  "dependencies": {
+    "nsh-tone": {
+      "path": "../../packages/tone"
+    }
+  }
+}
