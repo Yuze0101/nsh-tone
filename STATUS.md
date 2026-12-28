@@ -9,7 +9,7 @@
 - **上一个完成**：`W-17` 多端验收（D-185）—— 玻璃表面实底优先修正（`glassSurfaceLook` floating/bar/pillActive/nested 实底纸面，`media` 仅在有背景滤镜平台磨砂、Linux/终端/GPUI 回退实底 popover；`lightbox` `darkGlass()` 实底深色 popover；`arc-slider` 拖动镜头无 backdrop 时实底 `tone-control-thumb`；`prompt-composer` 菜单边 `tone-border`）、`tests/platform-check/` 巡检夹具 4/4（headless / TUI / web / Linux GTK / GPUI 全过）、`scripts/platform-matrix.mjs`（`--only/--json/--write/--shots`）、`docs/platforms.md`（实测矩阵 + 降级规则 + 已知缺口；macOS/Windows/iOS/Catalyst/Android 本机不可运行，如实列 not run）、`docs/screenshots/platform/{linux,gpui,web}.png` + `tui-cells.json`、`tests/platform.test.ts` 5/5、12 份 zh/en API 文档与 8 组组件测试同步、CHANGELOG `[Unreleased]`
 - **下一个**：P5 `W-18` 打磨（全量截图逐项对照 Tone UI / `nsh test --trace` 性能 / a11y 实测 / 发布前 checklist）
 - **阻塞**：无（33 条 blocked 均为用户裁剪 / 推迟项：32 条 user-cut pattern / editorial-blocks + `animated-icon` user-deferred）
-- **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名 —— **已以 `nsh-tone` 推向 GitHub**（`github.com/Yuze0101/nsh-tone`，D-186；若改名可随时统一替换）；`cargo publish`（crates.io 存根 crate）仍待用户执行
+- **NEEDS INPUT**：无待办。P-001 已定（D-186：`nsh-tone`，`github.com/Yuze0101/nsh-tone`）；存根 crate 已由 `.github/workflows/release.yml` 发布为 crates.io `nsh-tone` 0.1.3（D-187）。
 - **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，188/222 done；33 blocked = 用户裁剪 / 推迟项）
 
 ## 已完成
@@ -23,13 +23,21 @@
 
 ## 本轮记录（最新在上）
 
+### 2026-12-28 — crates.io 发布：`nsh-tone` 0.1.3 与 Release workflow（D-187）
+- 原因：用户已在 GitHub 仓库的 `crates.io` environment 配好 secret `CARGO_REGISTRY_TOKEN` 并要求代跑发布；本地无 cargo credentials / 环境变量（`cargo publish` 报 `no token found`；`gh secret list` 只看仓库级为空，environment 级要到 `environments/crates.io/secrets` 才看到该名）。
+- 新增 `.github/workflows/release.yml`（Release）：`push: tags: ["v*"]` 或 `workflow_dispatch`（`tag` 输入，缺省 `v<manifest version>`）；job `environment: crates.io`，checkout `main` + `fetch-depth: 0`，解析并校验 tag（`v<version>`、`packages/tone/nsh.json` 与之相等、`<tag>:nsh.json` 与之相等、`git diff --quiet "<tag>^{commit}" "HEAD:packages/tone"` 证明 tag 包树 == main 的包目录；tag 在 `release/nsh-tonenote` split 分支而非 main），`node scripts/release.mjs stage`，`cargo publish --allow-dirty`（先查 crates.io API，已存在的版本跳过），最后轮询 crates.io API 确认上线；token 只经 `env` 传入不打印。
+- 手动触发 `gh workflow run release.yml -f tag=v0.1.3` → run 52313630181 success（26s）：`staged … 416 files, 9 exports, 6.3 MiB`、`cargo package: 1.78 MiB (limit 10.00 MiB)`、`Packaged 417 files, 6.3MiB (1.8MiB compressed)`、`published: v0.1.3 -> https://crates.io/crates/nsh-tone/0.1.3`；`.crate` sha256 `426c8ddf4f18b4b4387850aa7cd87fc20bf317dcff5a181e3efb27444f3f0537`（1,868,894 B）；crates.io API：`max_version 0.1.3`、index `{"name":"nsh-tone","vers":"0.1.3","deps":[],"cksum":"426c8ddf…","features":{},"yanked":false,"pubtime":"2026-12-28T14:19:18Z"}`，license MIT、homepage/documentation 指 GitHub Pages 文档站。
+- 安装实测：临时应用（`NSH_HOME=<tmp>`）`nsh add nsh-tone@^0.1.3` 从 crates.io 下载安装 `nsh-tone 0.1.3`（9 个子路径：`nsh-tone`、`/behaviors`、`/blocks`、`/charts`、`/fonts`、`/fonts/latin`、`/fonts/system`、`/genui`、`/icons`；`src/fonts/` 只带 `index.ts`/`latin.ts`/`register.ts`/`system.ts`）；配 `theme.json` + `tailwind` 后 `nsh check` 0 错误、`nsh test` 1/1 通过；临时目录已删。
+- 文档/测试：`README.md`/`README.zh.md` 安装段（crates.io 存根 `nsh add nsh-tone@^0.1.3` vs GitHub tag 完整包）与状态段、`docs-site/src/content/pages/guide.{en,zh}.md` 安装段、`docs/release.md`（实测、已发布、发布步骤 7、证据）、`docs/decisions.md` D-187、`tests/release.test.ts` 新增 release.yml 守卫测试（8/8 通过）。
+- 未做/说明：没有为 0.1.0–0.1.2 补发 crates.io（只有 0.1.3 发布）；未单独分发 CJK 字体 nshm（仍按 docs/release.md 的取舍）。`main` 推送会再次触发 Pages 构建（Release workflow 不受影响）。
+
 ### 2026-12-28 — GitHub 发布：README / LICENSE / 文档站 GitHub Pages / 仓库推送（D-186）
 - 新增根 `README.md`（英文）+ `README.zh.md`（中文）：项目介绍、特性、快速开始（`tone.mjs init` 流程经临时应用 `nsh check` + `nsh test` 实测）、安装（`nsh add github:Yuze0101/nsh-tone@^0.1.3` + `theme.json` / `tailwind` 说明，经含 `theme.json` 的临时应用实测）、子路径表、文档站 / 平台 / 状态与已知限制、许可与致谢；根 `LICENSE`（MIT）。
 - 文档站改为 GitHub Pages 项目站点：`docs-site/astro.config.mjs` `site: https://yuze0101.github.io`（`base` 仍由 `PUBLIC_SITE_BASE` 覆盖）；`docs-site/src/lib/site.mjs` 新增 `SITE_ORIGIN` / `SITE_BASE` / `SITE_URL`（`https://yuze0101.github.io/nsh-tone`）并修正 `abs()`（项目子路径）；`REPO_URL` 指向本仓库、新增 `TONE_URL` 指向 ToneNote，Footer 改为 `GitHub · Tone UI`；`scripts/build-skill.mjs`、`scripts/release.mjs`、`skills/nsh-tone/SKILL*.md` 与生成物同步新站点 URL；指南页（en/zh）安装步骤改为真实流程；`docs-site/tests/docs.test.ts` 站内链接检查适配 base 路径。
 - 新增 `.github/workflows/pages.yml`：`main` 推送时从 `vendor/nsh` submodule 构建 web 运行时（`nsh-platform-web` `compiler` 与 `browser` profile）、运行 `scripts/build-demos.mjs` 生成 171 个 demo 到 `docs-site/public/play/`、以 `PUBLIC_SITE_BASE`（Pages `base_path`）`bun run build`、`bun test tests`，再部署 `docs-site/dist` 到 GitHub Pages。
 - 版本：`packages/tone/nsh.json` `0.1.2` → `0.1.3`（CHANGELOG `[0.1.3] - 2026-12-28`；原因：`fe8560a` 同步 vendor 后包内 `theme/contrast-report.{json,md}` 的元数据变了，而 `v0.1.2` tag 已指向旧提交，`release.mjs tag` 拒绝移动 tag）；10 个 `nsh.lock` 与 `tests/package.test.ts` 同步 `0.1.3`；`node scripts/release.mjs tag` 生成新 split 提交并打附注 tag `v0.1.3`。
 - 推送：新建公开仓库 `Yuze0101/nsh-tone`（`main` = `work/p0` HEAD）并推送 `release/nsh-tonenote` 与 `v0.1.0`..`v0.1.3` tags；Pages 设为 workflow 构建。
-- 未做/说明：`cargo publish`（crates.io 存根 crate，需 token）仍未执行；Pages workflow 的首次远端运行结果以 GitHub Actions 为准（本地已用同一脚本链构建 354 页并通过 `bun test tests`）。
+- 未做/说明：`cargo publish`（crates.io 存根 crate，需 token）当时仍未执行（后于 D-187 由 Release workflow 发布 0.1.3）；Pages workflow 的首次远端运行结果以 GitHub Actions 为准（本地已用同一脚本链构建 354 页并通过 `bun test tests`）。
 
 ### 2026-12-28 — 文档压缩（清理开发过程记录）
 - `docs/decisions.md`：916 KB → 80 KB。D-001..D-025、D-120、D-124、D-174、D-182..D-185 保留全文；其余 153 条逐组件 / 分步条目压缩为一行索引；修复 `## Pending` 表格错位（原夹在 D-091/D-092 之间，现移至文末）；移除对 `docs/spikes/*`、`docs/tonenote-to-nsh-analysis.md`、`docs/genui.md` 的失效引用。
@@ -352,7 +360,7 @@
 
 ## NEEDS INPUT
 
-- **P-001 精确库名 / 包名 / 仓库名**：仍以 `nsh-tone` 推进并已公开到 GitHub（`Yuze0101/nsh-tone`，D-186）；若想改名，修改清单 `name` / exports、站点 URL 与安装文档即可。`cargo publish` 需要 crates.io token，未代跑。
+- **P-001 精确库名 / 包名 / 仓库名**：仍以 `nsh-tone` 推进并已公开到 GitHub（`Yuze0101/nsh-tone`，D-186）；若想改名，修改清单 `name` / exports、站点 URL 与安装文档即可。crates.io 版本 `0.1.3` 已发布（D-187）；后续发版见 `docs/release.md` 步骤 7。
 
 ## 假设记录（Assumptions）
 

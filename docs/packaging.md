@@ -53,7 +53,7 @@ node scripts/tone.mjs init my-app --dry-run
 
 ## 发布
 
-版本策略、Git tag（`release/nsh-tonenote` 分支根为 nshm 本身，附注 tag `v<version>`）、crates.io 存根 crate（10 MiB 上限 → 省略三个 CJK 字体子路径）与 `CHANGELOG.md` 见 `docs/release.md`；`scripts/release.mjs check | stage | tag` 是配套工具，`tests/release.test.ts` 做守卫。
+版本策略、Git tag（`release/nsh-tonenote` 分支根为 nshm 本身，附注 tag `v<version>`）、crates.io 存根 crate（10 MiB 上限 → 省略三个 CJK 字体子路径；0.1.3 已发布，后续由 `.github/workflows/release.yml` 发布）与 `CHANGELOG.md` 见 `docs/release.md`；`scripts/release.mjs check | stage | tag` 是配套工具，`tests/release.test.ts` 做守卫。
 
 ## 验证
 

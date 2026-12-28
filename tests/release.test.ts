@@ -174,6 +174,27 @@ test("stage: crates.io carrier crate omits the CJK font subpaths and stays insid
   }
 });
 
+test("release workflow publishes the crates.io carrier crate with the environment token", () => {
+  const workflow = readFileSync(join(ROOT, ".github/workflows/release.yml"), "utf8");
+  for (const needle of [
+    "tags: [\"v*\"]",
+    "workflow_dispatch",
+    "environment: crates.io",
+    "secrets.CARGO_REGISTRY_TOKEN",
+    "node scripts/release.mjs stage",
+    "cargo publish --allow-dirty",
+    "https://crates.io/api/v1/crates/nsh-tone/",
+  ]) {
+    assert.ok(workflow.includes(needle), `release.yml contains ${needle}`);
+  }
+  // The tag lives on the split release branch, so the job proves the package
+  // tree it publishes is the one packages/tone holds on main.
+  assert.ok(workflow.includes('git diff --quiet "$tag^{commit}" "HEAD:packages/tone"'));
+  // Never echo the token value.
+  assert.doesNotMatch(workflow, /set -x/);
+  assert.doesNotMatch(workflow, /echo[^\n]*\$\{?CARGO_REGISTRY_TOKEN/);
+});
+
 test("stage + cargo package: the .crate fits crates.io's 10 MiB upload limit", { skip: !hasCargo && "cargo not installed" }, () => {
   const dir = mkdtempSync(join(tmpdir(), "nsh-tone-crate-"));
   try {

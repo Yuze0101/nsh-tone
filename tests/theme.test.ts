@@ -36,7 +36,7 @@ test("every Tone token name is classified", () => {
     "theme-color": 149,
     "finishes.ts (W-04)": 32,
     "theme-number": 140,
-    "looks corner-squircle / rounded-full (W-05); fork W-08": 1,
+    "looks corner-squircle / rounded-full (W-05); NSH default superellipse(1.7) on the web / 0.6 smoothing native": 1,
     "tailwind.json ease + motion.ts (W-04)": 12,
     "theme-font": 4,
     "tailwind.json leading": 6,

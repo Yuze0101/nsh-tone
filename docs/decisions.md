@@ -4,7 +4,7 @@
 
 ## 已确认决策（2026-12-24 用户逐项确认）
 
-> 2026-12-28 精简：D-001..D-025（基础/架构）与关键交付决策（D-120、D-124、D-174、D-182..D-186）保留全文；其余逐组件 / 分步实现条目（D-026..D-181 中未列全文者）压缩为文末索引，编号与标题仍可检索，完整历史见 git 历史与 docs-site API 文档。
+> 2026-12-28 精简：D-001..D-025（基础/架构）与关键交付决策（D-120、D-124、D-174、D-182..D-187）保留全文；其余逐组件 / 分步实现条目（D-026..D-181 中未列全文者）压缩为文末索引，编号与标题仍可检索，完整历史见 git 历史与 docs-site API 文档。
 
 ### D-001 目标平台：全平台
 - **决定**：覆盖 NSH 全部目标（iOS / Android / macOS / Windows / Linux / GPUI / Web / TUI）。
@@ -289,6 +289,15 @@
   - **推送**：`main` = 当前 `work/p0` 分支 HEAD；`release/nsh-tonenote` 与 tags `v0.1.0`..`v0.1.3` 一并推送；Pages 构建类型设为 workflow。
 - **理由**：用户要求把仓库推到 GitHub，并补项目介绍 / README / 文档页 / MIT 许可。项目主体许可为 MIT（D-006），文档站按 NSH 官方同样的 GitHub Pages 静态部署方式。
 - **证据**：`README.md`、`README.zh.md`、`LICENSE`、`.github/workflows/pages.yml`、`docs-site/astro.config.mjs`、`docs-site/src/lib/site.mjs`、`docs-site/src/components/Footer.astro`、`docs-site/src/content/pages/guide.{en,zh}.md`、`docs-site/tests/docs.test.ts`、`scripts/build-skill.mjs`、`scripts/release.mjs`、`docs/docs-site.md`、`docs/release.md`、`CHANGELOG.md` `[0.1.3]`、`packages/tone/nsh.json`、GitHub 仓库 `Yuze0101/nsh-tone`。
+
+### D-187 crates.io 发布：`nsh-tone` 0.1.3 与 `.github/workflows/release.yml`（2026-12-28）
+- **决定**：用 GitHub Actions Release workflow 把存根 crate 发布到 crates.io；首个已发布版本 **`nsh-tone` 0.1.3**（<https://crates.io/crates/nsh-tone/0.1.3>，由用户配置的 `crates.io` environment secret `CARGO_REGISTRY_TOKEN` 认证）。
+  - **workflow** `.github/workflows/release.yml`：触发条件 `push: tags: ["v*"]` 或 `workflow_dispatch`（输入 `tag`，缺省 `v<manifest version>`）；`environment: crates.io`；job 在 `ubuntu-latest` 上 checkout `main`（`fetch-depth: 0`）+ node 24 + rust stable，解析 tag（校验形如 `v0.1.3`、等于 `packages/tone/nsh.json` 版本、等于 `git show <tag>:nsh.json` 版本，并用 `git diff --quiet "$tag^{commit}" "HEAD:packages/tone"` 证明 tag 的包树与 `main` 的 `packages/tone` 一致——tag 在 split 分支 `release/nsh-tonenote` 上，不在 `main`）；`node scripts/release.mjs stage` 生成并校验 `dist/nsh-tone-crate/`（416 文件，1.78 MiB ≤ 10 MiB）；`cargo publish --allow-dirty` 前先查 crates.io API，已发布的版本跳过；token 只经 `env` 传入，不打印；最后轮询 `crates.io/api/v1/crates/nsh-tone/<version>` 确认上线。
+  - **发布结果**：GH Actions run 52313630181（`workflow_dispatch -f tag=v0.1.3`）成功，日志 `published: v0.1.3 -> https://crates.io/crates/nsh-tone/0.1.3`；`.crate` sha256 `426c8ddf4f18b4b4387850aa7cd87fc20bf317dcff5a181e3efb27444f3f0537`，1,868,894 B；crates.io 索引 `{"name":"nsh-tone","vers":"0.1.3","deps":[],"cksum":"426c8ddf…","features":{},"yanked":false,"pubtime":"2026-12-28T14:19:18Z"}`；crate 元数据 homepage/documentation 指向 GitHub Pages 文档站，license MIT，9 个导出（省略 `nsh-tone/fonts/{misans,harmony,oppo}`）。
+  - **安装实测**：临时应用（`NSH_HOME=<tmp>`）里 `nsh add nsh-tone@^0.1.3` 从 crates.io 下载并安装 `nsh-tone 0.1.3`（`nsh.json` 注册 `"nsh-tone": "^0.1.3"`；列出 9 个子路径：`nsh-tone`、`/behaviors`、`/blocks`、`/charts`、`/fonts`、`/fonts/latin`、`/fonts/system`、`/genui`、`/icons`；`src/fonts/` 只带 `index.ts`/`latin.ts`/`register.ts`/`system.ts`）；配上 `theme.json`（`tone.theme.json`）与 `tailwind` 后 `nsh check` 0 错误、`nsh test` 1/1 通过。
+  - **文档同步**：`README.md`/`README.zh.md` 安装段与状态段、`docs-site/src/content/pages/guide.{en,zh}.md` 安装段（两种来源：crates.io 存根 `nsh add nsh-tone@^0.1.3` 无内置 CJK；GitHub tag 完整包）、`docs/release.md`（发布步骤 7、实测、证据）、`tests/release.test.ts` 新增 workflow 守卫（必含 environment / token / stage / publish / crates.io 校验，且不 `set -x` 不 echo token）。
+- **理由**：用户已在 GitHub 的 `crates.io` environment 配置 `CARGO_REGISTRY_TOKEN` 并要求代跑发布；`cargo publish` 只能在有 token 的 CI 里执行（本地无 credentials 与环境变量）。release workflow 顺带把发版流程固定成一个可重复、带前置校验的入口，与仓库已有的 `pages.yml` 一致。
+- **证据**：`.github/workflows/release.yml`、`tests/release.test.ts`、`docs/release.md`、`README.md`、`README.zh.md`、`docs-site/src/content/pages/guide.{en,zh}.md`、GH Actions run 52313630181、crates.io `nsh-tone` 0.1.3。
 
 ## 逐项决策索引（已压缩为一行）
 

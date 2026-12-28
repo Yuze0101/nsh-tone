@@ -11,10 +11,11 @@ NSH Tone (`nsh-tone`, MIT) is the native rebuild of the Tone UI v1.3 design syst
 
 ## Install
 
-Requires an NSH `>= 0.11` app. Install `nsh-tone` from the GitHub tag:
+Requires an NSH `>= 0.11` app. Install `nsh-tone` from crates.io (the carrier crate omits the three CJK font subpaths) or from the GitHub tag (full package):
 
 ```sh
-nsh add github:Yuze0101/nsh-tone@^0.1.3
+nsh add nsh-tone@^0.1.3          # crates.io (no bundled CJK fonts)
+nsh add github:Yuze0101/nsh-tone@^0.1.3   # GitHub tag: full package
 ```
 
 Then copy `packages/tone/theme/tone.theme.json` into the app as `theme.json`, set `"theme": "theme.json"` in `nsh.json`, and merge `packages/tone/theme/tailwind.json` into `"tailwind"`. In a checkout of the repository, `node scripts/tone.mjs init my-app` writes all of this for a new or existing app:
