@@ -11,6 +11,12 @@ helper keep their own `1.0.0` / `0.1.0` tool versions.
 
 - P5 `W-18` polish is in progress; no user-facing changes yet.
 
+## [0.1.2] - 2026-12-28
+
+### Added
+
+- **Liquid pill capsule** (`useLiquidPill`, `ToneSegmentedControl`, `ToneTabs`, `ToneBottomTabBar`, `ToneFloatingDock`): the active solid-paper capsule now flies on Tone's dual-spring droplet physics (`solveLiquidPillFlight` / `liquidPillKeyframes` — independent leading/trailing edges and volume-conserving height puff), can be scrubbed sideways with a press-drag across enabled segments (live preview selection, release lands on the nearest segment), and snaps in place under reduced/instant motion. `ToneSegmentedControl` exports `LIQUID_PILL_*` physics constants; `ToneTabs` and the tab bar/dock render a liquid capsule instead of the native `Tabs` indicator on horizontal segmented lists.
+
 ## [0.1.1] - 2026-12-28
 
 ### Changed

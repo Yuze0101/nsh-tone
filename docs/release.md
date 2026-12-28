@@ -1,6 +1,6 @@
 # 发布（W-16）：版本策略、Git tag、crates.io 存根与 CHANGELOG
 
-NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（占位包名 `nsh-tone`，MIT）。本页说明版本规则、两种安装来源（Git tag / crates.io 存根 crate）、`scripts/release.mjs` 的用法和 0.1.1 的实测结果。相关：`docs/packaging.md`（nshm 清单与 `init`）、`CHANGELOG.md`、`docs/decisions.md` D-184。
+NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（占位包名 `nsh-tone`，MIT）。本页说明版本规则、两种安装来源（Git tag / crates.io 存根 crate）、`scripts/release.mjs` 的用法和 0.1.2 的实测结果。相关：`docs/packaging.md`（nshm 清单与 `init`）、`CHANGELOG.md`、`docs/decisions.md` D-184。
 
 ## 版本策略
 
@@ -15,15 +15,15 @@ NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（占位包名 `nsh
 
 ### 1. Git tag（完整包，含 CJK 字体子路径）
 
-完整包约 62 MiB 展开 / 44.1 MiB 压缩（422 文件；其中 CJK 三套字体的 base64 模块占 ~43 MiB 压缩）。发布分支 `release/nsh-tonenote` 的根就是 nshm 本身（`packages/tone` 的 `git subtree split`），tag `v0.1.1` 打在该提交上。仓库公开后（P-001 未决，仓库名/owner 仍是占位）：
+完整包约 62 MiB 展开 / 44.1 MiB 压缩（422 文件；其中 CJK 三套字体的 base64 模块占 ~43 MiB 压缩）。发布分支 `release/nsh-tonenote` 的根就是 nshm 本身（`packages/tone` 的 `git subtree split`），tag `v0.1.2` 打在该提交上。仓库公开后（P-001 未决，仓库名/owner 仍是占位）：
 
 ```sh
-nsh add github:<owner>/<repo>@^0.1.1      # 或 --tag v0.1.1 固定版本
+nsh add github:<owner>/<repo>@^0.1.2      # 或 --tag v0.1.2 固定版本
 # 或仓库仍私有时的本地路径：
 nsh add --path packages/tone
 ```
 
-nsh 会裸克隆仓库、读取 `refs/tags` 里形如版本的 tag，取 `v0.1.1` 对应的提交并 `git archive` 到 `~/.nsh/nshms/<host>/<owner>/<repo>/0.1.1/`。本地验证方式：把 `release/nsh-tonenote` 与 `v0.1.1` 推到本地裸仓（`git push <bare> refs/heads/release/nsh-tonenote:refs/heads/main refs/tags/v0.1.0:refs/tags/v0.1.0`），在临时应用里 `NSH_HOME=<tmp> nsh add file://<bare>` 即可解析 tag。
+nsh 会裸克隆仓库、读取 `refs/tags` 里形如版本的 tag，取 `v0.1.2` 对应的提交并 `git archive` 到 `~/.nsh/nshms/<host>/<owner>/<repo>/0.1.2/`。本地验证方式：把 `release/nsh-tonenote` 与 `v0.1.2` 推到本地裸仓（`git push <bare> refs/heads/release/nsh-tonenote:refs/heads/main refs/tags/v0.1.0:refs/tags/v0.1.0`），在临时应用里 `NSH_HOME=<tmp> nsh add file://<bare>` 即可解析 tag。
 
 ### 2. crates.io 存根 crate（精简包：无 CJK 字体子路径）
 
@@ -42,7 +42,7 @@ crates.io 对 `.crate` 有 **10 MiB 默认上传上限**（`crates.io` 源码 `s
 node scripts/release.mjs stage                 # 生成 dist/nsh-tone-crate/ 并打包校验
 cd dist/nsh-tone-crate && cargo publish        # 需要 cargo login 后的 token
 # 之后应用可直接：
-nsh add nsh-tone            # crates.io；或 nsh add nsh-tone@^0.1.1 固定次版本
+nsh add nsh-tone            # crates.io；或 nsh add nsh-tone@^0.1.2 固定次版本
 ```
 
 **取舍**：crates.io 版不含 MiSans / HarmonyOS Sans / OPPO Sans 三个 CJK 字体子路径（`nsh-tone/fonts/system` 与拉丁字体正常）；需要内置 CJK 字体的应用从 Git tag 或本地路径安装完整包。这是硬约束（crates.io 单包 10 MiB），不是遗漏；两者共用同一份源码与版本号。后续若要单独分发 CJK 字体，可拆成独立 nshm（各 ~12–18 MiB 压缩，也单列发布），尚未纳入本版本。
@@ -75,13 +75,13 @@ nsh add nsh-tone            # crates.io；或 nsh add nsh-tone@^0.1.1 固定次�
 
 ## 验证
 
-- `tests/release.test.ts`（见测试文件）覆盖：清单与 CHANGELOG 一致性（`parseChangelog`、`checkSource()` 无问题）、本地 tag `v0.1.1` 为附注 tag 且 `v0.1.1:nsh.json` 与 `packages/tone/nsh.json` 相同、`release/nsh-tonenote` 与 tag 同一提交、`release.mjs --version/help/unknown`、`stage --out <tmp>` 的存根内容（无 3 个 CJK export 与 6 个 CJK 文件、其余 export 文件齐全、Cargo.toml 字段、空 `src/lib.rs` 无 `native_module`）、`cargo package`（本机有 cargo 时）产出的 `.crate` ≤ 10 MiB 且解包后 nsh.json/Cargo.toml 名称版本一致、`tag --dry-run` 输出、篡改 `dist` 场景等。
-- 手工实测：完整包 `cargo package` 44.1 MiB（超限）；存根 crate 1.78 MiB（415 文件）；`git subtree split` 之后以本地裸仓 + `nsh add file://…` 安装 `v0.1.1` 成功（解析为 `nsh-tone 0.1.1`，导出全部 12 个子路径），在临时应用里 `nsh check` + `nsh test` 通过；把存根 crate 解包目录 `nsh add --path` 进临时应用同样 `nsh check` + `nsh test` 通过（仅 9 个子路径，无 CJK 字体导出）。
+- `tests/release.test.ts`（见测试文件）覆盖：清单与 CHANGELOG 一致性（`parseChangelog`、`checkSource()` 无问题）、本地 tag `v0.1.2` 为附注 tag 且 `v0.1.2:nsh.json` 与 `packages/tone/nsh.json` 相同、`release/nsh-tonenote` 与 tag 同一提交、`release.mjs --version/help/unknown`、`stage --out <tmp>` 的存根内容（无 3 个 CJK export 与 6 个 CJK 文件、其余 export 文件齐全、Cargo.toml 字段、空 `src/lib.rs` 无 `native_module`）、`cargo package`（本机有 cargo 时）产出的 `.crate` ≤ 10 MiB 且解包后 nsh.json/Cargo.toml 名称版本一致、`tag --dry-run` 输出、篡改 `dist` 场景等。
+- 手工实测：完整包 `cargo package` 44.1 MiB（超限）；存根 crate 1.78 MiB（415 文件）；`git subtree split` 之后以本地裸仓 + `nsh add file://…` 安装 `v0.1.2` 成功（解析为 `nsh-tone 0.1.1`，导出全部 12 个子路径），在临时应用里 `nsh check` + `nsh test` 通过；把存根 crate 解包目录 `nsh add --path` 进临时应用同样 `nsh check` + `nsh test` 通过（仅 9 个子路径，无 CJK 字体导出）。
 - **装成 nshm 后才发现的问题（已修，`4776828`）**：`src/genui/channels/email.ts` 原来从 `../../../../../theme/schema/palettes.ts` 取邮件调色板——相对 import 越出 `packages/tone/` 包目录。在 monorepo 里 `nsh check` 正常（路径正好解析回仓库 `theme/schema`），但 nshm 装到 `~/.nsh/nshms` 后包外文件不存在，`nsh check` 报 TS2307 `Cannot find module '../../../../../theme/schema/palettes.ts'`。修法：`scripts/build-theme.ts` 新增第 10 个生成文件 `packages/tone/src/generated/email-palettes.ts`（从 `theme/schema/palettes.ts` 取 sand 画布 light/dark、`TONE_DEFAULT_ACCENT_SCHEMA` light/dark、`TONE_STATUS_SCHEMA`，并生成自带的类型声明，无 import），`email.ts` 改为 `import ... from "../../generated/email-palettes.ts"`。`release.mjs check` 与 `tests/release.test.ts` 现在守卫「包内无越界相对 import」。
 - `node scripts/tone.mjs audit` 对新增脚本 0 违规。
 
 ## 证据
 
 - `CHANGELOG.md`、`scripts/release.mjs`、`docs/release.md`
-- 本地附注 tag `v0.1.1` 与分支 `release/nsh-tonenote`（`git tag -l` / `git show v0.1.1:nsh.json`；均未推送；`v0.1.0` 保留指向首个发布提交 d6f33fb）
+- 本地附注 tag `v0.1.2` 与分支 `release/nsh-tonenote`（`git tag -l` / `git show v0.1.2:nsh.json`；均未推送；`v0.1.0` 保留指向首个发布提交 d6f33fb）
 - `tests/release.test.ts`、`docs/registry/workstreams.tsv`（W-16 行）、`docs/decisions.md`（D-184）

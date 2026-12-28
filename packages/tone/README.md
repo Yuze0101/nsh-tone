@@ -107,7 +107,7 @@ embedded WOFF2 base64 + runtime `registerFont` (D-020).
 
 ## Packaging and init (W-11)
 
-- Manifest: `nsh.json` version `0.1.1`, `nsh: ">=0.11"`; subpaths `nsh-tone/icons`
+- Manifest: `nsh.json` version `0.1.2`, `nsh: ">=0.11"`; subpaths `nsh-tone/icons`
   (real: `ToneIcon` + icon data), `nsh-tone/blocks` (reserved empty module; the
   10 full-page Blocks are cut from scope by user decision), `nsh-tone/charts`
   (real: chart foundation + chart components), `nsh-tone/genui` (W-14 core runtime,
