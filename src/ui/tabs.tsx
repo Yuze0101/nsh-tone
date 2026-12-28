@@ -2,10 +2,11 @@
  * ToneTabs — Tone UI's tabs on `nsh/base` `Tabs` and `Tab`.
  *
  * A declarative tab list with two looks: `segmented` (recessed track with a
- * raised thumb traveling behind the selected tab) and `underline` (hairline
- * track with a 2pt ink bar on the selected tab). Controlled or internal
- * value, optional leading icons, disabled tabs, horizontal or vertical
- * orientation, and optional panel content rendered for the active tab.
+ * raised thumb on a liquid droplet flight behind the selected tab, draggable
+ * across enabled tabs) and `underline` (hairline track with a 2pt ink bar on
+ * the selected tab). Controlled or internal value, optional leading icons,
+ * disabled tabs, horizontal or vertical orientation, and optional panel
+ * content rendered for the active tab.
  */
 import { signal, Text, View, type JSX, type ViewStyle } from "nsh";
 import { Tab, Tabs } from "nsh/base";
@@ -17,9 +18,11 @@ import {
   tabsListStyle,
   toneColor,
   underlineTabsListStyle,
+  useLookAxis,
   type Live,
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
+import { useLiquidPill } from "./liquid-pill";
 
 export interface ToneTabItem {
   id: string;
@@ -75,18 +78,23 @@ export function ToneTabs(props: ToneTabsProps) {
     props.onValueChange?.(id);
   };
 
-  const listStyle = (): ViewStyle => {
-    const base = variant() === "underline" ? underlineTabsListStyle(orientation()) : tabsListStyle();
-    const vertical = orientation() === "vertical" && variant() === "segmented";
-    return {
-      ...base,
-      ...(vertical ? { flexDirection: "column", alignItems: "stretch" } : {}),
-      ...(read(props.style) ?? {}),
-    };
-  };
+  const axis = useLookAxis();
+  const reducedMotion = () => axis.motion.state().reduced;
+  const liquid = (): boolean =>
+    variant() === "segmented" && orientation() === "horizontal" && !reducedMotion() && props.indicatorStyle === undefined;
+
+  const liquidPill = useLiquidPill<string>({
+    active: () => value(),
+    items: () => props.items.map((item) => ({ value: item.id, disabled: item.disabled })),
+    enabled: () => true,
+    motion: () => !reducedMotion(),
+    onScrub: (id) => select(id),
+    pillStyle: () => tabsIndicatorStyle(),
+    testID: () => (props.testID ? `${props.testID}-pill` : undefined),
+  });
 
   const indicator = (): ViewStyle => ({
-    ...(variant() === "underline" ? {} : tabsIndicatorStyle()),
+    ...(variant() === "underline" || liquid() ? {} : tabsIndicatorStyle()),
     ...(props.indicatorStyle ?? {}),
   });
   const indicatorClass = () =>
@@ -96,7 +104,64 @@ export function ToneTabs(props: ToneTabsProps) {
         : "bottom-0 h-0.5 rounded-full bg-foreground"
       : undefined;
 
+  // Segmented horizontal tabs with full motion host the list chrome on `Tabs` and the row + drag surface in an inner View (Tabs forwards no pan props).
+  const listChromeStyle = (): ViewStyle => {
+    const base: ViewStyle =
+      variant() === "underline" ? underlineTabsListStyle(orientation()) : tabsListStyle();
+    if (!liquid()) {
+      const vertical = orientation() === "vertical" && variant() === "segmented";
+      return {
+        ...base,
+        ...(vertical ? { flexDirection: "column", alignItems: "stretch" } : {}),
+        ...(read(props.style) ?? {}),
+      };
+    }
+    const { flexDirection: _fd, alignItems: _ai, gap: _gap, ...chrome } = base;
+    return { ...chrome, position: "relative", ...(read(props.style) ?? {}) };
+  };
+  const listRowStyle = (): ViewStyle => ({
+    position: "relative",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: tabsListStyle().gap,
+  });
+
   const activeItem = () => props.items.find((item) => item.id === value());
+
+  const tabNodes = (): JSX.Element => (
+    <>
+      {props.items.map((item) => {
+        const selected = value() === item.id;
+        const look = tabLook({ selected, disabled: () => !!item.disabled, underline: variant() === "underline" });
+        return (
+          <Tab
+            testID={props.testID ? `${props.testID}-tab-${item.id}` : undefined}
+            selected={selected}
+            disabled={item.disabled}
+            onPress={() => select(item.id)}
+            onLayout={liquid() ? (e) => liquidPill.onItemLayout(item.id, e.bounds) : undefined}
+            class={look.class}
+            style={look.style}
+            hoverStyle={look.hoverStyle}
+            activeStyle={look.activeStyle}
+            selectedStyle={look.selectedStyle}
+            focusVisibleStyle={look.focusVisibleStyle}
+            disabledStyle={look.disabledStyle}
+            hitSlop={look.hitSlop}
+          >
+            {item.icon ? (
+              <ToneIcon
+                name={item.icon}
+                size={14}
+                tint={toneColor(item.disabled ? "tone-ink-disabled" : selected ? "tone-ink" : "tone-ink-muted")}
+              />
+            ) : null}
+            <Text style={tabLabelStyle({ selected, disabled: () => !!item.disabled })}>{item.label}</Text>
+          </Tab>
+        );
+      })}
+    </>
+  );
 
   return (
     <View style={{ gap: 10 }}>
@@ -104,41 +169,25 @@ export function ToneTabs(props: ToneTabsProps) {
         testID={props.testID}
         orientation={orientation()}
         accessibilityLabel={props.accessibilityLabel}
-        style={listStyle()}
+        style={listChromeStyle()}
         class={props.class}
         indicatorClass={indicatorClass()}
         indicatorStyle={indicator()}
       >
         {() =>
-          props.items.map((item) => {
-            const selected = value() === item.id;
-            const look = tabLook({ selected, disabled: () => !!item.disabled, underline: variant() === "underline" });
-            return (
-              <Tab
-                testID={props.testID ? `${props.testID}-tab-${item.id}` : undefined}
-                selected={selected}
-                disabled={item.disabled}
-                onPress={() => select(item.id)}
-                class={look.class}
-                style={look.style}
-                hoverStyle={look.hoverStyle}
-                activeStyle={look.activeStyle}
-                selectedStyle={look.selectedStyle}
-                focusVisibleStyle={look.focusVisibleStyle}
-                disabledStyle={look.disabledStyle}
-                hitSlop={look.hitSlop}
-              >
-                {item.icon ? (
-                  <ToneIcon
-                    name={item.icon}
-                    size={14}
-                    tint={toneColor(item.disabled ? "tone-ink-disabled" : selected ? "tone-ink" : "tone-ink-muted")}
-                  />
-                ) : null}
-                <Text style={tabLabelStyle({ selected, disabled: () => !!item.disabled })}>{item.label}</Text>
-              </Tab>
-            );
-          })
+          liquid() ? (
+            <View
+              ref={liquidPill.rowRef}
+              {...liquidPill.panHandlers}
+              panActivation={liquidPill.panActivation}
+              style={listRowStyle()}
+            >
+              {liquidPill.pill()}
+              {tabNodes()}
+            </View>
+          ) : (
+            tabNodes()
+          )
         }
       </Tabs>
       {activeItem()?.content !== undefined ? (

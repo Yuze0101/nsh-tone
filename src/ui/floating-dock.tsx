@@ -46,6 +46,7 @@
  */
 import { cleanup, effect, keymap, signal, Text, untracked, View, windowSize, type InputRef, type JSX, type KeyEvent, type ViewStyle } from "nsh";
 import { Button, Input, Tab, Tabs, Tooltip } from "nsh/base";
+import { useLiquidPill } from "./liquid-pill";
 import {
   FLOATING_DOCK_ICON_SIZE,
   FLOATING_DOCK_ICON_SLOT,
@@ -307,6 +308,16 @@ export function ToneFloatingDock(props: ToneFloatingDockProps): JSX.Element {
     if (id !== props.activeId) props.onChange(id);
   };
 
+  const liquidPill = useLiquidPill<string>({
+    active: () => props.activeId,
+    items: () => props.items.map((item) => ({ value: item.id, disabled: item.disabled })),
+    enabled: () => true,
+    motion: () => look.pillMotion,
+    onScrub: (id) => select(id),
+    pillStyle: () => look.pillStyle,
+    testID: () => base("pill"),
+  });
+
   const itemState = (item: ToneFloatingDockItem): FloatingDockItemState => ({
     active: item.id === props.activeId,
     disabled: !!item.disabled,
@@ -464,14 +475,22 @@ export function ToneFloatingDock(props: ToneFloatingDockProps): JSX.Element {
       style={look.wrapStyle}
     >
       <View testID={base("nav")} role="navigation" accessibilityLabel={look.label} style={look.navStyle}>
+        <View
+          style={{ position: "relative", flexDirection: "row", alignItems: "center" }}
+          ref={liquidPill.rowRef}
+          {...liquidPill.panHandlers}
+          panActivation={liquidPill.panActivation}
+        >
         <Tabs
           testID={base("tabs")}
           orientation="horizontal"
           accessibilityLabel={props.ariaLabel !== undefined && props.ariaLabel !== null ? props.ariaLabel : undefined}
-          indicatorStyle={look.pillStyle}
           style={look.listStyle}
         >
-          {props.items.map((item) => {
+          {() => (
+            <>
+              {liquidPill.pill()}
+              {props.items.map((item) => {
             const st = itemState(item);
             return (
               <Tab
@@ -481,6 +500,7 @@ export function ToneFloatingDock(props: ToneFloatingDockProps): JSX.Element {
                 accessibilityLabel={!look.showLabels ? item.label : undefined}
                 tooltip={!look.showLabels ? tooltipFor(item) : undefined}
                 onPress={() => select(item.id)}
+                onLayout={(e) => liquidPill.onItemLayout(item.id, e.bounds)}
                 style={look.itemStyle(st)}
                 hoverStyle={look.itemHoverStyle(st)}
                 focusVisibleStyle={look.focusVisibleStyle}
@@ -500,7 +520,10 @@ export function ToneFloatingDock(props: ToneFloatingDockProps): JSX.Element {
               </Tab>
             );
           })}
+            </>
+          )}
         </Tabs>
+        </View>
       </View>
       {props.searchable ? searchCapsule() : null}
       {props.trailingAction}
