@@ -10,8 +10,7 @@ group: core
 `ToneStickyActionBar` 是 Tone 面向电商、预订与详情页的移动端底部操作栏，在 NSH
 上由 **View/Text + ToneIcon + ToneButton + `Overlay`** 组合（bucket B）。
 
-**表面**：`glassSurfaceLook("bar")` 表面 —— bar glass 填充、背景模糊（18px、
-140% 饱和）、bar 阴影；顶部 1pt `tone-rail` 细线，上内边距 8pt，左右
+**表面**：`glassSurfaceLook("bar")` 表面 —— 清晰的实底铬条纸面（`tone-bg` 填充，浅色 `#ffffff` / 深色 `#0a0a0b`）、bar 细线阴影；顶部 1pt `tone-rail` 细线，上内边距 8pt，左右
 `max(14pt, safe-*)`、底部 `max(10pt, safe-bottom)`，直角占满全宽。内容位于
 最大 672pt（`max-w-2xl`）的居中列，行布局、`space-between`、间距 10pt。
 
@@ -151,7 +150,7 @@ boolean; disabled?: boolean; variant?: "primary" | "secondary" | "accent" |
 - **悬停**：图标按钮使用 `tone-bg-hover`；bar 自身悬停不变。
 - **RTL**：`rtl` 设置 `direction: "rtl"`，左侧组移到右侧、操作区移到左侧，
   角标镜像到左侧角。
-- **深浅色**：bar `#ffffffd6` → `#0a0a0bd1`（bar glass 透明度 0.84 / 0.82）、
+- **深浅色**：bar `#ffffffff` → `#0a0a0bff`（`tone-bg`）、
   顶部 rail `#09090b11` → `#ffffff14`、bar 阴影 `#09090b0a` → `#ffffff0f`；
   图标标签 secondary `#323236ff` → `#d4d4d8ff`、激活 accent ink
   `#09090bff` → `#fafafaff`；悬停 `#09090b0a` → `#ffffff11`；角标底色
@@ -184,7 +183,7 @@ boolean; disabled?: boolean; variant?: "primary" | "secondary" | "accent" |
 - RTL 预览（332pt bar 内容 310）：左侧组 x=653 宽 44，操作区 x=387 宽 256，
   角标 x=659（16×16），激活 Save 的 `pressed` 为 true。
 - 区域名称：默认 "Sticky action bar"；zh-CN「底部操作栏」；显式
-  `accessibilityLabel="Continue bar"` 覆盖。深色根 `#0a0a0bd1`、rail
+  `accessibilityLabel="Continue bar"` 覆盖。深色根 `#0a0a0bff`、rail
   `#ffffff14`、阴影 `#ffffff0f`、标签 `#d4d4d8ff` / 激活 `#fafafaff`、悬停
   `#ffffff11`、角标 `#fafafaff`/`#0a0a0bff`、accent `#fafafaff`、
   destructive `#c6292eff`。
@@ -198,9 +197,8 @@ boolean; disabled?: boolean; variant?: "primary" | "secondary" | "accent" |
   `position: fixed`）。sticky 使用 NSH `position: "sticky"` 样式，static 为
   relative。
 - **Bar 表面**：NSH 将 `.tone-glass-bar` 映射为 `glassSurfaceLook("bar")`
-  （bar glass 填充亮 0.84 / 暗 0.82、18px 模糊 + 140% 饱和、bar 阴影）并叠加
-  1pt `tone-rail` 顶线；Tone CSS 同时带不透明纸面覆盖与 `data-tone-glass-*`
-  标记，NSH 不输出（无 glass provider 栈）。
+  （实底 `tone-bg` 铬条纸面、`barShadow`、无背景模糊）并叠加 1pt `tone-rail`
+  顶线；Tone CSS 同时带 `data-tone-glass-*` 标记，NSH 不输出（无 glass provider 栈）。
 - **图标**：Tone 接收 `React.ReactNode`；NSH 接受内置 Lucide 名称（17pt
   ToneIcon、1.5 线宽、按激活态着色）或自定义 JSX。自定义 JSX 在 NSH 中不会
   继承激活/secondary 包装颜色，请自行传入 tint（或使用名称）。角标沿用相同

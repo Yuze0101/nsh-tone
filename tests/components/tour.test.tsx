@@ -363,8 +363,8 @@ test("ToneTour renders the spotlight, glass card, dots, buttons and placement st
   const card = app.layout("id:tour-main-card")!;
   expect(card.width).toBe(340);
   const cardStyle = app.viewStyle("id:tour-main-card")!;
-  expect(cardStyle.backgroundColor).toBe("#ffffffe0");
-  expect(cardStyle.borderColors?.[0]).toBe("#09090b14");
+  expect(cardStyle.backgroundColor).toBe("#ffffffff");
+  expect(cardStyle.borderColors?.[0]).toBe("#e8e8ebff");
   expect(cardStyle.cornerRadii).toEqual([22, 22, 22, 22]);
   expect(cardStyle.boxShadow).toBeDefined();
   const boxBottom = spotlight.y + spotlight.height;
@@ -615,8 +615,8 @@ test("ToneTour follows the dark palette and reduced-motion clamp on a narrow vie
   expect(card.x).toBeGreaterThanOrEqual(15);
   expect(card.x + card.width).toBeLessThanOrEqual(360 - 15);
   const cardStyle = app.viewStyle("id:tour-main-card")!;
-  expect(cardStyle.backgroundColor).toBe("#18181be6");
-  expect(cardStyle.borderColors?.[0]).toBe("#ffffff24");
+  expect(cardStyle.backgroundColor).toBe("#1d1d20ff");
+  expect(cardStyle.borderColors?.[0]).toBe("#3f3f44ff");
   expect(cardStyle.cornerRadii).toEqual([22, 22, 22, 22]);
   expect(app.spanStyle("id:tour-main-title >> text:Welcome to the tour >> nth=0")!.color).toBe("#fafafaff");
   expect(

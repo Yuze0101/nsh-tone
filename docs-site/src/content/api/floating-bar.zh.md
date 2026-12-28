@@ -9,8 +9,9 @@ group: core
 
 `ToneFloatingBar` 是 Tone 的底部选择/操作坞，在 NSH 上以 **View +
 `LayoutAnimation` + `keymap`** 组合实现。它是一枚 `floating` 玻璃药丸表面
-（`glassSurfaceLook("floating")`：floating 背景、细边、四层纸面阴影与
-backdrop 模糊），内含可选的主色计数药丸（20pt 高、最小 20pt 宽、12pt/600
+（`glassSurfaceLook("floating")`：实底 `popover` 纸面——浅色 `#ffffff` /
+深色 `#1d1d20`——1pt `tone-border` / `tone-border-strong` 边与两层 `shadowPopover`），
+内含可选的主色计数药丸（20pt 高、最小 20pt 宽、12pt/600
 等宽数字）、计数旁 13pt/500 的支持文案、调用方传入的操作按钮行，以及可选的
 24pt 幽灵清除钮。条宽按内容收缩（`width: "fit-content"`），超过视口宽 −32pt
 时自动换行，所有子项间距 8pt。
@@ -83,7 +84,7 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // "fixed" 的运行�
   - `position`：解析后的 `"inline" | "fixed"`；`isFixed`：布尔值，UI 用来选择 `Overlay` 分支（不需要比较字符串字面量）；
   - `FLOATING_BAR_FIXED`：`"fixed"` 的运行时常量；
   - `enterDurationMs` / `exitDurationMs`：当前动态设置下的入场 / 出场时长（full：弹簧 240 / 退出 120；reduced：120 / 120；instant：0 / 0）；
-  - `barStyle`：`glassSurfaceLook("floating")`（floating 背景、边、`backdropFilter`、多层阴影与渐变填充）+ `width: "fit-content"`、行向换行、居中对齐、gap 8、水平 12 / 垂直 6 内边距、1pt 边、9999 药丸圆角、`maxWidth = 窗口宽 − 32`、合并 `style`；
+  - `barStyle`：`glassSurfaceLook("floating")`（实底 popover 纸面、1pt 边、`shadowPopover`）+ `width: "fit-content"`、行向换行、居中对齐、gap 8、水平 12 / 垂直 6 内边距、1pt 边、9999 药丸圆角、`maxWidth = 窗口宽 − 32`、合并 `style`；
   - `dockStyle`：`Overlay` 层样式——`left/right/bottom: 0`、`alignItems: "center"`、`paddingBottom = max(bottomOffset + 安全区底部, 16 + 软键盘高度)`、水平 16 内边距、`pointerEvents: "box-none"`；
   - `countGroupStyle`（行、居中、gap 6、右内边距 4）、`countPillStyle`（高 20、minWidth 20、水平 6、9999 圆角、`tone-primary` 底）、`countTextStyle`（`text.xs` 12pt、600、`tone-ink-on-primary`、等宽数字）；
   - `labelStyle`（`text.sm` 13pt、500、`tone-ink`）、`contentStyle`（行、居中、可换行、gap 8）、`clearStyle`（24×24、最小宽 24、无水平内边距、9999 圆角）；
@@ -91,9 +92,12 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // "fixed" 的运行�
 
 ## 行为、运动与无障碍
 
-- **表面**：`glassSurfaceLook("floating")` 使用 `tone-glass-floating-bg` /
-  `tone-glass-floating-border`、floating 阴影（specular 顶边 + 外圈高光 + 大范围
-  环境阴影 + 近景阴影）与 `backdropFilter` 模糊/饱和；深浅色跟随主题 token。
+- **表面**：`glassSurfaceLook("floating")` 是 Tone 实底优先的 `.tone-glass-floating`
+  纸面：`popover` 底（浅 `#ffffff` / 深 `#1d1d20`）、1pt `tone-border`（深色
+  `tone-border-strong`）与 `shadowPopover`（浅色 `0 2px 6px -1px rgba(9,9,11,0.05),
+  0 12px 28px -8px rgba(9,9,11,0.11)`；深色 `0 12px 32px -8px rgba(0,0,0,0.56),
+  0 4px 10px -2px rgba(0,0,0,0.34)`），任何平台都不输出渐变填充与 `backdropFilter`；
+  已冻结的 `tone-glass-floating-*` 模糊 token 不参与绘制。
 - **计数与文案**：`count !== undefined` 时渲染计数组（主色药丸 + 可选 `label`）；
   数字使用 tabular-nums 避免宽度抖动。`count` 变化时在下一帧前
   `LayoutAnimation.configureNext`（update 为物理弹簧 520/38/0.9；create 160ms /
@@ -124,9 +128,9 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // "fixed" 的运行�
 ## 测量（900pt 桌面、平台 linux、浅色）
 
 - 基础行内条（count 3、`selected`、Archive + Tag、清除钮）：287×42，位于
-  (20, 130)；表面底 `#ffffffe0`、边 `#09090b14`、圆角 9999；阴影四层
-  （`0 1px 0 #ffffffb8` 内、`0 0 0 1px #ffffff47` 内、`0 18px 42px -10px
-  #09090b1f`、`0 3px 8px -2px #09090b0d`）。计数药丸 20×20 位于 (33, 141)，底
+  (20, 130)；表面底 `#ffffffff`、边 `#e8e8ebff`、圆角 9999；阴影两层
+  （`0 2px 6px -1px #09090b0d`、`0 12px 28px -8px #09090b1c`）。
+  计数药丸 20×20 位于 (33, 141)，底
   `#09090bff`、圆角 9999；数字 12pt/600 `#ffffffff`；文案 58×15（13pt/500
   `#09090bff`）位于 x=59；操作行 133×28 位于 x=129；清除钮 24×24 位于 x=270。
 - 无计数条（仅 Retry）：88×42；计数组、文案与清除钮都不渲染。
@@ -142,7 +146,7 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // "fixed" 的运行�
 - 计数 9 → 10：药丸宽 20 → 26，整条宽由 287 级增宽。
 - 窄屏（390pt）：多操作条换行为 357×70，内容行 331×28 落到第二行；固定条
   127×42 位于 (132, 638)（中心 195.5、底边 680 = 700 − 20），包裹层 390×42。
-- 深色：条底 `#18181be6`、边 `#ffffff24`；计数药丸 `#fafafaff`；数字
+- 深色：条底 `#1d1d20ff`、边 `#3f3f44ff`；计数药丸 `#fafafaff`；数字
   `#0a0a0bff`；文案 `#fafafaff`；切回浅色 token 实时恢复。
 
 ## 与 Tone 的差异
@@ -166,9 +170,9 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // "fixed" 的运行�
   解绑；不查询其它模态栈，嵌套模态下可能同时响应，可按需用 `dismissOnEscape`
   关闭该行为。
 - **玻璃表面**：Tone 以 `data-tone-glass-*` + `.tone-glass-floating` 类实现；
-  NSH Tone 直接使用 `glassSurfaceLook("floating")` token（solid-first 的
-  floating 背景/边、模糊与阴影），不输出任何 `data-*` 属性；不支持 backdrop
-  模糊的平台会退化为不透明/半透明浮层背景，颜色与圆角不变。
+  NSH Tone 以 `glassSurfaceLook("floating")` 展开同一套实底优先配方（`popover`
+  底、1pt `tone-border` / 深色 `tone-border-strong`、`shadowPopover`），不输出任何
+  `data-*` 属性。表面本身即不透明纸面，无背景滤镜平台（Linux、终端、GPUI）渲染结果一致。
 - **内容包裹**：Tone 的 `children` 直接参与外层 flex 换行；NSH Tone 把
   `children` 放进带 gap 8 的可换行内容行，外层间距仍为 8，视觉一致并多出
   `-content` 测试 ID。

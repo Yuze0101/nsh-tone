@@ -26,15 +26,13 @@ test("ToneLightbox renders the always-dark fullscreen viewer, header, stage, cap
   const counter = app.layout("id:lb-gallery-counter")!;
   expect(counter).toMatchObject({ x: 16, y: 21, width: 58, height: 22 });
   const counterStyle = app.viewStyle("id:lb-gallery-counter")!;
-  expect(counterStyle.backgroundColor).toBe("#18181be6");
+  expect(counterStyle.backgroundColor).toBe("#1d1d20ff");
   expect(counterStyle.cornerRadii).toEqual([9999, 9999, 9999, 9999]);
   expect(counterStyle.borderWidths).toEqual([1, 1, 1, 1]);
-  expect(counterStyle.borderColors?.[0]).toBe("#ffffff24");
+  expect(counterStyle.borderColors?.[0]).toBe("#3f3f44ff");
   expect(counterStyle.boxShadow).toEqual([
-    { x: 0, y: 1, blur: 0, spread: 0, color: "#ffffff1a", inset: true },
-    { x: 0, y: 0, blur: 0, spread: 1, color: "#ffffff0d", inset: true },
-    { x: 0, y: 18, blur: 44, spread: -10, color: "#0000007a", inset: false },
-    { x: 0, y: 4, blur: 12, spread: -2, color: "#00000047", inset: false },
+    { x: 0, y: 12, blur: 32, spread: -8, color: "#0000008f", inset: false },
+    { x: 0, y: 4, blur: 10, spread: -2, color: "#00000057", inset: false },
   ]);
   expect(app.accessibility("id:lb-gallery-counter")!.name).toBe("1 / 4");
   expect(app.layout("id:lb-gallery-title")).toMatchObject({ x: 84, y: 16, width: 136, height: 17 });
@@ -52,9 +50,9 @@ test("ToneLightbox renders the always-dark fullscreen viewer, header, stage, cap
   const close = app.layout("id:lb-gallery-close")!;
   expect(close).toMatchObject({ x: 848, y: 14, width: 36, height: 36 });
   const closeStyle = app.viewStyle("id:lb-gallery-close")!;
-  expect(closeStyle.backgroundColor).toBe("#18181be6");
+  expect(closeStyle.backgroundColor).toBe("#1d1d20ff");
   expect(closeStyle.cornerRadii).toEqual([18, 18, 18, 18]);
-  expect(closeStyle.borderColors?.[0]).toBe("#ffffff24");
+  expect(closeStyle.borderColors?.[0]).toBe("#3f3f44ff");
   expect(app.accessibility("id:lb-gallery-close")).toMatchObject({
     role: "button",
     label: "Close lightbox",
@@ -67,7 +65,7 @@ test("ToneLightbox renders the always-dark fullscreen viewer, header, stage, cap
   expect(prev).toMatchObject({ x: 20, y: 268, width: 40, height: 40 });
   expect(next).toMatchObject({ x: 840, y: 268, width: 40, height: 40 });
   expect(app.viewStyle("id:lb-gallery-prev")!.cornerRadii).toEqual([20, 20, 20, 20]);
-  expect(app.viewStyle("id:lb-gallery-prev")!.backgroundColor).toBe("#18181be6");
+  expect(app.viewStyle("id:lb-gallery-prev")!.backgroundColor).toBe("#1d1d20ff");
   expect(app.accessibility("id:lb-gallery-prev")).toMatchObject({ label: "Previous image" });
   expect(app.accessibility("id:lb-gallery-next")).toMatchObject({ label: "Next image" });
   expect(app.layout("id:lb-gallery-frame")).toMatchObject({ x: 290, y: 188, width: 320, height: 200 });
@@ -91,9 +89,9 @@ test("ToneLightbox renders the always-dark fullscreen viewer, header, stage, cap
   expect(app.layout("id:lb-gallery-footer")).toMatchObject({ x: 0, y: 518, width: 900, height: 132 });
   expect(app.layout("id:lb-gallery-toolbar")).toMatchObject({ x: 280, y: 526, width: 340, height: 50 });
   const toolbarStyle = app.viewStyle("id:lb-gallery-toolbar")!;
-  expect(toolbarStyle.backgroundColor).toBe("#18181be6");
+  expect(toolbarStyle.backgroundColor).toBe("#1d1d20ff");
   expect(toolbarStyle.cornerRadii).toEqual([9999, 9999, 9999, 9999]);
-  expect(toolbarStyle.borderColors?.[0]).toBe("#ffffff24");
+  expect(toolbarStyle.borderColors?.[0]).toBe("#3f3f44ff");
   expect(app.accessibility("id:lb-gallery-toolbar")).toMatchObject({
     role: "toolbar",
     label: "Image controls",
@@ -504,8 +502,8 @@ test("ToneLightbox stays dark in either app scheme and reports downloads", async
   await app.press("id:open-gallery");
   await app.wait(100);
   expect(app.viewStyle("id:lb-gallery-root")!.backgroundColor).toBe("#0a0a0beb");
-  expect(app.viewStyle("id:lb-gallery-close")!.backgroundColor).toBe("#18181be6");
-  expect(app.viewStyle("id:lb-gallery-toolbar")!.backgroundColor).toBe("#18181be6");
+  expect(app.viewStyle("id:lb-gallery-close")!.backgroundColor).toBe("#1d1d20ff");
+  expect(app.viewStyle("id:lb-gallery-toolbar")!.backgroundColor).toBe("#1d1d20ff");
   expect(app.spanStyle("id:lb-gallery-title >> text:Desert dunes >> nth=0")).toMatchObject({
     color: "#fafafaff",
   });

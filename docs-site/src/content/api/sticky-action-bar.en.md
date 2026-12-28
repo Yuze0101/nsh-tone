@@ -11,8 +11,8 @@ group: core
 and detail pages, composed on NSH from **View/Text + ToneIcon + ToneButton +
 `Overlay`** (bucket B).
 
-**Surface**: a `glassSurfaceLook("bar")` bar — bar glass fill, backdrop blur
-(18px, 140% saturate), bar shadow — with a 1pt `tone-rail` top hairline, 8pt
+**Surface**: a `glassSurfaceLook("bar")` bar — crisp solid chrome paper
+(`tone-bg` fill, `#ffffff` light / `#0a0a0b` dark), bar hairline shadow — with a 1pt `tone-rail` top hairline, 8pt
 top padding, start/end `max(14pt, safe-*)` and bottom `max(10pt, safe-bottom)`
 padding, square corners and full width. Content sits in a centered column
 capped at 672pt (`max-w-2xl`), laid out as a row with `space-between` and a
@@ -168,9 +168,9 @@ Test id suffixes: `-overlay` (fixed), `-inner`, `-row`, `-leading`,
   change on hover.
 - **RTL**: `rtl` sets `direction: "rtl"` so leading moves right and actions
   left, and mirrors the badge to the left corner.
-- **Light/dark**: bar `#ffffffd6` → `#0a0a0bd1` (bar glass 0.84 / 0.82
-  alpha), top rail `#09090b11` → `#ffffff14`, bar shadow `#09090b0a` →
-  `#ffffff0f`; icon label secondary `#323236ff` → `#d4d4d8ff`, active accent
+- **Light/dark**: bar `#ffffffff` → `#0a0a0bff` (`tone-bg`), top rail
+  `#09090b11` → `#ffffff14`, bar shadow `#09090b0a` → `#ffffff0f`; icon label
+  secondary `#323236ff` → `#d4d4d8ff`, active accent
   ink `#09090bff` → `#fafafaff`; hover `#09090b0a` → `#ffffff11`; badge fill
   `#09090bff` → `#fafafaff`, badge text `#ffffffff` → `#0a0a0bff`; primary
   CTA `#09090bff` → `#fafafaff`; accent variant `#09090bff` → `#fafafaff`;
@@ -204,7 +204,7 @@ Test id suffixes: `-overlay` (fixed), `-inner`, `-row`, `-leading`,
 - RTL preview (332pt bar content 310): leading group x=653 width 44, actions
   x=387 width 256, badge x=659 (16×16), pressed state true for active Save.
 - Region labels: default "Sticky action bar"; zh-CN "底部操作栏"; explicit
-  `accessibilityLabel="Continue bar"` overrides. Dark root `#0a0a0bd1`, rail
+  `accessibilityLabel="Continue bar"` overrides. Dark root `#0a0a0bff`, rail
   `#ffffff14`, shadow `#ffffff0f`, labels `#d4d4d8ff` / active `#fafafaff`,
   hover `#ffffff11`, badges `#fafafaff`/`#0a0a0bff`, accent `#fafafaff`,
   destructive `#c6292eff`.
@@ -218,10 +218,9 @@ Test id suffixes: `-overlay` (fixed), `-inner`, `-row`, `-leading`,
   `keyboardFrame().height` (TONE-021 disallows `position: fixed`). Sticky uses
   NSH's `position: "sticky"` style, static is relative.
 - **Bar surface**: NSH maps `.tone-glass-bar` to `glassSurfaceLook("bar")`
-  (bar glass fill rgba 0.84 light / 0.82 dark, 18px blur with 140% saturate,
-  bar shadow) plus the 1pt `tone-rail` top hairline; Tone's CSS also carries
-  an opaque paper override and `data-tone-glass-*` markers, which NSH does
-  not emit (no glass provider stack).
+  (solid `tone-bg` chrome paper, `barShadow`, no backdrop blur) plus the 1pt
+  `tone-rail` top hairline; Tone's CSS also carries `data-tone-glass-*`
+  markers, which NSH does not emit (no glass provider stack).
 - **Icons**: Tone takes `React.ReactNode`; NSH accepts a bundled Lucide name
   (17pt ToneIcon with 1.5 stroke, active tint) or custom JSX. Custom JSX does
   not inherit the active/secondary wrapper color in NSH, so pass a tint (or

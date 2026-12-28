@@ -148,10 +148,10 @@ test("TonePromptComposer opens slash and mention menus, inserts selections and h
   expect(app.layout("id:pc-main-menu-option-0")).toMatchObject({ x: 42, y: 190, width: 476, height: 31 });
   expect(app.shows("id:pc-main-menu-option-1")).toBe(false);
   const menuStyle = app.viewStyle("id:pc-main-menu")!;
-  expect(menuStyle.backgroundColor).toBe("#ffffffe0");
+  expect(menuStyle.backgroundColor).toBe("#ffffffff");
   expect(menuStyle.cornerRadii).toEqual([16, 16, 16, 16]);
   expect(menuStyle.borderWidths).toEqual([1, 1, 1, 1]);
-  expect(menuStyle.borderColors![0]).toBe("#09090b14");
+  expect(menuStyle.borderColors![0]).toBe("#e8e8ebff");
   expect(app.layout("id:pc-main-menu")).toMatchObject({ x: 35, y: 155, width: 490, height: 73 });
   expect(app.layout("id:pc-main")).toMatchObject({ x: 20, y: 140, width: 520, height: 225 });
   expect(app.texts("id:pc-main-log")[0]).toContain("text [/sum]");
@@ -346,11 +346,11 @@ test("TonePromptComposer follows dark tokens for the card, chips, focus halo and
   await app.type("id:pc-cb-input", "/");
   await app.waitFor("id:pc-cb-menu", { timeout: 2000 });
   const menu = app.viewStyle("id:pc-cb-menu")!;
-  expect(menu.backgroundColor).toBe("#18181be6");
+  expect(menu.backgroundColor).toBe("#1d1d20ff");
   expect(menu.cornerRadii).toEqual([16, 16, 16, 16]);
   expect(menu.borderWidths).toEqual([1, 1, 1, 1]);
-  expect(menu.borderColors![0]).toBe("#ffffff24");
-  expect(menu.boxShadow!.length).toBe(4);
+  expect(menu.borderColors![0]).toBe("#262629ff");
+  expect(menu.boxShadow!.length).toBe(2);
 
   await app.press("id:toggle-scheme");
   await app.waitUntil(() => app.viewStyle("id:pc-main")?.backgroundColor === "#ffffffff", { timeout: 2000 });

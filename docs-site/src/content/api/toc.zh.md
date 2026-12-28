@@ -75,8 +75,8 @@ instant 立即跳转）。点击与监听使用同一阈值，因此点击后目
 **窄屏 / 移动端**：当 `forceMobileTrigger` 为 true，或 `mobileTrigger !== false`
 且 `windowSize().width < 768` 时，根切换为 `position: "sticky"` 的导航地标：
 `top: max(8, safeArea.top)`、`zIndex: tone-z-sticky (20)`、根 `direction` 与
-用户 `style`。内部为浮动玻璃 base `Button`（`glassSurfaceLook("floating")`：
-10pt 圆角、1pt 边、1px 内高光与柔和阴影、backdrop blur；`width: 100%`、
+用户 `style`。内部为浮层纸面 base `Button`（`glassSurfaceLook("floating")`：
+10pt 圆角、1pt `tone-border` 边与实底 `popover` 纸面、`shadowPopover`；`width: 100%`、
 `minHeight: 44`、左右 14pt / 上下 8pt、gap 8、双环焦点；`expanded` 反映 sheet
 开关）。按钮内容：左侧 14pt `menu` 图标（`tone-ink-muted`）+ 13pt/500 标题
 （`tone-ink-muted`；`title={null}` 时显示 `目录` / `Contents`）+ 隐藏读屏的 `/`
@@ -233,8 +233,8 @@ export interface ToneTocItem {
 - RTL（`locale="ar"` + `title="محتويات"`）：地标名 `محتويات`；首行标签右缘 =
   行右缘 − 10，depth1 标签右缘 = 行右缘 − 22。
 - 空 `items`：`toc-empty` 不渲染，其他组件不受影响。
-- 强制移动触发条（220pt 宽）：高 44；玻璃底 `#ffffffe0`、圆角 10、边 `1`
-  `#09090b14`、玻璃高光/阴影；标题 13pt/500 行高 18 `#505056ff`；分隔符 `/`
+- 强制移动触发条（220pt 宽）：高 44；纸面底 `#ffffffff`、圆角 10、边 `1`
+  `#e8e8ebff`、popover 阴影；标题 13pt/500 行高 18 `#505056ff`；分隔符 `/`
   `#d4d4d8ff`；激活标题 13pt/500 `#09090b0ff`；按钮读屏名
   `On this page Overview`、`expanded: false`。按压后 sheet 出现（dialog 名
   `On this page`、标题 `On this page`、关闭按钮 `Close`），触发条
@@ -249,8 +249,8 @@ export interface ToneTocItem {
   `本页目录`，关闭按钮 `关闭`；Escape 关闭。中文桌面：地标/标题 `本页目录`，
   概览读屏名 `快速概览 v2`（current location），点击事件回调后激活转移。
 - 深色：指示器 `#ffffff1a`；激活标签 `#fafafaff`（500），非激活 `#d4d4d8ff`，
-  标题 `#b4b4baff`；徽章底 `#121213ff`、文字 `#b4b4baff`；触发条底 `#18181be6`、
-  边 `#ffffff24`；触发标题 `#b4b4baff`、激活标题 `#fafafaff`；悬停行
+  标题 `#b4b4baff`；徽章底 `#121213ff`、文字 `#b4b4baff`；触发条底 `#1d1d20ff`、
+  边 `#3f3f44ff`；触发标题 `#b4b4baff`、激活标题 `#fafafaff`；悬停行
   `#ffffff11`；切回浅色恢复指示器 `#09090b0f`、激活标签 `#09090b0ff`、标题
   `#505056ff`、徽章底 `#fafafaff`。
 - 窄屏（390×700）：自动切到移动触发条（x=16、y=16、358×44），桌面列表不渲染；

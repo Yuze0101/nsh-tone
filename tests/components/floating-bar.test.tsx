@@ -10,8 +10,8 @@ test("ToneFloatingBar renders inline selection bars with pill, label, actions an
   expect(region.role).toBe("region");
   expect(region.label).toBe("Floating action bar");
   const bar = app.viewStyle("id:fb-basic")!;
-  expect(bar.backgroundColor).toBe("#ffffffe0");
-  expect(bar.borderColors![0]).toBe("#09090b14");
+  expect(bar.backgroundColor).toBe("#ffffffff");
+  expect(bar.borderColors![0]).toBe("#e8e8ebff");
   expect(bar.cornerRadii).toEqual([9999, 9999, 9999, 9999]);
   expect(bar.opacity).toBe(1);
   expect(app.layout("id:fb-basic")!.height).toBe(42);
@@ -173,20 +173,22 @@ test("ToneFloatingBar docks fixed bars bottom-centre and wraps on narrow screens
 test("ToneFloatingBar recolours its glass surface, count pill and label in dark scheme", async () => {
   const app = await open("./entries/floating-bar.tsx", { colorScheme: "light", width: 900, height: 1600, platform: "linux" });
   await app.waitFor("text:Floating bar fixtures", { timeout: 3000 });
-  expect(app.viewStyle("id:fb-basic")!.backgroundColor).toBe("#ffffffe0");
+  expect(app.viewStyle("id:fb-basic")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:fb-basic")!.borderColors![0]).toBe("#e8e8ebff");
+  expect(app.viewStyle("id:fb-basic")!.boxShadow!.length).toBe(2);
   expect(app.viewStyle("id:fb-basic-count-pill")!.backgroundColor).toBe("#09090bff");
   expect(app.spanStyle("id:fb-basic-count-value >> text:3 >> nth=0")!.color).toBe("#ffffffff");
   expect(app.spanStyle("id:fb-basic-label >> text:selected >> nth=0")!.color).toBe("#09090bff");
 
   await app.press("id:toggle-scheme");
-  await app.waitUntil(() => app.viewStyle("id:fb-basic")?.backgroundColor === "#18181be6", { timeout: 1500 });
+  await app.waitUntil(() => app.viewStyle("id:fb-basic")?.backgroundColor === "#1d1d20ff", { timeout: 1500 });
   const darkBar = app.viewStyle("id:fb-basic")!;
-  expect(darkBar.borderColors![0]).toBe("#ffffff24");
+  expect(darkBar.borderColors![0]).toBe("#3f3f44ff");
   expect(app.viewStyle("id:fb-basic-count-pill")!.backgroundColor).toBe("#fafafaff");
   expect(app.spanStyle("id:fb-basic-count-value >> text:3 >> nth=0")!.color).toBe("#0a0a0bff");
   expect(app.spanStyle("id:fb-basic-label >> text:selected >> nth=0")!.color).toBe("#fafafaff");
 
   await app.press("id:toggle-scheme");
-  await app.waitUntil(() => app.viewStyle("id:fb-basic")?.backgroundColor === "#ffffffe0", { timeout: 1500 });
+  await app.waitUntil(() => app.viewStyle("id:fb-basic")?.backgroundColor === "#ffffffff", { timeout: 1500 });
   expect(app.viewStyle("id:fb-basic-count-pill")!.backgroundColor).toBe("#09090bff");
 });

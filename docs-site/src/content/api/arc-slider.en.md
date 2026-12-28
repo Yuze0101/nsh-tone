@@ -69,9 +69,9 @@ so live scheme/theme changes redraw the arcs:
 | active arc — `accent` | `tone-control-accent` |
 | active arc — `warm` | linear gradient of `tone-spectrum-warm` at 38% → 68% → 96% alpha (stops 0% / 65% / 100%) |
 | thumb resting | `tone-control-thumb` fill, 1pt `tone-control-thumb-border`, `shadowXs` |
-| thumb dragged | translucent `tone-surface` (light) / `tone-elevated` (dark) at 78%, `tone-border-control` (light) / `tone-border-hover` (dark), `shadowSm`, 2pt backdrop blur with saturate 140 / 135 |
+| thumb dragged | with a backdrop (`glassBackdropSupported()` true: macOS/iOS/Windows/Android/web): translucent `tone-bg-surface` (light) / `tone-bg-elevated` (dark) at 78%, `tone-border-control` (light) / `tone-border-hover` (dark), `shadowSm`, 2pt backdrop blur with saturate 140 / 135; without a backdrop (Linux, terminals, GPUI): solid `tone-control-thumb` lens (Tone `[data-tone-surface="solid"]` rule), `tone-border-control` / `tone-border-hover`, `shadowSm`, no `backdropFilter` |
 | endpoint icons | `tone-text-muted` tint (built-in `ToneIcon`) |
-| tooltip chip | `glassSurfaceLook("floating")`, 1pt border, `sm` radius, 8 / 2pt padding, `tone-ink` 13pt / 600 tabular text |
+| tooltip chip | `glassSurfaceLook("floating")` (solid `popover` paper, 1pt `tone-border` / dark `tone-border-strong`, `shadowPopover`), `sm` radius, 8 / 2pt padding, `tone-ink` 13pt / 600 tabular text |
 | disabled root | `opacity: 0.45`, `cursor: "not-allowed"` |
 
 Thumb colour/border/shadow transition over 160ms when becoming dragged (the
@@ -279,7 +279,8 @@ function Brightness() {
     submits `form:60`.
   - Reduced motion: tooltip appears/exits as a fade (`72%`); dark theme thumb
     tokens `#27272aff` / `#ffffff24`, disabled opacity 0.45, dragged thumb
-    changes and restores.
+    border changes `#ffffff24` → `#86868dff` and restores (solid lens at 78%
+    only where backdrops draw; the linux fixture keeps thumb paper).
 - Screenshots: `gallery/src/shots/arc-slider.tsx` 760×358 (web trim 712×305,
   content bottom 332, fixed height 358; light/dark inspected; Canvas arcs,
   ticks, warm gradient, thumb and states render); `gallery/src/demos/arc-slider.tsx`

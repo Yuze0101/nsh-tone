@@ -10,8 +10,9 @@
  * shadow swaps to `tone-input-focus`; while files drag over it the border
  * turns `tone-accent` with a 1pt `tone-ring` halo.
  *
- * Completion menu (in-flow above the input): a floating glass surface with
- * 16pt corners, 1pt glass border, clipped, 6pt inner padding, 224pt max-height
+ * Completion menu (in-flow above the input): a floating glass surface (solid
+ * popover paper + `tone-border` + popover shadow; `tone-border-strong` in dark)
+ * with 16pt corners, 1pt border, clipped, 6pt inner padding, 224pt max-height
  * scroll, a 13pt/500 muted heading and full-width option buttons (10/6pt
  * padding, 8pt radius, 8pt gap; active row `tone-bg-selected`, hover
  * `tone-bg-hover`, touch min-height 44pt).
@@ -85,7 +86,7 @@ export function promptComposerLook(options: PromptComposerLookOptions = {}) {
         ...menuSurface(),
         borderRadius: m.radii.lg,
         borderWidth: 1,
-        borderColor: toneColor("tone-glass-floating-border"),
+        borderColor: toneColor("tone-border"),
         overflow: "hidden",
         marginBottom: 8,
         width: "100%",

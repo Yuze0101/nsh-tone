@@ -187,11 +187,11 @@ test("ToneIndexBar jumps, scrubs, follows scroll, navigates by keys and adapts t
   const bubble = app.layout("id:index-main-bubble")!;
   expect(bubble).toMatchObject({ x: 168, y: 168, width: 56, height: 56 });
   const bubbleStyle = app.viewStyle("id:index-main-bubble")!;
-  expect(bubbleStyle.backgroundColor).toBe("#ffffffe0");
-  expect(bubbleStyle.borderColors![0]).toBe("#09090b14");
+  expect(bubbleStyle.backgroundColor).toBe("#ffffffff");
+  expect(bubbleStyle.borderColors![0]).toBe("#e8e8ebff");
   expect(bubbleStyle.borderWidths).toEqual([1, 1, 1, 1]);
   expect(bubbleStyle.cornerRadii).toEqual([22, 22, 22, 22]);
-  expect(bubbleStyle.boxShadow!.length).toBe(4);
+  expect(bubbleStyle.boxShadow!.length).toBe(2);
   const bubbleText = app.spanStyle("id:index-main-bubble-text >> text:C >> nth=0")!;
   expect(bubbleText.fontSize).toBe(22.5);
   expect(bubbleText.fontWeight).toBe(600);
@@ -365,8 +365,8 @@ test("ToneIndexBar follows dark tokens for card, headers, rows, rail keys and bu
   await app.press("id:index-main-key-C");
   await app.wait(150);
   const bubble = app.viewStyle("id:index-main-bubble")!;
-  expect(bubble.backgroundColor).toBe("#18181be6");
-  expect(bubble.borderColors![0]).toBe("#ffffff24");
+  expect(bubble.backgroundColor).toBe("#1d1d20ff");
+  expect(bubble.borderColors![0]).toBe("#3f3f44ff");
   expect(bubble.cornerRadii).toEqual([22, 22, 22, 22]);
   expect(app.spanStyle("id:index-main-bubble-text >> text:C >> nth=0")!.color).toBe("#fafafaff");
 });

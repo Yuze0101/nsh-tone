@@ -178,10 +178,10 @@ test("ToneToc mobile trigger opens the sheet with a 44pt touch list and updates 
   expect(app.layout("id:toc-mobile-trigger")!.height).toBe(44);
   expect(app.layout("id:toc-mobile-trigger")!.width).toBe(220);
   const triggerBox = app.viewStyle("id:toc-mobile-trigger")!;
-  expect(triggerBox.backgroundColor).toBe("#ffffffe0");
+  expect(triggerBox.backgroundColor).toBe("#ffffffff");
   expect(triggerBox.cornerRadii).toEqual([10, 10, 10, 10]);
   expect(triggerBox.borderWidths).toEqual([1, 1, 1, 1]);
-  expect(triggerBox.borderColors![0]).toBe("#09090b14");
+  expect(triggerBox.borderColors![0]).toBe("#e8e8ebff");
   const triggerTitle = app.spanStyle("id:toc-mobile-trigger-title >> text:On this page >> nth=0")!;
   expect(triggerTitle.fontSize).toBe(13);
   expect(triggerTitle.fontWeight).toBe(500);
@@ -277,8 +277,8 @@ test("ToneToc supports Chinese desktop copy and dark tokens", async () => {
   expect(app.viewStyle("id:toc-basic-item-limits-badge")!.backgroundColor).toBe("#121213ff");
   expect(app.spanStyle("id:toc-basic-item-limits-badge-text >> text:v2 >> nth=0")!.color).toBe("#b4b4baff");
   const darkTrigger = app.viewStyle("id:toc-mobile-trigger")!;
-  expect(darkTrigger.backgroundColor).toBe("#18181be6");
-  expect(darkTrigger.borderColors![0]).toBe("#ffffff24");
+  expect(darkTrigger.backgroundColor).toBe("#1d1d20ff");
+  expect(darkTrigger.borderColors![0]).toBe("#3f3f44ff");
   expect(app.spanStyle("id:toc-mobile-trigger-title >> text:On this page >> nth=0")!.color).toBe("#b4b4baff");
   expect(app.spanStyle("id:toc-mobile-trigger-active >> text:Overview >> nth=0")!.color).toBe("#fafafaff");
   await app.hover("id:toc-basic-item-webhooks");

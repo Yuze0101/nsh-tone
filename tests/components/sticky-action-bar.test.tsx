@@ -75,7 +75,7 @@ test("ToneStickyActionBar renders static bar, icon actions, badges, summary and 
   expect(app.layout("id:sab-main-inner")).toMatchObject({ x: 31, y: 139, width: 610, height: 44 });
   expect(app.layout("id:sab-main-row")).toMatchObject({ x: 31, y: 139, width: 610, height: 44 });
   const rootStyle = app.viewStyle("id:sab-main")!;
-  expect(rootStyle.backgroundColor).toBe("#ffffffd6");
+  expect(rootStyle.backgroundColor).toBe("#ffffffff");
   expect(rootStyle.borderWidths).toEqual([1, 0, 0, 0]);
   expect(rootStyle.borderColors![0]).toBe("#09090b11");
   expect(rootStyle.cornerRadii).toBeUndefined();
@@ -286,7 +286,7 @@ test("ToneStickyActionBar follows dark theme tokens", async () => {
   });
   await app.wait(200);
   const root = app.viewStyle("id:sab-main")!;
-  expect(root.backgroundColor).toBe("#0a0a0bd1");
+  expect(root.backgroundColor).toBe("#0a0a0bff");
   expect(root.borderColors![0]).toBe("#ffffff14");
   expect(root.boxShadow![0]!.color).toBe("#ffffff0f");
   expect(app.spanStyle("id:sab-main-icon-chat-label >> text:Chat >> nth=0")!.color).toBe("#d4d4d8ff");

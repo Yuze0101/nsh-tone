@@ -63,9 +63,9 @@ scheme/主题会重绘弧线：
 | 激活弧 — `accent` | `tone-control-accent` |
 | 激活弧 — `warm` | `tone-spectrum-warm` 线性渐变，38% → 68% → 96% alpha（0% / 65% / 100%） |
 | 滑块静止 | `tone-control-thumb` 填充、1pt `tone-control-thumb-border`、`shadowXs` |
-| 滑块拖动中 | 半透明 `tone-surface`（浅色）/ `tone-elevated`（深色）78%，`tone-border-control`（浅色）/ `tone-border-hover`（深色），`shadowSm`，2pt 背景模糊 + saturate 140 / 135 |
+| 滑块拖动中 | 有背景滤镜平台（macOS/iOS/Windows/Android/web）：半透明 `tone-bg-surface`（浅色）/ `tone-bg-elevated`（深色）78%、`tone-border-control`（浅色）/ `tone-border-hover`（深色）、`shadowSm`、2pt 背景模糊 + saturate 140 / 135；无背景滤镜平台（Linux、终端、GPUI）：实底 `tone-control-thumb` 镜头（Tone `[data-tone-surface="solid"]` 规则）、`tone-border-control` / `tone-border-hover`、`shadowSm`，无 `backdropFilter` |
 | 两端图标 | `tone-text-muted` 着色（内置 `ToneIcon`） |
-| 提示气泡 | `glassSurfaceLook("floating")`、1pt 边框、`sm` 圆角、8 / 2pt 内边距、`tone-ink` 13pt / 600 等宽数字 |
+| 提示气泡 | `glassSurfaceLook("floating")`（实底 `popover` 纸面、1pt `tone-border` / 深色 `tone-border-strong`、`shadowPopover`）、`sm` 圆角、8 / 2pt 内边距、`tone-ink` 13pt / 600 等宽数字 |
 | 禁用根 | `opacity: 0.45`、`cursor: "not-allowed"` |
 
 滑块切换为拖动状态时颜色/边框/阴影经过 160ms 过渡（减弱/瞬时模式下由轴
@@ -263,7 +263,8 @@ function Brightness() {
     作用域内表单注册滑块按下 50，+20pt 拖动 60 且提示立即挂载、松手立即
     卸载，提交 `form:60`。
   - 减弱动效：提示以淡入淡出出现/消失（`72%`）；深色主题滑块 token
-    `#27272aff` / `#ffffff24`，禁用透明度 0.45，拖动切换并恢复。
+    `#27272aff` / `#ffffff24`，禁用透明度 0.45，拖动时边框切换 `#ffffff24` → `#86868dff`
+    并恢复（仅在有背景滤镜平台叠加 78% 半透明镜头；linux 夹具保持滑块纸面）。
 - 截图：`gallery/src/shots/arc-slider.tsx` 760×358（web trim 712×305，内容
   底 332，定高 358；light/dark 目检；Canvas 弧线、刻度、暖色渐变、滑块与
   状态均正确渲染）；`gallery/src/demos/arc-slider.tsx` 交互亮度表盘（tone/arc

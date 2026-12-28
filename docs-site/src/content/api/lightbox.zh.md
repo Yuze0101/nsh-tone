@@ -19,8 +19,8 @@ group: core
 图片隐藏并显示 24pt 旋转环，失败时替换为 `role="alert"` 卡片（`tone-bg-surface`、
 `tone-border-strong`、16pt 圆角、居中 `circle-x` 与 14pt/500 墨色文字）。
 
-底部包含浮动玻璃控制胶囊（`role="toolbar"`、胶囊圆角、6pt 内边距、1pt 亮色边、
-模糊与内高光 + 对话框阴影）：上一张/下一张（仅多项）、缩小、52pt 重置钮（显示
+底部包含浮层纸面控制胶囊（`role="toolbar"`、胶囊圆角、6pt 内边距、深色 `popover`
+纸面、1pt `tone-border-strong` 与深色 `shadowPopover`）：上一张/下一张（仅多项）、缩小、52pt 重置钮（显示
 `1:1` 或缩放百分比）、放大、旋转 90°、下载（允许时），下方为横向缩略图 tab 轨
 （44pt 圆角缩略块，激活项墨色边 100% 与 1.05 缩放，非激活发丝边 55%）。缩放限制
 0.5–4×，步进 0.25；旋转每次 90°；重置回到 1×、0° 与零平移。滚轮与触控板捏合
@@ -189,9 +189,8 @@ export interface ToneLightboxItem {
 
 - **浅色结构（linux 指针，900×650，应用浅色方案）**：对话框 `role="dialog"`
   名 `Mountain lake`；根 900×650 位于 (0,0)，遮罩 `#0a0a0beb`。头部 900×58；
-  计数 58×22 位于 (16,21)，深色玻璃 `#18181be6`、胶囊圆角、1pt `#ffffff24`
-  边、阴影 `{0,1,0,0,#ffffff1a,inset}`、`{0,0,0,1,#ffffff0d,inset}`、
-  `{0,18,44,-10,#0000007a}`、`{0,4,12,-2,#00000047}`；标题 136×17 位于
+  计数 58×22 位于 (16,21)，深色纸面 `#1d1d20ff`、胶囊圆角、1pt `#3f3f44ff`
+  边、深色 popover 两层阴影 `{0,12,32,-8,#0000008f}`、`{0,4,10,-2,#00000057}`；标题 136×17 位于
   (84,16) 14pt/500 `#fafafaff`；说明 136×15 位于 (84,33) 13pt/400
   `#b4b4baff`；关闭 36×36 位于 (848,14)，半径 18，同玻璃
   （`Close lightbox`）。舞台 900×460（y=58）；上一张 40×40 位于 (20,268)，
@@ -230,7 +229,7 @@ export interface ToneLightboxItem {
   (340,252)（900×650），`#171719ff` 底、16 圆角、1pt `#3f3f44ff` 边、
   14pt/500 `#fafafaff` 字；加载视图消失。
 - **主题独立**：在浅色应用方案打开与切换到深色后再次打开，根均为
-  `#0a0a0beb`、关闭钮 `#18181be6`、工具栏 `#18181be6`、标题 `#fafafaff`、
+  `#0a0a0beb`、关闭钮 `#1d1d20ff`、工具栏 `#1d1d20ff`、标题 `#fafafaff`、
   重置文字 13pt `#fafafaff`；`onDownload` 记录 `Mountain lake:0` 与
   `Desert dunes:2`。
 - **Web 截图（760×820）**：根 760×820；头部 760×58；舞台高 630；图片盒
@@ -253,12 +252,13 @@ export interface ToneLightboxItem {
   预览），触控板捏合按 delta 实时缩放。向下拖拽时遮罩不会淡出或缩小。
 - **常暗配色**：Tone 通过 portal 强制 `.dark` token；NSH 通过
   `toneDarkColor`/`toneDarkToken` 按当前主题配置计算深色 token 表，并显式使用
-  `toneFinishes("dark")` / `toneGlassStyle("floating", { polarity: "dark" })`。
-  遮罩为 92% 深色 `tone-bg`（`#0a0a0beb`），与 Tone 的 `tone-modal-scrim`
-  一样不模糊。
-- **玻璃表面**：浮动控件直接使用深色 `glass-floating` token（合成后
-  `#18181be6` 底、1pt `#ffffff24` 边、背景模糊、内高光 + 对话框阴影），经
-  `toneGlassStyle` 实现；不需要 `ToneGlassSurfaceProvider` 层级上下文。
+  `toneFinishes("dark")`。遮罩为 92% 深色 `tone-bg`（`#0a0a0beb`），与 Tone 的
+  `tone-modal-scrim` 一样不模糊。
+- **玻璃表面**：浮动控件使用与 `glassSurfaceLook("floating")` 相同的深色实底优先
+  `.tone-glass-floating` 配方：`popover` 底（`#1d1d20`）、1pt `tone-border-strong`
+  （`#3f3f44`）、深色 `shadowPopover`（`0 12px 32px -8px rgba(0,0,0,0.56),
+  0 4px 10px -2px rgba(0,0,0,0.34)`），无背景模糊；不需要 `ToneGlassSurfaceProvider`
+  层级上下文。
 - **图标**：Tone 用 Lucide `ChevronLeft`、`ZoomIn`、`ZoomOut`、`ImageOff`；
   NSH 内置子集没有 `chevron-left`、缩放与 image-off 图标，因此上一张由
   `chevron-right` 旋转 180°，缩小为 10×1.5 横条，放大用 `plus`，旋转用

@@ -9,8 +9,9 @@ group: core
 
 `ToneFloatingBar` is Tone's bottom selection/action dock, composed on NSH from
 **View + `LayoutAnimation` + `keymap`**. It is a pill on the `floating` glass
-surface (`glassSurfaceLook("floating")`: floating fill, hairline edge, four
-shadow layers and backdrop blur) holding an optional primary count pill (20pt
+surface (`glassSurfaceLook("floating")`: solid `popover` paper — `#ffffff`
+light / `#1d1d20` dark — 1pt `tone-border` / `tone-border-strong` edge and the
+two-layer `shadowPopover`) holding an optional primary count pill (20pt
 tall, 20pt minimum width, 12pt/600 tabular numerals), 13pt/500 supporting copy
 beside the count, the caller's action buttons and an optional 24pt ghost clear
 button. The bar shrinks to its content (`width: "fit-content"`), wraps when
@@ -88,8 +89,8 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // runtime constant fo
   - `FLOATING_BAR_FIXED`: the runtime constant for `"fixed"`;
   - `enterDurationMs` / `exitDurationMs`: enter/exit durations in the current
     motion setting (full: spring 240 / exit 120; reduced: 120 / 120; instant: 0 / 0);
-  - `barStyle`: `glassSurfaceLook("floating")` (floating fill, border,
-    `backdropFilter`, layered shadows and gradient fill) + `width: "fit-content"`,
+  - `barStyle`: `glassSurfaceLook("floating")` (solid popover paper, 1pt
+    border, `shadowPopover`) + `width: "fit-content"`,
     wrapping row, centred items, gap 8, 12/6pt padding, 1pt edge, 9999 pill
     radius, `maxWidth = window width − 32`, merged with `style`;
   - `dockStyle`: `Overlay` layer style — `left/right/bottom: 0`,
@@ -111,10 +112,13 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // runtime constant fo
 
 ## Behavior, motion and accessibility
 
-- **Surface**: `glassSurfaceLook("floating")` uses `tone-glass-floating-bg` /
-  `tone-glass-floating-border`, the floating shadow recipe (specular top edge +
-  ring highlight + wide ambient shadow + near shadow) and `backdropFilter`
-  blur/saturate; light and dark follow the theme tokens.
+- **Surface**: `glassSurfaceLook("floating")` is Tone's solid-first
+  `.tone-glass-floating` paper: `popover` fill (`#ffffff` light / `#1d1d20`
+  dark), 1pt `tone-border` (dark `tone-border-strong`) and `shadowPopover`
+  (light `0 2px 6px -1px rgba(9,9,11,0.05), 0 12px 28px -8px rgba(9,9,11,0.11)`;
+  dark `0 12px 32px -8px rgba(0,0,0,0.56), 0 4px 10px -2px rgba(0,0,0,0.34)`),
+  with no gradient fill and no `backdropFilter` on any platform. The frozen
+  `tone-glass-floating-*` blur tokens are not applied.
 - **Count and label**: when `count !== undefined` the count group renders (the
   primary pill and optional `label`); the number uses tabular numerals to keep
   the pill stable. On count changes the component calls
@@ -152,9 +156,9 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // runtime constant fo
 ## Measurements (900pt desktop, linux platform, light)
 
 - Basic inline bar (count 3, `selected`, Archive + Tag, clear): 287×42 at
-  (20, 130); surface fill `#ffffffe0`, edge `#09090b14`, radius 9999; four
-  shadow layers (`0 1px 0 #ffffffb8` inset, `0 0 0 1px #ffffff47` inset,
-  `0 18px 42px -10px #09090b1f`, `0 3px 8px -2px #09090b0d`). Count pill 20×20 at
+  (20, 130); surface fill `#ffffffff`, edge `#e8e8ebff`, radius 9999; two
+  shadow layers (`0 2px 6px -1px #09090b0d`, `0 12px 28px -8px #09090b1c`).
+  Count pill 20×20 at
   (33, 141), fill `#09090bff`, radius 9999; number 12pt/600 `#ffffffff`; label
   58×15 (13pt/500 `#09090bff`) at x=59; content row 133×28 at x=129; clear
   button 24×24 at x=270.
@@ -173,7 +177,7 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // runtime constant fo
 - Narrow (390pt): the multi-action bar wraps to 357×70 with the 331×28 content
   row on a second line; the fixed bar is 127×42 at (132, 638) (centre 195.5,
   bottom 680 = 700 − 20) inside a 390×42 wrapper.
-- Dark: bar fill `#18181be6`, edge `#ffffff24`; count pill `#fafafaff`; number
+- Dark: bar fill `#1d1d20ff`, edge `#3f3f44ff`; count pill `#fafafaff`; number
   `#0a0a0bff`; label `#fafafaff`; switching back restores the light tokens.
 
 ## Differences from Tone
@@ -201,11 +205,12 @@ export const FLOATING_BAR_FIXED: ToneFloatingBarPosition; // runtime constant fo
   (`overFocused`) while the conditions hold and unbinds on close, without
   consulting other modal stacks — nested modals may both react; turn
   `dismissOnEscape` off where that matters.
-- **Glass surface**: Tone relies on `data-tone-glass-*` + `.tone-glass-floating`;
-  NSH Tone uses `glassSurfaceLook("floating")` tokens directly (solid-first
-  floating fill/edge, blur and shadows) and emits no `data-*` attributes. On
-  platforms without backdrop blur the surface degrades to an opaque/translucent
-  floating fill with the same colours and radii.
+- **Glass surface**: Tone relies on `data-tone-glass-*` + the
+  `.tone-glass-floating` class; NSH Tone expands the same solid-first recipe
+  through `glassSurfaceLook("floating")` (`popover` fill, 1pt `tone-border` /
+  dark `tone-border-strong`, `shadowPopover`) and emits no `data-*` attributes.
+  Because the surface is opaque paper, platforms without backdrop blur (Linux,
+  terminals, GPUI) render it identically.
 - **Content grouping**: Tone's `children` take part directly in the outer flex
   wrap; NSH Tone groups `children` in a wrapping content row with gap 8 while
   the outer gap stays 8 — visually equivalent, plus a `-content` test id.

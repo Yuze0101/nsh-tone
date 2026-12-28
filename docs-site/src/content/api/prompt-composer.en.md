@@ -23,7 +23,7 @@ is focused the border turns `tone-control-accent` and the shadow swaps to
 before the caret ends with a `/` or `@` trigger (at start or after whitespace)
 and filters `slashCommands` / `mentionCandidates` live by case-insensitive
 substring. The menu is the floating glass surface (`glassSurfaceLook("floating")`,
-16pt corners, 1pt `tone-glass-floating-border`, clipped, 6pt inner padding)
+16pt corners, 1pt `tone-border`, clipped, 6pt inner padding)
 inside a `Scroll` with `maxHeight: 224`; its heading is 13pt/500 muted
 (`Commands (/)` / `Mentions (@)`, Chinese `命令 (/)` / `引用 (@)`). Options are
 full-width `Button`s (`role="option"`, `accessibilityState.selected`) with
@@ -244,7 +244,7 @@ Test id suffixes: `-menu` (`-menu-heading`, `-menu-option-${index}` with
   y=582, label `上下文 100%`, value `100%`). Chinese labels: placeholder,
   `添加附件`, `移除附件 spec.pdf`, `移除 handbook.md`.
 - Completion menu: typing `/sum` grows the card to 520×225; menu 490×73 at
-  x=35, y=155 (fill `#ffffffe0`, 16pt corners, edge `#09090b14`); first option
+  x=35, y=155 (fill `#ffffffff`, 16pt corners, edge `#e8e8ebff`); first option
   476×31 at x=42, y=190, `role="option"`, selected, `/summarize Summarize the
   thread`; picking inserts `/summarize `, closes the menu and restores
   520×144. Typing `@` shows 5 mention options (file/skill/plugin/command kinds
@@ -263,8 +263,8 @@ Test id suffixes: `-menu` (`-menu-heading`, `-menu-option-${index}` with
 - Dark: card fill `#171719ff`, edge `#262629ff`; attachment chip fill
   `#121213ff`; mention badge fill `#ffffff13`, edge `#262629ff`; send fill
   `#fafafaff`; context text `#b4b4baff`; document name `#fafafaff`; focus edge
-  `#fafafaff` with 3pt halo `#fafafa38`; glass menu fill `#18181be6`, edge
-  `#ffffff24`, 4-layer shadow; switching back restores `#ffffffff` /
+  `#fafafaff` with 3pt halo `#fafafa38`; paper menu fill `#1d1d20ff`, edge
+  `#262629ff`, 2-layer popover shadow; switching back restores `#ffffffff` /
   `#e8e8ebff`.
 
 ## Differences from Tone

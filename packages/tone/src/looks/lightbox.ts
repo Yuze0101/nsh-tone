@@ -5,15 +5,16 @@
  * every colour here reads the dark token set through `toneDarkColor` and the
  * dark finishes/glass set explicitly; the app's own light/dark and accent
  * stay untouched. The scrim is the dark `tone-bg` at 92% (unblurred); header,
- * floating control capsule and circular controls use Tone's dark
- * `glass-floating` surface (pill radius, 1pt border, backdrop blur, inner
- * specular + dialog shadow); the image has 16pt corners and `shadowLg`; the
+ * floating control capsule and circular controls use Tone's dark solid-first
+ * `.tone-glass-floating` paper (pill radius; `popover` fill, 1pt
+ * `tone-border-strong`, dark `shadowPopover`, no backdrop blur); the image has
+ * 16pt corners and `tone-shadow-lg`; the
  * error card uses the dark surface, strong border and muted ink; the
  * thumbnail rail uses a hairline border and 55% opacity for inactive tabs.
  */
 import { safeArea } from "nsh";
 import type { TextStyle, ViewStyle } from "nsh";
-import { toneAlpha, toneFinishes, toneFocusShadow, toneGlassStyle } from "../finishes";
+import { toneAlpha, toneFinishes, toneFocusShadow } from "../finishes";
 import { toneDarkColor } from "../theme";
 import { read, useLookAxis, type Live } from "./common";
 
@@ -32,7 +33,13 @@ function darkFocusRing(): string {
 }
 
 function darkGlass(): ViewStyle {
-  return { ...toneGlassStyle("floating", { polarity: "dark" }) } as ViewStyle;
+  // Tone `.tone-glass-floating` in dark: solid popover paper (`tone-bg-popover` #1d1d20),
+  // 1pt `tone-border-strong` and the dark popover shadow — no backdrop blur.
+  return {
+    backgroundColor: dc("tone-bg-popover"),
+    borderColor: dc("tone-border-strong"),
+    boxShadow: toneFinishes("dark").elevation.shadowPopover,
+  } as ViewStyle;
 }
 
 export interface LightboxLookOptions {

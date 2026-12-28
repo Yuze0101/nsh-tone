@@ -288,8 +288,10 @@ test("ToneArcSlider pointer press, drag, tooltip and release update values and s
   expect(entries(app).at(-1)).toBe("main:72");
   await app.waitUntil(() => app.layout("id:as-main-tooltip") !== null, { timeout: 2000 });
   expect(app.texts("id:as-main-tooltip-text")[0]).toBe("72%");
+  // No-backdrop platforms (linux headless fixture) keep the drag lens solid (Tone `[data-tone-surface="solid"]`):
+  // thumb paper with the stronger control border; translucent 78% + blur only where backdrops draw.
   const dragStyle = app.viewStyle("id:as-main-thumb")!;
-  expect(dragStyle.backgroundColor).not.toBe("#ffffffff");
+  expect(dragStyle.backgroundColor).toBe("#ffffffff");
   expect(dragStyle.borderColors?.[0]).toBe("#8c8c91ff");
   expect(app.accessibility("id:as-main")!.value).toBe("72%");
   await app.drop();
@@ -397,11 +399,12 @@ test("ToneArcSlider honours reduced motion tooltip fade and dark theme thumb tok
   const root = dark.viewStyle("id:as-main")!;
   expect(root.opacity).toBe(1);
   await dark.dragAndHold("id:as-main", { x: 40 });
-  await dark.waitUntil(() => dark.viewStyle("id:as-main-thumb")!.backgroundColor !== "#27272aff", {
+  await dark.waitUntil(() => dark.viewStyle("id:as-main-thumb")?.borderColors?.[0] === "#86868dff", {
     timeout: 2000,
   });
+  expect(dark.viewStyle("id:as-main-thumb")!.backgroundColor).toBe("#27272aff");
   await dark.drop();
-  await dark.waitUntil(() => dark.viewStyle("id:as-main-thumb")!.backgroundColor === "#27272aff", {
+  await dark.waitUntil(() => dark.viewStyle("id:as-main-thumb")?.borderColors?.[0] === "#ffffff24", {
     timeout: 1000,
   });
   expect(dark.viewStyle("id:as-disabled")!.opacity).toBeCloseTo(0.45, 2);

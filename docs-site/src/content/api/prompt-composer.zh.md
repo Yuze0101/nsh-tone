@@ -19,7 +19,7 @@ ToneDropdownMenu** 组成。
 **流内补全菜单**：位于输入上方、卡片内部（`marginBottom: 8`），不覆盖内容。
 由光标前的 `/` 或 `@` 触发（词首或空白后），按查询串不区分大小写实时过滤
 `slashCommands` 与 `mentionCandidates`。菜单为浮动玻璃表面（`glassSurfaceLook("floating")`、
-16pt 圆角、1pt `tone-glass-floating-border`、裁切、6pt 内边距），`Scroll`
+16pt 圆角、1pt `tone-border`、裁切、6pt 内边距），`Scroll`
 `maxHeight: 224`，标题 13pt/500 弱化（英文 `Commands (/)` / `Mentions (@)`，
 中文 `命令 (/)` / `引用 (@)`）。选项是整宽 `Button`（`role="option"`，
 `accessibilityState.selected`），10/6pt 内边距、8pt 圆角、8pt 间距、触控最小高
@@ -221,7 +221,7 @@ export interface ToneModelParams { temperature?: number; reasoning?: boolean }
   `上下文 100%`、值 `100%`）。中文标签：输入占位、`添加附件`、
   `移除附件 spec.pdf`、`移除 handbook.md`。
 - 补全菜单：输入 `/sum` 后卡片增高至 520×225，菜单 490×73 x=35,y=155
-  （底 `#ffffffe0`、16pt 圆角、边 `#09090b14`），首选项 476×31 x=42,y=190
+  （底 `#ffffffff`、16pt 圆角、边 `#e8e8ebff`），首选项 476×31 x=42,y=190
   `role="option"`、选中、`/summarize Summarize the thread`；点击后插入
   `/summarize `、菜单关闭、卡片回 520×144。输入 `@` 显示 5 项引用（file/
   skill/plugin/command 类型名与图标），输入 `hand` 过滤为 1 项，Enter 插入
@@ -239,7 +239,7 @@ export interface ToneModelParams { temperature?: number; reasoning?: boolean }
 - 深色：卡片底 `#171719ff`、边 `#262629ff`；附件芯片底 `#121213ff`；引用
   徽章底 `#ffffff13`、边 `#262629ff`；发送底 `#fafafaff`；上下文文本
   `#b4b4baff`；文档名 `#fafafaff`；聚焦边 `#fafafaff`、3pt 光环
-  `#fafafa38`；菜单玻璃底 `#18181be6`、边 `#ffffff24`、4 层阴影；切回浅色
+  `#fafafa38`；菜单纸面底 `#1d1d20ff`、边 `#262629ff`、popover 两层阴影；切回浅色
   恢复 `#ffffffff` / `#e8e8ebff`。
 
 ## 与 Tone 的差异

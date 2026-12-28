@@ -47,8 +47,8 @@ Tone 的 `first:border-t-0` 对每个区段标题生效（标题是区段的第�
 或指针无按键地进入/移动/离开索引栏，则结束拖动状态；索引键入口的 `onMouseUp`
 也会结束拖动。
 
-**指示气泡**：56×56pt、22pt 连续圆角、1pt 玻璃描边，底为
-`glassSurfaceLook("floating")` 浮动玻璃表面（含 `backdropFilter`、高光与阴影），
+**指示气泡**：56×56pt、22pt 连续圆角、1pt `tone-border` 描边，底为
+`glassSurfaceLook("floating")` 浮层纸面（实底 `popover`、`shadowPopover`、无模糊），
 文本为 `uiFontSize × 1.5`（22.5pt）/600 ink；居中覆盖整卡（`pointerEvents: "none"`
 层）、zIndex 30，带 `accessibilityLiveRegion="polite"`。点击/键盘跳转或选择后
 550ms 自动隐藏；拖动结束（`endScrub`）后 320ms 隐藏；拖动期间不自动隐藏。
@@ -150,8 +150,8 @@ function Contacts() {
   `#b4b4baff`；标签 `#09090bff` → `#fafafaff`；行悬停 `#09090b0a` →
   `#ffffff11`；当前键底 `#09090bff` → `#fafafaff`、文本 `#ffffffff` →
   `#0a0a0bff`；未激活键文本 `#323236ff` → `#d4d4d8ff`，悬停为 ink
-  `#09090bff` → `#fafafaff`；气泡底 `#ffffffe0` → `#18181be6`、边
-  `#09090b14` → `#ffffff24`、文本 ink。
+  `#09090bff` → `#fafafaff`；气泡底 `#ffffffff` → `#1d1d20ff`、边
+  `#e8e8ebff` → `#3f3f44ff`、文本 ink。
 
 ## 实测（900pt 视口、360pt 栏宽、linux 指针平台）
 
@@ -168,7 +168,7 @@ function Contacts() {
   `current: "true"`。
 - 点击键 C：日志 `active:C`，列表滚到 C 顶（标题 C 326×31 x=17,y=17），
   当前键样式与 `current` 切到 C；气泡 56×56 x=168,y=168（居中），底色
-  `#ffffffe0`、边 1pt `#09090b14`、圆角 22、4 层阴影；气泡文本 22.5/600、
+  `#ffffffff`、边 1pt `#e8e8ebff`、圆角 22、popover 两层阴影；气泡文本 22.5/600、
   行高 28.13、`#09090bff`；约 550ms 后隐藏。
 - 点击行 a1：日志 `click:a1:A`。
 - 点击不可达的键 E：滚动夹取到 564（底部），标题 E y=83、F y=206，当前键保持
@@ -189,7 +189,7 @@ function Contacts() {
 - 深色：根 `#171719ff`、描边 `#262629ff`、单层阴影 `#00000052`；标题底
   `#121213ff`、底线 `#ffffff0f`；标签 `#fafafaff`、meta 与标题 `#b4b4baff`；
   当前键底 `#fafafaff`、文本 `#0a0a0bff`；非当前键文本 `#d4d4d8ff`、悬停
-  `#fafafaff`；行悬停 `#ffffff11`；气泡底 `#18181be6`、边 `#ffffff24`、
+  `#fafafaff`；行悬停 `#ffffff11`；气泡底 `#1d1d20ff`、边 `#3f3f44ff`、
   文本 `#fafafaff`。
 
 ## 与 Tone 的差异
@@ -215,10 +215,10 @@ function Contacts() {
   `right: 4`（LTR），不镜像 RTL；索引栏内容预留使用 `paddingEnd: 32`。行列表
   使用 `<Each>` 按 `id`/`index` 保持节点；行未提供 `onItemClick` 时渲染为
   非交互行（无 `button` 角色与焦点），而 Tone 始终渲染 `<button>`。
-- **气泡表面**：Tone 的 `.tone-glass-floating` 为 24px 模糊玻璃 + 高光/阴影
-  组合；NSH 直接使用库内 `glassSurfaceLook("floating")`（同源玻璃 token：
-  底色、描边、`backdropFilter`、内高光与阴影），圆角改用 `radius.xl`（22pt），
-  并以 `pointerEvents: "none"` 居中层覆盖卡片。
+- **气泡表面**：Tone 的 `.tone-glass-floating` 是实底 popover 纸面（`popover`
+  底、1pt `tone-border` / 深色 `tone-border-strong`、`shadowPopover`）；NSH 直接使用
+  库内 `glassSurfaceLook("floating")`（同一实底纸面配方，无 backdrop 模糊），
+  圆角改用 `radius.xl`（22pt），并以 `pointerEvents: "none"` 居中层覆盖卡片。
 - **属性与导出**：保留 Tone 的 `sections`、`height`、`stickyHeaders`、
   `onItemClick`、`renderItem`、`onActiveChange`、`locale`、`className`
   （`class` 为别名）与 `ToneIndexItem`/`ToneIndexSection`/`ToneIndexBarProps`；

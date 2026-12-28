@@ -92,8 +92,8 @@ original item object.
 `mobileTrigger !== false` and `windowSize().width < 768`, the root becomes a
 `position: "sticky"` navigation landmark: `top: max(8, safeArea.top)`,
 `zIndex: tone-z-sticky (20)`, with the root `direction` and the user `style`.
-Inside sits a floating-glass base `Button` (`glassSurfaceLook("floating")`:
-10pt radius, 1pt edge, 1px inner highlight and soft shadow, backdrop blur;
+Inside sits a floating-paper base `Button` (`glassSurfaceLook("floating")`:
+10pt radius, 1pt `tone-border` edge and `shadowPopover`, solid `popover` paper;
 `width: 100%`, `minHeight: 44`, 14/8pt padding, gap 8, double-ring focus; its
 `expanded` mirrors the sheet). The trigger contains: a 14pt `menu` glyph
 (`tone-ink-muted`) + 13pt/500 title (`tone-ink-muted`; when `title={null}` it
@@ -300,8 +300,8 @@ export):
   first label's right edge is row right − 10, the depth1 label's right edge
   row right − 22.
 - Empty `items`: `toc-empty` is not rendered and neighbours are unaffected.
-- Forced mobile trigger (220pt wide): 44 tall; glass fill `#ffffffe0`, radius
-  10, 1pt edge `#09090b14`, glass highlight/shadow; title 13pt/500 line
+- Forced mobile trigger (220pt wide): 44 tall; paper fill `#ffffffff`, radius
+  10, 1pt edge `#e8e8ebff`, popover shadow; title 13pt/500 line
   height 18 `#505056ff`; separator `/` `#d4d4d8ff`; active title 13pt/500
   `#09090b0ff`; button named `On this page Overview` with `expanded: false`.
   Pressing opens the sheet (dialog named `On this page`, title `On this page`,
@@ -320,7 +320,7 @@ export):
   pressing an entry moves the active state.
 - Dark: indicator `#ffffff1a`; active label `#fafafaff` (500), inactive
   `#d4d4d8ff`, title `#b4b4baff`; badge fill `#121213ff`, text `#b4b4baff`;
-  trigger fill `#18181be6`, edge `#ffffff24`; trigger title `#b4b4baff`,
+  trigger fill `#1d1d20ff`, edge `#3f3f44ff`; trigger title `#b4b4baff`,
   active title `#fafafaff`; hover row `#ffffff11`; switching back restores
   the `#09090b0f` indicator, `#09090bff` active label, `#505056ff` title and
   `#fafafaff` badge fill.

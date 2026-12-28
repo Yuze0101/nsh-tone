@@ -24,9 +24,9 @@ hidden behind a 24pt spinning ring, and a failure swaps in a `role="alert"`
 card (`tone-bg-surface`, `tone-border-strong`, 16pt corners, centered `circle-x`
 and 14pt/500 ink text).
 
-The bottom footer holds the floating glass control capsule (`role="toolbar"`,
-pill radius, 6pt padding, 1pt light border, blur and inner specular + dialog
-shadow) with prev/next (only when multiple), zoom out, a 52pt reset button
+The bottom footer holds the floating paper control capsule (`role="toolbar"`,
+pill radius, 6pt padding, dark `popover` paper, 1pt `tone-border-strong` and
+the dark `shadowPopover`) with prev/next (only when multiple), zoom out, a 52pt reset button
 showing `1:1` or the zoom percentage, zoom in, rotate 90°, and download (when
 allowed), followed by a horizontal thumbnail tab rail (44pt rounded tiles,
 active ink border at 100% and 1.05 scale, inactive hairline border at 55%).
@@ -219,10 +219,9 @@ export):
 
 - **Light structure (linux pointer, 900×650, app light scheme)**: dialog
   `role="dialog"` label `Mountain lake`; root 900×650 at (0,0) with
-  `#0a0a0beb` scrim. Header 900×58; counter 58×22 at (16,21) with dark glass
-  `#18181be6`, pill corners, 1pt `#ffffff24` border and shadows
-  `{0,1,0,0,#ffffff1a,inset}`, `{0,0,0,1,#ffffff0d,inset}`,
-  `{0,18,44,-10,#0000007a}`, `{0,4,12,-2,#00000047}`; title 136×17 at (84,16)
+  `#0a0a0beb` scrim. Header 900×58; counter 58×22 at (16,21) with dark popover
+  paper `#1d1d20ff`, pill corners, 1pt `#3f3f44ff` border and the two-layer
+  dark popover shadow `{0,12,32,-8,#0000008f}`, `{0,4,10,-2,#00000057}`; title 136×17 at (84,16)
   14pt/500 `#fafafaff`; caption 136×15 at (84,33) 13pt/400 `#b4b4baff`; close
   36×36 at (848,14), radius 18, same glass (`Close lightbox`). Stage 900×460 at
   y=58; prev 40×40 at (20,268), next 40×40 at (840,268), radius 20, same
@@ -265,8 +264,8 @@ export):
   900×650, `#171719ff` fill, 16pt corners, 1pt `#3f3f44ff` edge, 14pt/500
   `#fafafaff` text; loading view gone.
 - **Theme independence**: adding/opening in the light app scheme and again
-  after switching the app to dark both give root `#0a0a0beb`, close `#18181be6`,
-  toolbar `#18181be6`, title `#fafafaff` and reset text 13pt `#fafafaff`;
+  after switching the app to dark both give root `#0a0a0beb`, close `#1d1d20ff`,
+  toolbar `#1d1d20ff`, title `#fafafaff` and reset text 13pt `#fafafaff`;
   `onDownload` logs `Mountain lake:0` and `Desert dunes:2`.
 - **Web shot (760×820)**: root 760×820; header 760×58; stage 630 high; image
   box 648×432 at (56,157) (960×640 natural fitted to 90% width / 72% height);
@@ -293,13 +292,14 @@ export):
   The backdrop does not fade or shrink while dragging down.
 - **Always-dark palette**: Tone forces `.dark` tokens through its portal; NSH
   computes the dark token map from the current theme config via
-  `toneDarkColor`/`toneDarkToken` and explicit `toneFinishes("dark")` /
-  `toneGlassStyle("floating", { polarity: "dark" })`. The scrim is dark
-  `tone-bg` at 92% (`#0a0a0beb`), unblurred like Tone's `tone-modal-scrim`.
-- **Glass surfaces**: floating controls use the dark `glass-floating` tokens
-  (`#18181be6` fill from `rgba(24,24,27,0.9)` after compositing, 1pt
-  `#ffffff24` border, backdrop blur, inner specular + dialog shadow) through
-  `toneGlassStyle`; no `ToneGlassSurfaceProvider` tier context is needed.
+  `toneDarkColor`/`toneDarkToken` and explicit `toneFinishes("dark")`. The
+  scrim is dark `tone-bg` at 92% (`#0a0a0beb`), unblurred like Tone's
+  `tone-modal-scrim`.
+- **Glass surfaces**: floating controls use the same dark solid-first
+  `.tone-glass-floating` recipe as `glassSurfaceLook("floating")`: `popover`
+  fill (`#1d1d20`), 1pt `tone-border-strong` (`#3f3f44`), dark `shadowPopover`
+  (`0 12px 32px -8px rgba(0,0,0,0.56), 0 4px 10px -2px rgba(0,0,0,0.34)`) and no
+  backdrop blur; no `ToneGlassSurfaceProvider` tier context is needed.
 - **Icons**: Tone uses Lucide `ChevronLeft`, `ZoomIn`, `ZoomOut`, `ImageOff`;
   NSH's bundled subset has no `chevron-left`, zoom or image-off glyphs, so
   prev uses `chevron-right` rotated 180°, zoom-out is a 10×1.5 bar, zoom-in is

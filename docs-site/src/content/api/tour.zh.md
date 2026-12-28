@@ -21,7 +21,7 @@ Tone 的实现使用 DOM portal、`position: fixed`、`box-shadow: 0 0 0 9999px`
 | 聚光窗 | 目标 rect 向外扩展 `spotlightPadding`（默认 8pt，可设 0）并裁剪到视口；`borderWidth 1`、`borderColor tone-accent`、`boxShadow focusRing()`、`borderRadius max(0, min(12, width/2, height/2))`、`pointerEvents: none` |
 | 卡片宽度 | `min(340, 视口宽 - 32)`，下限 0（`resolveTourCardWidth`，对应 Tone 的 `min(340px, calc(100vw - 32px))`） |
 | 卡片定位 | `resolveTourLayout`：`right` / `left` 请求在对应侧能放下时贴边（与聚光窗间隔 14pt，垂直居中对齐聚光窗并钳制到上下 16pt 边距）；否则按 `placement === "bottom"`（或未指定 `top` 且下方放得下）选择下方，否则上方（`bottom` 指定时即使需钳制也留在下方）；水平居中聚光窗并钳制到左右 16pt 边距；估计高度取 `max(120, 实测高度或 180)`；无目标时水平垂直居中并钳制到 16pt 边距 |
-| 卡片外观 | 浮动玻璃表面 `glassSurfaceLook("floating")`：玻璃填充 + 1pt 玻璃边 + 浮动阴影，`xl` 22pt 圆角，`padding 16pt`，`paddingBottom max(16, safeArea().bottom)`，纵向布局、间距 12pt |
+| 卡片外观 | 浮层纸面 `glassSurfaceLook("floating")`：实底 `popover` 填充 + 1pt `tone-border`（深色 `tone-border-strong`）+ `shadowPopover`，`xl` 22pt 圆角，`padding 16pt`，`paddingBottom max(16, safeArea().bottom)`，纵向布局、间距 12pt |
 | 头部 | 横向 space-between、`alignItems: flex-start`、间距 12pt；标题列 `flexGrow/Shrink 1`、`minWidth 0`、上下间距 4pt；关闭按钮 `ghost` `icon-sm`（28pt）X 图标（默认显示，`showCloseButton={false}` 可隐藏） |
 | 计数器 | 12pt medium `tone-ink-muted`，行高 `12×1.35`，`tabular-nums`，格式 `"1 / 4"`（1 起始） |
 | 标题 | 15pt semibold `tone-ink`，字距 `-0.015 × 15pt`，行高 `15×1.32`；支持字符串或任意 TSX 内容 |
@@ -130,7 +130,7 @@ Tone 的实现使用 DOM portal、`position: fixed`、`box-shadow: 0 0 0 9999px`
 ## 实测结果
 
 - `tests/components/tour.test.tsx` 5/5 通过：纯函数/常量（含边界、裁剪、四方位回退与钳制、复制/计数器）、渲染与导航（Dialog 语义、ViewRef 测量聚光窗 8pt 扩展、四块切片几何、玻璃卡片定位/颜色/圆角、计数器与排版色值、关闭/圆点/按钮、Left/Right 切换、无目标居中与 JSX 标题/描述、Skip/Done/关闭/遮罩/Escape、中文文案）、受控步骤+自定义 Skip 标签+无关闭按钮+`spotlightPadding 0`、暗色+减弱动效+360×640 窄视口（卡片宽 328、16pt 边距居中）、gallery demo 导航/完成/跳过/Escape。
-- 组件测试断言亮色卡片 `#ffffffe0` / 边框 `#09090b14` / scrim `#09090b3d` / 标题 `#09090bff` / 描述 `#323236ff` / 计数 `#505056ff` / 激活点 `#09090bff` / 非激活点 `#d4d4d8ff`，暗色卡片 `#18181be6` / 边框 `#ffffff24` / scrim `#00000094` / 标题 `#fafafaff` / 描述 `#d4d4d8ff` / 计数 `#b4b4baff` / 激活点 `#fafafaff` / 非激活点 `#3f3f44ff`。
+- 组件测试断言亮色卡片 `#ffffffff` / 边框 `#e8e8ebff` / scrim `#09090b3d` / 标题 `#09090bff` / 描述 `#323236ff` / 计数 `#505056ff` / 激活点 `#09090bff` / 非激活点 `#d4d4d8ff`，暗色卡片 `#1d1d20ff` / 边框 `#3f3f44ff` / scrim `#00000094` / 标题 `#fafafaff` / 描述 `#d4d4d8ff` / 计数 `#b4b4baff` / 激活点 `#fafafaff` / 非激活点 `#3f3f44ff`。
 - 截图：`docs/screenshots/tour/{light,dark}.png`（760×460，web 目标，显式 `locale="en"`），展示 ViewRef 目标聚光窗、卡片下的 Skip / Next 与 4 点步骤条；画廊新增 Tour 卡片与 Signature Pad 同排，高度不变（headless 20475 / web 19601）。
 
 ## 与 Tone 的差异

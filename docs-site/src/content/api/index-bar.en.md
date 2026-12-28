@@ -58,9 +58,9 @@ short near the end. A scrub ends when the press is cancelled (`onPressUp`),
 when the pointer enters/moves/leaves the rail with no button held, or on
 `onMouseUp` over a key/rail.
 
-**Indicator bubble**: 56×56pt, 22pt continuous corners, 1pt glass edge on
-the `glassSurfaceLook("floating")` floating glass surface (`backdropFilter`,
-inner highlight and shadow), with `uiFontSize × 1.5` (22.5pt)/600 ink text,
+**Indicator bubble**: 56×56pt, 22pt continuous corners, 1pt `tone-border` edge
+on the `glassSurfaceLook("floating")` floating paper surface (solid `popover`
+fill, `shadowPopover`, no blur), with `uiFontSize × 1.5` (22.5pt)/600 ink text,
 centered over the card on a `pointerEvents: "none"` layer at zIndex 30 and
 `accessibilityLiveRegion="polite"`. It auto-hides 550ms after a click/key
 jump or pick, 320ms after a scrub ends (`endScrub`), and never during a
@@ -175,7 +175,7 @@ Test id suffixes: `-scroll`, `-content`, `-section-${index}`,
   hover `#09090b0a` → `#ffffff11`; current key fill `#09090bff` →
   `#fafafaff`, text `#ffffffff` → `#0a0a0bff`; inactive key text `#323236ff`
   → `#d4d4d8ff`, hover ink `#09090bff` → `#fafafaff`; bubble fill
-  `#ffffffe0` → `#18181be6`, edge `#09090b14` → `#ffffff24`, ink text.
+  `#ffffffff` → `#1d1d20ff`, edge `#e8e8ebff` → `#3f3f44ff`, ink text.
 
 ## Measurements (900pt viewport, 360pt column, linux pointer platform)
 
@@ -194,8 +194,8 @@ Test id suffixes: `-scroll`, `-content`, `-section-${index}`,
   `"Index rail"`, children `A..F`, only A `current: "true"`.
 - Pressing key C: log `active:C`, list scrolls to C's top (header C 326×31 at
   x=17, y=17), current key style and `current` move to C; bubble 56×56 at
-  x=168, y=168 (centered), fill `#ffffffe0`, 1pt border `#09090b14`, 22pt
-  corners, four shadow layers; bubble text 22.5/600, line height 28.13,
+  x=168, y=168 (centered), fill `#ffffffff`, 1pt border `#e8e8ebff`, 22pt
+  corners, two popover shadow layers; bubble text 22.5/600, line height 28.13,
   `#09090bff`; hidden after about 550ms.
 - Pressing row a1: log `click:a1:A`.
 - Pressing the unreachable key E: scroll clamps to 564 (bottom), header E at
@@ -222,7 +222,7 @@ Test id suffixes: `-scroll`, `-content`, `-section-${index}`,
   `#00000052`; header fill `#121213ff`, hairline `#ffffff0f`; label
   `#fafafaff`, meta and heading `#b4b4baff`; current key fill `#fafafaff`,
   text `#0a0a0bff`; inactive key text `#d4d4d8ff`, hover `#fafafaff`; row
-  hover `#ffffff11`; bubble fill `#18181be6`, edge `#ffffff24`, text
+  hover `#ffffff11`; bubble fill `#1d1d20ff`, edge `#3f3f44ff`, text
   `#fafafaff`.
 
 ## Differences from Tone
@@ -254,11 +254,11 @@ Test id suffixes: `-scroll`, `-content`, `-section-${index}`,
   Rows are rendered through `<Each>` keyed by `id`/`index`; rows without
   `onItemClick` render as non-interactive rows (no `button` role or focus),
   while Tone always renders a `<button>`.
-- **Bubble surface**: Tone's `.tone-glass-floating` uses 24px blur glass plus
-  highlight/shadow layers; NSH uses the library's `glassSurfaceLook("floating")`
-  (same glass tokens: fill, border, `backdropFilter`, inner highlight and
-  shadow) with `radius.xl` (22pt) on a centered `pointerEvents: "none"`
-  layer.
+- **Bubble surface**: Tone's `.tone-glass-floating` is solid popover paper
+  (`popover` fill, 1pt `tone-border` / dark `tone-border-strong`,
+  `shadowPopover`); NSH uses the library's `glassSurfaceLook("floating")`
+  (same solid paper recipe, no backdrop blur) with `radius.xl` (22pt) on a
+  centered `pointerEvents: "none"` layer.
 - **Props and exports**: Tone's `sections`, `height`, `stickyHeaders`,
   `onItemClick`, `renderItem`, `onActiveChange`, `locale`, `className`
   (`class` as an alias) and the `ToneIndexItem`/`ToneIndexSection`/
