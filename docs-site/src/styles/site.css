@@ -173,7 +173,7 @@ code, pre, kbd { font-family: var(--font-mono); font-size: 0.9em; }
 .demo-theme button[aria-pressed="true"] { background: var(--bg-elevated); color: var(--fg); }
 .demo-body[data-view="source"] .demo-stage { display: none; }
 .demo-body[data-view="preview"] .demo-source { display: none; }
-.demo-stage { position: relative; background: var(--bg); min-height: 120px; }
+.demo-stage { position: relative; background: var(--bg); min-height: 180px; }
 .demo-stage iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
 .demo-stage .demo-placeholder { padding: 36px 16px; text-align: center; color: var(--fg-faint); font-size: 13px; }
 .demo-source { border: 0; }

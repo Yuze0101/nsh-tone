@@ -40,7 +40,7 @@ cd docs-site && bun test tests                # 11 项：内容 + 产物守卫
 
 `ApiDoc.astro` 读取 `api-en` / `api-zh` 集合（`glob` loader，id = 文件名去掉语言后缀），`getEntry` + `render` 渲染 Markdown 正文与标题（生成的 `h2` / `h3` 驱动右侧 TOC），并在页头与正文之间放 `DemoPanel`：
 - 页头：面包屑（Components / 分组）、`h1`、frontmatter 描述、`ToneXxx` 导出芯片、kind·category·P 阶段、顺序号、`.md` 链接。
-- `DemoPanel`：Demo / Source 切换；Demo 是 `play/index.html#<id>` 的同源 iframe，加载后通过 `postMessage` 报告内容高度（有滚动容器且报告值极大时以 `max(640, 72vh)` 封顶），随后 `theme-toggle.ts` 推送当前主题（`dark` / `light` → `player.setDark`，同时设置播放器页底色，避免切换闪烁）；Source 是 Shiki 双主题（`github-light` / `github-dark`，由 `data-theme` 切换 `--shiki-light` / `--shiki-dark`）。
+- `DemoPanel`：Demo / Source 切换；Demo 是 `play/index.html#<id>` 的同源 iframe，初始高度与 `demo-stage` 的最小高度都是 180px（`DEMO_MIN_HEIGHT`，`theme-toggle.ts`），内容未渲染或刚加载时也保留最小高度，避免 0 高度 iframe 不布局导致 demo 渲染不出来；加载后通过 `postMessage` 报告内容高度并设为 `max(180, min(max(640, 72vh), ceil(height)+24))`（有滚动容器且报告值极大时以 `max(640, 72vh)` 封顶），随后 `theme-toggle.ts` 推送当前主题（`dark` / `light` → `player.setDark`，同时设置播放器页底色，避免切换闪烁）；Source 是 Shiki 双主题（`github-light` / `github-dark`，由 `data-theme` 切换 `--shiki-light` / `--shiki-dark`）。
 - 分页：按 catalog 顺序的上一项 / 下一项。
 - 侧栏：按 `group`（core / form / feedback）分组列出 171 条，带筛选输入（匹配 id / 标题 / 导出名）。
 - 正文里重复的 `# Title` 以 CSS 隐藏（页头已展示标题）。

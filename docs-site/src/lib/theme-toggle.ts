@@ -1,6 +1,8 @@
 // Theme toggle: stores the choice, flips `data-theme` on <html>, and tells
 // every demo iframe and the playground (same origin) to switch appearance.
 const root = document.documentElement;
+/** Minimum preview height (px) of a demo iframe before and after measurement. */
+const DEMO_MIN_HEIGHT = 180;
 
 function theme(): "light" | "dark" {
   return root.dataset.theme === "dark" ? "dark" : "light";
@@ -38,9 +40,12 @@ window.addEventListener("message", (event) => {
         // Demos with scrolling containers report the full scroll height; cap
         // the frame a little above the viewport height so tall tables show a
         // scrollable window instead of a very tall card, and give the window
-        // enough room for the last row to be visible in a screenshot.
+        // enough room for the last row to be visible in a screenshot. A demo
+        // that has not drawn its content yet reports a tiny height; keep the
+        // frame at least DEMO_MIN_HEIGHT so the viewport has room to lay out
+        // and later measurements can grow it.
         const max = Math.max(640, Math.round(window.innerHeight * 0.72));
-        const h = Math.max(80, Math.min(max, Math.ceil(data.height) + 24));
+        const h = Math.max(DEMO_MIN_HEIGHT, Math.min(max, Math.ceil(data.height) + 24));
         frame.style.height = `${h}px`;
         frame.dataset.measured = "1";
       }
