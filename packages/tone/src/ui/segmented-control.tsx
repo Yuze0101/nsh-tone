@@ -11,9 +11,10 @@
  * / "分段控制" group name. Each option has a value, string label, optional
  * bundled icon or custom JSX icon, disabled flag and test id override.
  *
- * The active capsule is a solid-paper pill inside the active segment. On
- * selection it travels to the new segment with an NSH `sharedElement` spring
- * (`SEGMENTED_PILL_SPRING`); reduced/instant motion mounts it in place. Labels
+ * The active capsule is a solid-paper pill on a liquid droplet flight
+ * (`useLiquidPill`: dual-spring leading/trailing edges, height puff on
+ * stretch, draggable scrub across enabled segments); reduced/instant motion
+ * snaps it in place. Labels
  * reserve their semibold width in a hidden grid copy, so switching 500 → 600
  * never shifts the row. Keyboard (roving tab stop): Right/Down moves forward,
  * Left/Up backward, Home/End jump to the first/last enabled option, wrapping
@@ -22,17 +23,26 @@
  * segment. The group scrolls horizontally with 12pt native fading edges on
  * the side that has more content; long rows never widen their parent.
  */
-import { Scroll, signal, Text, View, type JSX, type KeyEvent, type ViewRef, type ViewStyle } from "nsh";
+import {
+  Scroll,
+  signal,
+  Text,
+  View,
+  type JSX,
+  type KeyEvent,
+  type ViewRef,
+  type ViewStyle,
+} from "nsh";
 import {
   read,
   segmentedControlLook,
-  SEGMENTED_PILL_SPRING,
   type Live,
   type SegmentedItemState,
   type ToneSegmentedSize,
   type ToneSegmentedVariant,
 } from "../looks";
 import { ToneIcon, type ToneIconName } from "../icons";
+import { useLiquidPill } from "./liquid-pill";
 
 export type { ToneSegmentedSize, ToneSegmentedVariant };
 
@@ -94,11 +104,7 @@ function sameValue<T extends string>(a: T | undefined, b: T | undefined): boolea
   return a === b;
 }
 
-let segmentedSeq = 0;
-
 export function ToneSegmentedControl<T extends string = string>(props: ToneSegmentedControlProps<T>) {
-  const instanceId = ++segmentedSeq;
-  const pillKey = `segmented-pill-${instanceId}`;
   const internal = signal<T | undefined>(props.defaultValue ?? props.options[0]?.value);
   const hovered = signal<string | null>(null);
   const itemRefs = new Map<string, ViewRef>();
@@ -163,6 +169,16 @@ export function ToneSegmentedControl<T extends string = string>(props: ToneSegme
     itemRefs.get(value)?.reveal({ horizontal: "nearest", animated: false });
   };
 
+  const liquid = useLiquidPill<T>({
+    active: currentValue,
+    items: () => props.options,
+    enabled: () => !disabled(),
+    motion: () => look.pillMotion,
+    onScrub: (value) => selectValue(value),
+    pillStyle: () => look.pillStyle,
+    testID: () => (props.testID ? `${props.testID}-pill` : undefined),
+  });
+
   const handleKeyDown = (e: KeyEvent, opt: ToneSegmentedOption<T>, idx: number) => {
     if (e.isComposing) return;
     if (disabled() || props.options.length === 0) return;
@@ -210,7 +226,14 @@ export function ToneSegmentedControl<T extends string = string>(props: ToneSegme
       class={[props.class, props.className].filter(Boolean).join(" ") || undefined}
       style={look.rootStyle}
     >
-      <View testID={props.testID ? `${props.testID}-row` : undefined} style={look.rowStyle}>
+      <View
+        testID={props.testID ? `${props.testID}-row` : undefined}
+        ref={liquid.rowRef}
+        {...liquid.panHandlers}
+        panActivation={liquid.panActivation}
+        style={look.rowStyle}
+      >
+        {liquid.pill()}
         {props.options.map((opt, idx) => (
           <View
             testID={itemId(opt)}
@@ -232,21 +255,11 @@ export function ToneSegmentedControl<T extends string = string>(props: ToneSegme
             onMouseLeave={() => {
               if (hovered() === opt.value) hovered.set(null);
             }}
+            onLayout={(e) => liquid.onItemLayout(opt.value, e.bounds)}
             style={look.itemStyle(itemState(opt))}
             hoverStyle={look.itemHoverStyle(itemState(opt))}
             focusVisibleStyle={look.itemFocusVisibleStyle}
           >
-            {isActive(opt) ? (
-              <View
-                testID={props.testID ? `${props.testID}-pill` : undefined}
-                sharedElement={look.pillMotion ? pillKey : undefined}
-                sharedTransition={look.pillMotion ? SEGMENTED_PILL_SPRING : undefined}
-                accessible={false}
-                accessibilityElementsHidden
-                importantForAccessibility="no-hide-descendants"
-                style={look.pillStyle}
-              />
-            ) : null}
             <View style={look.contentStyle}>
               {opt.icon !== undefined ? (
                 typeof opt.icon === "string" ? (

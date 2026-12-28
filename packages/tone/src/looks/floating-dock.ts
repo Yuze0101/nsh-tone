@@ -308,6 +308,10 @@ export function floatingDockLook(options: FloatingDockLookOptions = {}) {
       };
     },
     /** Active pill (Tabs indicator): solid paper absolute fill, 1pt border, shadowXs, pill corners, pointer transparent. */
+    /** Whether the active capsule travels on the liquid droplet flight (full motion only). */
+    get pillMotion(): boolean {
+      return !state().reduced;
+    },
     get pillStyle(): ViewStyle {
       const finishes = toneFinishes();
       return {

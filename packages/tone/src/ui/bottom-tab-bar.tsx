@@ -28,6 +28,7 @@
  */
 import { Overlay, Text, View, type JSX, type ViewStyle } from "nsh";
 import { Tab, Tabs } from "nsh/base";
+import { useLiquidPill } from "./liquid-pill";
 import {
   BOTTOM_TAB_BAR_FIXED,
   bottomTabBarLook,
@@ -155,6 +156,16 @@ export function ToneBottomTabBar(props: ToneBottomTabBarProps): JSX.Element {
     disabled: !!item.disabled,
   });
 
+  const liquid = useLiquidPill<string>({
+    active: () => props.activeId,
+    items: () => props.items.map((item) => ({ value: item.id, disabled: item.disabled })),
+    enabled: () => true,
+    motion: () => look.pillMotion,
+    onScrub: (id) => select(id),
+    pillStyle: () => look.pillStyle,
+    testID: () => base("pill"),
+  });
+
   const badgeNode = (item: ToneBottomTabItem): JSX.Element | null => {
     const badge = resolveBottomTabBarBadge(item.badge);
     if (badge.kind === "dot") {
@@ -210,14 +221,22 @@ export function ToneBottomTabBar(props: ToneBottomTabBarProps): JSX.Element {
         </View>
       ) : null}
       <View testID={base("nav")} role="navigation" accessibilityLabel={look.label} style={look.navStyle}>
+        <View
+          style={{ position: "relative", width: "100%" }}
+          ref={liquid.rowRef}
+          {...liquid.panHandlers}
+          panActivation={liquid.panActivation}
+        >
         <Tabs
           testID={base("tabs")}
           orientation="horizontal"
           accessibilityLabel={props.ariaLabel !== undefined && props.ariaLabel !== null ? props.ariaLabel : undefined}
-          indicatorStyle={look.pillStyle}
           style={look.listStyle}
         >
-          {props.items.map((item) => {
+          {() => (
+            <>
+              {liquid.pill()}
+              {props.items.map((item) => {
             const st = itemState(item);
             return (
               <Tab
@@ -225,6 +244,7 @@ export function ToneBottomTabBar(props: ToneBottomTabBarProps): JSX.Element {
                 selected={st.active}
                 disabled={st.disabled}
                 onPress={() => select(item.id)}
+                onLayout={(e) => liquid.onItemLayout(item.id, e.bounds)}
                 style={look.itemStyle(st)}
                 focusVisibleStyle={look.focusVisibleStyle}
               >
@@ -244,7 +264,10 @@ export function ToneBottomTabBar(props: ToneBottomTabBarProps): JSX.Element {
               </Tab>
             );
           })}
+            </>
+          )}
         </Tabs>
+        </View>
       </View>
     </View>
   );

@@ -177,6 +177,7 @@ import { SettingsSectionDemo } from "./src/demos/settings-section";
 import { AppShellDemo } from "./src/demos/app-shell";
 import {
   ToneApp,
+  ToneScrollArea,
   ToneInput,
   ToneThemeController,
   ToneThemeScope,
@@ -515,7 +516,15 @@ function ThemeToolbar() {
 function App() {
   return (
     <ToneApp>
-      <View testID="gallery-root" style={{ flex: 1, padding: 20, gap: 14, backgroundColor: ground() }}>
+      <ToneScrollArea
+        testID="gallery-scroll"
+        accessibilityLabel="Gallery"
+        variant="plain"
+        mode="always"
+        padding={20}
+        style={{ flex: 1, backgroundColor: ground() }}
+      >
+        <View testID="gallery-root" style={{ gap: 14, backgroundColor: ground() }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
             <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: String(token("tone-primary")), alignItems: "center", justifyContent: "center" }}>
@@ -934,7 +943,8 @@ function App() {
           </GalleryCard>
         </View>
         <View testID="gallery-footer"><Text style={{ ...fontSans("tone-text-xs"), color: inkFaint() }}>NSH Tone · W-09 gallery skeleton · light/dark · canvas × accent × axes</Text></View>
-      </View>
+        </View>
+      </ToneScrollArea>
     </ToneApp>
   );
 }

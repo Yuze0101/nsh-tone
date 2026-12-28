@@ -62,6 +62,131 @@ function dimensions(axis: ReturnType<typeof useLookAxis>, size: ToneSegmentedSiz
 /** The physical spring shared by the active capsule while it travels. */
 export const SEGMENTED_PILL_SPRING = { type: "spring", stiffness: 380, damping: 39 } as const;
 
+/** Liquid pill physics (Tone `useToneLiquidPill` dual-spring droplet): the leading and trailing edges spring independently and the height puffs with volume conservation. */
+export interface LiquidPillSpring {
+  k: number;
+  c: number;
+  m: number;
+}
+
+export const LIQUID_PILL_LEAD: LiquidPillSpring = { k: 640, c: 27, m: 0.72 };
+export const LIQUID_PILL_TRAIL: LiquidPillSpring = { k: 265, c: 22, m: 0.86 };
+export const LIQUID_PILL_HEIGHT: LiquidPillSpring = { k: 500, c: 24, m: 0.75 };
+export const LIQUID_PILL_TAKEOFF_LIFT = 72;
+export const LIQUID_PILL_MAX_MS = 420;
+export const LIQUID_PILL_MIN_MS = 260;
+export const LIQUID_PILL_SHORT_MS = 180;
+export const LIQUID_PILL_STEP_SEC = 0.004;
+export const LIQUID_PILL_FRAME_COUNT = 36;
+export const LIQUID_PILL_LABEL_PULSE = 1.032;
+export const LIQUID_PILL_LABEL_PULSE_MS = 220;
+
+export interface LiquidPillEdge {
+  /** Left edge in the row's coordinates. */
+  l: number;
+  /** Right edge in the row's coordinates. */
+  r: number;
+  /** Pill height. */
+  h: number;
+  vl?: number;
+  vr?: number;
+  vh?: number;
+}
+
+export interface LiquidPillSample {
+  t: number;
+  l: number;
+  r: number;
+  h: number;
+}
+
+export interface LiquidPillFlight {
+  duration: number;
+  samples: LiquidPillSample[];
+}
+
+/**
+ * Solves Tone's liquid droplet flight offline (250Hz integration): the edge
+ * toward the target leads (`LEAD`), the trailing edge follows (`TRAIL`), the
+ * height lifts slightly on takeoff and conserves volume while the pill
+ * stretches. Returns evenly spaced samples (including the exact landing
+ * frame) ready for three keyframe animations.
+ */
+export function solveLiquidPillFlight(
+  from: LiquidPillEdge,
+  to: { l: number; r: number; h: number },
+  takeoffLift = true
+): LiquidPillFlight {
+  const oldCenter = (from.l + from.r) * 0.5;
+  const newCenter = (to.l + to.r) * 0.5;
+  const dir = newCenter >= oldCenter ? 1 : -1;
+  const targetW = Math.max(to.h, to.r - to.l);
+  const travelDist = Math.abs(newCenter - oldCenter);
+  let l = from.l;
+  let r = from.r;
+  let vl = from.vl ?? 0;
+  let vr = from.vr ?? 0;
+  let h = from.h;
+  let vh = (from.vh ?? 0) + (takeoffLift && travelDist > 4 ? LIQUID_PILL_TAKEOFF_LIFT : 0);
+  const leftSpr = dir >= 0 ? LIQUID_PILL_TRAIL : LIQUID_PILL_LEAD;
+  const rightSpr = dir >= 0 ? LIQUID_PILL_LEAD : LIQUID_PILL_TRAIL;
+  const minMs = travelDist > 4 ? LIQUID_PILL_MIN_MS : LIQUID_PILL_SHORT_MS;
+  const step = LIQUID_PILL_STEP_SEC;
+  const raw: LiquidPillSample[] = [{ t: 0, l, r, h }];
+  let elapsedMs = 0;
+  while (elapsedMs < LIQUID_PILL_MAX_MS) {
+    elapsedMs += step * 1000;
+    const currW = Math.max(to.h * 0.85, r - l);
+    const stretchRatio = currW / targetW;
+    const volDelta = Math.max(-3.2, Math.min(5.2, (1 - stretchRatio) * 10.5));
+    const targetH = to.h + volDelta;
+    const al = (-leftSpr.k * (l - to.l) - leftSpr.c * vl) / leftSpr.m;
+    const ar = (-rightSpr.k * (r - to.r) - rightSpr.c * vr) / rightSpr.m;
+    vl += al * step;
+    l += vl * step;
+    vr += ar * step;
+    r += vr * step;
+    if (r - l < to.h * 0.85) {
+      const mid = (l + r) * 0.5;
+      l = mid - to.h * 0.425;
+      r = mid + to.h * 0.425;
+    }
+    const ah = (-LIQUID_PILL_HEIGHT.k * (h - targetH) - LIQUID_PILL_HEIGHT.c * vh) / LIQUID_PILL_HEIGHT.m;
+    vh += ah * step;
+    h += vh * step;
+    raw.push({ t: elapsedMs, l, r, h });
+    if (
+      elapsedMs >= minMs &&
+      Math.abs(l - to.l) < 0.2 &&
+      Math.abs(r - to.r) < 0.2 &&
+      Math.abs(vl) < 2 &&
+      Math.abs(vr) < 2 &&
+      Math.abs(h - to.h) < 0.15 &&
+      Math.abs(vh) < 1.5
+    ) {
+      break;
+    }
+  }
+  const duration = Math.max(minMs, Math.round(elapsedMs));
+  const samples: LiquidPillSample[] = [];
+  for (let i = 0; i < LIQUID_PILL_FRAME_COUNT; i += 1) {
+    const idx = Math.min(raw.length - 1, Math.round((i / LIQUID_PILL_FRAME_COUNT) * (raw.length - 1)));
+    const s = raw[idx]!;
+    samples.push({ t: (i / LIQUID_PILL_FRAME_COUNT) * duration, l: s.l, r: s.r, h: s.h });
+  }
+  samples.push({ t: duration, l: to.l, r: to.r, h: to.h });
+  return { duration, samples };
+}
+
+/** One channel of a solved flight as evenly offset keyframes ending on the target. */
+export function liquidPillKeyframes(
+  flight: LiquidPillFlight,
+  channel: "l" | "r" | "h"
+): Array<{ offset: number; value: number }> {
+  const last = flight.samples.length - 1;
+  return flight.samples.map((sample, index) => ({ offset: index / last, value: sample[channel] }));
+}
+
 export function segmentedControlLook(options: SegmentedControlLookOptions = {}) {
   const axis = useLookAxis();
   const size = () => (read(options.size) ?? "sm") as ToneSegmentedSize;
