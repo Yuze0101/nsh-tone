@@ -74,7 +74,7 @@ const EMAIL_PALETTES_FILE = join(ROOT, "packages/tone/src/generated/email-palett
 export const SOURCE = {
   tone: "realchendahuang/tonenote@95cdb924accd12f6c476fc4a340bee9fd6238240",
   toneLicense: "MIT",
-  nsh: "longbridge/nsh@855df3a51154bd2fd6078a370d21089893879a2f",
+  nsh: "longbridge/nsh@0fbf258f99a43eedc5a3542e119f756c6dee87ff",
 } as const;
 
 type ColorMap = Record<string, string>;
@@ -622,7 +622,7 @@ function exclusionFor(token: string): { reason: string; destination: string } | 
   if (token === "tone-corner-shape") {
     return {
       reason: "keyword `superellipse(1.75)`; NSH has continuous corners, not a custom exponent",
-      destination: "looks corner-squircle / rounded-full (W-05); fork W-08",
+      destination: "looks corner-squircle / rounded-full (W-05); NSH default superellipse(1.7) on the web / 0.6 smoothing native",
     };
   }
   if (/^tone-ease-/.test(token)) {

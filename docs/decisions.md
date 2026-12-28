@@ -74,11 +74,11 @@
 
 ### D-015 P0-1 缺口验证结论（W-02 spike，2026-12-24）
 - **决定**：
-  - `vendor/nsh` 固定上游 `longbridge/nsh@855df3a`（本地分支 `nsh-tone`）；P0 阶段不立即改 fork。
+  - `vendor/nsh` 固定上游 `longbridge/nsh@855df3a`（本地分支 `nsh-tone`）；P0 阶段不立即改 fork。**2026-12-28 已同步到上游 `0fbf258`，并去掉 `cornerExponent` 补丁（用户决定不要超椭圆、无需 fork 修改）：`nsh-tone` 现等于上游 `0fbf258`，零本地提交。**
   - **已覆盖，直接用**：IME `onCompositionChange({composing,text})`（Input 已暴露，iOS/Android/macOS/Linux/Windows/Web 实现；Windows/Linux `onChange` 只报已提交文本）；渐变文字 `backgroundClip:"text"`/`bg-clip-text`（iOS/macOS/Android/Linux/Windows/Web 渲染，GPUI 首色、Windows 顶层、TUI 逐字符降级）；渐进模糊 = 多层 `backdropFilter` + `maskImage` 官方配方（Linux/GPUI 无 backdropFilter、GPUI 无 maskImage → 实色/渐变降级）；`setTheme` 全局换肤 + 响应式 `token()`（实测可用）。
   - **库内实现，不改 fork**：`ToneThemeScope` 用 TSX `context()` 覆盖密度/字号/圆角/动效（颜色仍走 token/全局 setTheme；深浅色局部见 P-002）；`Presence` 小工具基于 `createMotion().play/stop + reduceMotion`（参考 `nsh-gallery-ui/popup.tsx` `createPresence`）；`ProgressRing` 用 `<Canvas>`（P1）；自定义通用列表优先 `Select`/`Combobox`（内部 `listbox.rs` 状态机）/`Command`，需要时再 fork 导出；模态用 `Dialog`/现有浮层自带焦点作用域与归还，不手写 FocusScope。
   - **P0 后 fork 补丁候选（W-08）**：精确 `superellipse` 指数参数（Tone 默认 1.75、胶囊 1.06、预设 1.5/1.9/2；NSH native 固定 0.6 平滑与 Tone JS squircle 同算法、web 固定 1.7，仅胶囊/预设指数表达不了）；公开 `Listbox` 原语（若多处需要）。
-- **证据**：`vendor/nsh`（pin `855df3a`，分支 `nsh-tone`）源码与文档核对；运行时 spike（`nsh check` 通过、`nsh test` 2/2 通过）实测 `setTheme` 响应式切换。
+- **证据**：`vendor/nsh`（2026-12-28 起 pin `0fbf258`，分支 `nsh-tone`，无本地补丁）源码与文档核对；运行时 spike（`nsh check` 通过、`nsh test` 2/2 通过）实测 `setTheme` 响应式切换。
 - **来源**：P0-1 任务；解决 Pending P-003、P-005 的架构判定。
 
 ### D-016 Theme 生成管线与 token 命名（W-03，2026-12-24）
@@ -136,15 +136,16 @@
 - **验证**：`tests/fonts-check` `nsh check` ✅、`nsh test` 2/2 ✅（全部 4 feature 注册并等待 ready：Inter Variable/Instrument Sans/IBM Plex Mono/MiSans VF/HarmonyOS Sans SC/OPPO Sans 4.0 全部注册；`spanStyle` 家族栈、weight 600、布局尺寸、`SystemOnly.tsx` 仅系统入口 29KB bundle 不含任何字体）；`node --test tests/fonts.test.ts` 4/4（hash/WOFF2/模块隔离/许可）；`build-fonts --check` 通过；既有 runtime/looks/icons 测试仍绿。
 - **证据**：`packages/tone/fonts/`、`packages/tone/src/fonts/`、`packages/tone/src/generated/fonts/`、`scripts/build-fonts.ts`、`tests/fonts-check/`、`tests/fonts.test.ts`。
 
-### D-021 fork 补效果初版：`cornerExponent`（W-08，2026-12-24）
+### D-021 fork 补效果初版：`cornerExponent`（W-08，2026-12-24）—— 2026-12-28 已撤回
 - **决定**：
-  - 首个 fork 补丁落在 `vendor/nsh` 分支 `nsh-tone` 提交 `5b5c995`：新增 view style key `cornerExponent`（number，夹 0.5–4.0，null 清除）与 Rust `Styled::corner_exponent(impl IntoReactive<f32>)`。
+  - **撤回记录（2026-12-28）**：用户决定不要超椭圆（"可以去掉 没有超椭圆也没关系"），且该补丁 web-only、命名不符上游 CSS `corner-shape` 规则、胶囊 1.06 因 `fits` 判定不可达、native 忽略；`vendor/nsh` 已同步到上游 `0fbf258` 并删除补丁与备份分支/tag，文档站 wasm 改为纯上游构建；Tone 圆角走 NSH 默认（web `superellipse(1.7)`、native continuous 0.6）。以下为原补丁记录，保留可追溯：
+  - 首个 fork 补丁曾落在 `vendor/nsh` 分支 `nsh-tone` 提交 `5b5c995`（曾 rebase 为 `af05d6a`，均已丢弃）：新增 view style key `cornerExponent`（number，夹 0.5–4.0，null 清除）与 Rust `Styled::corner_exponent(impl IntoReactive<f32>)`。
   - **Web**：`ViewStyle` 挂载项在 continuous 四角半径后追加第 5 值 exponent（0=默认 1.7）；`nsh.js` `op_s` 存入 `_cornerExponent`，`placeCorners` 输出 `corner-shape: superellipse(K)`，从而精确表达 Tone G² 默认 1.75、胶囊 1.06 与预设 1.5/1.9/2（支持 `corner-shape` 的 Chromium；半径不足时仍 pill 回退）。
   - **Native**：暂保持 continuous 0.6 平滑（已覆盖 Tone 默认 G² 矩形 / Tone JS squircle 同算法），`cornerExponent` 不改变 native 绘制；精确 native 指数列入 backlog（P1）。
   - 当前仓库测试仍用已安装 `nsh 0.11.0` CLI（其 `.nsh/types` 无 `cornerExponent`），looks 暂不写入该属性；改用 fork CLI 构建后为 card/button/field 等圆形表面接入 1.75 / 胶囊 1.06（记入假设）。
   - Backlog（按需，不阻塞 P0）：native 精确指数、nshm 资产导入（替换字体 base64，P1）、公开 Listbox、GPUI/Windows 渐变文字、无 backdrop 平台渐进模糊真模糊。
 - **验证**：`cargo test -p nsh-core --lib corner_exponent` 1/1；`cargo test -p nsh-core --lib style::` 93/93；`cargo check -p nsh-platform-web --lib` 通过；`node --check vendor/nsh/crates/nsh-platform-web/web/nsh.js` 通过。
-- **证据**：`vendor/nsh@5b5c995`（`crates/nsh-core/src/style.rs`、`element/style.rs`、`crates/nsh-platform-web/src/encode.rs`、`web/nsh.js`）。
+- **证据（已撤回）**：原 `vendor/nsh@5b5c995` 改动的 4 个文件（`crates/nsh-core/src/style.rs`、`element/style.rs`、`crates/nsh-platform-web/src/encode.rs`、`web/nsh.js`）；当前 `vendor/nsh` = 上游 `0fbf258`，无本地修改。
 
 ### D-022 gallery、NSH 测试 harness 与截图脚本（W-09，2026-12-24）
 - **决定**：

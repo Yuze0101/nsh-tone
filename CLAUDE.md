@@ -5,7 +5,7 @@
 ## 当前状态（每次开工先看 `STATUS.md` 顶部）
 
 - **P4 完成、P5 待定**：188/222 done（P0/P1/P2/P4 全部 done；33 条 blocked 为用户裁剪 / 推迟项）；仅余 P5 `W-18` 打磨（用户指示暂不打磨）。进度与最近记录以 `STATUS.md` 为准。
-- 协议：`PLAN.md`、`STATUS.md`、`docs/decisions.md`（D-001..D-025 与关键交付决策全文，其余条目压缩为文末索引）、`docs/registry/{components,workstreams}.tsv`、`scripts/progress.mjs`；`vendor/nsh` 为 fork（上游 `855df3a`，分支 `nsh-tone`）。
+- 协议：`PLAN.md`、`STATUS.md`、`docs/decisions.md`（D-001..D-025 与关键交付决策全文，其余条目压缩为文末索引）、`docs/registry/{components,workstreams}.tsv`、`scripts/progress.mjs`；`vendor/nsh` 为 fork（上游 `0fbf258`，分支 `nsh-tone`，2026-12-28 起无本地补丁 = 纯上游）。
 
 ## 读档顺序
 

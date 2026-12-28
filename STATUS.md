@@ -360,7 +360,7 @@
 | 2026-12-24 | 「6 个强调色」取 Tone `TONE_ACCENT_PRESETS` 前六个（obsidian/terracotta/cobalt/forest/indigo/crimson）；其余精选与 6 个 palette 家族 P1 扩展 | PLAN 写 6 强调，Tone 全集 70+ | P1 扩展主题库时确认 |
 | 2026-12-24 | 自定义 hex accent 的 OKLCH 派生与 status 重校准移植自 Tone `theme-engine.ts`；非精选家族的 status 种子用 Radix 家族 | 与 Tone 自定义 hex 行为一致 | 若需全家族逐项对照，P1 补 |
 | 2026-12-24 | 字体以 base64 嵌进生成 TS + 运行时 `registerFont`（替代 import .woff2），因 NSH 拒绝 app 目录外资产导入；原始 WOFF2 仅保存在 gitignored `theme/fonts/source/` 供重建 | NSH `plugin.rs ship()` 限制；nshm 无资产导入机制 | fork 支持 nshm 资产后改回文件导入（W-08/P1） |
-| 2026-12-24 | `cornerExponent` 的 native 渲染保持 continuous 0.6 近似；精确 native 指数后置 backlog。TSX looks 暂不设置 `cornerExponent`（当前测试用系统 `nsh 0.11.0` 类型无此键），换 fork CLI 后接入 1.75 / 胶囊 1.06 | W-08 fork 初版范围 | P0 组件验收前若用 fork CLI 构建则补上 |
+| 2026-12-24 | `cornerExponent` 的 native 渲染保持 continuous 0.6 近似；精确 native 指数后置 backlog。TSX looks 暂不设置 `cornerExponent`（当前测试用系统 `nsh 0.11.0` 类型无此键），换 fork CLI 后接入 1.75 / 胶囊 1.06 | W-08 fork 初版范围 | **2026-12-28 已失效**：用户决定去掉 `cornerExponent`、不要超椭圆；`vendor/nsh` 同步到上游 `0fbf258` 且零本地修改，Tone 圆角走 NSH 默认（web `superellipse(1.7)` / native 0.6） |
 | 2026-12-24 | 当前截图证据用 `nsh test --target web`（真实 web 运行时，1100×1500 PNG）；macOS light/dark 截图在 macOS 节点补拍；Linux `--target linux` 在无显示环境不可用 | 本机为 Linux 无 macOS 宿主，D-012 规定 macOS 首个验收 | macOS 可用时运行 `node scripts/screenshot.ts`（默认 macos） |
 
 ## 已知偏差 / 待复核

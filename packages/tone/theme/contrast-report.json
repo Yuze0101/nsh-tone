@@ -2,7 +2,7 @@
   "source": {
     "tone": "realchendahuang/tonenote@95cdb924accd12f6c476fc4a340bee9fd6238240",
     "toneLicense": "MIT",
-    "nsh": "longbridge/nsh@855df3a51154bd2fd6078a370d21089893879a2f"
+    "nsh": "longbridge/nsh@0fbf258f99a43eedc5a3542e119f756c6dee87ff"
   },
   "validation": {
     "ok": true,
@@ -22,7 +22,7 @@
       "theme-color": 149,
       "finishes.ts (W-04)": 32,
       "theme-number": 140,
-      "looks corner-squircle / rounded-full (W-05); fork W-08": 1,
+      "looks corner-squircle / rounded-full (W-05); NSH default superellipse(1.7) on the web / 0.6 smoothing native": 1,
       "tailwind.json ease + motion.ts (W-04)": 12,
       "theme-font": 4,
       "tailwind.json leading": 6,
@@ -691,7 +691,7 @@
     {
       "token": "tone-corner-shape",
       "reason": "keyword `superellipse(1.75)`; NSH has continuous corners, not a custom exponent",
-      "destination": "looks corner-squircle / rounded-full (W-05); fork W-08"
+      "destination": "looks corner-squircle / rounded-full (W-05); NSH default superellipse(1.7) on the web / 0.6 smoothing native"
     },
     {
       "token": "tone-glass-bar-shadow",

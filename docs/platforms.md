@@ -52,7 +52,7 @@ NSH Tone 的目标平台是 NSH 的全部宿主：iOS / Android / macOS / Window
 | `ToneArcSlider` 拖动滑块镜头 | 78% 半透明 `surface`/`elevated` + 2pt 背景模糊 + `shadowSm` | 实底 `tone-control-thumb` 镜头 + 拖动边框 + `shadowSm`，无 `backdropFilter`（Tone `[data-tone-surface="solid"]` 规则） | `looks/arc-slider.ts`（W-17） |
 | `ToneProgressiveBlur` 纵向边缘 | 4 层背景模糊切片 + 遮罩 | 洗色渐变回退（无切片子节点） | `looks/progressive-blur.ts`（已有） |
 | `ToneScrollHeader` / `ToneMobileHeader` / `ToneBottomTabBar` 边缘羽化 | 模糊切片 | 渐变回退 | 各 look（已有） |
-| 圆角 superellipse 指数 | web（Chromium `corner-shape`）按 `cornerExponent` 绘制；native 为 continuous 0.6 平滑 | TUI 无圆角绘制（单元格框线） | `docs/decisions.md` D-021（W-08） |
+| 圆角 superellipse 指数 | web（Chromium `corner-shape`）用 NSH 默认 `superellipse(1.7)`；native 为 continuous 0.6 平滑；不支持自定义指数 | TUI 无圆角绘制（单元格框线） | `docs/decisions.md` D-021（W-08 已撤回，2026-12-28） |
 | 渐变文字 `backgroundClip: "text"` | 全平台支持 | GPUI 取首色 | NSH 文档 `vendor/nsh/website/docs/styling.md` |
 | `maskImage`（`ToneMeter` 分段遮罩、`ToneWheelPicker` 滚轮遮罩） | 支持 | **GPUI 不绘制 `maskImage`**：遮罩被忽略（分段轨道/滚轮窗口显示为完整遮挡），TUI 仅按字符渲染 | NSH 文档 `gpui.md`「Differences」；本页已知差异，未在库内补回退 |
 
