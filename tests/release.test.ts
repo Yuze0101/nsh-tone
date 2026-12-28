@@ -38,7 +38,11 @@ test("source invariants: manifest, exports, CHANGELOG and release doc agree", ()
   const released = sections.filter((s) => s.version !== "Unreleased");
   assert.equal(released[0].version, version, "newest release == manifest version");
   assert.match(released[0].date, /^\d{4}-\d{2}-\d{2}$/);
-  assert.ok(released[0].lines.includes("### Added"), "0.1.0 lists additions");
+  // The newest release lists its changes (0.1.0 Added; later releases Added/Changed/Fixed);
+  // the 0.1.0 section stays the full introduction and must list Added.
+  assert.ok(released[0].lines.some((l: string) => /^### (Added|Changed|Fixed)$/.test(l)), `${released[0].version} lists changes`);
+  const first = released.find((s: { version: string }) => s.version === "0.1.0");
+  assert.ok(first && first.lines.includes("### Added"), "0.1.0 lists additions");
 
   // The changelog records the crates.io trade-off and the Git-tag install.
   assert.match(changelog, /crates\.io/);
