@@ -1,10 +1,26 @@
-import { Image, signal, Text, token, View } from "nsh";
+import {
+  cleanup,
+  createAnimatedValue,
+  Image,
+  PanResponder,
+  reduceMotion,
+  signal,
+  Text,
+  token,
+  untracked,
+  View,
+  type AnimatedNode,
+  type AnimatedValue,
+  type GestureResponderEvent,
+  type PanResponderGestureState,
+} from "nsh";
 import {
   ToneButton,
   ToneGlass,
   ToneIcon,
   ToneSegmentedControl,
   toneFontFamily,
+  TONE_SPRINGS,
   type ToneGlassClarity,
   type ToneGlassGlintMode,
   type ToneGlassRadius,
@@ -49,8 +65,18 @@ const GLINT_MODES: ReadonlyArray<{ value: ToneGlassGlintMode; label: string }> =
   { value: "both", label: "both" },
 ];
 
-const DROP_MAX_X = 548;
-const DROP_MAX_Y = 196;
+const PILL_TOP = 118;
+const STAGE_HEIGHT = 280;
+const DRAG_MARGIN = 8;
+const DRAG_ELASTIC = 0.08;
+const DRAG_SLOP = 3;
+
+const clampValue = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
+const resistValue = (v: number, lo: number, hi: number): number => {
+  if (v < lo) return lo + (v - lo) * DRAG_ELASTIC;
+  if (v > hi) return hi + (v - hi) * DRAG_ELASTIC;
+  return v;
+};
 
 export function GlassDemo() {
   const locale = signal<"en" | "zh">("en");
@@ -60,13 +86,23 @@ export function GlassDemo() {
   const glint = signal<ToneGlassGlintMode>("press");
   const offset = signal({ x: 0, y: 0 });
   const presses = signal(0);
-  const dragOver = signal(false);
+  const dragging = signal(false);
+  const stageSize = signal({ width: 0, height: STAGE_HEIGHT });
+  const pillSize = signal({ width: 0, height: 0 });
+  // The pill is translated on the UI thread; the offset signal mirrors where it rests.
+  const xAnim: AnimatedValue = untracked(() => createAnimatedValue(0));
+  const yAnim: AnimatedValue = untracked(() => createAnimatedValue(0));
+  let dragStart = { x: 0, y: 0 };
+  let dragTarget = { x: 0, y: 0 };
+  let origin = { x: 0, y: 0 };
+  let active = false;
+  let moved = false;
 
   const zh = (): boolean => locale() === "zh";
   const media = (): boolean => stop() !== "solid";
   const clarity = (): ToneGlassClarity | undefined => (stop() === "clear" ? "clear" : stop() === "frosted" ? "frosted" : undefined);
   const statusLine = (): string =>
-    `${locale()} · ${tier()} · ${stop()} · ${radius()} · glint:${glint()} · presses:${presses()}`;
+    `${locale()} · ${tier()} · ${stop()} · ${radius()} · glint:${glint()} · presses:${presses()} · at:${Math.round(offset().x)},${Math.round(offset().y)}`;
   const stopLabel = (s: Stop): string => (s === "solid" ? "solid" : `media · ${s}`);
   const pillLabel = (): string => (stop() === "solid" ? (zh() ? "实底浮层" : "Solid Overlay") : zh() ? "媒体磨砂" : "Media Glass");
 
@@ -79,21 +115,105 @@ export function GlassDemo() {
   const stageStyle = () => ({
     position: "relative" as const,
     width: "100%" as const,
-    height: 280,
+    height: STAGE_HEIGHT,
     borderRadius: 22,
     borderCurve: "continuous" as const,
     borderWidth: 1,
     borderColor: border(),
     overflow: "hidden" as const,
     backgroundColor: recessed(),
-    boxShadow: dragOver()
-      ? `0 0 0 2px ${secondary()}`
-      : undefined,
   });
 
   const pillSlotStyle = () => ({
-    transform: `translate(${offset().x}px, ${offset().y}px)` as const,
+    translate: [xAnim, yAnim] as [AnimatedNode, AnimatedNode],
+    cursor: dragging() ? ("grabbing" as const) : ("grab" as const),
+    userSelect: "none" as const,
   });
+
+  cleanup(() => {
+    void xAnim.stop();
+    void yAnim.stop();
+  });
+
+  const dragBounds = () => {
+    const stage = stageSize();
+    const pill = pillSize();
+    const half = Math.max(0, (stage.width - pill.width) / 2 - DRAG_MARGIN);
+    const maxY = Math.max(0, stage.height - DRAG_MARGIN - pill.height - PILL_TOP);
+    return { minX: -half, maxX: half, minY: DRAG_MARGIN - PILL_TOP, maxY };
+  };
+
+  const resetOffset = () => {
+    void xAnim.stop();
+    void yAnim.stop();
+    xAnim.set(0);
+    yAnim.set(0);
+    offset.set({ x: 0, y: 0 });
+    dragStart = { x: 0, y: 0 };
+    dragTarget = { x: 0, y: 0 };
+  };
+
+  const settleDrag = () => {
+    if (!active) return;
+    active = false;
+    if (!moved) return;
+    moved = false;
+    dragging.set(false);
+    offset.set({ x: dragTarget.x, y: dragTarget.y });
+    if (reduceMotion()) {
+      xAnim.set(dragTarget.x);
+      yAnim.set(dragTarget.y);
+      return;
+    }
+    const s = TONE_SPRINGS.gentle ?? { stiffness: 320, damping: 34, mass: 1 };
+    void xAnim.spring(dragTarget.x, { stiffness: s.stiffness, damping: s.damping, mass: s.mass });
+    void yAnim.spring(dragTarget.y, { stiffness: s.stiffness, damping: s.damping, mass: s.mass });
+  };
+
+  // Live pointer drag (Tone's framer-motion `drag` with `dragConstraints` +
+  // `dragElastic: 0.08`, no momentum): the pill itself follows the pointer
+  // while it is held, resists past the stage edges and springs back on release.
+  // The responder is claimed on press so the offset is measured from where the
+  // pointer went down; a press that lifts without moving stays a plain click.
+  const panHandlers = PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponder: () => true,
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderGrant: (e: GestureResponderEvent) => {
+      void xAnim.stop();
+      void yAnim.stop();
+      origin = { x: e.pageX, y: e.pageY };
+      dragStart = { x: offset().x, y: offset().y };
+      dragTarget = { x: dragStart.x, y: dragStart.y };
+      active = true;
+    },
+    onPanResponderMove: (_e: GestureResponderEvent, g: PanResponderGestureState) => {
+      if (!active) return;
+      const dx = g.moveX - origin.x;
+      const dy = g.moveY - origin.y;
+      if (!moved) {
+        if (Math.abs(dx) < DRAG_SLOP && Math.abs(dy) < DRAG_SLOP) return;
+        moved = true;
+        dragging.set(true);
+      }
+      const b = dragBounds();
+      const rawX = dragStart.x + dx;
+      const rawY = dragStart.y + dy;
+      dragTarget = {
+        x: clampValue(rawX, b.minX, b.maxX),
+        y: clampValue(rawY, b.minY, b.maxY),
+      };
+      const next = {
+        x: resistValue(rawX, b.minX, b.maxX),
+        y: resistValue(rawY, b.minY, b.maxY),
+      };
+      xAnim.set(next.x);
+      yAnim.set(next.y);
+      offset.set(next);
+    },
+    onPanResponderRelease: settleDrag,
+    onPanResponderTerminate: settleDrag,
+  }).panHandlers;
 
   return (
     <View testID="demo-gl" style={{ gap: 12, width: "100%" }}>
@@ -112,7 +232,7 @@ export function GlassDemo() {
             variant="ghost"
             label={zh() ? "重置位置" : "Reset pill"}
             onPress={() => {
-              offset.set({ x: 0, y: 0 });
+              resetOffset();
               presses.set(0);
             }}
           />
@@ -134,18 +254,12 @@ export function GlassDemo() {
 
       <View
         testID="demo-gl-stage"
-        canDrop={(v) => (v as { kind?: string } | null)?.kind === "glass-pill"}
-        onDragEnter={() => dragOver.set(true)}
-        onDragLeave={() => dragOver.set(false)}
-        onDrop={({ value, x, y, width }) => {
-          const v = value as { kind?: string };
-          dragOver.set(false);
-          if (v.kind !== "glass-pill") return;
-          const maxX = Math.max(0, Math.round(width / 2 - 100));
-          offset.set({
-            x: Math.max(-maxX, Math.min(maxX, Math.round(x - width / 2))),
-            y: Math.max(-110, Math.min(DROP_MAX_Y, Math.round(y - 138))),
-          });
+        onLayout={(e) => {
+          const w = e.bounds.size.width;
+          const h = e.bounds.size.height;
+          if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0 && (w !== stageSize().width || h !== stageSize().height)) {
+            stageSize.set({ width: w, height: h });
+          }
         }}
         style={stageStyle()}
       >
@@ -171,8 +285,15 @@ export function GlassDemo() {
         <View style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, alignItems: "center", paddingTop: 118, pointerEvents: "box-none" }}>
           <View
             testID="demo-gl-pill-slot"
-            dragValue={{ kind: "glass-pill" }}
             style={pillSlotStyle()}
+            onLayout={(e) => {
+              const w = e.bounds.size.width;
+              const h = e.bounds.size.height;
+              if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0 && (w !== pillSize().width || h !== pillSize().height)) {
+                pillSize.set({ width: w, height: h });
+              }
+            }}
+            {...panHandlers}
           >
             <ToneGlass
               testID="demo-gl-pill"
@@ -182,7 +303,7 @@ export function GlassDemo() {
               rounded="pill"
               interactive
               glintMode="both"
-              accessibilityLabel={zh() ? "玻璃胶囊演示，按空格触发高光" : "Glass pill demo, press Space for the glint"}
+              accessibilityLabel={zh() ? "玻璃胶囊演示，可拖动，按空格触发高光" : "Glass pill demo, draggable, press Space for the glint"}
               onPress={() => presses.set(presses() + 1)}
               style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 20, paddingVertical: 10 }}
             >
@@ -218,7 +339,7 @@ export function GlassDemo() {
           options={STOPS}
         />
         <Text testID="demo-gl-caption" style={{ fontSize: 13, color: muted(), fontFamily: toneFontFamily("system") }}>
-          {zh() ? "拖动胶囊到照片上方 · 悬停查看高光" : "Drag the pill over the photo · hover for the glint"}
+          {zh() ? "拖动胶囊在照片上移动 · 悬停查看高光" : "Drag the pill around the photo · hover for the glint"}
         </Text>
       </View>
 

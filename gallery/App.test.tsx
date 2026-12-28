@@ -4181,7 +4181,7 @@ test("glass demo: stop cycling, scanning pill press, tier radius glint switches 
   await app.wait(300);
   expect(app.texts("id:demo-gl-readout")).toEqual(["media · regular · 16px"]);
   expect(app.texts("id:demo-gl-status")).toEqual([
-    "en · floating · regular · xl · glint:press · presses:0",
+    "en · floating · regular · xl · glint:press · presses:0 · at:0,0",
   ]);
   expect(app.texts("id:demo-gl-pill-label")).toEqual(["Media Glass"]);
   expect(app.texts("id:demo-gl-pill-blur")).toEqual(["16px"]);
@@ -4204,7 +4204,7 @@ test("glass demo: stop cycling, scanning pill press, tier radius glint switches 
   await app.press("id:demo-gl-stops-item-clear");
   await app.waitUntil(() => app.texts("id:demo-gl-readout")[0] === "media · clear · 8px", { timeout: 5000 });
   expect(app.texts("id:demo-gl-status")).toEqual([
-    "en · floating · clear · xl · glint:press · presses:0",
+    "en · floating · clear · xl · glint:press · presses:0 · at:0,0",
   ]);
 
   // Pressing the glass pill counts presses; hover raises the glint layer without counting.
@@ -4244,11 +4244,11 @@ test("glass demo: stop cycling, scanning pill press, tier radius glint switches 
   // Locale toggle switches copy; reset clears presses and offset; dark scheme swaps surface tokens.
   await app.press("id:demo-gl-locale");
   await app.waitUntil(
-    () => app.texts("id:demo-gl-status")[0] === "zh · bar · clear · pill · glint:both · presses:1",
+    () => app.texts("id:demo-gl-status")[0] === "zh · bar · clear · pill · glint:both · presses:1 · at:0,0",
     { timeout: 5000 },
   );
   expect(app.texts("id:demo-gl-bar")).toEqual(['tier="bar"bar · 实底']);
-  expect(app.texts("id:demo-gl-caption")).toEqual(["拖动胶囊到照片上方 · 悬停查看高光"]);
+  expect(app.texts("id:demo-gl-caption")).toEqual(["拖动胶囊在照片上移动 · 悬停查看高光"]);
   expect(app.texts("id:demo-gl-pill-label")).toEqual(["媒体磨砂"]);
   expect(app.texts("id:demo-gl-switch-text")).toEqual(["bar · pill · 样例"]);
   await app.press("id:demo-gl-reset");
@@ -4257,6 +4257,31 @@ test("glass demo: stop cycling, scanning pill press, tier radius glint switches 
   const resetPill = b(app.layout("id:demo-gl-pill"))!;
   expect(Math.abs(resetPill[1] - stageBox[1] - 118)).toBeLessThanOrEqual(1);
   expect(app.layout("id:demo-gl-pill-glint")).not.toBeNull();
+
+  // Dragging follows the pointer while held (offset readout mid-drag), keeps the
+  // press count, stays inside the stage when dragged far past its edge, and
+  // springs back to rest; Reset returns it to the centre.
+  await app.dragAndHold("id:demo-gl-pill-slot", { x: 120, y: 40 });
+  await app.wait(120);
+  await app.waitUntil(() => app.texts("id:demo-gl-status")[0]!.includes("at:120,40"), { timeout: 3000 });
+  // The drag cancels the press underneath: the press counter stays at 0.
+  expect(app.texts("id:demo-gl-status")[0]!.includes("presses:0 · at:120,40")).toBe(true);
+  await app.drop();
+  await app.wait(500);
+  expect(app.texts("id:demo-gl-status")[0]!.includes("at:120,40")).toBe(true);
+  await app.dragAndHold("id:demo-gl-pill-slot", { x: 2000, y: 2000 });
+  await app.wait(120);
+  const mid = app.texts("id:demo-gl-status")[0]!.match(/at:(-?\d+),(-?\d+)/)!;
+  expect(Number(mid[1])).toBeGreaterThan(120);
+  expect(Number(mid[2])).toBeGreaterThan(40);
+  await app.drop();
+  await app.wait(600);
+  const clamped = app.texts("id:demo-gl-status")[0]!.match(/at:(-?\d+),(-?\d+)/)!;
+  expect(Number(clamped[1])).toBeLessThan(Number(mid[1]));
+  expect(Number(clamped[2])).toBeLessThan(Number(mid[2]));
+  expect(Number(clamped[1])).toBeLessThanOrEqual(Math.round(stageBox[2] / 2));
+  await app.press("id:demo-gl-reset");
+  await app.waitUntil(() => app.texts("id:demo-gl-status")[0]!.includes("presses:0 · at:0,0"), { timeout: 3000 });
 });
 
 test("glass demo dark scheme: dark popover paper and strong floating edge", async () => {
@@ -4275,7 +4300,7 @@ test("glass demo dark scheme: dark popover paper and strong floating edge", asyn
   expect(chip.borderColors).toEqual(["#3f3f44ff", "#3f3f44ff", "#3f3f44ff", "#3f3f44ff"]);
   expect(chip.cornerRadii).toEqual([10, 10, 10, 10]);
   expect(app.texts("id:demo-gl-status")).toEqual([
-    "en · floating · regular · xl · glint:press · presses:0",
+    "en · floating · regular · xl · glint:press · presses:0 · at:0,0",
   ]);
 });
 
