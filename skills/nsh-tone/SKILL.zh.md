@@ -118,7 +118,7 @@ node scripts/tone.mjs scaffold <kind> [--out f] # page | form | settings | dialo
 
 退出码：`0` 成功；`1` 用法错误或审计违规（默认仅 MUST，`--strict` 含 SHOULD）。
 
-线上文档（`https://nsh-tone.nsh.dev`，每页另有 `<url>.md`）：
+线上文档（`https://yuze0101.github.io/nsh-tone`，每页另有 `<url>.md`）：
 
 | 需要 | URL |
 |---|---|

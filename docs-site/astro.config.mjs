@@ -7,7 +7,7 @@ const configuredBase = process.env.PUBLIC_SITE_BASE || "/";
 const BASE = configuredBase === "/" ? "/" : `/${configuredBase.replace(/^\/+|\/+$/g, "")}/`;
 
 export default defineConfig({
-  site: "https://nsh-tone.nsh.dev",
+  site: "https://yuze0101.github.io",
   base: BASE,
   outDir: process.env.SITE_OUT_DIR || "./dist",
   output: "static",

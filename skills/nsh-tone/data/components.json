@@ -12,7 +12,7 @@
       "doc": {
         "en": "components/button.md",
         "zh": "zh/components/button.md",
-        "url": "https://nsh-tone.nsh.dev/components/button/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/button/"
       },
       "description": {
         "en": "ToneButton — Tone UI's button rebuilt natively on nsh/base Button, with 6 variants, 8 sizes, icons, loading/selected/disabled states and accessibility semantics.",
@@ -254,7 +254,7 @@
       "doc": {
         "en": "components/button-group.md",
         "zh": "zh/components/button-group.md",
-        "url": "https://nsh-tone.nsh.dev/components/button-group/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/button-group/"
       },
       "description": {
         "en": "ToneButtonGroup — Tone UI's button group on NSH View + context and looks/button-group.ts buttonGroupLook: attached paper host (tone-bg-card, 1pt tone-border, 10pt radius, 4pt padding, shadowXs), 1×16 hairline dividers between buttons (tone-border-strong, fading over 110ms next to an active button), horizontal/vertical orientation, detached gap-6 mode, group size/disabled propagation to ToneButton, attached variants and compact sizes, live dark palette.",
@@ -412,7 +412,7 @@
       "doc": {
         "en": "components/badge.md",
         "zh": "zh/components/badge.md",
-        "url": "https://nsh-tone.nsh.dev/components/badge/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/badge/"
       },
       "description": {
         "en": "ToneBadge — Tone UI's compact badge built on View + Text with soft, solid and outline variants, seven tone families, 18/22/26pt sizes, pill or rounded shapes, status dot, icon, numeric count with max overflow and custom content.",
@@ -618,7 +618,7 @@
       "doc": {
         "en": "components/card.md",
         "zh": "zh/components/card.md",
-        "url": "https://nsh-tone.nsh.dev/components/card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/card/"
       },
       "description": {
         "en": "ToneCard — Tone UI's card surface on a View (or base Button when pressable) with raised/outline/subtle/ghost variants, 36pt icon header, title/description/actions, optional divider footer and interactive hover/press/focus/disabled states.",
@@ -836,7 +836,7 @@
       "doc": {
         "en": "components/separator.md",
         "zh": "zh/components/separator.md",
-        "url": "https://nsh-tone.nsh.dev/components/separator/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/separator/"
       },
       "description": {
         "en": "ToneSeparator — Tone UI's divider on a plain View: horizontal or vertical hairlines in subtle/default/strong weights, adjustable thickness, an optional centered label between two growing lines, and theme-reactive tokens.",
@@ -970,7 +970,7 @@
       "doc": {
         "en": "components/kbd.md",
         "zh": "zh/components/kbd.md",
-        "url": "https://nsh-tone.nsh.dev/components/kbd/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/kbd/"
       },
       "description": {
         "en": "ToneKbd — Tone UI's keyboard shortcut keycaps on View + Text: keycap/outline/flat variants, 18/22/26pt sizes, key combinations with optional separators, kbd font role, tabular numerals and grouped reader labels.",
@@ -1128,7 +1128,7 @@
       "doc": {
         "en": "components/label.md",
         "zh": "zh/components/label.md",
-        "url": "https://nsh-tone.nsh.dev/components/label/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/label/"
       },
       "description": {
         "en": "ToneLabel — Tone UI's typographic label on View + Text: sm/md/lg sizes, default/muted ink, invalid and disabled states, a danger required asterisk, a localizable optional note, custom children and grouped reader names.",
@@ -1322,7 +1322,7 @@
       "doc": {
         "en": "components/copy-button.md",
         "zh": "zh/components/copy-button.md",
-        "url": "https://nsh-tone.nsh.dev/components/copy-button/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/copy-button/"
       },
       "description": {
         "en": "ToneCopyButton — Tone UI's copy button on nsh/base Button + NSH Clipboard: copies text, flips to a check / Copied label (or circle-x / Copy failed) for a timed span, keeps the reader name in sync, supports icon-only use and a custom clipboard writer.",
@@ -1600,7 +1600,7 @@
       "doc": {
         "en": "components/stateful-button.md",
         "zh": "zh/components/stateful-button.md",
-        "url": "https://nsh-tone.nsh.dev/components/stateful-button/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/stateful-button/"
       },
       "description": {
         "en": "ToneStatefulButton — Tone UI's multi-state action button on nsh/base Button: runs async onPress through idle → loading → success / error with per-state labels, icons and variant overrides, timed reset to idle, controlled state for direct rendering and full accessibility semantics.",
@@ -1926,7 +1926,7 @@
       "doc": {
         "en": "components/toggle.md",
         "zh": "zh/components/toggle.md",
-        "url": "https://nsh-tone.nsh.dev/components/toggle/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/toggle/"
       },
       "description": {
         "en": "ToneToggle — Tone UI's on/off button on nsh/base Toggle + looks/toggle.ts: ghost or outline variants, sm/md/lg pointer and touch sizes, icon + label or icon-only, controlled/uncontrolled pressed value, muted-off/ink-on styling, 45% disabled and 44pt hit slop.",
@@ -2132,7 +2132,7 @@
       "doc": {
         "en": "components/toggle-group.md",
         "zh": "zh/components/toggle-group.md",
-        "url": "https://nsh-tone.nsh.dev/components/toggle-group/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/toggle-group/"
       },
       "description": {
         "en": "ToneToggleGroup — Tone UI's toggle button group on nsh/base ToggleGroup + ToneToggle + looks/toggle.ts: single/collapsible/multiple selection, controlled and uncontrolled values, declarative items, ghost recessed track or outline row, horizontal/vertical, sm/md/lg, group and item disable, toolbar semantics and arrow keys.",
@@ -2350,7 +2350,7 @@
       "doc": {
         "en": "components/toolbar.md",
         "zh": "zh/components/toolbar.md",
-        "url": "https://nsh-tone.nsh.dev/components/toolbar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/toolbar/"
       },
       "description": {
         "en": "ToneToolbar / ToneToolbarGroup / ToneToolbarSeparator — Tone UI's toolbar on nsh/base Toolbar + looks/toolbar.ts: raised/outline/ghost variants, sm/md/lg padding and gaps, horizontal/vertical, fullWidth/wrap, named groups, hairline rules, toolbar role and one-stop arrow-key roving, group disable.",
@@ -2660,7 +2660,7 @@
       "doc": {
         "en": "components/aspect-ratio.md",
         "zh": "zh/components/aspect-ratio.md",
-        "url": "https://nsh-tone.nsh.dev/components/aspect-ratio/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/aspect-ratio/"
       },
       "description": {
         "en": "ToneAspectRatio — Tone UI's aspect-ratio frame on NSH View native aspectRatio + looks/aspect-ratio.ts aspectRatioLook: full-width shrinkable (minWidth 0) relative clipping frame, ratio defaulting to 16/9 (invalid values safely fall back to 16/9), rounded ladder (none/sm/md/lg/xl from theme radii), overflow-hidden clipping and absolute child anchoring, style merged last (overriding ratio/border/background/padding), aspectRatioFitStyle media helper, reactive ToneThemeScope radius axis.",
@@ -2806,7 +2806,7 @@
       "doc": {
         "en": "components/scroll-area.md",
         "zh": "zh/components/scroll-area.md",
-        "url": "https://nsh-tone.nsh.dev/components/scroll-area/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/scroll-area/"
       },
       "description": {
         "en": "ToneScrollArea — Tone UI's scroll container on nsh Scroll + nsh/base Scrollbar + looks/scroll.ts: plain/outline/raised/subtle surfaces, rounded clipping, content padding, Tone overlay scrollbar (tone-rail track + 6pt muted pill thumb), vertical/horizontal scrolling, scrolling/hover/always modes with fades, native wheel/drag/snap passthrough.",
@@ -3072,7 +3072,7 @@
       "doc": {
         "en": "components/split-button.md",
         "zh": "zh/components/split-button.md",
-        "url": "https://nsh-tone.nsh.dev/components/split-button/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/split-button/"
       },
       "description": {
         "en": "ToneSplitButton — Tone UI's split button made of two joined ToneButtons (main action + icon menu trigger) over ToneDropdownMenu / nsh/base Menu: primary/accent/secondary/ghost/destructive, xs/sm/md/lg, squared seam corners, 1pt overlap, 160ms chevron turn while open, loading/menuDisabled/disabled, end-aligned menu and full keyboard navigation.",
@@ -3410,7 +3410,7 @@
       "doc": {
         "en": "components/inline-edit.md",
         "zh": "zh/components/inline-edit.md",
-        "url": "https://nsh-tone.nsh.dev/components/inline-edit/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/inline-edit/"
       },
       "description": {
         "en": "ToneInlineEdit — Tone UI's click-to-edit inline text primitive on NSH Button + Input (keymap/effect/signal) and looks/inline-edit.ts inlineEditLook: transparent rest trigger (hover tint, edit cue, success flash), Tone input well while editing (1pt control-accent edge + double focus ring, danger edge when invalid), sm/md/lg/display type ladder, hidden mirror width for single-line, multiline rows minimum and onContentSizeChange auto-grow, validation/trim/allowEmpty, sync or async onSave (spinner lock + error pill), Escape/Cancel, Enter/Cmd+Ctrl+Enter/blur commit rules, IME composition guard, zh/en labels and accessibility, inline cancel/save pill (24pt pointer / 44pt touch).",
@@ -3844,7 +3844,7 @@
       "doc": {
         "en": "components/rating.md",
         "zh": "zh/components/rating.md",
-        "url": "https://nsh-tone.nsh.dev/components/rating/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/rating/"
       },
       "description": {
         "en": "ToneRating — Tone UI's monochrome-first star/circle rating on NSH Views + Canvas paths and looks/rating.ts ratingLook: 1.5pt geometric glyphs (empty 32% stroke, full fill, clipped half), sm 16 / md 20 / lg 26 sizes, 32pt pointer / 40pt touch targets, radiogroup + radio semantics with arrows/Home/End/digits, pointer half steps, clearable reset, hover preview, controlled/uncontrolled value, readOnly image role, disabled 45% dim, danger edge + alert row, tabular x / max readout and tier labels, zh/en labels.",
@@ -4182,7 +4182,7 @@
       "doc": {
         "en": "components/carousel.md",
         "zh": "zh/components/carousel.md",
-        "url": "https://nsh-tone.nsh.dev/components/carousel/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/carousel/"
       },
       "description": {
         "en": "ToneCarousel — Tone UI's slide gallery on the nsh/base Carousel family + looks/carousel.ts: declarative slides, subtle/surface/plain frames, raised circular arrows (28/32pt), dot pagination with a sliding ink pill, horizontal/vertical, looping, controlled index, onChange/onIndexChange, native swipe/wheel/keyboard, autoPlay paused on hover/focus/drag.",
@@ -4450,7 +4450,7 @@
       "doc": {
         "en": "components/audio-player.md",
         "zh": "zh/components/audio-player.md",
-        "url": "https://nsh-tone.nsh.dev/components/audio-player/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/audio-player/"
       },
       "description": {
         "en": "ToneAudioPlayer — Tone UI's audio waveform player (bucket C: View/Text + NSH AudioPlayer + local Canvas glyphs + PanResponder): a `.tone-card` surface in sm (compact 32pt play row with elapsed time) or md (title/subtitle/time header with a 36pt row), circular primary/accent play button (bevel shadow, 0.95 press), waveform scrubber of pill bars (played ink/accent, unplayed faint on hover, playing-bar pulse), seek by press/drag and keyboard (5s/10s, Home/End, Space), playback-rate cycle (1×/1.25×/1.5×/2×), md mute toggle and an alert error line; streams `src` through NSH AudioPlayer or runs a deterministic 100ms preview clock, zh/en labels, RTL mirroring, light/dark tokens.",
@@ -4716,7 +4716,7 @@
       "doc": {
         "en": "components/mark.md",
         "zh": "zh/components/mark.md",
-        "url": "https://nsh-tone.nsh.dev/components/mark/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/mark/"
       },
       "description": {
         "en": "ToneMark + ToneSealDot — Tone UI's Brand House emblem (Monolith T / 分体丁字) on NSH Canvas paths (Path2D + roundRect fills) and looks/mark.ts markLook / sealDotLook: surface (ink T + accent cap) and mono (inverted squircle container) variants, default 28pt with live size/style, decorative or image-role title; ToneSealDot with seven semantic status tones (danger aliasing destructive), sm 6 / md 8 / lg 10 (or numeric), ping pulse dropped under reduced motion, 2pt surface cutout ring box-shadow, and status-role standalone labels.",
@@ -4980,7 +4980,7 @@
       "doc": {
         "en": "components/hover-highlight.md",
         "zh": "zh/components/hover-highlight.md",
-        "url": "https://nsh-tone.nsh.dev/components/hover-highlight/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/hover-highlight/"
       },
       "description": {
         "en": "ToneHoverHighlight — Tone UI's shared-highlight list (bucket C: View/Text + bundled ToneIcon + NSH sharedElement): vertical or horizontal items with one highlight background that spring-glides between the hovered/focused row and the active row (selected fill tone-bg-selected, hover-only tone-bg-hover), 14pt labels (active 500 ink, hovered ink, rest 400 secondary), 13pt muted meta, 16pt 75% icons, role listbox/menu/group (option selected / button current), arrow-key + Home/End roving with RTL swap, 4.5pt touch hit slop, in-place placement under reduced/instant motion, light/dark tokens.",
@@ -5162,7 +5162,7 @@
       "doc": {
         "en": "components/morph-card.md",
         "zh": "zh/components/morph-card.md",
-        "url": "https://nsh-tone.nsh.dev/components/morph-card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/morph-card/"
       },
       "description": {
         "en": "ToneMorphCard — Tone UI's shared-element morphing card (bucket C: View/Text + NSH Dialog + sharedBounds + LayoutAnimation spring): a `.tone-card` trigger (14pt title, 13pt mono tabular meta, 14pt muted summary, optional badge) expands into a centered floating dialog (popover paper, 22pt continuous corners, shadowPopover, 16pt viewport gutter, max width 384/448/512/576); under full motion a two-phase sharedBounds clone inside the Dialog root (gentle 320/34/1 spring, 370ms settle) glides and crossfades content; source/target aspect divergence over 1.25x switches automatically to a clip/scale guardrail (0.96→1 / 0.97 exit); 180/120ms scrim, 6pt rise + 40ms stagger detail; reduced motion fades 120ms, instant cuts; role dialog, focus trap and return, Escape/back/scrim/close button dismiss, controlled open, RTL, light/dark tokens.",
@@ -5392,7 +5392,7 @@
       "doc": {
         "en": "components/motion-root.md",
         "zh": "zh/components/motion-root.md",
-        "url": "https://nsh-tone.nsh.dev/components/motion-root/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/motion-root/"
       },
       "description": {
         "en": "ToneMotionRoot — Tone UI's three-tier motion boundary on NSH ToneThemeScope context and motion runtime: full / reduced / instant tier resolution against system reduced motion, transparent zero-layout wrapper, live motion prop override, nested overrides, nearest ToneThemeScope inheritance, 220ms full vs 120ms ease-out faded reduced vs 0ms linear instant transition styles for every look reading useLookAxis().motion.",
@@ -5466,7 +5466,7 @@
       "doc": {
         "en": "components/presence.md",
         "zh": "zh/components/presence.md",
-        "url": "https://nsh-tone.nsh.dev/components/presence/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/presence/"
       },
       "description": {
         "en": "TonePresence / ToneCollapse — Tone UI's unified enter/exit presence wrapper and zero-reflow collapse primitive (bucket C: NSH createMotion + AnimatedValue channels + Easing.bezier + layout animation): fade-scale (0.96/10pt in, 0.97/-6pt out), slide-up (14pt→0, -10pt out), slide-down (-14pt→0, 10pt out) and pop (0.9→1, 0.92 out) enter on the gentle 320/34/1 or tactile 500/30/0.8 spring and exit over 110ms on Tone's exit curve, unmounting after the exit settles; collapse delegates to ToneCollapse (0 ↔ natural height, 180ms enter / 120ms exit with matching opacity transition); reduced motion fades opacity over 120ms only, instant cuts at 0ms; closed regions refuse pointers and hide from assistive technology; triggerKey waits for exit then remounts and enters, showing again during exit reverses; initial show=true appears settled without an entrance.",
@@ -5730,7 +5730,7 @@
       "doc": {
         "en": "components/sound.md",
         "zh": "zh/components/sound.md",
-        "url": "https://nsh-tone.nsh.dev/components/sound/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/sound/"
       },
       "description": {
         "en": "ToneSoundProvider — Tone UI's micro-sound feedback layer on NSH Sound; six semantic tones (click/toggle/open/close/success/error) synthesized in memory as tiny WAVs with no binary assets, driven by the shared toneSound controller: preload, lazy-play queueing, mute, master/per-call volume and rate clamping, failure isolation and unmount disposal.",
@@ -5996,7 +5996,7 @@
       "doc": {
         "en": "components/density-toggle.md",
         "zh": "zh/components/density-toggle.md",
-        "url": "https://nsh-tone.nsh.dev/components/density-toggle/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/density-toggle/"
       },
       "description": {
         "en": "ToneDensityToggle — Tone UI's compact / default / spacious density switcher on ToneToggleGroup (ToggleGroup + ToneToggle ghost track) and theme density types: controlled density + onChange, showSpacious default, legacy comfortable latching (normalized to default, emitted back as comfortable), size sm/md, disabled, en/zh labels, Interface density group name, live reactive options/locale, dark tokens, pair with ToneThemeScope density or ToneThemeController.setDensity.",
@@ -6166,7 +6166,7 @@
       "doc": {
         "en": "components/font-size-control.md",
         "zh": "zh/components/font-size-control.md",
-        "url": "https://nsh-tone.nsh.dev/components/font-size-control/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/font-size-control/"
       },
       "description": {
         "en": "ToneFontSizeControl — Tone UI's base font-size switcher on NSH ToneToggleGroup (segmented 13/14/15/16px steps) and ToneButton stepper (A- / Npx / A+ pill, look in looks/font-size-control.ts): controlled size + onChange, custom steps, controlSize sm/md, disabled, en/zh reader names and stepper button labels, reactive size/steps/locale, tabular Npx readout, theme fontSize pairing.",
@@ -6348,7 +6348,7 @@
       "doc": {
         "en": "components/input.md",
         "zh": "zh/components/input.md",
-        "url": "https://nsh-tone.nsh.dev/components/input/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/input/"
       },
       "description": {
         "en": "ToneInput — Tone UI's text field on nsh/base Input with recessed well, label/description/error, clear and password toggle, leading icons, ghost surface and an IME composition guard.",
@@ -6686,7 +6686,7 @@
       "doc": {
         "en": "components/input-group.md",
         "zh": "zh/components/input-group.md",
-        "url": "https://nsh-tone.nsh.dev/components/input-group/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/input-group/"
       },
       "description": {
         "en": "ToneInputGroup (+ Addon, Text, Button) — Tone UI's composite input frame on NSH View + context + looks/input-group.ts: recessed Tone well (sm 32 / md 36 / lg 42, accent focus-within halo, danger invalid ring, 50% disabled dim), flush tone-bg-subtle addon strips with 1pt dividers and 9pt outer corners, muted 500-weight labels, flush side buttons with align inline-start/inline-end, and ToneInput context integration that drops the inner well to fill the frame borderless.",
@@ -7102,7 +7102,7 @@
       "doc": {
         "en": "components/textarea.md",
         "zh": "zh/components/textarea.md",
-        "url": "https://nsh-tone.nsh.dev/components/textarea/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/textarea/"
       },
       "description": {
         "en": "ToneTextarea — Tone UI's multi-line field on nsh/base Input (multiline): recessed/ghost surfaces, label/description/error, character counter (warning at 90%, danger at the limit), auto-grow clamped by maxHeight and an IME composition guard.",
@@ -7368,7 +7368,7 @@
       "doc": {
         "en": "components/number-field.md",
         "zh": "zh/components/number-field.md",
-        "url": "https://nsh-tone.nsh.dev/components/number-field/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/number-field/"
       },
       "description": {
         "en": "ToneNumberField — Tone UI's numeric stepper on nsh/base NumberInput + looks/number-field.ts: recessed well, flush −/+ steppers (28/32/38pt pointer, 44pt touch), controlsRight column, prefix/suffix, sm/md/lg, alignment, label/description/error, preserving native stepping, localized number typing, bounds clamping and spinbutton semantics.",
@@ -7706,7 +7706,7 @@
       "doc": {
         "en": "components/checkbox.md",
         "zh": "zh/components/checkbox.md",
-        "url": "https://nsh-tone.nsh.dev/components/checkbox/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/checkbox/"
       },
       "description": {
         "en": "ToneCheckbox — Tone UI's checkbox on nsh/base Checkbox with accent fill and matte bevel, check/dash marks, controlled/uncontrolled/indeterminate states, label/description, invalid, sm/md/lg sizes and accessibility semantics.",
@@ -7948,7 +7948,7 @@
       "doc": {
         "en": "components/checkbox-group.md",
         "zh": "zh/components/checkbox-group.md",
-        "url": "https://nsh-tone.nsh.dev/components/checkbox-group/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/checkbox-group/"
       },
       "description": {
         "en": "ToneCheckboxGroup — Tone UI's multi-select checkbox group on NSH View (role group) + ToneCheckbox list rows and custom pressable cards + looks/checkbox-group.ts: list/cards variants, vertical/horizontal layouts, icons/descriptions/meta, controlled and uncontrolled value arrays, group/item disabled, required star, inline danger error row, zh/en default reader names and aria aliases; all colours from tone-* tokens.",
@@ -8380,7 +8380,7 @@
       "doc": {
         "en": "components/radio-group.md",
         "zh": "zh/components/radio-group.md",
-        "url": "https://nsh-tone.nsh.dev/components/radio-group/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/radio-group/"
       },
       "description": {
         "en": "ToneRadio / ToneRadioGroup — Tone UI's radio group on nsh/base RadioGroup/Radio with accent rings and dots, list/cards variants, horizontal/vertical orientation, controlled/uncontrolled values, label/description/error, invalid, sm/md/lg rings and accessibility semantics.",
@@ -8764,7 +8764,7 @@
       "doc": {
         "en": "components/switch.md",
         "zh": "zh/components/switch.md",
-        "url": "https://nsh-tone.nsh.dev/components/switch/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/switch/"
       },
       "description": {
         "en": "ToneSwitch — Tone UI's switch on nsh/base Switch with 40×22 (sm 34×18 / lg 48×26) tracks, 2pt inset, spring-timed thumb travel, accent/primary tones, label start/end, controlled/uncontrolled, invalid/disabled and accessibility semantics.",
@@ -9006,7 +9006,7 @@
       "doc": {
         "en": "components/slider.md",
         "zh": "zh/components/slider.md",
-        "url": "https://nsh-tone.nsh.dev/components/slider/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/slider/"
       },
       "description": {
         "en": "ToneSlider — Tone UI's slider on nsh/base Slider with 6pt capsule rail, 28/44pt touch area, accent/primary/danger range fill, 18pt matte thumb (hover/focus-visible/dragging classes), single value or dual-thumb range, label/formatted value/marks, error and disabled states.",
@@ -9296,7 +9296,7 @@
       "doc": {
         "en": "components/arc-slider.md",
         "zh": "zh/components/arc-slider.md",
-        "url": "https://nsh-tone.nsh.dev/components/arc-slider/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/arc-slider/"
       },
       "description": {
         "en": "ToneArcSlider — Tone UI's tactile curved arc slider rendered on an NSH Canvas in a 240×68 viewBox (bucket C: Canvas drawing + PanResponder pan): bottom smile or top horizon arch with a 76° sweep at radius 148, optional radial precision ticks (majors every 5 plus endpoints), full track and snapped active arc in primary / accent / warm-spectrum gradient, an 18pt matte thumb that turns translucent glass while dragged, and an optional floating drag tooltip entering on the tactile 500/30/0.8 spring and exiting over 110ms (reduced 120ms fade, instant cut). Pointer taps/drags (2pt pan activation), keyboard arrows / PageUp / PageDown / Home / End, assistive increment/decrement actions and accessibilityValue snap values to step; integrates with ToneField/ToneForm contexts and maps role slider to NSH adjustable.",
@@ -9706,7 +9706,7 @@
       "doc": {
         "en": "components/preset-tile.md",
         "zh": "zh/components/preset-tile.md",
-        "url": "https://nsh-tone.nsh.dev/components/preset-tile/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/preset-tile/"
       },
       "description": {
         "en": "TonePresetTile + TonePresetTileGroup — Tone UI's tactile squircle preset tiles on NSH Button / Radio + RadioGroup + looks/preset-tile.ts: 72pt-minimum centered icon / 14pt/500 label / optional 13pt tabular meta, 16pt corners and 1pt border, active surface overlay with shadowXs, neutral/accent/warm icon tint, idle hover surface/edge/ink, 2–4 equal-column grid with roving arrows, 45% disabled and zh/en default reader names; all colours from tone-* tokens.",
@@ -10090,7 +10090,7 @@
       "doc": {
         "en": "components/select.md",
         "zh": "zh/components/select.md",
-        "url": "https://nsh-tone.nsh.dev/components/select/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/select/"
       },
       "description": {
         "en": "ToneSelect — Tone UI's select on nsh/base Select with a recessed trigger, rotating chevron, searchable/cleanable popup, grouped options with descriptions/icons, label/description/error, controlled/uncontrolled value, invalid/disabled states and accessibility semantics.",
@@ -10356,7 +10356,7 @@
       "doc": {
         "en": "components/combobox.md",
         "zh": "zh/components/combobox.md",
-        "url": "https://nsh-tone.nsh.dev/components/combobox/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/combobox/"
       },
       "description": {
         "en": "ToneCombobox — Tone UI's searchable combobox on nsh/base Combobox with an editable filter input, single or multiple values as chips, clear button, remote search and loading, grouped options with descriptions/icons, label/description/error, controlled/uncontrolled state and accessibility semantics.",
@@ -10706,7 +10706,7 @@
       "doc": {
         "en": "components/otp-input.md",
         "zh": "zh/components/otp-input.md",
-        "url": "https://nsh-tone.nsh.dev/components/otp-input/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/otp-input/"
       },
       "description": {
         "en": "ToneOtpInput — Tone UI's one-time-code input on nsh/base OtpInput + looks/otp.ts: recessed digit cells, even groups, accent focus outline, stronger filled cells, danger borders and error row, masked bullets, numeric/alphanumeric filtering, full-width normalisation, paste/autofill, onComplete and sm/md/lg sizes.",
@@ -11008,7 +11008,7 @@
       "doc": {
         "en": "components/tag-input.md",
         "zh": "zh/components/tag-input.md",
-        "url": "https://nsh-tone.nsh.dev/components/tag-input/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tag-input/"
       },
       "description": {
         "en": "ToneTagInput — Tone UI's chip/tag editor on NSH Input + View + looks/tag-input.ts: recessed Tone field surface (sm 32 / md 36 / lg 42, accent focus-within halo, danger invalid ring, disabled fill), 10pt concentric chips (13pt/500, optional Backspace armed danger-soft state), 16pt remove button, Enter / comma / paste commit, duplicate and blank skipping, maxTags cap with n/max counter, stripHash, live-region announcements, zh/en placeholders and remove labels; all colours from tone-* tokens.",
@@ -11322,7 +11322,7 @@
       "doc": {
         "en": "components/calendar.md",
         "zh": "zh/components/calendar.md",
-        "url": "https://nsh-tone.nsh.dev/components/calendar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/calendar/"
       },
       "description": {
         "en": "ToneCalendar — Tone UI's date and range calendar on nsh/base Calendar + looks/calendar.ts: paper-card and plain frames, a 304pt grid of 38×36 cells, primary selected pills, soft range band, today dot, month and year views, disabled matchers, keyboard navigation, custom weekday/month labels and renderItem.",
@@ -11612,7 +11612,7 @@
       "doc": {
         "en": "components/date-picker.md",
         "zh": "zh/components/date-picker.md",
-        "url": "https://nsh-tone.nsh.dev/components/date-picker/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/date-picker/"
       },
       "description": {
         "en": "ToneDatePicker — Tone UI's date, date-range and date-time picker on nsh/base DatePicker + looks/date-picker.ts, looks/calendar.ts and pickerLook: recessed trigger field, paper popup, Tone calendar (38×36 cells), presets column, clear button, time field, controlled values, Apply/Cancel footer and error framing.",
@@ -12250,7 +12250,7 @@
       "doc": {
         "en": "components/date-range-picker.md",
         "zh": "zh/components/date-range-picker.md",
-        "url": "https://nsh-tone.nsh.dev/components/date-range-picker/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/date-range-picker/"
       },
       "description": {
         "en": "ToneDateRangePicker — Tone UI's two-click date range picker on NSH `View`, `Text`, `Scroll`, `TonePopover` and `ToneSheet` (bucket B composite, catalog \"Date Range Picker\" 日期范围选择): a secondary-tone trigger with a calendar icon, tabular value copy and a day-count `ToneBadge`; a desktop `TonePopover` with a 128pt preset rail (Last 7/30/90 days, Month to date, or custom presets) beside a dual-month 216pt calendar; a bottom `ToneSheet` under 768pt (or `forceMobile`) with 44pt scrolling presets, 44pt day rows and a Done footer; draft start with hover/focus preview, ordered commit, min/max/disabled dates, roving keyboard focus and zh/en copy.",
@@ -12468,7 +12468,7 @@
       "doc": {
         "en": "components/file-dropzone.md",
         "zh": "zh/components/file-dropzone.md",
-        "url": "https://nsh-tone.nsh.dev/components/file-dropzone/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/file-dropzone/"
       },
       "description": {
         "en": "ToneFileDropzone — Tone UI's file dropzone on NSH onFileDrop/onFileDragEnter/onFileDragLeave, Picker.pickFiles and looks/file-dropzone.ts: dashed drop surface (22pt corners, accent-soft fill and accent edge + 1.01 scale while dragging, danger edge when invalid, 45% disabled), 36pt upload badge, derived hint, click/Enter/Space picker with accept/maxSizeBytes/maxFiles/multiple validation and rejection message, controlled upload queue (queued/uploading/done/error + preview/kind/status badge, progress rail, error line, retry/remove buttons), English/Chinese copy and dark theme; all colours from tone-* tokens.",
@@ -12818,7 +12818,7 @@
       "doc": {
         "en": "components/form.md",
         "zh": "zh/components/form.md",
-        "url": "https://nsh-tone.nsh.dev/components/form/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/form/"
       },
       "description": {
         "en": "ToneForm + ToneFieldset + ToneFormField — Tone UI's form system on NSH signals (looks/form.ts + form-context.ts): 16pt-gap full-width form column with group semantics, errors map flowing by name into ToneField/ToneInput/ToneTextarea, 16pt-radius card or plain fieldset (15pt/600 legend, 13pt muted description, 12pt inner stack, 45% disabled propagating to controls), named-control value registration + Enter / type=\"submit\" submit, onSubmit(preventDefault) and valid-only onFormSubmit(values), ToneFormField TanStack-shaped adapter and extractToneFieldError; all colours from tone-* tokens.",
@@ -13190,7 +13190,7 @@
       "doc": {
         "en": "components/field.md",
         "zh": "zh/components/field.md",
-        "url": "https://nsh-tone.nsh.dev/components/field/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/field/"
       },
       "description": {
         "en": "ToneField — Tone UI's form-field wrapper on View + ToneLabel: label row with required/optional/invalid/disabled states and trailing action, the control children, an alert error row with icon or a muted description line.",
@@ -13420,7 +13420,7 @@
       "doc": {
         "en": "components/field-group.md",
         "zh": "zh/components/field-group.md",
-        "url": "https://nsh-tone.nsh.dev/components/field-group/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/field-group/"
       },
       "description": {
         "en": "ToneFieldGroup — Tone UI's grouped form fields on NSH `View`, `Text` and `ToneFieldsetContext` (bucket B composite, catalog \"Field Group\" 表单项分组): a borderless `role=\"group\"` fieldset that is full width with no border or padding; an optional ruled header (2pt gap, 15pt/600 `tone-ink` legend over 14pt `muted` description, 10pt bottom padding and a 1pt `tone-border` bottom rule) drawn only when `legend` or `description` is given (string or JSX); a body that is a 16pt-gap column for `columns={1}` or a responsive two-column `minmax(0, 1fr)` grid from the 640pt `sm` window width for `columns={2}`; `disabled` dims to 45% and disables nested `ToneField` / `ToneInput` / `ToneButton` controls through `ToneFieldsetContext`.",
@@ -13568,7 +13568,7 @@
       "doc": {
         "en": "components/filter-bar.md",
         "zh": "zh/components/filter-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/filter-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/filter-bar/"
       },
       "description": {
         "en": "ToneFilterBar — Tone UI's faceted filter bar on NSH `View`, `Text`, `Scroll`, `ToneButton`, `ToneInput`, `TonePopover`, `ToneSegmentedControl` and `ToneIcon` (bucket B composite, catalog \"Filter Bar\" 条件筛选条): an optional saved-views strip (Views label, sm segmented control `All` + each saved view with its rule count, ghost delete button, `Save view` popover) over a wrapping row of 28pt `radii.md` chips (subtle field segment, cycle-operator button, 180pt-capped value trigger, `x` remove segment) with an `AND` / `OR` mono toggle for multi-rule lists, an `Add filter` popover (field chips, operator chips, text / single-option / multi-option / between value editors, primary add) and per-rule inline edit popovers; controlled or uncontrolled rules, logic, saved views and active view, zh/en copy.",
@@ -13786,7 +13786,7 @@
       "doc": {
         "en": "components/time-picker.md",
         "zh": "zh/components/time-picker.md",
-        "url": "https://nsh-tone.nsh.dev/components/time-picker/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/time-picker/"
       },
       "description": {
         "en": "ToneTimePicker — Tone UI's time-of-day field built on nsh/base TimeField + looks/time-picker.ts: recessed time well, clock icon, sm/md/lg 32/36/42pt, primary focused segment pill, h23/h12, minute/second precision, label/description/error/invalid/required, controlled or own value, min/max and keyboard stepping.",
@@ -14088,7 +14088,7 @@
       "doc": {
         "en": "components/date-time-picker.md",
         "zh": "zh/components/date-time-picker.md",
-        "url": "https://nsh-tone.nsh.dev/components/date-time-picker/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/date-time-picker/"
       },
       "description": {
         "en": "ToneDateTimePicker — Tone UI's combined date and time picker on NSH `View`, `Text`, `Scroll`, `ToneCalendar`, `TonePopover`, `ToneSheet`, `ToneButton` and `ToneIcon` (bucket B composite, catalog \"Date Time Picker\" 日期时间选择器): a recessed field trigger (calendar icon, tabular `YYYY-MM-DD HH:mm[:ss]` value or placeholder, optional clear button, rotating chevron) opening a desktop popover — embedded 262pt calendar beside a 1pt `tone-border-subtle` divider and a 186pt / 214pt time pane with preset capsules, tabular `role=listbox` wheel columns (hour, minute, optional second, optional AM / PM; 28pt pointer / 44pt touch options) and a footer with the formatted time, a `Now` accent-text action and primary `Done` — or, under 768pt (or `forceMobileSheet` with `mobileSheet` on), a bottom `ToneSheet` with a two-pill Date / Time tablist, touch calendar and touch time panel plus `Set to now` / `Done` footer actions; controlled or uncontrolled value and open state, minute / second steps, `minTime` / `maxTime` clamping, `minDate` / `maxDate` / `isDateDisabled`, 12-hour clock, seconds, zh / en copy and ToneField / ToneForm integration.",
@@ -14466,7 +14466,7 @@
       "doc": {
         "en": "components/tree-select.md",
         "zh": "zh/components/tree-select.md",
-        "url": "https://nsh-tone.nsh.dev/components/tree-select/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tree-select/"
       },
       "description": {
         "en": "ToneTreeSelect — Tone UI's searchable hierarchical single/multi select on NSH (bucket B: View/Text tree + Combobox trigger + nsh/base Popover / ToneSheet): recessed field trigger (path display, multi chips +N, clear button, rotating chevron), 248pt-min paper popup on desktop and bottom Sheet on touch, inline search filter that auto-expands matching branches, 20/40pt chevron slots, 16pt checkbox indicators, badges, selected/hover/disabled states, multi footer count and Clear, keyboard arrows/Home/End/Right/Left/Enter/Space skipping disabled rows, ToneField/ToneFieldset/ToneForm context; all colours from tone-* tokens.",
@@ -15020,7 +15020,7 @@
       "doc": {
         "en": "components/cascader.md",
         "zh": "zh/components/cascader.md",
-        "url": "https://nsh-tone.nsh.dev/components/cascader/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/cascader/"
       },
       "description": {
         "en": "ToneCascader — Tone UI's Finder-style multi-column hairline cascading selector on NSH `View`, `Text`, `Scroll`, `nsh/base` `Popover` and `ToneSheet` (bucket B composite, catalog \"Cascader\" 级联选择器, registry item `form`): a recessed combobox trigger (full path joined by `separator` or last label, faint placeholder, inline clear button, rotating chevron) opening a desktop popover — a horizontally scrolling row of `role=listbox` columns separated by 1pt `tone-border-subtle` rules, 164pt minimum width, 240pt max height, 14pt caption rows with active selected fill / medium ink, hover fill, 45% disabled, trailing 13pt chevron-right or ink check — or, under 768pt (or `forceMobileSheet` with `mobileSheet` on), a bottom `ToneSheet` with a 44pt back button, 44pt `All` / crumb buttons and a 44pt-row drilled listbox; click or hover expand, `changeOnSelect` intermediate commits, controlled or uncontrolled value and open state, keyboard column navigation, zh / en copy and ToneField / ToneForm integration.",
@@ -15378,7 +15378,7 @@
       "doc": {
         "en": "components/mention-input.md",
         "zh": "zh/components/mention-input.md",
-        "url": "https://nsh-tone.nsh.dev/components/mention-input/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/mention-input/"
       },
       "description": {
         "en": "ToneMentionInput — Tone UI's caret-anchored mention/autocomplete input on NSH `nsh/base` Input + `Overlay` (bucket C: Input + Popover): detects `@`, `#`, `/` or custom triggers at a word boundary before the caret, filters a static pool (label / value / description / keywords) or dynamic `getItems(trigger, query)`, and opens a floating glass listbox anchored to the input caret's `onCaretMove` page bounds (272pt wide, lg corners, 34pt header, 224pt max / 88pt min list, 44pt touch rows). Pointer press or ArrowUp/Down + Enter/Tab replaces the active token, restores the caret and reports a selection; Escape / outside press closes; IME composition closes and suspends detection; single-line Enter submits, multiline Enter adds a newline and Cmd/Ctrl+Enter submits; form/field contexts register the value with ToneForm and show inline danger-ink errors through ToneCollapse.",
@@ -15848,7 +15848,7 @@
       "doc": {
         "en": "components/color-picker.md",
         "zh": "zh/components/color-picker.md",
-        "url": "https://nsh-tone.nsh.dev/components/color-picker/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/color-picker/"
       },
       "description": {
         "en": "ToneColorPicker — Tone UI's color picker built on the nsh/base ColorPicker parts with looks/color-picker.ts and pickerLook: swatch trigger field, popover paper panel, saturation/brightness area, hue and alpha sliders, channel and whole-color fields, preset swatches, optional eyedropper, hex/rgb/hsl/hsb/oklch formatting and controlled or own color.",
@@ -16282,7 +16282,7 @@
       "doc": {
         "en": "components/rich-text-editor.md",
         "zh": "zh/components/rich-text-editor.md",
-        "url": "https://nsh-tone.nsh.dev/components/rich-text-editor/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/rich-text-editor/"
       },
       "description": {
         "en": "ToneRichTextEditor — Tone UI's rich text editor on nsh/base RichEditor + looks/rich-text-editor.ts: recessed editor frame, wrapping formatting toolbar (marks, headings, lists, quote, code block, undo/redo), default StarterKit session, Markdown/HTML/text seed content, heading/body/quote/code typography, label/description/error/invalid/required, read-only/disabled and external editor sessions.",
@@ -16740,7 +16740,7 @@
       "doc": {
         "en": "components/signature-pad.md",
         "zh": "zh/components/signature-pad.md",
-        "url": "https://nsh-tone.nsh.dev/components/signature-pad/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/signature-pad/"
       },
       "description": {
         "en": "ToneSignaturePad — Tone UI's handwritten signature pad on NSH Canvas (bucket C: Canvas + pan): a recessed field-surface card with a 176pt drawing stage, optional dashed baseline, centered guide caption, signed-status/hint footer (hidden below 320pt) and Undo / Clear action buttons; responder-driven pressure strokes (1.2pt sampling, quadratic midpoint smoothing, round caps, 0.65–1.45× pressure weight), live ink in tone-ink, PNG data-URL export after each committed stroke via NSH OffscreenCanvas (headless pure-JS raster + PNG fallback), undo/clear reports null, invalid/disabled/readOnly states, ToneField/Fieldset/Form registration and inline ToneCollapse danger-ink errors.",
@@ -17090,7 +17090,7 @@
       "doc": {
         "en": "components/transfer.md",
         "zh": "zh/components/transfer.md",
-        "url": "https://nsh-tone.nsh.dev/components/transfer/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/transfer/"
       },
       "description": {
         "en": "ToneTransfer — Tone UI's dual-pane transfer card on NSH (bucket B: two listbox panes of checkbox-indicator option rows around a middle action bar): 16pt-corner card surface with shadowCard, responsive two-column row at ≥420pt and stacked column below (search row, select-all header toggle with mixed state and count, 220pt scroll list, 45% disabled), 32pt recessed search well with accent focus ring, 32pt paper move buttons with rotated chevrons, keyboard arrows/Home/End wrapping past disabled rows, Space/Enter activation, live target ids registered with ToneForm; all colours from tone-* tokens.",
@@ -17308,7 +17308,7 @@
       "doc": {
         "en": "components/dialog.md",
         "zh": "zh/components/dialog.md",
-        "url": "https://nsh-tone.nsh.dev/components/dialog/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/dialog/"
       },
       "description": {
         "en": "ToneDialog — Tone UI's modal dialog on nsh/base Dialog with a centered paper card, scrim backdrop, title/description/body/footer slots, ghost close button, controlled/uncontrolled open state, Escape/backdrop/back cancellation, alertdialog and accessibility semantics.",
@@ -17658,7 +17658,7 @@
       "doc": {
         "en": "components/confirm-dialog.md",
         "zh": "zh/components/confirm-dialog.md",
-        "url": "https://nsh-tone.nsh.dev/components/confirm-dialog/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/confirm-dialog/"
       },
       "description": {
         "en": "ToneConfirmDialog — Tone UI's confirmation alertdialog on nsh/base Dialog role=\"alertdialog\" + looks/confirm-dialog.ts: 360/440/560pt paper card, danger icon tile, destructive styling, Cancel/Confirm footer, loading/disabled gating, controlled or internal state, Escape cancel, backdrop/swipe off by default and alertdialog semantics.",
@@ -18080,7 +18080,7 @@
       "doc": {
         "en": "components/sheet.md",
         "zh": "zh/components/sheet.md",
-        "url": "https://nsh-tone.nsh.dev/components/sheet/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/sheet/"
       },
       "description": {
         "en": "ToneSheet — Tone UI's edge sheet on nsh/base Sheet with bottom/top/left/right panels, paper corners, scrim backdrop, grabber handle, title/description/body/footer slots, controlled/uncontrolled open state, Escape/backdrop/swipe cancel, detents and accessibility semantics.",
@@ -18454,7 +18454,7 @@
       "doc": {
         "en": "components/drawer.md",
         "zh": "zh/components/drawer.md",
-        "url": "https://nsh-tone.nsh.dev/components/drawer/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/drawer/"
       },
       "description": {
         "en": "ToneDrawer — Tone UI's bottom drawer on nsh/base Sheet + looks/drawer.ts: top-rounded paper panel, 88% default height cap, grabber, optional 36pt icon header + close button, scrollable body, fixed footer, swipe-to-close by default, detents and controlled/uncontrolled open state.",
@@ -18840,7 +18840,7 @@
       "doc": {
         "en": "components/popover.md",
         "zh": "zh/components/popover.md",
-        "url": "https://nsh-tone.nsh.dev/components/popover/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/popover/"
       },
       "description": {
         "en": "TonePopover — Tone UI's anchored popover on nsh/base Popover with a floating paper card, placement/align/offset/margin positioning and flipping, optional title/description/close button/footer, controlled/uncontrolled open state, Escape/outside-press close, 160ms fade-scale and accessibility semantics.",
@@ -19166,7 +19166,7 @@
       "doc": {
         "en": "components/tooltip.md",
         "zh": "zh/components/tooltip.md",
-        "url": "https://nsh-tone.nsh.dev/components/tooltip/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tooltip/"
       },
       "description": {
         "en": "ToneTooltip — Tone UI's tooltip on nsh/base Tooltip with a wrapped trigger, hover delay/keyboard-focus show, label + shortcut hint or rich content, placement/align/offset/margin/delay, controlled/uncontrolled open state, Tone paper bubble and accessibility semantics.",
@@ -19432,7 +19432,7 @@
       "doc": {
         "en": "components/hover-card.md",
         "zh": "zh/components/hover-card.md",
-        "url": "https://nsh-tone.nsh.dev/components/hover-card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/hover-card/"
       },
       "description": {
         "en": "ToneHoverCard — Tone UI's hover preview card on nsh/base HoverCard + looks/hover-card.ts: 256pt paper card (16pt corners, hairline edge, matte shadow), 160ms open / 140ms close delays, bottom/start placement with 6pt offset, a 360pt-capped scrollable body, controlled/uncontrolled state and touch press toggling.",
@@ -19734,7 +19734,7 @@
       "doc": {
         "en": "components/dropdown-menu.md",
         "zh": "zh/components/dropdown-menu.md",
-        "url": "https://nsh-tone.nsh.dev/components/dropdown-menu/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/dropdown-menu/"
       },
       "description": {
         "en": "ToneDropdownMenu — Tone UI's dropdown menu on nsh/base Menu with declarative items (actions/checkboxes/radios/labels/separators), icons and shortcuts, destructive and disabled states, keep-open toggles and single-choice radios, popup or phone sheet, keyboard navigation/typeahead and accessibility semantics.",
@@ -20118,7 +20118,7 @@
       "doc": {
         "en": "components/context-menu.md",
         "zh": "zh/components/context-menu.md",
-        "url": "https://nsh-tone.nsh.dev/components/context-menu/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/context-menu/"
       },
       "description": {
         "en": "ToneContextMenu — Tone UI's right-click/long-press menu on nsh/base ContextMenu + looks/context-menu.ts: cursor-anchored paper menu (192pt minimum width, 16pt corners, 6pt padding, 360pt-capped scrolling rows), declarative items (icons/shortcuts/checkable/disabled/destructive/groups), controlled/uncontrolled state and a touch bottom sheet presentation.",
@@ -20396,7 +20396,7 @@
       "doc": {
         "en": "components/command-dialog.md",
         "zh": "zh/components/command-dialog.md",
-        "url": "https://nsh-tone.nsh.dev/components/command-dialog/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/command-dialog/"
       },
       "description": {
         "en": "ToneCommandDialog — Tone UI's command palette on nsh/base Command + Dialog + looks/command-dialog.ts: 512pt floating paper card (22pt corners), search header (icon/filter field/clear/ESC close), a 288pt-capped grouped command list (icons, shortcuts, hints, checks, disabled), empty state and a Move/Run + count footer, with native filtering, arrow/Return/Escape keys and controlled/uncontrolled open state.",
@@ -20686,7 +20686,7 @@
       "doc": {
         "en": "components/shortcut-sheet.md",
         "zh": "zh/components/shortcut-sheet.md",
-        "url": "https://nsh-tone.nsh.dev/components/shortcut-sheet/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/shortcut-sheet/"
       },
       "description": {
         "en": "ToneShortcutProvider / useToneShortcut / useToneShortcutRegistry / ToneShortcutSheet — Tone UI's keyboard shortcut registry and searchable cheat sheet on NSH `context`, `signal`, `effect`, `keymap`, `ToneDialog`, `ToneInput` and `ToneKbd` (bucket B composite, catalog \"Shortcut Sheet\" 快捷键速查表, registry item `patterns`): a provider registering live bindings (single strokes and two-stroke chords, `mod` = Command on Apple / Control elsewhere, `allowInInput`, `enabled`) with the NSH keymap, plus a 448pt dialog (title Keyboard Shortcuts / 键盘快捷键, header close button) holding a recessed search field (search icon, clear button) over a 340pt-max scrolling list of grouped rows inside subtle-filled 16pt lists — 13pt/600 muted group headings, 14pt ink labels, right-aligned 22pt `ToneKbd` caps with a localized `then` joiner for chords — an empty state, a built-in `shift+?` / `mod+/` toggle bound last, zh / en copy, `isMac` tokens and standalone mode without a provider.",
@@ -20924,7 +20924,7 @@
       "doc": {
         "en": "components/lightbox.md",
         "zh": "zh/components/lightbox.md",
-        "url": "https://nsh-tone.nsh.dev/components/lightbox/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/lightbox/"
       },
       "description": {
         "en": "ToneLightbox — Tone UI's fullscreen always-dark image viewer on NSH (bucket B: base Dialog + Image): dark 92% scrim, glass header with counter/title/caption and close button, centered stage with circular prev/next controls, computed image fit (90% width / 72% height) with 16pt corners and large shadow, loading ring and error alert fallback, floating glass control capsule (prev/next, zoom out, reset 1:1/%, zoom in, rotate 90°, download), thumbnail tab rail, 0.5–4× zoom, wheel/pinch/drag gestures, keyboard shortcuts, Chinese/English copy; all colours from dark-scheme Tone tokens regardless of the app scheme.",
@@ -21166,7 +21166,7 @@
       "doc": {
         "en": "components/image-compare.md",
         "zh": "zh/components/image-compare.md",
-        "url": "https://nsh-tone.nsh.dev/components/image-compare/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/image-compare/"
       },
       "description": {
         "en": "ToneImageCompare — Tone UI's hairline before/after image comparator on NSH `View`, `Text`, `Image` and `Canvas` icons (catalog \"Image Compare\" 图像对比滑块, registry item `lightbox`): an `aspectRatio` frame (`16 / 10` default, `radii.lg` 16pt continuous corners, 1pt `tone-border`, `tone-bg-recessed` fill, clipped) with the after image under the before image clipped to `clipPath: inset()` along the active split axis, 13pt/500 paper corner chips (`beforeLabel` top-left, `afterLabel` top-right), a 1pt paper hairline divider with a 32pt opaque `move-horizontal` grab handle (1.1 scale while dragged), an `image-off` fallback for failing sources, pointer press / drag (`PanResponder`) scrub, double press reset, `ArrowLeft` / `ArrowRight` (`ArrowUp` / `ArrowDown` when vertical) plus `Home` / `End` keyboard stepping (Shift = 1%), `role=\"adjustable\"` slider semantics with increment / decrement actions, controlled or uncontrolled percentage, `disabled` and zh / en copy.",
@@ -21364,7 +21364,7 @@
       "doc": {
         "en": "components/tour.md",
         "zh": "zh/components/tour.md",
-        "url": "https://nsh-tone.nsh.dev/components/tour/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tour/"
       },
       "description": {
         "en": "ToneTour — Tone UI's spotlight feature tour (modal coachmark): a full-window layer inside an NSH modal Dialog dims everything outside the active target with four scrim slabs and draws a rounded cutout with a 1pt accent edge + double focus halo and radius min(12, w/2, h/2); targets are a ViewRef measured asynchronously with measure(), a static rect, or a resolver, expanded by 8pt and clipped to the viewport; a 340pt floating glass card (xl 22pt radius, 16pt padding + safe-area bottom, 12pt gap) holds a tabular counter, 15pt semibold title, 14pt secondary description, step dots (6pt inactive / 16pt active ink pill, 160ms background transition, 44pt touch hit-slop) and ghost Skip / secondary Back / primary Next·Done buttons; card placement follows the right / left / bottom / top algorithm with fallbacks clamped to a 16pt viewport gutter and centers target-less steps; keymap binds Left/Right and Escape globally; enter fades the scrim 220ms ease-out with a snappy-spring card from scale 0.96 / +6pt, exit runs 110ms exit curve to 0.97 / +4pt, reduced motion fades 120ms, instant mode cuts; English / Chinese copy.",
@@ -21688,7 +21688,7 @@
       "doc": {
         "en": "components/tabs.md",
         "zh": "zh/components/tabs.md",
-        "url": "https://nsh-tone.nsh.dev/components/tabs/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tabs/"
       },
       "description": {
         "en": "ToneTabs — Tone UI's tabs on nsh/base Tabs/Tab with segmented recessed track + raised thumb and underline hairline + ink bar looks, declarative items, controlled/uncontrolled value, optional icons, disabled tabs, horizontal/vertical orientation, active panels and accessibility semantics.",
@@ -21882,7 +21882,7 @@
       "doc": {
         "en": "components/segmented-control.md",
         "zh": "zh/components/segmented-control.md",
-        "url": "https://nsh-tone.nsh.dev/components/segmented-control/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/segmented-control/"
       },
       "description": {
         "en": "ToneSegmentedControl — Tone UI's pill segmented switcher on NSH (bucket B: role=radiogroup + role=radio + shared-element capsule): floating (default; transparent host with a solid-paper active capsule) and track (control-track trough + inputTrough shadow) variants, sm/md/lg sizes (32/36/42pt), icon + string label, hidden bold sizer preventing layout shift, pointer/touch padding, 44pt touch hit slop, 45% disabled states, double-ring focus, equal-width fullWidth, horizontal overflow with native 12pt fading edges, arrow/Home/End wrapping that skips disabled segments and selects plus focuses, Space/Enter selection, English/Chinese group label; every colour comes from tone-* tokens.",
@@ -22148,7 +22148,7 @@
       "doc": {
         "en": "components/navigation-menu.md",
         "zh": "zh/components/navigation-menu.md",
-        "url": "https://nsh-tone.nsh.dev/components/navigation-menu/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/navigation-menu/"
       },
       "description": {
         "en": "ToneNavigationMenu — Tone UI's top navigation menu (bucket C: MenuBar/Sheet): a `role=\"navigation\"` horizontal list of 32pt triggers/links (12pt horizontal padding, 4pt gap, md 10pt corners, 14pt medium secondary labels turning ink on hover/open) with a shared hover pill that travels between items via NSH `sharedElement` + Tone's snappy spring (520/38/0.9); panel triggers add a 13pt faint ChevronDown that turns 180° over 160ms and fill `tone-bg-selected` while open; every panel anchors an NSH `HoverCard` (openDelay 60ms / closeDelay 160ms) with the floating glass surface (lg 16pt corners, 1pt edge, 8pt padding, scroll viewport capped at min(360, viewportHeight − 96)); content is a 280pt single-column or 460pt two-column link grid (640pt breakpoint, `columns=2` or more than 3 links): 16pt muted icon + 14pt medium ink title + optional badge (12pt muted, `subtle` fill, 6×2pt padding, 6pt corners, 1pt `tone-border`) + 14pt muted description (1.625 leading); popups enter over 180ms on the out curve (bottom −4pt/0.95, top/left/right ±4pt/0.96) and exit over 110ms on the exit curve, content fades 180ms and shifts 220ms from ±14pt; reduced motion fades 120ms only, instant cuts; keyboard Left/Right/Home/End move top-level focus and switch open panels, Up/Down/Home/End move between links, ArrowDown/Up on a trigger opens it and focuses the first/last link, Escape closes and returns focus, Tab closes a panel; English / Chinese accessible name (`Main navigation` / `主导航`).",
@@ -22546,7 +22546,7 @@
       "doc": {
         "en": "components/locale-switcher.md",
         "zh": "zh/components/locale-switcher.md",
-        "url": "https://nsh-tone.nsh.dev/components/locale-switcher/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/locale-switcher/"
       },
       "description": {
         "en": "ToneLocaleSwitcher — Tone UI's language and locale switcher on NSH (bucket B: Dialog/Popover/Menu + tile grid + nsh/i18n): outline / ghost / icon / glyph / segmented / inline forms, dialog / popover / menu surfaces, 10 common locales with native endonyms + monochrome script-glyph keycaps + optional subtitles, 1–3 column auto grid with wrapping arrow/Home/End focus that skips disabled, searchable filtering, segmented overflow popover, mobileSheet bottom sheet under 768pt, 45% disabled states, double-ring focus; selection calls NSH setLocale to sync locale()/t()/Intl and layout direction; every colour comes from tone-* tokens.",
@@ -23016,7 +23016,7 @@
       "doc": {
         "en": "components/floating-bar.md",
         "zh": "zh/components/floating-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/floating-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/floating-bar/"
       },
       "description": {
         "en": "ToneFloatingBar — Tone UI's bottom selection/action dock on NSH (bucket B: View + LayoutAnimation): floating glass pill, primary count pill + supporting label, wrapping action row, 24pt ghost clear button, spring enter/exit motion, native LayoutAnimation on count changes, inline / fixed bottom-centre dock above safe area and keyboard, opt-in Escape clear, all colours from tone-* tokens.",
@@ -23234,7 +23234,7 @@
       "doc": {
         "en": "components/menubar.md",
         "zh": "zh/components/menubar.md",
-        "url": "https://nsh-tone.nsh.dev/components/menubar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/menubar/"
       },
       "description": {
         "en": "ToneMenubar — Tone UI's desktop application menubar on nsh/base Menu + looks/menubar.ts + shared menu paper: a horizontal title strip (32pt / 44pt touch titles, 13/500 labels, hover and selected states), a Tone menu under each title (icons/shortcuts/checkable/disabled/destructive groups, 192pt minimum, 16pt corners, capped scrolling body), one open menu at a time, hover switching and arrow navigation.",
@@ -23404,7 +23404,7 @@
       "doc": {
         "en": "components/breadcrumb.md",
         "zh": "zh/components/breadcrumb.md",
-        "url": "https://nsh-tone.nsh.dev/components/breadcrumb/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/breadcrumb/"
       },
       "description": {
         "en": "ToneBreadcrumb — Tone UI's trail navigation (bucket B: View + Link/Button): navigation landmark, 13/14pt wrapping trail, 13pt hairline chevrons mirrored in RTL, safe-href filtering (sanitizeBreadcrumbHref), base Link / Button / static text / current-page aria-current, 4/2pt padded hover/press/focus crumbs, 75% icons, 45% disabled, maxItems≥3 collapsing middle crumbs into a 24pt ellipsis + ToneDropdownMenu menu (onNavigate / onClick / openUrl); every colour from tone-* tokens.",
@@ -23586,7 +23586,7 @@
       "doc": {
         "en": "components/pagination.md",
         "zh": "zh/components/pagination.md",
-        "url": "https://nsh-tone.nsh.dev/components/pagination/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/pagination/"
       },
       "description": {
         "en": "TonePagination — Tone UI's pagination bar on nsh/base Button + ToneSelect + looks/pagination.ts: total rows and per-page picker on the left, First/Previous/numbered pills with smart ellipses/Next/Last on the right, a compact counter variant, controlled page, disabled bar and 32pt desktop / 44pt touch sizing.",
@@ -23816,7 +23816,7 @@
       "doc": {
         "en": "components/accordion.md",
         "zh": "zh/components/accordion.md",
-        "url": "https://nsh-tone.nsh.dev/components/accordion/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/accordion/"
       },
       "description": {
         "en": "ToneAccordion — Tone UI's accordion on nsh/base Accordion/AccordionItem/AccordionHeader/AccordionTrigger/AccordionPanel with turning chevron, spring panels, declarative items, single or multiple open sections, controlled/uncontrolled value, disabled rows, collapsible switch and accessibility semantics.",
@@ -24034,7 +24034,7 @@
       "doc": {
         "en": "components/collapsible.md",
         "zh": "zh/components/collapsible.md",
-        "url": "https://nsh-tone.nsh.dev/components/collapsible/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/collapsible/"
       },
       "description": {
         "en": "ToneCollapsible — Tone UI's single disclosure section on nsh/base Collapsible + Button + looks/collapsible.ts: a full-width Tone trigger row (14pt/500 ink label, py 10 / touch min-height 44, 10pt corners, hover/pressed fills, double-ring focus, 45% disabled), an optional 14pt turning chevron at start or end, and a spring-revealed panel (4pt top / 10pt bottom / matching horizontal inset), with plain and bordered (1px border + 16pt corners + surface paper) variants, controlled/uncontrolled open and disabled.",
@@ -24252,7 +24252,7 @@
       "doc": {
         "en": "components/stepper.md",
         "zh": "zh/components/stepper.md",
-        "url": "https://nsh-tone.nsh.dev/components/stepper/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/stepper/"
       },
       "description": {
         "en": "ToneStepper — Tone UI's multi-step workflow indicator (bucket B: View/Text + base Button): horizontal hidden-scrollbar Scroll / vertical absolute rail, done/active/pending/error 24pt badges, 14pt labels + 13pt tabular meta + optional description, 1.5pt connector fill (done full / error half danger / else 0), clickable steps with onStepClick, aria-current=\"step\", stateful accessible names, 45% disabled, step index/label/meta, Chinese copy and dark tokens.",
@@ -24422,7 +24422,7 @@
       "doc": {
         "en": "components/tree-view.md",
         "zh": "zh/components/tree-view.md",
-        "url": "https://nsh-tone.nsh.dev/components/tree-view/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tree-view/"
       },
       "description": {
         "en": "ToneTreeView — Tone UI's tree view on nsh View/Scroll + ToneCheckbox + ToneBadge + looks/tree-view.ts: 10pt rounded rows, 14pt per-level indent with 1pt guides, 12pt turning chevrons, 14pt/400-500 labels, selected bg-selected vertical-nav surface, a files variant (mono labels and folder/file icons), optional multi-select checkboxes (bottom-up leaf truth, parent/child cascade, mixed state, disabled subtrees excluded), controlled selection/expansion/checks, keyboard (Up/Down/Home/End/Left/Right/Enter/Space/typeahead) and 45% disabled.",
@@ -24700,7 +24700,7 @@
       "doc": {
         "en": "components/sidebar-nav.md",
         "zh": "zh/components/sidebar-nav.md",
-        "url": "https://nsh-tone.nsh.dev/components/sidebar-nav/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/sidebar-nav/"
       },
       "description": {
         "en": "ToneSidebarNav — Tone UI's sidebar navigation (bucket B: View + Scroll): group labels, 14pt/500 rows, 10pt-radius active/hover shared-element fills, icon + badge pill + turning chevron, collapsible submenu (base Collapsible spring reveal, active child auto-expands its parent), collapsed 32pt icon rail (right-side ToneTooltip + right TonePopover flyout), zh/RTL/dark tokens.",
@@ -24870,7 +24870,7 @@
       "doc": {
         "en": "components/split-pane.md",
         "zh": "zh/components/split-pane.md",
-        "url": "https://nsh-tone.nsh.dev/components/split-pane/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/split-pane/"
       },
       "description": {
         "en": "ToneSplitPane — Tone UI's resizable 2/3-pane workbench splitter on NSH `View`, `Text` and `PanResponder` (catalog \"Split Pane\" 可拖拽分栏, registry item `navigation`): a `radii.xl` 22pt continuous-corner frame (1pt `tone-border`, `surface` fill, clipped) holding two or three panes sized by ratio (default 0.42, or 0.24 with a third pane; third default 0.26) with per-pane minimum sizes (150 / 150 / 160pt), 1pt `tone-border` hairline dividers with 12pt hit slop, 14×28 / 28×14pt paper grab pills with two grip bars, drag (`PanResponder`) and double-press reset, arrow ±2% / Home / End keyboard stepping on a focusable `role=\"adjustable\"` divider, optional collapsible edges (true / first / second / both) with 20×20pt collapse buttons and a floating paper restore pill, horizontal / vertical direction, automatic vertical stacking below `stackBelow` (600pt) measured by `onLayout`, controlled or uncontrolled ratio / third ratio / collapsed pane, zh / en copy and dark tokens.",
@@ -25128,7 +25128,7 @@
       "doc": {
         "en": "components/app-shell.md",
         "zh": "zh/components/app-shell.md",
-        "url": "https://nsh-tone.nsh.dev/components/app-shell/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/app-shell/"
       },
       "description": {
         "en": "ToneAppShell — Tone UI's standard application frame on NSH `View`, `Scroll`, `ToneSheet`, `ToneBottomTabBar`, `ToneIcon` and `ToneButton` (catalog \"App Shell\" 应用框架, registry item `navigation`): a `tone-bg` row with optional desktop sidebar (surface fill, 1pt `tone-rail` end rule, 48pt header row, 12pt padded scroll, subtle-ruled footer; 240pt or 64pt collapsed), a desktop main column (48pt header bar with subtle rule, centred content well capped by `maxWidth` 640/768/1024/1280pt or `full`, 24pt page padding) and an optional right inspector column (surface fill, 1pt `tone-border` start rule, 48pt header with title and 32pt close button, 16pt padded scroll, collapses to width 0 when closed); below 768pt (or `forceMobile`) a mobile layout with a 48pt header (menu / back, title, subtitle, right slot), the sidebar in a left `ToneSheet` and the inspector in a right `ToneSheet` below 1024pt, plus an optional `ToneBottomTabBar`; zh / en reader labels and dark tokens.",
@@ -25476,7 +25476,7 @@
       "doc": {
         "en": "components/page-header.md",
         "zh": "zh/components/page-header.md",
-        "url": "https://nsh-tone.nsh.dev/components/page-header/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/page-header/"
       },
       "description": {
         "en": "TonePageHeader — Tone UI's standard page heading on NSH `View` and `Text` (catalog \"Page Header\" 页头, registry item `navigation`): an 8pt-gap column with optional breadcrumb row, then a main row (wrapping to a column below the 640pt `sm` breakpoint) holding a flex-1 left column — title row with the 25pt `2xl` / 600 / ink display heading (−0.022em tracking, 1.12 leading) and an optional status slot, plus a 13pt muted tabular metadata row — and a right-aligned wrapping actions row, with 20pt bottom padding and a 1pt `tone-border` bottom rule when `bordered` (default).",
@@ -25644,7 +25644,7 @@
       "doc": {
         "en": "components/settings-section.md",
         "zh": "zh/components/settings-section.md",
-        "url": "https://nsh-tone.nsh.dev/components/settings-section/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/settings-section/"
       },
       "description": {
         "en": "ToneSettingsSection — Tone UI's responsive settings row on NSH `View` and `Text` (catalog \"Settings Section\" 设置区块, registry item `navigation`): two columns from the 768pt `md` breakpoint up (left one third: wrapping title row at 15pt/600 ink with −0.15pt heading tracking and optional status slot, 6pt inline gap, plus a 13pt muted hint at 1.6 leading; right two thirds: the surface and body, 24pt column gap) stacking to one column below 768pt (16pt gap); the right side wraps children in the `.tone-card` surface by default (card fill, 1pt `tone-border`, 16pt continuous corners, `shadowCard`, 20pt body padding) with an optional in-card footer bar (subtle fill, 1pt subtle top rule, 12pt vertical padding), or bare when `surface={false}`; `bordered` adds a 1pt `tone-border` top rule and 24pt top padding.",
@@ -25812,7 +25812,7 @@
       "doc": {
         "en": "components/toc.md",
         "zh": "zh/components/toc.md",
-        "url": "https://nsh-tone.nsh.dev/components/toc/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/toc/"
       },
       "description": {
         "en": "ToneToc — Tone UI's table of contents (bucket B: View + Scroll + scrollValue considerations): explicit items, 10 + depth×12 indents, 13pt/400 rows (14pt / 44pt touch), active/hover fills with a sharedElement spring indicator, badge pills, desktop hidden-scrollbar Scroll + scrollspy (offsets + reactive scrollY + scrollRef jumps), narrow sticky glass trigger + ToneSheet touch outline, zh/en copy, RTL and dark tokens.",
@@ -26066,7 +26066,7 @@
       "doc": {
         "en": "components/alert.md",
         "zh": "zh/components/alert.md",
-        "url": "https://nsh-tone.nsh.dev/components/alert/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/alert/"
       },
       "description": {
         "en": "ToneAlert — Tone UI's inline notice surface (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai), three variants (default/outline/soft), 14/10pt padded paper with 16pt continuous corners, 15pt glyph + 14pt/600 title + 14pt/400 body, optional action and 28×28 ghost dismiss, base Collapsible spring close, controlled/uncontrolled open, alert/status roles (static omits role), Chinese dismiss copy and dark tokens.",
@@ -26332,7 +26332,7 @@
       "doc": {
         "en": "components/banner.md",
         "zh": "zh/components/banner.md",
-        "url": "https://nsh-tone.nsh.dev/components/banner/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/banner/"
       },
       "description": {
         "en": "ToneBanner — Tone UI's full-width announcement bar (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai), default/accent/solid variants, sm/md padding, 1pt top and bottom edges with no corners, 15pt glyph + wrapping baseline row of 14pt/600 title and 14pt/400 body, trailing action and 28×28 ghost dismiss, sticky pinning, base Collapsible spring close, controlled/uncontrolled open, alert/region roles (untitled omits role), Chinese dismiss copy and dark tokens.",
@@ -26610,7 +26610,7 @@
       "doc": {
         "en": "components/toaster.md",
         "zh": "zh/components/toaster.md",
-        "url": "https://nsh-tone.nsh.dev/components/toaster/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/toaster/"
       },
       "description": {
         "en": "ToneToaster — Tone UI's toast notifications on nsh/base ToastManager/ToastStack/Toast with imperative toast/updateToast/dismissToast, kind icons and tints, action and close buttons, auto-dismiss, Escape/swipe dismissal, pause while expanded, pointer/touch placement and accessibility roles.",
@@ -26886,7 +26886,7 @@
       "doc": {
         "en": "components/progress.md",
         "zh": "zh/components/progress.md",
-        "url": "https://nsh-tone.nsh.dev/components/progress/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/progress/"
       },
       "description": {
         "en": "ToneProgress — Tone UI's linear progress bar on nsh/base Progress with a sunk rail, seven semantic tone fills, 4/6/10pt sizes, label + value header, max scale, custom value text, indeterminate pulse and progressbar accessibility.",
@@ -27092,7 +27092,7 @@
       "doc": {
         "en": "components/meter.md",
         "zh": "zh/components/meter.md",
-        "url": "https://nsh-tone.nsh.dev/components/meter/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/meter/"
       },
       "description": {
         "en": "ToneMeter — Tone UI's scalar gauge on NSH View + looks/meter.ts meterGaugeLook: a 13pt/500 label and 13pt/600 tabular readout, a 6/10/14pt pill track (tone-bg-muted), semantic fill families (neutral/accent/info/success/warning/destructive/ai plus usage/completion threshold maps), 2–24 segments cut by a transparent mask, threshold ticks extending 3pt above and below the track with a labelled legend, format/formatValue readouts, min/max clamping and a progressbar accessible value.",
@@ -27358,7 +27358,7 @@
       "doc": {
         "en": "components/spinner.md",
         "zh": "zh/components/spinner.md",
-        "url": "https://nsh-tone.nsh.dev/components/spinner/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/spinner/"
       },
       "description": {
         "en": "ToneSpinner — Tone UI's circular loading indicator on a plain View: rotating ring with a 22% tint track and solid leading arc, 14/18/24pt sizes or explicit diameter, eight tones, labels beside or below and a busy progressbar role.",
@@ -27492,7 +27492,7 @@
       "doc": {
         "en": "components/skeleton.md",
         "zh": "zh/components/skeleton.md",
-        "url": "https://nsh-tone.nsh.dev/components/skeleton/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/skeleton/"
       },
       "description": {
         "en": "ToneSkeleton — Tone UI's loading placeholder on a plain View: pulsing muted blocks with a shimmer sheen, text lines (last line shortened), rect / rounded / circle shapes, custom sizes and radii, pulse dropped under reduced motion and an optional busy progressbar role.",
@@ -27686,7 +27686,7 @@
       "doc": {
         "en": "components/empty-state.md",
         "zh": "zh/components/empty-state.md",
-        "url": "https://nsh-tone.nsh.dev/components/empty-state/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/empty-state/"
       },
       "description": {
         "en": "ToneEmptyState — Tone UI's lightweight borderless empty well on NSH `View`, `Text`, `Canvas` and `ToneIcon` (catalog \"Empty State\" 空状态, registry item `feedback`): a centred column on `tone-bg-subtle` with `radii.lg` 16pt continuous corners and no border (24/40pt padding, 16/24pt compact), a 40×40 icon box (1pt `tone-border`, `surface` fill, `radii.md` 10pt, `shadowXs`, 18pt secondary glyph) or one of eight 96×64 Canvas architectural illustrations (empty, search, error, inbox, offline, forbidden, not-found, rate-limited) drawn from theme tokens, a 15pt/600 tracked ink title, an optional 14pt muted description (max 384pt, centred), and a centred wrapping action row (16pt above, 8pt gap) with a primary and secondary action; `role` status / alert / region / none, `compact`, controlled by the caller's own action buttons.",
@@ -27864,7 +27864,7 @@
       "doc": {
         "en": "components/status-view.md",
         "zh": "zh/components/status-view.md",
-        "url": "https://nsh-tone.nsh.dev/components/status-view/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/status-view/"
       },
       "description": {
         "en": "ToneStatusView — Tone UI's borderless status / empty well (bucket B: View/Text + Button): six presets (empty/404/403/500/offline/rate-limited) with 96×64 Canvas illustrations on theme tokens, compact 36×36 glyph mode, localized preset copy (zh/en), mono code, 15pt/600 title, 14pt/400 muted description, copyable trace-ID chip (clipboard + 1.5s check), secondary/primary actions, alert/region/status roles, dark tokens and narrow wrapping.",
@@ -28094,7 +28094,7 @@
       "doc": {
         "en": "components/progress-ring.md",
         "zh": "zh/components/progress-ring.md",
-        "url": "https://nsh-tone.nsh.dev/components/progress-ring/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/progress-ring/"
       },
       "description": {
         "en": "ToneProgressRing — Tone UI's circular progress indicator (bucket C: Canvas arcs): a Canvas-drawn ring (no SVG) in four optical presets — xs 16 / sm 24 / md 42 / lg 64pt with 1.5 / 1.5 / 2 / 2.5pt strokes and centered readouts at 12 / 12 / 13 / 14pt — with nine tones (neutral / accent / info / success / warning / destructive / ai plus `completion` ≥75 success · 40–74 warning · <40 destructive and `usage` ≥90 destructive · 70–89 warning · <70 success); determinate progress rolls the tone-coloured round-cap arc from twelve o'clock over 440ms on the drawer curve, indeterminate mode draws the tone at 20% as a full track plus a 25% quarter arc spinning 360° every 0.65s; readouts sit inline after `xs`/`sm` rings (6pt gap) or centered over `md`/`lg` rings with semibold ink tabular numerals; reduced/instant motion snaps to the target and holds the orbit; `role=\"progressbar\"` with min 0, max `safeMax`, clamped `now` (omitted while indeterminate) and localized percentage / in-progress text (`Progress` / `进度`, `In progress` / `进行中`).",
@@ -28348,7 +28348,7 @@
       "doc": {
         "en": "components/callout.md",
         "zh": "zh/components/callout.md",
-        "url": "https://nsh-tone.nsh.dev/components/callout/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/callout/"
       },
       "description": {
         "en": "ToneCallout — Tone UI's knowledge-base callout (bucket B: View/Text): six semantic tones (neutral/info/success/warning/destructive/danger alias/ai) + variant alias, shared notice paper with 16pt continuous corners, localized default headings (Note/Info/Tip/Warning/Critical/AI Note; 备注/信息/提示/警告/严重/智能建议), optional JSX title or title={null} untitled row, 14pt/600 tracked title + 14pt/400 body + 13pt/500 muted upright citation, collapsible heading trigger with rotating chevron (Collapsible reveal, controlled/uncontrolled open), header action and 28×28 ghost dismiss, alert/status roles and dark tokens.",
@@ -28626,7 +28626,7 @@
       "doc": {
         "en": "components/avatar.md",
         "zh": "zh/components/avatar.md",
-        "url": "https://nsh-tone.nsh.dev/components/avatar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/avatar/"
       },
       "description": {
         "en": "ToneAvatar / ToneAvatarGroup — Tone UI's identity and presence avatars adapted to NSH: a deterministic FNV-1a orb fallback (eight orb palettes — Graphite Stone / Cobalt Studio / Glacier Pine / Indigo Ink / Vermilion Accent / Warm Ochre / Claret Dust / Slate Mist) tints the subtle surface and border toward the orb hue by 16%, and initials (CJK last character or last two; Latin first+last word initials, camel-case capitals or first two letters, uppercased) mix 42% of the orb hue over ink; with no initials or `showInitials={false}` the fallback paints two radial-gradient discs plus a 1pt 38/64 hairline ring and a 4.4/64 highlight dot; five sizes xs 24 / sm 28 / md 32 (default) / lg 40 / xl 48pt with 12 / 12 / 13 / 14 / 15pt semibold-style 500 initials and circle or squircle corners (scoped radius axis sm → md → md → lg → xl, 1pt border); photos use NSH `Image` over the fallback, which stays visible while loading and when loading fails; presence dots online success / busy danger / away warning / offline faint are 6 / 8 / 8 / 10 / 12pt with a 1.5pt surface ring and hang 2pt outside squircles, with localized labels across ten locales (en / zh / ja / zh-tw / ko / fr / de / es / pt / ar) and an override; the root is `role=\"image\"` with a combined name-plus-status label; `ToneAvatarGroup` defaults to sm, overlaps 6pt, shows up to 4 avatars with 2pt surface rings, hover lift 2pt (disabled under reduced motion) and a tabular `+N` overflow pill; every colour comes from theme tokens and look helpers (zero colour literals).",
@@ -28986,7 +28986,7 @@
       "doc": {
         "en": "components/table.md",
         "zh": "zh/components/table.md",
-        "url": "https://nsh-tone.nsh.dev/components/table/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/table/"
       },
       "description": {
         "en": "ToneTable — Tone UI's compound table on NSH base Table parts + looks/table.ts tableLook: bordered paper card or surface, compact/default/spacious density paddings via context, sortable headers with ↑/⇅ glyphs and a rotating arrow box, selectable rows with hover/active states, subtle header/footer bands and row dividers, sticky header under maxHeight, horizontal edge fades and tabular 13pt text.",
@@ -29262,7 +29262,7 @@
       "doc": {
         "en": "components/data-table.md",
         "zh": "zh/components/data-table.md",
-        "url": "https://nsh-tone.nsh.dev/components/data-table/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/data-table/"
       },
       "description": {
         "en": "ToneDataTable — Tone UI's full data table on NSH nsh/base DataTable + looks/data-table.ts dataTableLook: paper-card surface, toolbar search and multiple facet comboboxes, sortable 13pt/500 headers, 14pt tabular cells, checkbox multi-select with select-page and bulk-action bar, column visibility popover, local/manual sorting-filtering-pagination, loading skeletons, error/empty states, responsive card layout and density-driven 32/40/48pt rows.",
@@ -29684,7 +29684,7 @@
       "doc": {
         "en": "components/virtual-data-grid.md",
         "zh": "zh/components/virtual-data-grid.md",
-        "url": "https://nsh-tone.nsh.dev/components/virtual-data-grid/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/virtual-data-grid/"
       },
       "description": {
         "en": "ToneVirtualDataGrid — Tone UI's virtualized data grid adapted to NSH: a desktop card (16pt continuous corners, 1pt border, shadowCard) wraps a 36pt header, a native NSH virtualized vertical `List` of 40pt rows (with optional measured inline sub-rows) and a 36pt summary footer inside one horizontal `Scroll`; pinned columns (plus the 42pt selection and 38pt expand utilities) hold their place by offsetting each cell with relative `left` as the horizontal offset changes, with 1pt `tone-border-strong` pinned edges; the toolbar provides global search, column filter popovers (text or multi-select options), active filter chips with remove/clear-all, a column visibility popover, single-column sort cycles, keyboard/drag column resizing and pin cycles; controlled/uncontrolled multi-row selection (select all filtered, floating selection bar with bulkActions), expandable sub-rows, column footer functions receiving filtered+sorted rows, loading skeleton rows/cards, empty/no-match states, dark/light tokens, and a mobile card `List` (primary title, two-column secondary fields, row number, expandable details, `hideOnMobile`, `mobileCardRender`, select-all results) when the window is below 768pt, the container is below 560pt or `forceMobile` is set; built-in copy in `en`/`zh*`; every colour comes from tokens and look helpers (zero colour literals).",
@@ -30072,7 +30072,7 @@
       "doc": {
         "en": "components/descriptions.md",
         "zh": "zh/components/descriptions.md",
-        "url": "https://nsh-tone.nsh.dev/components/descriptions/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/descriptions/"
       },
       "description": {
         "en": "ToneDescriptions — Tone UI's structured key-value metadata list (bucket B: View/Text + ToneCopyButton): bordered card with hairline CSS grid or plain spaced grid, optional header title/extra, responsive columns (1 below 640pt, up to 2 at 640–1023pt, requested 1–4 from 1024pt), clamped spans (1–4 / full), vertical or horizontal cell layout, compact/default/spacious padding, 13pt/500 muted label + 14pt/500 tabular ink value with mono option, copyable values (ghost Copy/Copied button or zh 复制/已复制), empty fallback (—), dark tokens and narrow wrapping.",
@@ -30278,7 +30278,7 @@
       "doc": {
         "en": "components/kpi-card.md",
         "zh": "zh/components/kpi-card.md",
-        "url": "https://nsh-tone.nsh.dev/components/kpi-card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/kpi-card/"
       },
       "description": {
         "en": "ToneKpiCard — Tone UI's KPI / metric readout card (bucket B: View/Text + Canvas + ToneSkeleton): raised/subtle card surface, 14pt/500 muted label with status/icon/arrow trailing group, 25pt/600 tabular value with locale-aware number formatting or light hero telemetry numerals, semantic trend deltas (success/destructive/neutral with arrow or dash), comparison subtitle, 96×28 Canvas sparkline (line + gradient area + ringed end dot), goal target readout with 4pt progress track, secondary metric and footer rows, busy loading skeletons, clickable button and sanitized link variants, dark tokens and narrow layouts.",
@@ -30628,7 +30628,7 @@
       "doc": {
         "en": "components/rolling-number.md",
         "zh": "zh/components/rolling-number.md",
-        "url": "https://nsh-tone.nsh.dev/components/rolling-number/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/rolling-number/"
       },
       "description": {
         "en": "ToneRollingNumber — Tone UI's animated tabular number (bucket C: animated values): formats numbers and numeric strings with Tone's `formatToneNumber` pipeline (BCP-47 locale, typographic minus `−` / `asciiMinus`, `decimals` 0–20, `signDisplay`, narrow currency symbols, percent, localized compact tiers `万/亿/万亿` / `K/M/B/T` with rounding carry-over and `—` fallback) and splits the display into sign, prefix, body and suffix; each body digit sits in a clipped one-line cell and rolls vertically when the value changes — 440ms on `cubic-bezier(0.23, 1, 0.32, 1)` (wrap `9→0` up / `0→9` down on the spin curve `cubic-bezier(0.22, 1, 0.36, 1)`), right-aligned by place value, direction from `trend` (`\"auto\"` numeric delta or forced `1` / `-1` / `0`), neutral `0` crossfades 220ms ease-out, reduced/instant swap immediately; non-numeric strings (`v1.0.1`) and zero-padded strings (`007`) render static; the root is one accessible element named by the complete formatted text and text styles inherit from `style` / `class` into the digits.",
@@ -30942,7 +30942,7 @@
       "doc": {
         "en": "components/timeline.md",
         "zh": "zh/components/timeline.md",
-        "url": "https://nsh-tone.nsh.dev/components/timeline/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/timeline/"
       },
       "description": {
         "en": "ToneTimeline — Tone UI's chronological event stream (bucket B: View/Text + ToneIcon): accessible list landmark, 14pt-gap column, 32pt start-padded items, 24×24 round tone nodes (neutral 8pt ring, success check, info, warning triangle, destructive/danger circle-x, ai cpu, or custom icon), 1pt per-item connectors that meet the next node and stop before the last, wrapping baseline header with 14pt/500 ink title, badge, 13pt tabular muted time, 14pt muted detail at body leading, optional 13pt meta slot, reactive item updates, dark tokens and narrow wrapping.",
@@ -31064,7 +31064,7 @@
       "doc": {
         "en": "components/code-block.md",
         "zh": "zh/components/code-block.md",
-        "url": "https://nsh-tone.nsh.dev/components/code-block/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/code-block/"
       },
       "description": {
         "en": "ToneCodeBlock — Tone UI's syntax-highlighted code viewer on NSH View/Text/Scroll + looks/code-block.ts codeBlockLook: subtle surface with 22pt continuous corners, language label or pill tabs (roving tablist), wrap toggle and copy button, line numbers and diff gutter, highlight and added/removed line bars, a lightweight tokenizer mapped to Tone's syntax palette, 48pt bottom scrim with expand/collapse bar, and maxHeight two-axis scrolling.",
@@ -31366,7 +31366,7 @@
       "doc": {
         "en": "components/qr-code.md",
         "zh": "zh/components/qr-code.md",
-        "url": "https://nsh-tone.nsh.dev/components/qr-code/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/qr-code/"
       },
       "description": {
         "en": "ToneQrCode — Tone UI's vector QR code (bucket C: TS encoder + Canvas): a zero-dependency ISO/IEC 18004 byte-mode encoder (versions 1–10, ECC L/M/Q/H, Reed–Solomon interleaving, BCH format/version info, eight-mask penalty scoring, capacity check with overflow alert instead of truncation) drawn on an NSH Canvas inside a light-paper frame — rounded/dots/square modules, quiet zone 4 (at least 2), optional center logo badge with an ECC-H cutout of at most 22 % of the matrix, `invertOnDark` for dark paper, caption row, SVG export via `onExport` (or clipboard), localized accessible name and overflow copy.",
@@ -31632,7 +31632,7 @@
       "doc": {
         "en": "components/prose.md",
         "zh": "zh/components/prose.md",
-        "url": "https://nsh-tone.nsh.dev/components/prose/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/prose/"
       },
       "description": {
         "en": "ToneProse — Tone UI's long-form Markdown and AI response typography on NSH nsh/base TextView + looks/prose.ts proseLook: Tone's 65ch reading measure (40ic for zh), 1.75 leading (1.82 for zh), heading scale and tracking, paragraphs with strong/emphasis/strikethrough/underline/mark, inline code, kbd, quotes and alerts, lists and task lists, code blocks, tables, rules and footnotes, sm/base/lg sizes and optional measure.",
@@ -31766,7 +31766,7 @@
       "doc": {
         "en": "components/line-area-chart.md",
         "zh": "zh/components/line-area-chart.md",
-        "url": "https://nsh-tone.nsh.dev/components/line-area-chart/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/line-area-chart/"
       },
       "description": {
         "en": "ToneLineAreaChart — Tone UI's line and area chart adapted to NSH: an NSH Canvas draws threshold bands, grid lines (with a strong zero line), gradient area fills, smooth monotone / linear / step curves, dashed series, reference lines, single-point markers and hover crosshair/halo/dots, while native Text/View overlays provide the Y ticks and thinned X labels, band/reference labels, toggleable legend, floating glass tooltip (per-series values + stacked Total row) and a polite live region; `ToneChartSyncProvider` synchronizes the active index across charts by `syncId`; built-in copy in `en`/`zh*`, every colour from tokens (`tone-chart-1..8`).",
@@ -32004,7 +32004,7 @@
       "doc": {
         "en": "components/bar-chart.md",
         "zh": "zh/components/bar-chart.md",
-        "url": "https://nsh-tone.nsh.dev/components/bar-chart/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/bar-chart/"
       },
       "description": {
         "en": "ToneBarChart — Tone UI's bar chart adapted to NSH: an NSH Canvas draws threshold bands, value-axis grid lines (horizontal or vertical), a strong zero line across negative/positive ranges, the hovered-slot highlight, grouped or stacked bars with rounded corners (42% dimming on non-hovered slots), normalized 100% stacks with % pills and reference lines, while native Text/View overlays provide value ticks (ASCII minus / compact / %), category labels (truncated to 9 characters + ellipsis on horizontal rows), band/reference labels, direct value labels, stacked totals, toggleable legend, floating glass tooltip (stacked Total row) and a polite live region; supports vertical and horizontal orientation, `ToneChartSyncProvider` sync, pointer hover/click and Arrow/Home/End/Escape/Enter/Space keyboard control.",
@@ -32262,7 +32262,7 @@
       "doc": {
         "en": "components/donut-chart.md",
         "zh": "zh/components/donut-chart.md",
-        "url": "https://nsh-tone.nsh.dev/components/donut-chart/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/donut-chart/"
       },
       "description": {
         "en": "ToneDonutChart — Tone UI's donut breakdown chart adapted to NSH: an NSH Canvas draws the un-filled surface-muted track, clockwise 3pt-gapped arcs from twelve o'clock, 35% dimming of inactive arcs and a 1.02× active arc, while native Text/View overlays provide the centre readout (formatted total or centerValue over centerLabel, swapped to the active segment's value and \"<label> · <pct>%\") and interactive legend rows (10pt dot, label, formatted value, rounded percentage) that mirror hover and focus; supports pointer hit testing on the ring stroke band, arc click toggling, legend press/hover/focus, locale-aware copy and a bordered empty state.",
@@ -32420,7 +32420,7 @@
       "doc": {
         "en": "components/sparkline.md",
         "zh": "zh/components/sparkline.md",
-        "url": "https://nsh-tone.nsh.dev/components/sparkline/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/sparkline/"
       },
       "description": {
         "en": "ToneSparkline — Tone UI's inline sparkline adapted to NSH: an NSH Canvas draws the optional dashed reference hairline, the 18%→0 area gradient / 1.6pt monotone line (or 1.25pt-radius bars with muted non-last bars and 40% hover dimming), the 2.4pt end dot with a 1.2pt surface ring, and the interactive dashed crosshair with a 2.8pt marker; native overlays provide the floating glass tooltip (label + semibold tabular value) and a polite live region; supports line/area/bars variants, colorVar, showEndDot, referenceValue, labels + valueFormatter, responsive/w-full width, pointer hover and Arrow/Home/End/Escape keyboard stepping.",
@@ -32618,7 +32618,7 @@
       "doc": {
         "en": "components/heatmap-grid.md",
         "zh": "zh/components/heatmap-grid.md",
-        "url": "https://nsh-tone.nsh.dev/components/heatmap-grid/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/heatmap-grid/"
       },
       "description": {
         "en": "ToneHeatmapGrid — Tone UI's activity heatmap adapted to NSH: native View cells in a 7-row (Sunday–Saturday) calendar grid inside a horizontal Scroll (12×12pt cells, 4pt gap, half-small-radius corners, surface-muted fill, subtle border), five quantised intensity levels from the sequential chart palette, hover/focus readout (`count unit · date · label` or formatted total) beside a Less–More legend, roving keyboard focus (Tab enters the current cell; ArrowUp/Down step days, ArrowLeft/Right step weeks, Home/End jump), and a bordered subtle empty box.",
@@ -32726,7 +32726,7 @@
       "doc": {
         "en": "components/breakdown-bar.md",
         "zh": "zh/components/breakdown-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/breakdown-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/breakdown-bar/"
       },
       "description": {
         "en": "ToneBreakdownBar — Tone UI's segmented proportion bar adapted to NSH: native Views draw a pill-cornered track (default 10pt high, 2pt gaps, surface-muted base) with proportional segment widths (min 4pt, 32% opacity while dimmed), a header with caption title and polite live status (active segment dot + label + value + share, or the formatted total / `sum / total (share%)` in milestone mode), and a dot legend with value + percentage (or per-segment `detail`), 55% dimming of non-highlighted rows, controlled/uncontrolled selection, click/hover/focus and Arrow/Home/End/Escape keyboard stepping with wrap-around.",
@@ -32944,7 +32944,7 @@
       "doc": {
         "en": "components/combo-chart.md",
         "zh": "zh/components/combo-chart.md",
-        "url": "https://nsh-tone.nsh.dev/components/combo-chart/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/combo-chart/"
       },
       "description": {
         "en": "ToneComboChart — Tone UI's dual-axis bar + line combination chart adapted to NSH: an NSH Canvas draws horizontal grid lines (from the left bar ticks, or the right line ticks when no bars are visible), the 6pt hover slot band, grouped or stacked bars on an include-zero left axis (0.88 / 0.9 alpha, 0.42 when another slot is hovered), line series on an independent right axis (2pt monotone/linear/step strokes, dashed [4,4] when dashed, 4pt points with a 2pt surface ring for single points), axis-bound reference lines (1.25pt dashed [4,3]) and the hover crosshair with surface-ringed line dots; native Text/View overlays provide both tick rows, top axis captions, thinned category labels, reference labels, a toggleable legend above the plot, a floating glass tooltip, a polite live region, pointer hover/click, keyboard ArrowLeft/Right/Home/End/Escape/Enter/Space, syncId with ToneChartSyncProvider and the empty box.",
@@ -33192,7 +33192,7 @@
       "doc": {
         "en": "components/matrix-heatmap.md",
         "zh": "zh/components/matrix-heatmap.md",
-        "url": "https://nsh-tone.nsh.dev/components/matrix-heatmap/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/matrix-heatmap/"
       },
       "description": {
         "en": "ToneMatrixHeatmap — Tone UI's 2D X × Y matrix heatmap adapted to NSH: native View cells in a role=\"grid\" of role=\"row\" rows with a measured-width row-label column (minmax(56px, 84px) scaled from the container width), minmax(36px, 1fr) data columns (36pt minimum) inside a horizontal Scroll when content overflows, 32pt rows, 4pt gaps, radii.sm rounded cells with tone-border-subtle border and surface-muted base (active: ink border + selected state; same-row/column crosshair: border-strong), 5 sequential intensity levels (tone-chart-seq-1..5, floor(ratio × 4.999)) or custom colorVar overlay fills (0.05 / 0.1 + ratio × 0.84 opacity), AA ink classes (tone-ink / on-warning / on-primary / on-accent), a polite live readout (Y × X · value unit · label or Range lo – hi unit) beside a 5-swatch legend, hover/focus readout and crosshair, pointer click / Enter / Space onCellClick payload, roving keyboard focus (Arrow keys clamp, Home/End, Tab enters the current cell) and a 140pt empty box.",
@@ -33380,7 +33380,7 @@
       "doc": {
         "en": "components/funnel-chart.md",
         "zh": "zh/components/funnel-chart.md",
-        "url": "https://nsh-tone.nsh.dev/components/funnel-chart/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/funnel-chart/"
       },
       "description": {
         "en": "ToneFunnelChart — Tone UI's conversion funnel chart adapted to NSH: a role=\"region\" column of native View stage rows (radii.lg, 8pt padding, 6pt gap) with a monospaced 2-digit index, label, optional detail, semibold value, optional vs-compare text, a bordered overall-rate badge, a 24pt primary track (3%–100% bar in chart-1..8 or colorVar, radii.md) and an optional 8pt pill comparison track (chart-2), an optional 8pt-dot comparison legend above, per-stage step-retention rows (↓ Step retention <pct>) after the first stage, hover/focus highlighting with 0.52 dimming of the other stages, clickable focusable role=\"button\" rows firing onStageClick(stage, index) on pointer press and Enter/Space, and a 140pt empty box.",
@@ -33538,7 +33538,7 @@
       "doc": {
         "en": "components/radial-gauge.md",
         "zh": "zh/components/radial-gauge.md",
-        "url": "https://nsh-tone.nsh.dev/components/radial-gauge/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/radial-gauge/"
       },
       "description": {
         "en": "ToneRadialGauge — Tone UI's semi/full radial gauge adapted to NSH: a Canvas-drawn surface-muted track and round-capped value arc (full ring radius (size − thickness − 6) / 2 centred in a size × size box starting at twelve o'clock, or a 180° semi top arch of radius (size − thickness − 8) / 2 with centre (size / 2, r + thickness / 2 + 4) and box height ceil(cy + thickness / 2 + (showBounds ? 18 : 6))), colour from chart-1 / colorVar or the highest threshold ≤ clamped, optional 12pt faint min/max bounds drawn at (cx ∓ r, height − 2) (default on for semi), and a native centered readout — formatted 25pt / 600 / tabular ink value with −0.025em tracking, optional 13pt / 500 secondary label and optional 13pt sublabel (faint full, muted semi) — exposed as role=\"progressbar\" with min/max/now value.",
@@ -33736,7 +33736,7 @@
       "doc": {
         "en": "components/chart-card.md",
         "zh": "zh/components/chart-card.md",
-        "url": "https://nsh-tone.nsh.dev/components/chart-card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/chart-card/"
       },
       "description": {
         "en": "ToneChartCard — Tone UI's standardized analytical chart container adapted to NSH: a `.tone-card` paper (surface-card, 1pt tone-border, radii.lg, 20pt padding, shadowCard) with a wrapping header pairing the title block (15pt/600 ink title with −0.015em tracking, optional 14pt muted subtitle, optional 25pt/600 tabular ink metric above a tone badge delta) with trailing controls — caller controls, a sm ToneSegmentedControl Chart ↔ Table toggle driven by tableData.headers and a secondary CSV ToneButton calling onExportCsv — above a body that shows, in precedence order, a static 200pt subtle loading skeleton (two 12pt pills 64/80 wide and eight bottom-aligned bars at 42/68/54/84/62/92/74/58% with top radii.sm corners), a 180pt borderless subtle empty well (radii.lg, 40pt icon tile, 15pt/600 title, 14pt muted description, role=\"status\"), a striped data table (subtle header row over a tone-border rule, hairline body rules, 12×8 cells, first column start / rest end aligned, row/cell roles) or the caller's chart children, followed by an optional footer above a tone-border-subtle hairline.",
@@ -33974,7 +33974,7 @@
       "doc": {
         "en": "components/chart-sync-provider.md",
         "zh": "zh/components/chart-sync-provider.md",
-        "url": "https://nsh-tone.nsh.dev/components/chart-sync-provider/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/chart-sync-provider/"
       },
       "description": {
         "en": "ToneChartSyncProvider — Tone UI's multi-chart crosshair linking pattern adapted to NSH: a render-invisible provider that owns a reactive map of named channels (`syncId` → `{ index, label }`) shared by descendant charts (ToneLineAreaChart, ToneBarChart, ToneComboChart) and hook consumers, so hovering, keyboard stepping or clicking one point moves the crosshair, tooltip and live readout on every linked chart; uncontrolled state is seeded with `defaultActiveIndex` on the default channel (`__tone_chart_default__`), a controlled `activeIndex` (anything other than `undefined`, including `null`) overrides channel indices while `activeLabel` still comes from the stored channel entry, immutable channel updates skip unchanged `(index, label)` writes, each named channel is isolated, and `onActiveIndexChange(index, label, syncId)` reports the originating channel (`undefined` for the default channel); `useToneChartSync(syncId?)` returns reactive accessors `activeIndex()`, `activeLabel()`, `setActiveIndex(index, label?)` and `isSynced`, degrading to a local no-op outside a provider.",
@@ -34062,7 +34062,7 @@
       "doc": {
         "en": "components/prompt-composer.md",
         "zh": "zh/components/prompt-composer.md",
-        "url": "https://nsh-tone.nsh.dev/components/prompt-composer/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/prompt-composer/"
       },
       "description": {
         "en": "TonePromptComposer — Tone UI's AI chat prompt card (bucket B: View/Text + Canvas + Input(multiline) + Button): 14pt-padded card, focus/drag edge and input-focus halo, in-flow slash/mention completion listbox (/ and @ filtered live at the caret, glass surface, heading and option rows), attachment chips (image preview/file/audio, name, size, remove), mention chips (neutral mono badges with kind icon and remove), borderless auto-growing multiline input (<640pt 16pt, 44–200pt, Enter sends / Shift+Enter newlines / IME commit does not send), footer ghost attach control, model picker menu, context-percent ring and primary send/stop button, with dark tokens and zh/en copy.",
@@ -34424,7 +34424,7 @@
       "doc": {
         "en": "components/chat-message.md",
         "zh": "zh/components/chat-message.md",
-        "url": "https://nsh-tone.nsh.dev/components/chat-message/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/chat-message/"
       },
       "description": {
         "en": "ToneChatMessage — Tone UI's conversation message (bucket B: View/Text + ToneBadge + ToneAlert + ToneButton + ToneCopyButton): centred subtle system pill, end-aligned user header + max-w-xl 22pt bubble + copy/actions/tabular-time footer, assistant header + meta slot + 15pt/1.7 content with inline streaming caret (animate-pulse 1.5×15.75pt ink bar) + aborted badge + destructive error alert with Retry/Regenerate + citations slot + copy/actions/time footer, localized zh/en copy and dark tokens.",
@@ -34690,7 +34690,7 @@
       "doc": {
         "en": "components/stream-markdown.md",
         "zh": "zh/components/stream-markdown.md",
-        "url": "https://nsh-tone.nsh.dev/components/stream-markdown/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/stream-markdown/"
       },
       "description": {
         "en": "ToneStreamMarkdown — Tone UI's streaming AI-reply Markdown adapted to NSH: `TextView` (nsh/base) parses CommonMark + GitHub Markdown incrementally (tables, task lists, footnotes, alerts, formulas) with `options.streaming` repairing incomplete trailing syntax while the reply arrives and a pulsing inline caret (`block` 0.5 × 1.05em bar or `circle` dot, 4pt margin, −0.15em baseline shift) following the end of the text; `size` `sm` (14pt / 1.75 leading) or `base` (15pt) with zh 1.82 leading and 0.012em tracking; Tone's Streamdown chrome over `.tone-prose` typography — accent-ink medium underlined links, bordered subtle inline code at 0.86em, surface tables (16pt radius, `tone-border` frame, subtle header row, 13pt/600 secondary headers, 14pt cells, 12×8 padding), a 2pt `tone-border-strong` blockquote rule with 14pt start padding and 16pt rule margins; fenced code blocks render through `ToneCodeBlock` (language label, copy + wrap controls, `codeBlockMaxHeight` default 360, `lineNumbers` default off); `citations` register a Markdown extension turning `[n]` / `[^n]` markers outside code into 20pt bordered subtle chips (13pt/600 secondary, role=\"button\", localized \"Source n: title\" label) that call `onSelectCitation` (markers without a source stay literal).",
@@ -34948,7 +34948,7 @@
       "doc": {
         "en": "components/reasoning-panel.md",
         "zh": "zh/components/reasoning-panel.md",
-        "url": "https://nsh-tone.nsh.dev/components/reasoning-panel/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/reasoning-panel/"
       },
       "description": {
         "en": "ToneReasoningPanel — Tone UI's collapsible AI reasoning card adapted to NSH Views, `nsh/base` Button/Collapsible, ToneSpinner and ToneIcon: a 22pt-radius surface card with a full-width header button (14/10pt padding, 12pt gap, 44pt touch min-height, focus ring) showing a 14pt muted spinner and a pulsing single-line 14pt/500 tabular label that ticks `Reasoning · N.Ns` (zh `深度推理中 · N.Ns`) every 100ms from `durationSec` while `thinking`, or a 14pt muted check and `Thought for N.Ns` (zh `已思考 N.N 秒`) when `done`; an explicit `title` replaces the elapsed label; the header toggles a revealed body (1pt `tone-border-subtle` top edge, 360pt max-height vertical scroll, 16/12pt padding, 2pt `tone-border` start rule, 14pt indent, 8pt gaps) holding two-digit numbered steps (`01.` tabular faint, 14pt muted 1.625-leading text, 6pt gaps) and an optional content slot; uncontrolled panels open automatically when entering `thinking` and collapse 240ms after `thinking` → `done`.",
@@ -35116,7 +35116,7 @@
       "doc": {
         "en": "components/tool-trace.md",
         "zh": "zh/components/tool-trace.md",
-        "url": "https://nsh-tone.nsh.dev/components/tool-trace/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tool-trace/"
       },
       "description": {
         "en": "ToneToolTrace — Tone UI's collapsible tool-call trace (bucket B: View/Text + Button/Collapsible + ToneSpinner + ToneIcon + ToneCodeBlock): full-width trigger row (terminal glyph, 14/500 summary or pulsing running label, rotating chevron), 8pt-indented ruled steps panel with 1pt border, 14×14 status glyphs (running spinner / pending clock / cancelled slash / error circle-alert / done check), mono tool name, single-line 13pt label, tabular duration, input/output code wells revealed per step (160pt max height) and highlighted diff code block, localized zh/en copy and dark tokens.",
@@ -35262,7 +35262,7 @@
       "doc": {
         "en": "components/inline-review.md",
         "zh": "zh/components/inline-review.md",
-        "url": "https://nsh-tone.nsh.dev/components/inline-review/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/inline-review/"
       },
       "description": {
         "en": "ToneInlineReview — Tone UI's AI inline sentence-review card adapted to NSH Views, `nsh/base` Link, ToneBadge, ToneButton and ToneIcon: a 16pt-radius `.tone-card` with a wrapped meta bar (subtle fill, 1pt `tone-border-subtle` bottom rule, 16×10pt padding; compact 12×8) holding a 13pt `cpu` glyph + 14pt/500 ink status label (`Suggested Edit` / `Edit Applied` / `Reverted to Original`, zh localized), an optional sm rounded confidence badge (`Conf. 96%` / `置信度 70%`, success ≥85%, warning ≥60%, neutral otherwise, tabular digits) and an optional source chip (safe-href link chip with 11pt `arrow-up-right` glyph and 160pt label cap, or a muted 180pt plain chip); the right action group swaps ghost Dismiss + primary Accept (`pending`), secondary Undo (`accepted`) and secondary Re-apply (`reverted`); the body (16×14 padding; compact 12×10) renders a word-level diff while pending (removed runs on `tone-danger-soft` / `tone-danger-ink` with 60%-alpha `tone-danger` strikethrough, added runs on `tone-success-soft` / `tone-success-ink`, equal runs in 14pt `tone-ink` on 1.68 leading), the proposed sentence when accepted, or the secondary-ink original when reverted; optional rationale sits under an 8pt margin and a subtle top rule; status is controlled (`status`), uncontrolled (`defaultStatus`) and reports via `onStatusChange` / `onAccept(proposed)` / `onRevert(original)`.",
@@ -35460,7 +35460,7 @@
       "doc": {
         "en": "components/approval-card.md",
         "zh": "zh/components/approval-card.md",
-        "url": "https://nsh-tone.nsh.dev/components/approval-card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/approval-card/"
       },
       "description": {
         "en": "ToneApprovalCard — Tone UI's agent action-approval card (bucket B: View/Text + Button + Collapsible + Checkbox + Input): raised 20pt-padded card whose edge/ring/mix background follow the risk level (medium strong edge, high danger edge, critical danger edge + 1pt danger-border ring + 45% danger-soft mix background), shield icon + 15/600 title + risk/approved/declined badges, mono scope lines, divided subtle parameter rows (pending editable rows use sm mono end-aligned inputs), session-allow checkbox, required reject-reason panel with alert validation and Decline/Approve actions (destructive Approve for critical), internal state reset on returning to pending, localized zh/en copy and dark tokens.",
@@ -35738,7 +35738,7 @@
       "doc": {
         "en": "components/diff-viewer.md",
         "zh": "zh/components/diff-viewer.md",
-        "url": "https://nsh-tone.nsh.dev/components/diff-viewer/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/diff-viewer/"
       },
       "description": {
         "en": "ToneDiffViewer — Tone UI's AI code-change reviewer adapted to NSH Views, `nsh/base` Scroll, ToneButton, ToneBadge, ToneSegmentedControl and ToneIcon: a 16pt-radius `.tone-card` with an optional recessed multi-file tab strip (sm segmented control with 14pt file-kind-tinted `file-text` glyph and mono `name +adds -dels` labels), a wrapped subtle file header (glyph, mono 600 filename, optional neutral language badge, tabular `+adds` success / `-dels` danger stats, sm Unified / Side-by-Side segmented control and, while any hunk is pending, a primary `Accept all` button), and a stack of hunks separated by 1pt `tone-border` rules. Each hunk has a recessed toolbar (mono muted `@@` header, secondary Reject + primary Accept while pending, or an Accepted / Rejected badge + ghost Undo once decided) over horizontally scrolling mono 13pt/20pt code (unified min-width 460: 40 / 40 / 18pt gutters, 2pt start bars and soft fills per add / del, 24%-alpha success / danger word marks; split min-width 640: two 36 / 16pt-gutter halves under a subtle divider); long context runs fold behind a full-width `Expand N hidden lines` row; code dims to 52% when rejected; hunks can be passed directly or generated from `oldCode` / `newCode` via `createToneDiffHunks` (jsdiff `structuredPatch` grouping); decisions, file selection and view mode are controlled or uncontrolled.",
@@ -35956,7 +35956,7 @@
       "doc": {
         "en": "components/agent-tree.md",
         "zh": "zh/components/agent-tree.md",
-        "url": "https://nsh-tone.nsh.dev/components/agent-tree/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/agent-tree/"
       },
       "description": {
         "en": "ToneAgentTree — Tone UI's multi-agent execution tree adapted to NSH Views, `nsh/base` Button, ToneIcon, ToneSpinner, ToneCopyButton and `nsh` Scroll: a 22pt-radius `surface` panel (1pt `tone-border`, 12pt padding) with a ruled header (sans 14pt/600 title and tabular mono `Total N.NNs` clock) over a recursive node list. Each row pairs an indented 20pt branch toggle (12pt chevron turning 90° with a micro transition) with a jitter-free status glyph (running spinner, done check, error circle-x, queued clock), the selectable agent name (14pt/500, single-line ellipsis), optional mono role chip and token count, and a 208pt waterfall timing button (8pt pill track, absolutely positioned status-coloured bar and 48pt tabular duration). Selecting a node with input, output or error payload opens an indented subtle JSON inspector with a `Copy JSON` button and capped scrollable input / output boxes; expansion defaults to every node with children; selection is controlled or uncontrolled.",
@@ -36094,7 +36094,7 @@
       "doc": {
         "en": "components/token-meter.md",
         "zh": "zh/components/token-meter.md",
-        "url": "https://nsh-tone.nsh.dev/components/token-meter/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/token-meter/"
       },
       "description": {
         "en": "ToneTokenMeter — Tone UI's context-window usage meter adapted to NSH Views, `nsh/base` Button, ToneProgressRing, TonePopover and ToneButton: a compact fit-content trigger (1pt `tone-border` on `surface`, 10pt corners, 10×4pt padding) holding a 16pt usage ring (danger ≥ 85%, warning ≥ 68%, else root ink), 13pt/600 tabular ink percent, 13pt tabular muted compact `used / max` counts and an optional 13pt faint `$N.NNN` cost chip behind a 1pt left rule; the trigger toggles a 288pt popover (14pt padding, 10pt corners, popover shadow) with title + optional mono model chip, an 8pt pill proportion bar of four cumulative segments (system `chart-1`, history `chart-2`, files `chart-4`, output `chart-3`), four breakdown rows (8pt dot, 13pt secondary label, 13pt/500 ink compact count), a three-cell telemetry strip (cache hit rate, estimated cost, throughput) and an optional full-width \"Manage context budget\" button.",
@@ -36272,7 +36272,7 @@
       "doc": {
         "en": "components/sources-bar.md",
         "zh": "zh/components/sources-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/sources-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/sources-bar/"
       },
       "description": {
         "en": "ToneSourcesBar — Tone UI's citation sources disclosure adapted to NSH Views, `nsh/base` Button, ToneIcon and `signal`: a 22pt-radius `surface` panel (1pt `tone-border`) whose full-width header row (14×8pt padding, 12pt gap, transparent, focus ring, 44pt touch min height) holds a 13pt muted `file-text` glyph, a 14pt/600 tabular ink `Sources (N)` / `来源 (N)` title, up to three 13pt mono muted domain chips on `subtle` fill (6pt corners, 6×2pt padding) and a 13pt faint `chevron-down` turning 180° on expand; expanded, a 1pt `tone-border-subtle` top rule opens a 12pt-padded wrapped grid of 200pt-basis source cards (8pt gaps, `radii.lg` 16 corners, `subtle` fill, 10pt padding, `hover` fill on hover, focus ring) each with a `[N] title` single-line heading and hover-shifting `arrow-up-right` glyph, mono faint domain and two-line clamped muted excerpt; pressing a card calls `onSelectSource`, and an empty source list renders nothing.",
@@ -36390,7 +36390,7 @@
       "doc": {
         "en": "components/agent-plan-card.md",
         "zh": "zh/components/agent-plan-card.md",
-        "url": "https://nsh-tone.nsh.dev/components/agent-plan-card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/agent-plan-card/"
       },
       "description": {
         "en": "ToneAgentPlanCard — Tone UI's agent task checklist adapted to NSH Views, `nsh/base` Button, ToneIcon, ToneSpinner, ToneButton, ToneInput and `signal`: a 22pt-radius `surface` panel (1pt `tone-border`, clipped) whose header (16×12pt padding, 10pt vertical gap, 1pt bottom rule) stacks a space-between row — 14pt muted `layers` glyph, 14pt/600 tabular ink title (`Execution Plan` / `执行计划`) and non-shrinking mono 13pt tabular muted `done / total` count — over a 4pt pill hairline track (`muted` fill) with a `tone-primary` fill scaled from the left; the 8pt-padded body lists step rows (1pt border, `radii.lg` 16 corners, 10×8pt padding, 10pt gap; `subtle` fill and `tone-border` edge while `in_progress`, `hover` fill on hover) with a bare toggle button holding a 16pt status circle (2pt top margin; primary fill + 10pt on-primary check when done, accent ring + 12pt spinner while running, border-strong ring when pending/skipped), a 14pt/500 title (struck through and faint when done or skipped), an optional 13pt/500 muted \"Running\" label and a 14pt muted detail; editable plans add a hover-revealed 20pt ghost trash button (44pt touch target) and a 12×8pt `subtle` add-step row (1pt top rule) with a growing `ToneInput` (Enter submits) and a sm secondary `ToneButton` with a `plus` glyph.",
@@ -36538,7 +36538,7 @@
       "doc": {
         "en": "components/model-switcher.md",
         "zh": "zh/components/model-switcher.md",
-        "url": "https://nsh-tone.nsh.dev/components/model-switcher/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/model-switcher/"
       },
       "description": {
         "en": "ToneModelSwitcher — Tone UI's searchable, grouped AI model selector (bucket B: Menu/Select on `nsh/base` Button/Input/Popover + ToneBadge/ToneIcon/ToneSlider/ToneSwitch/ToneSheet): secondary trigger with label, neutral badge and rotating chevron; 288pt popover or bottom sheet under 768pt with `mobileSheet`; sm search field with clear button; 240pt scrollable listbox of provider/group sections, 10pt rounded option rows with description, mono context window and selected check; temperature slider (0–2, 0.7 default) and extended-reasoning switch; focus-based Down/Up/Home/End/Enter/Escape keyboard navigation; zh/en copy, empty/no-match states and dark tokens.",
@@ -36864,7 +36864,7 @@
       "doc": {
         "en": "components/artifact-canvas.md",
         "zh": "zh/components/artifact-canvas.md",
-        "url": "https://nsh-tone.nsh.dev/components/artifact-canvas/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/artifact-canvas/"
       },
       "description": {
         "en": "ToneArtifactCanvas — Tone UI's split/dockable AI artifact collaboration canvas adapted to NSH Views, `nsh` Scroll / Overlay, `nsh/base` Button, ToneBadge, ToneSelect, ToneSegmentedControl, ToneCopyButton, ToneTooltip, ToneButton, ToneSpinner, ToneCodeBlock, ToneDiffViewer and `signal`: a `.tone-card` paper (16pt continuous corners, 1pt `tone-border`, `shadowCard`, clipped) with a subtle toolbar (1pt bottom rule; wrapped space-between row, 14×10pt padding, 8pt gaps) holding a 14pt/600 heading + optional neutral type badge + optional streaming spinner/label + optional 14pt muted summary on the left, and a wrapped right group with a sm version select, sm view-mode and (in preview) viewport segmented controls and a subtle-ruled utility group (ghost Copy, Download, Fullscreen, Close) on the right; an optional 2pt `tone-accent-soft` streaming bar with a pulsing half-width `tone-accent` segment; and a `recessed` scrollable body (260pt floor, 16pt padding) that swaps between preview (desktop `surface` card or 390pt mobile frame with 390px/iOS header and grabber pill), code (ToneCodeBlock), diff (ToneDiffViewer) and outline (surface panel with 2pt-gap, level-indented selectable rows, 14pt labels and mono meta). Fullscreen hosts the card in an NSH `Overlay` inset 16pt at z-index 50 with `shadowLg`.",
@@ -37202,7 +37202,7 @@
       "doc": {
         "en": "components/chat-thread.md",
         "zh": "zh/components/chat-thread.md",
-        "url": "https://nsh-tone.nsh.dev/components/chat-thread/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/chat-thread/"
       },
       "description": {
         "en": "ToneChatThread — Tone UI's conversation stream with smart stick-to-bottom adapted to NSH Views, `nsh` Scroll, `nsh/base` Button, ToneBadge, ToneAlert, ToneCopyButton, ToneSpinner, ToneIcon and `signal`: a `surface` panel (22pt corners, 1pt `tone-border`, clipped) around a vertical scroll area (role log in Tone) whose 740pt-max centred column (16pt padding, 20pt gaps) holds centred 13pt muted system chips (`subtle` fill, 6pt corners), right-aligned 15pt user bubbles (`subtle` fill, 22pt corners, 16×10pt padding, 85% max width) and full-width 15pt assistant turns with an optional 13pt muted author/timestamp header (4pt side padding, 8pt gap), an 8pt-gap meta slot, an aborted neutral badge or destructive error alert (8pt top margin), a streaming strip (12pt spinner + 13pt/500 accent-ink \"Generating…\" label + 28pt outlined Stop button with 8pt stop block) and an assistant footer (2pt top margin, 6pt gaps) with a 24pt round branch switcher (`chevron-left` / mono `current / total` / `chevron-right`), ghost Copy, 28pt thumbs up/down toggles (success-soft/success-ink or danger-soft/danger-ink while pressed), a 28pt ghost Regenerate button (`refresh-cw`) and custom actions; while pinned within 64pt of the bottom the thread follows new content and streaming growth, an upward scroll unpins and floats a glass \"Jump to latest\" pill (14pt from the bottom, 14×6pt padding, 6pt gaps, arrow-down, optional spinner while streaming).",
@@ -37390,7 +37390,7 @@
       "doc": {
         "en": "components/tool-call-card.md",
         "zh": "zh/components/tool-call-card.md",
-        "url": "https://nsh-tone.nsh.dev/components/tool-call-card/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/tool-call-card/"
       },
       "description": {
         "en": "ToneToolCallCard — Tone UI's structured tool-execution card adapted to NSH Views, `nsh` Scroll / Image, `nsh/base` Button / Link, ToneBadge, ToneAlert, ToneApprovalCard, ToneButton, ToneCopyButton, ToneSpinner, ToneIcon and `signal`: a `surface` panel (22pt corners, 1pt `tone-border`, clipped) whose full-width subtle disclosure header (14×10pt padding, 12pt gap, 44pt touch min height, hover `hover` fill) holds a 13pt status glyph (spinner / check / warning triangle / circle-x / clock), a 14pt muted kind glyph (`terminal`, `database`, `search`, `globe`, `wrench`), mono 14pt/600 ink tool name, optional 13pt muted title, a status `ToneBadge`, optional mono 13pt tabular duration and a 13pt faint chevron turning 180°; expanded, a subtle-ruled 14pt-padded body (12pt gaps) swaps on `kind`: terminal (recessed panel, subtle header with faint `$` + command + exit badge + ghost Copy, 208pt-capped mono log scroll), SQL (recessed query panel with \"SQL\" label + Copy + 144pt scroll, outlined result table with subtle header, 12×6pt mono cells, hover rows, NULL faint cells, 208pt cap and subtle rows/cols footer), search (subtle 10×6pt query chip + hit count, outlined divider list with 14pt/600 accent-ink link titles + arrow-up-right, mono domain and two-line muted snippet), screenshot (recessed panel with three 8pt traffic dots, mono url, viewport label, open link and a 240pt cover image or 128pt waiting frame) or generic (no kind block). Any kind can also show the medium-risk pending ToneApprovalCard strip, trailing Cancel (`square`) / Retry (`refresh-cw`) secondary buttons, a destructive ToneAlert with mono error text and a lazy subtle JSON panel (chevron toggle \"Parameters / Output (JSON)\", Copy JSON once open, side-by-side Input / Output surface wells capped at 144pt with 2-space pretty JSON).",
@@ -37748,7 +37748,7 @@
       "doc": {
         "en": "components/context-tray.md",
         "zh": "zh/components/context-tray.md",
-        "url": "https://nsh-tone.nsh.dev/components/context-tray/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/context-tray/"
       },
       "description": {
         "en": "ToneContextTray — Tone UI's context-budget tracker and provenance manager adapted to NSH Views, `nsh` Scroll, `nsh/base` Button, ToneSegmentedControl, ToneCheckbox, ToneBadge, ToneButton, ToneIcon and `signal`: a `.tone-card` paper (16pt continuous corners, 1pt `tone-border`, `shadowCard`, clipped) whose ruled header (16×14pt padding, 12pt gaps, 1pt bottom rule) holds a 14pt muted `layers` glyph, a 14pt/600 ink title (\"Context Budget & Sources\" / \"上下文预算与来源\"), a mono 13pt/600 tabular budget readout `99.6k / 128k (78%)` tinted `tone-danger-ink` at ≥85%, `tone-warning-ink` at ≥68%, else `tone-text-secondary`, an 8pt pill proportion bar on `muted` fill with category segments in order system (`chart-1`), file (`chart-4` orange), history (`chart-2`) and tool (`chart-7`), and a sm segmented category filter (`All N` plus each present category with a dot and compact enabled token total); below is a 288pt-capped list (8pt horizontal / 4pt vertical padding, dividing rows with 10pt corners, 8pt padding, hover fill, 0.5 opacity while disabled) of items — checkbox (or 8pt category bullet when no `onToggleItem`), 6pt category dot, 14pt/500 ink label (struck through when disabled), optional 11pt pin and neutral Low / 低优 badge, optional mono 13pt muted detail, a 96×4pt share bar scaled by the item's rounded share (2–100%), trailing mono 13pt/500 tabular tokens and a hover-danger 24pt trash button for non-pinned rows when `onRemoveItem` is set — an inline empty message when a filter matches nothing, and a subtle footer (1pt top rule, 16×10pt padding) with a sm secondary \"Prune low-priority (N)\" button (`trash`) on the left and a sm primary \"Compact context\" button (`scissors`, busy while `compacting`) on the right.",
@@ -37916,7 +37916,7 @@
       "doc": {
         "en": "components/agent-graph.md",
         "zh": "zh/components/agent-graph.md",
-        "url": "https://nsh-tone.nsh.dev/components/agent-graph/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/agent-graph/"
       },
       "description": {
         "en": "ToneAgentGraph — Tone UI's multi-agent parallel DAG execution topology adapted to NSH Views, `nsh` Canvas / Scroll, `nsh/base` Button, ToneBadge, ToneCopyButton, ToneSpinner, ToneIcon and `signal`: a `.tone-card` paper (16pt continuous corners, 1pt `tone-border`, `shadowCard`, clipped) with a subtle ruled toolbar (14×10pt padding, 8pt gaps) holding a 14pt muted `cpu` glyph, a 14pt/600 ink title (\"Multi-Agent Execution DAG\" / \"Multi-Agent DAG 执行拓扑\"), a mono 13pt tabular muted `N nodes` / `N 节点` chip (6pt corners, 6×2pt padding) and a bordered zoom group (surface fill, 10pt corners, 2pt padding) with 24pt minus / 44pt-min percent reset / 24pt plus buttons; below, a `recessed` canvas (default height `clamp(220, 440, layout.height + 24)`) scrolls a zoom-scaled stage (`scale(zoom)` from the top-left, 0.6–1.4) that draws an 18pt dot grid and cubic bezier edges with 14pt arrowheads on a Canvas (dashed `tone-warning` retry edges, 2pt `tone-accent` active edges, 1.5pt `tone-border-strong` default edges) behind midpoint label pills (surface, 1pt border, 9pt corners, 6×3pt padding, mono 13pt muted), absolutely positioned 192×74 node buttons (surface, `radii.lg` 16 corners, 1pt border, 12×8pt padding, `shadowXs`/`shadowSm`; accent border when selected, danger-border on error, border-hover on hover) with a 12pt status glyph, 14pt/600 ink name, mono 13pt muted role chip (68pt cap, 6pt corners, 6×2pt padding), mono 13pt tabular faint duration-or-status + `${compact} tok`, and 7pt handle dots; an optional static 160×100 minimap preview; and an inspector drawer for the selected node (subtle fill, 1pt top rule, 14pt padding: name, neutral role badge, status badge, sm Copy JSON, 28pt close; side-by-side Input / Output surface code wells capped at 144pt with 2-space JSON; a danger-soft mono error block).",
@@ -38094,7 +38094,7 @@
       "doc": {
         "en": "components/thinking-shimmer.md",
         "zh": "zh/components/thinking-shimmer.md",
-        "url": "https://nsh-tone.nsh.dev/components/thinking-shimmer/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/thinking-shimmer/"
       },
       "description": {
         "en": "ToneThinkingShimmer — Tone UI's inline reasoning/loading status label (bucket B: View (animate-pulse) + Text): 14pt/500 muted single-line truncated label plus optional 13pt muted tabular elapsed `N.Ns` duration in a 6pt-gap centered row, pulsing with `animate-pulse` unless reduced motion is on, inside a polite `role=\"status\"` live region; negative/non-finite elapsed values hidden, localized-safe text, zh/en docs, dark muted tokens.",
@@ -38216,7 +38216,7 @@
       "doc": {
         "en": "components/glass.md",
         "zh": "zh/components/glass.md",
-        "url": "https://nsh-tone.nsh.dev/components/glass/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/glass/"
       },
       "description": {
         "en": "ToneGlass — Tone UI's solid-first overlay glass surface on NSH Views (`nsh/base` View + `signal`): `bar` solid chrome paper (`tone-bg`, 1pt `tone-rail`, `barShadow`), `floating` solid popover paper (`popover`, 1pt `tone-border` / dark `tone-border-strong`, `shadowPopover`), opt-in `media` frosted glass (`tone-glass-media-bg` / `tone-glass-media-border` / media shadow, `backdrop-filter: blur(16pt) saturate(145%)`, `clear` / `frosted` / `tinted` clarity presets, opaque popover fallback where no backdrop draws), the none / md / lg / xl / pill continuous corner ladder, and the interactive neutral cursor glint (`tone-glass-glint` 170pt radial at the pointer, hover opacity 0.55; `tone-glass-press-glow` 180pt press burst opacity 1; 50% / 50% for keyboard Enter / Space) with a 0.98 press scale (90ms press-in, 230ms press-release), reduced and instant motion disabling both.",
@@ -38394,7 +38394,7 @@
       "doc": {
         "en": "components/glass-pill.md",
         "zh": "zh/components/glass-pill.md",
-        "url": "https://nsh-tone.nsh.dev/components/glass-pill/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/glass-pill/"
       },
       "description": {
         "en": "ToneGlassPill — Tone UI's floating glass capsule on NSH Views (`nsh/base` View + `signal`): a `ToneGlass` with `tier=\"floating\"`, pill corners and optional interactive glint/press feedback wrapping a horizontal row (8pt gap, 14×6pt padding) with an optional leading icon slot (14pt glyph), a single-line 15pt/500 ink label, and an optional trailing badge — strings and numbers become a `tone-accent-soft` pill chip with `tone-accent-ink` text at 12pt/500 `tone-text-xs`, 6×2pt padding and 9999 corners; other nodes render as given; `selected` adds a 1pt `tone-accent` ring around the surface; `media` / `clarity` / `tier` / `glintMode` pass through to the glass surface.",
@@ -38592,7 +38592,7 @@
       "doc": {
         "en": "components/progressive-blur.md",
         "zh": "zh/components/progressive-blur.md",
-        "url": "https://nsh-tone.nsh.dev/components/progressive-blur/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/progressive-blur/"
       },
       "description": {
         "en": "ToneProgressiveBlur — Tone UI's opt-in scroll-edge feathering layer on NSH Views (`nsh/base` View): vertical edges (`top` / `bottom`) render Tone's 4-slice stepped haze (absolute fill Views with `backdropFilter` blur 0.5 / 1.5 / 4+135% / 8+150% and directional masks solid to 75/50/30/14% fading at 100/82/62/44%), horizontal edges (`left` / `right`) render one tinted band (width = `height`, `tone-bg` 78% → transparent gradient, opaque → transparent mask, backdrop blur 4pt `subtle` or 8pt `regular` / `strong`), `intensity=\"subtle\"` dims to 0.72 opacity, default `edge=\"top\"` / `height=56` / `intensity=\"regular\"`, and platforms without backdrops (Linux, terminals, GPUI) drop the slices for a same-direction `tone-bg` wash (82% → 42% at 52% → transparent).",
@@ -38700,7 +38700,7 @@
       "doc": {
         "en": "components/scroll-header.md",
         "zh": "zh/components/scroll-header.md",
-        "url": "https://nsh-tone.nsh.dev/components/scroll-header/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/scroll-header/"
       },
       "description": {
         "en": "ToneScrollHeader — Tone UI's scroll-aware sticky glass header on NSH Views (`nsh/base` View): a `header` landmark that is flush and transparent at rest (transparent fill and bottom rule; `borderedAtRest` shows a `tone-border-subtle` rule) and crystallizes once `scrollY > threshold` (default 8, module source) into the solid chrome bar paper (`tone-bg`, 1pt `tone-rail` bottom rule, bar hairline shadow) or, with `blur={false}`, plain `tone-bg` + 1pt `tone-border`; `sticky` (default) pins it with `position: sticky`, `top: 0`, `zIndex: tone-z-header` (30) at a 48pt minimum height; `progressiveBlur` mounts a two-layer top-edge feather while scrolled (blur 2.5pt saturate 135% masked to 45%; blur 10pt saturate 150% fading 28% → 74%) or the `tone-bg` wash on platforms without backdrops.",
@@ -38878,7 +38878,7 @@
       "doc": {
         "en": "components/fluid-tray.md",
         "zh": "zh/components/fluid-tray.md",
-        "url": "https://nsh-tone.nsh.dev/components/fluid-tray/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/fluid-tray/"
       },
       "description": {
         "en": "ToneFluidTray — Tone UI's family-style single-surface height-morphing tray on NSH Views (`nsh/base` View, `Button` and `Dialog` from `nsh/base`, `signal` + `createAnimatedValue`): one surface morphs between views (`viewKey`), the new scene cross-sliding from +14pt (mirrored on back and in RTL) and fading in over the 180ms enter tween while the outgoing scene slides −12pt and fades over the 120ms exit tween; `placement=\"inline\"` is the solid card paper (`card` fill, 1pt tone-border, 22pt continuous corners, `shadowLg`) entering with translateY 6pt / scale 0.98 on the fluid spring; `placement=\"bottom\"` (default) and `\"center\"` present a modal `Dialog` over the `tone-scrim` backdrop with floating glass paper (`popover` fill, 1pt `tone-border` / dark `tone-border-strong`, popover shadow) or solid card paper, bottom-anchored 16pt above the safe area or centred, capped to `maxWidth` 420; a 36×4pt drag handle on dismissible bottom trays swipes down to close past 90pt or 400pt/s; header has a 28pt back button, 15pt/600 title with −0.015em tracking, 14pt muted subtitle and 28pt ghost close; copy is localized zh/en.",
@@ -39126,7 +39126,7 @@
       "doc": {
         "en": "components/dynamic-pill.md",
         "zh": "zh/components/dynamic-pill.md",
-        "url": "https://nsh-tone.nsh.dev/components/dynamic-pill/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/dynamic-pill/"
       },
       "description": {
         "en": "ToneDynamicPill — Tone UI's Dynamic-Island-style morphing status capsule on NSH Views (`nsh/base` View, `Button`, `nsh` Overlay, `signal`): a floating paper capsule (pill corners, 1pt `tone-border` / dark `tone-border-strong`, popover shadow) holding a 20pt status glyph (14pt accent spinner while loading, 18pt `success-soft`/`danger-soft` badge with `check` / `circle-alert`, 8pt muted idle dot or custom icon), a 13pt/500 heading-tracked label, inline detail and mono percentage, a 2pt hairline progress bar (accent / success / danger), an optional `1/N` queue pager (20pt prev/next) and trailing action; when expandable it morphs to a 360pt `xl`-corner card revealing a 16/12/14pt panel with detail + mono percent, 2pt progress bar, expanded content and the task queue list (current row highlighted); Escape collapses; enter/exit `opacity 0 / scale 0.94 / translateY ∓6pt` (6pt gentle spring in, 110ms exit), 220ms progress scaleX, 120ms reduced, instant cuts; `position=\"top\" | \"bottom\"` anchors in an `Overlay` (z 70, 14/16pt safe-area insets) and `autoDismissMs` dismisses collapsed non-hovered idle / success pills.",
@@ -39374,7 +39374,7 @@
       "doc": {
         "en": "components/selection-toolbar.md",
         "zh": "zh/components/selection-toolbar.md",
-        "url": "https://nsh-tone.nsh.dev/components/selection-toolbar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/selection-toolbar/"
       },
       "description": {
         "en": "ToneSelectionToolbar — Tone UI's viewport-clamped overlay glass text selection action bar on NSH (`nsh/base` `Input` and `Button`, `nsh` `Overlay`, `View` + `signal`): a selectable host View reports the selected text and box; when the trimmed selection reaches `minLength` and dragging ends, a floating glass capsule (`ToneGlass` tier floating, `md` 10pt corners, 4pt padding, 2pt gap, interactive glint) appears anchored above the selection box through `Overlay` (`placement=\"top\"`, `align=\"center\"`, `offset` default 10, `margin` 12, flipping below when there is no room); actions are 28pt-tall buttons (6pt corners, 10pt padding, 13pt/500 label, optional icon, optional `ToneKbd` shortcut, `dividerBefore` 1×16pt rule, destructive `danger-ink`/`danger-soft`, disabled dimmed 0.45); an action with `inlineInput` morphs the capsule into inline input mode (28pt back `arrow-left`, optional icon in `accent-ink`, 28pt borderless `Input` 200/240pt wide, 28pt primary Apply/Send button with `corner-down-left` glyph; Enter submits trimmed input with the selected text, Escape backs out, press-outside closes); enter/exit `opacity 0 / scale 0.96 / translateY ±5pt→∓4pt` on the snappy spring 240ms with 110ms exit, inner row swap 75ms exit, reduced 120ms, instant cuts.",
@@ -39552,7 +39552,7 @@
       "doc": {
         "en": "components/transition-panel.md",
         "zh": "zh/components/transition-panel.md",
-        "url": "https://nsh-tone.nsh.dev/components/transition-panel/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/transition-panel/"
       },
       "description": {
         "en": "ToneTransitionPanel — Tone UI's keyed view transition container (bucket C: sharedElement + presence): changing `activeKey` slides and cross-fades the incoming scene from 14pt (`--tone-page-travel`) on the gentle spring (320/34/1) while the outgoing scene slides to −offset × 0.65 and fades over 110ms on the exit curve; scenes pop out of layout as pointer-inert absolute overlays hidden from assistive technology; RTL locales mirror the travel; reduced motion fades both sides over 120ms, instant cuts with no animation, and the first render is settled; the root clips travel.",
@@ -39686,7 +39686,7 @@
       "doc": {
         "en": "components/page-transition.md",
         "zh": "zh/components/page-transition.md",
-        "url": "https://nsh-tone.nsh.dev/components/page-transition/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/page-transition/"
       },
       "description": {
         "en": "TonePageTransition — Tone UI's router-agnostic spatial page transition container (bucket C: NavStack + sharedElement): `transitionKey` changes play a calm sibling/fade cross-fade or restrained 14pt forward/back travel (180ms enter on the out curve, 120ms exit on the exit curve; forward exits to −6pt, back to +10pt; RTL mirrors signs), `mode=\"enter\"` swaps at once while `mode=\"presence\"` exits first and then enters, `none`/instant cut with no animation, reduced motion fades 120ms with no travel, first render is settled; `resolveToneNavDirection` derives forward/back/sibling from pathnames; `viewTransitionName` maps to NSH `sharedElement`; View Transition helpers (`startToneViewTransition`, `useToneViewTransition`) keep Tone's API and apply updates synchronously.",
@@ -39844,7 +39844,7 @@
       "doc": {
         "en": "components/animated-list.md",
         "zh": "zh/components/animated-list.md",
-        "url": "https://nsh-tone.nsh.dev/components/animated-list/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/animated-list/"
       },
       "description": {
         "en": "ToneAnimatedList / ToneAnimatedItem — Tone UI's popLayout spring list and animated item (bucket C: LayoutAnimation + Presence) adapted to NSH: a data-driven list manages row lifecycles by key; new rows enter from opacity 0, +6pt and scale 0.98 on the gentle spring (320/34/1); removed rows pin as absolute overlays at their last measured top offset and exit over 110ms on the exit curve (opacity→0, y −4, scale 0.98) before unmounting while remaining rows glide into place through NSH `animateLayout` on the gentle spring; `stagger` uses a 40ms step capped at 160ms; reduced motion fades opacity only over 120ms with no layout animation, instant cuts at 0ms, and the first render is settled; static children keep the upstream composition.",
@@ -40084,7 +40084,7 @@
       "doc": {
         "en": "components/spatial-stage.md",
         "zh": "zh/components/spatial-stage.md",
-        "url": "https://nsh-tone.nsh.dev/components/spatial-stage/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/spatial-stage/"
       },
       "description": {
         "en": "ToneSpatialStage and ToneSpatialPin — Tone UI's pure-neutral studio stage and floating glass callout pins on NSH Views: a clipped `radii.xl` (22pt) continuous-rounded stage on the `stage` paper token (`#f4f4f5` light / `#222225` dark, `#171719` surface when overridden) with a 1pt `tone-border`; `showFrame` or `frameMarks` adds eight 11×1pt `tone-stage-frame-mark` corner registration bars (above content at z 1, pointer-transparent, hidden from accessibility) plus the `shadowSoft` elevation; `ambient` (`none` / `warm` / `cool` / `neutral` default / `prism`) is accepted for parity and stays pure neutral (Tone only records `data-ambient`), as do the deprecated `ambientIntensity` / `ambientPosition`; `ToneSpatialPin` is a `Button` placed absolutely at `(x, y)` percentages and centred with `translate: -50% -50%`, solid floating paper (`popover`, 1pt `tone-border` / dark `tone-border-strong`, popover shadow, `radii.md` 10pt corners), 10×4pt padding, 6pt gap, 13pt/500 ink label, a leading 12pt `crosshair` glyph in `tone-text-muted` (`tone-accent-ink` when active; custom icon in `tone-text-secondary`; `icon={null}` omits it), and `active` accent edge plus a 2pt `tone-ring` halo; pins carry a neutral hover glint (0.55 hover, 1 press), a 0.98 press scale under full motion, focus ring and 44pt touch hit slop.",
@@ -40352,7 +40352,7 @@
       "doc": {
         "en": "components/slide-to-confirm.md",
         "zh": "zh/components/slide-to-confirm.md",
-        "url": "https://nsh-tone.nsh.dev/components/slide-to-confirm/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/slide-to-confirm/"
       },
       "description": {
         "en": "ToneSlideToConfirm — Tone UI's tactile slide-to-confirm control on NSH Views (`View` + `PanResponder` + `AnimatedValue`): a pill track (`radii.pill` corners, 1pt `tone-border`, `subtle` fill, clipped, `role=\"adjustable\"`, max 340pt wide) with a centred 13/14/15pt 500 muted prompt, an `accent-soft` fill that trails the thumb, and a circular surface thumb (`tone-border-strong` edge, `shadowSm` → `shadowMd` and 1.04 scale while dragging, accent edge + accent glyph when armed or confirmed) in `md` 44/36/4, `lg` 52/44/4 and `xl` / `hero` 64/54/5 sizes; dragging follows the pointer with 4pt rubber-band resistance, arms at 82% and confirms on release at ≥ 82% or a flick ≥ 55% at > 650pt/s; `onConfirm` pending springs the thumb to the end on the snappy spring (520/38/0.9) with `pendingLabel` (确认中… / Confirming…) and value 100, success swaps the glyph to 18pt `check` with `successLabel` (已确认 / Confirmed) and resets after 1.5s on the gentle spring (320/34/1), a rejected promise springs home on the fluid spring (420/34/0.85); keyboard Enter / Space / End confirms, forward arrow steps `max(12, 25% travel)` (confirming past 82%), backward arrow / Home resets; `adjustable` announces `value N%` and increment / decrement actions; RTL mirrors travel.",
@@ -40540,7 +40540,7 @@
       "doc": {
         "en": "components/mobile-header.md",
         "zh": "zh/components/mobile-header.md",
-        "url": "https://nsh-tone.nsh.dev/components/mobile-header/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/mobile-header/"
       },
       "description": {
         "en": "ToneMobileHeader — Tone UI's mobile navigation header on NSH Views (`View` + `nsh/base` Button): a top bar (`role=\"header\"`) on bar paper (`tone-bg` fill, bar hairline shadow, optional 1pt `tone-rail` bottom rule), minimum height 52pt (`tone-mobile-header-h`), full width, row centred with an 8pt gap and safe-area side padding `max(12, safe left/right)`, sticky to the top at `zIndex: tone-z-header` (30) by default (relative when `sticky={false}`), optional `safeTop` padding; a `-edge` top feather layer behind the content with a `tone-bg` wash (82% → 42% at 52% → transparent) plus four stepped backdrop slices (0.5 / 1.5 / 4+135% / 8+150%) on backdrop platforms; a `chevron-left` back button (44×44pt, `radii.md` 10pt corners, 4pt horizontal padding, 18pt ink glyph mirrored in RTL, hover fill `tone-hover`, label Back / 返回) when `onBack` is given and `left` is omitted; a title block (15pt/600 ink with −0.015em tracking, 13pt muted subtitle, single line) centred when a leading slot exists (or `align=\"center\"`) and start-aligned otherwise, becoming a 44pt-min press button when `onTitleClick` is supplied; centre alignment pads both sides to a 44pt-min slot.",
@@ -40748,7 +40748,7 @@
       "doc": {
         "en": "components/bottom-tab-bar.md",
         "zh": "zh/components/bottom-tab-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/bottom-tab-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/bottom-tab-bar/"
       },
       "description": {
         "en": "ToneBottomTabBar — Tone UI's bottom navigation on NSH `nsh/base` `Tabs`/`Tab` (bucket A): a non-interactive wrapper (`pointer-events: none`) with 6pt top padding, safe side padding `max(12, safe left/right)` and bottom padding `max(10, safe bottom)` — sticky to the bottom at `zIndex: tone-z-dock` (40) by default, docked through an NSH `Overlay` for `position=\"fixed\"`, or `relative` for `static` — centring a floating glass capsule (`popover` paper, 1pt `tone-border` light / `tone-border-strong` dark, `shadowPopover`, pill corners 9999 continuous, 6pt padding, `maxWidth: 380`, min height `tone-mobile-tabbar-h` 56pt, `overflow: visible` for badges). When not `static`, a `-edge` bottom feather layer sits behind the capsule (a `tone-bg` wash `to top 82% → 42% at 52% → transparent`, plus four stepped backdrop slices 0.5 / 1.5 / 4+135% / 8+150% on backdrop platforms). Inside a `role=\"navigation\"` landmark (`Main navigation` / `主导航`, or `ariaLabel`), a `role=\"tablist\"` equal-column grid (`repeat(N, minmax(0, 1fr))`, 4pt gap) holds 44pt-min tabs (pill corners, 4×4pt padding, 2pt gap) with a 20pt icon box (16pt icon, ink active / `tone-text-secondary` inactive), a 13pt single-line label (600 ink active, 500 secondary inactive) and a badge: `true` draws a 6pt `tone-accent` dot at the icon box's end −4pt / top −2pt; a positive number draws an 18pt-min `tone-accent-solid` pill at end −10pt / top −6pt with `on-accent` 12pt/600 tabular text (`99+` past 99). The active pill (`-pill`) is the Tabs indicator — solid paper (`surface` light / `elevated` dark, 1pt `tone-border` / dark `tone-border-strong`, `shadowXs`, pill corners, absolute-fill inside the selected tab) placed natively on the selected tab and springing between tabs on full motion (snappy spring 520/38/0.9). Disabled tabs dim to 0.45 (TONE-022 floor; Tone uses 40%) and refuse presses; NSH `Tabs` roving focus moves with arrow keys / Home / End (RTL aware) and selects with automatic activation; `onChange(id)` fires on a new selection.",
@@ -40916,7 +40916,7 @@
       "doc": {
         "en": "components/floating-dock.md",
         "zh": "zh/components/floating-dock.md",
-        "url": "https://nsh-tone.nsh.dev/components/floating-dock/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/floating-dock/"
       },
       "description": {
         "en": "ToneFloatingDock — Tone UI's floating glass capsule dock on NSH `nsh/base` `Tabs`/`Tab`, `Input`, `Tooltip` and `Button` (bucket A): a `fit-content` wrapping row at `zIndex: tone-z-dock` (40) with gap 6pt (8pt from 640pt wide) holding a navigation capsule (`role=\"navigation\"`, `popover` paper, 1pt `tone-border` light / `tone-border-strong` dark, `shadowPopover`, pill corners 9999 continuous, 6pt padding, 4pt gap, `overflow: visible`) whose `role=\"tablist\"` `Tabs` row (2pt gap) holds 44pt-min tabs (6pt gap / vertical padding, 12pt horizontal padding and 44pt min width with labels or from 640pt up; icon-only under 640pt: 6pt / 38pt), pill corners, `tone-hover` fill on enabled inactive tabs, 0.45 dim on disabled tabs. A tab shows a 16pt icon (`-icon` slot 16×16, ink active / `tone-text-secondary` inactive), an optional badge (`true` → 6pt `tone-accent` dot at end −4 / top −2; positive number → 18pt-min `tone-accent-solid` pill at end −8 / top −6 with `on-accent` 12pt/600 tabular text, `99+` past 99) and, when `showLabels`, a 13pt nowrap label (600 ink active / 500 secondary inactive). The active pill is the `Tabs` indicator — solid paper (`surface` light / `elevated` dark, 1pt `tone-border` / dark `tone-border-strong`, `shadowXs`) — traveling natively on the snappy spring; with `showLabels={false}` tabs are named by label and carry a Tone tooltip bubble (`popover`, 1pt `tone-border`, 6pt corners, 8×4pt padding, `shadowMd`, 12pt popover-foreground). With `searchable`, a morphing search capsule sits beside the dock: `popover` paper, border, popover shadow, pill corners, 6pt padding, 56pt min height; its 44pt inner row is 44pt wide closed (44pt round `search` button, 16pt ink glyph) and 220pt wide open (button 34pt wide with muted glyph + fields row ≥186pt, 4pt gap: transparent Input 16pt zoom-safe under 640pt / caption 14pt above with ink text, `tone-text-faint` placeholder and accent caret, plus a 44pt round `x` close button muted → ink on hover); opening focuses the input and enters the fields (opacity 0 + x −6pt → 1, gentle spring 370ms; reduced 120ms; instant 0ms), while Escape (bound for the focused input), the close button or closing clears the query and exits over 110ms (reduced 120ms; instant 0ms) before unmounting; both buttons press-scale to 0.95 under full motion. `onChange(id)` fires for a new id only; arrow keys / Home / End rove and select (RTL-aware). Landmark default `Floating navigation dock` / `悬浮导航栏`; placeholder `Search...` / `搜索...`; close label `Close search` / `关闭搜索`.",
@@ -41144,7 +41144,7 @@
       "doc": {
         "en": "components/action-sheet.md",
         "zh": "zh/components/action-sheet.md",
-        "url": "https://nsh-tone.nsh.dev/components/action-sheet/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/action-sheet/"
       },
       "description": {
         "en": "ToneActionSheet — Tone UI's bottom action sheet on NSH `nsh/base` `Sheet` and `Button` (bucket A): a bottom paper (`popover` fill, 1pt top `tone-border` light / `tone-border-strong` dark edge, `radii.xl` 22pt top-only continuous corners, `shadowPopover`, at most 672pt wide, 85% of the window tall) holding a 36×4pt `tone-border-strong` grabber pill, an optional header (15pt/600 ink title, 14pt muted description, ghost `x` close button, 1pt `tone-border` bottom rule) and a scrolling body: the action group (1pt `tone-border`, `radii.lg` 16pt continuous corners, `surface` fill, clipped) of full-width 48pt-min buttons — 16×12pt padding, 10pt gap, a 16pt icon and a 15pt/500 label in ink (`tone-danger-ink` when destructive), hairline `tone-border-subtle` dividers between rows, `tone-hover` on hover, `tone-active` while pressed, 0.45 dim and no presses when disabled — plus the Cancel button (secondary paper: `surface`, 1pt `tone-border-strong`, `shadowXs`, `radii.md` 10pt corners, 46pt min height, 15pt/600 ink label 取消 / Cancel). Without `contained` it is a modal `nsh/base` `Sheet` (`side=\"bottom\"`, centred, 672pt cap) with its own slide/fade motion, `tone-scrim` backdrop, focus trap/return, Escape/back/backdrop dismissal and dialog naming; with `contained` it fills the nearest positioned ancestor (an `absolute` layer at `tone-z-dock` 40 over a `tone-scrim` backdrop): the panel slides up from 100% (opacity 0.92 → 1) over the 300ms drawer curve and exits to 100% (opacity 0.85) over 220ms `exitSpatial` while the backdrop fades in over 220ms `out` and out over 110ms `exit` before unmounting; reduced motion fades opacity only over 120ms, instant cuts. Escape (through NSH `keymap`) and a backdrop press call `onClose`. Picking an enabled action calls `onClose()` then `onSelect()`.",
@@ -41312,7 +41312,7 @@
       "doc": {
         "en": "components/swipe-row.md",
         "zh": "zh/components/swipe-row.md",
-        "url": "https://nsh-tone.nsh.dev/components/swipe-row/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/swipe-row/"
       },
       "description": {
         "en": "ToneSwipeRow — Tone UI's swipeable list row on NSH `View`, `PanResponder` + `AnimatedValue` and `nsh/base` `Button` (bucket A): a relative, clipped `radii.xl` (22pt) continuous card (1pt `tone-border`, `surface` fill) holding a translating foreground row (`-foreground`, `z 10`, full width, `surface` fill, `role=\"group\"` named by its content with the localized role description 可滑动行 / `Swipeable row`, focusable when it has actions and is enabled) over revealed action rails — trailing `actions` at the end edge (`-trailing`) when swiping toward the start, optional `leadingActions` at the start edge (`-leading`) when swiping toward the end (mirrored in RTL). Rails sit 1pt inside the card, `z 0`, 21pt start/end-only continuous corners, clipped, pointer-active only while their side is open, hidden from accessibility while closed, and their opacity ramps natively with the drag (0 within 1pt, 1 from 12pt, linear between; the open side pinned to 1). Each action (`-action-<id>` trailing / `-leading-action-<id>` leading) is a `Button` in a centred column (4pt gap, 8pt horizontal padding, 44pt min height, 13pt/500 single-line truncated label, optional 16pt icon) in one of three tones — `neutral` (`tone-bg-muted` fill / ink, trailing default), `accent` (`tone-primary` / on-primary, leading default) or `destructive` (`tone-danger-solid` / on-danger) — hover dimming to 0.9 over 110ms `out` and the Tone focus halo. Dragging is horizontal only past a 6pt slop, constrained to `[−rightWidth, +leftWidth]` with 0.1 elastic overshoot; releasing projects `offset + velocity × 0.12`: closed opens trailing past 42% of its width or a flick below −280pt/s (leading mirrored: above 42% or +280pt/s); open trailing closes past 25% back or +240pt/s, switching straight to leading when carried there; open leading mirrors it. Snaps run on the snappy spring (520/38/0.9, 240ms), a 120ms `out` tween under reduced motion, and cut at once under instant motion. External `openedSide` changes animate the same way (a non-null initial controlled side starts at rest at its target). Opening one row closes open siblings with actions. Picking an action closes the row and calls its `onClick()`. Keyboard on the focused row: `ArrowLeft` (LTR; `ArrowRight` RTL) opens trailing from closed or closes leading; `ArrowRight` (LTR; `ArrowLeft` RTL) opens leading from closed or closes trailing; `Escape` closes any open side, returning focus to the row. While a side is open an NSH `Overlay` anchored to the row reports presses outside it and Escape, closing the row, and pressing the foreground closes it too. Disabled rows refuse drags and keys and resolve to closed. `locale` selects the writing direction and role description; `actionWidth` (default 72pt), `class`/`className`, `testID` and `style` are NSH additions.",
@@ -41470,7 +41470,7 @@
       "doc": {
         "en": "components/pull-refresh.md",
         "zh": "zh/components/pull-refresh.md",
-        "url": "https://nsh-tone.nsh.dev/components/pull-refresh/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/pull-refresh/"
       },
       "description": {
         "en": "TonePullRefresh — Tone UI's pull-to-refresh list wrapper on NSH `View`, `Scroll`, `PanResponder` + `AnimatedValue`, `nsh/base` `Button`, `ToneIcon` and `ToneSpinner` (bucket B composite, catalog \"Pull Refresh\" 下拉刷新): a relative, clipped frame holding an optional in-flow refresh button (`-refresh`, shown with `showRefreshButton`) or a keyboard / screen-reader fallback button collapsed to a 1×1, opacity-0 corner (`sr-only`) that becomes a centred overlay 8pt under the top edge while focused, a non-bouncing `Scroll` (`-scroll`) whose content (`-content`) translates down by the damped pull, and a 48pt pull indicator (`-indicator`) pinned to the top at `z 10` with `pointerEvents: none` and `accessibilityLiveRegion: \"polite\"`, sliding out from above by `pull − 48` and fading in by `min(1, pull / max(1, min(threshold, 48)) × 1.25)`. Pulling down past a 6pt dead zone while at the top (touch or pen; mouse only with `allowMouse`) is damped to `maxPull × (1 − exp(−(dy − 6) / (maxPull × 1.35)))` (threshold 64, maxPull 104 defaults); crossing the threshold swaps the copy to 松手刷新 / `Release to refresh` and flips the 14pt `refresh-cw` icon (`secondary`) 0→180° (0° under reduced motion). Releasing below the threshold springs back to 0; releasing at or past it — or pressing the refresh button — sets `refreshing` (下拉刷新 / 松手刷新 / 刷新中, `Pull to refresh` / `Release to refresh` / `Refreshing`, button 刷新内容 / `Refresh content`, overridable per label), pins the pull at 48 with a `sm` `ToneSpinner` in place of the icon, awaits `onRefresh()` and then settles back to 0 and idle (gentle spring 320/34/1; 120ms `out` tween under reduced motion; instant set under instant motion). A failing `onRefresh` still settles; pulls and the button are refused while `disabled` or refreshing. `locale`, `refreshing` (controlled), `class`/`className`, `testID` and `style` are NSH additions.",
@@ -41678,7 +41678,7 @@
       "doc": {
         "en": "components/desktop-titlebar.md",
         "zh": "zh/components/desktop-titlebar.md",
-        "url": "https://nsh-tone.nsh.dev/components/desktop-titlebar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/desktop-titlebar/"
       },
       "description": {
         "en": "ToneDesktopTitlebar — Tone UI's desktop window titlebar on NSH `View`, `Text`, `nsh/base` `Button`, `ToneIcon` and `ToneKbd` (bucket B composite, catalog \"Desktop Titlebar\" 桌面端标题栏): a 38pt (`tone-titlebar-h`) `tone-glass-bar` chrome (`tone-bg` paper, 1pt `tone-rail` bottom rule, bar hairline shadow, clipped, non-selectable, opacity 1 focused / 0.75 unfocused, `role=\"toolbar\"`) holding three clusters. Left (`-left-cluster`): on `macos` either a 78pt native traffic-lights spacer (`-traffic-lights`, hidden from accessibility) or three 12pt simulated dots (`-dot-close`, `-dot-minimize`, `-dot-zoom`; danger / warning / success focused, muted unfocused; a 1pt `tone-border` ring); the optional `left` node (`-left`); the title block (`-title-block`, `-title` 13pt/600 ink, `-subtitle` 13pt muted from the `sm` 640pt window width). Centre: with `searchPlaceholder` a 26pt-tall command-search trigger (`-search`, stretches 120–300pt, `radii.sm` continuous corners, 1pt `tone-border`, `tone-bg-subtle` fill, 12pt `search` icon in `tone-ink-faint`, 13pt `tone-ink-muted` copy, plain `ToneKbd` shortcut chip `-search-shortcut` default `⌘K` from `sm`; hover `tone-border-hover` + ink; presses call `onSearchClick`). Right (`-right-cluster`): the optional `right` node (`-right`) and, on `windows`, after a 1pt `tone-border-subtle` start rule, a controls group (`-controls`) with three 24×28pt buttons (`-minimize`, `-maximize`, `-close`; `minus` 12pt, `square` 10pt, `x` 12pt glyphs in `tone-ink-muted` that hover to `tone-bg-hover` + ink, close to `tone-danger-solid` + `on-danger`) named 最小化 / 最大化 / 关闭 (zh) or `Minimize` / `Maximize` / `Close` (en). `platform=\"none\"` draws neither. `viewportWidth` (drives the `sm` breakpoint, default `windowSize().width`), `locale`, `class`/`className`, `testID` and `style` are NSH additions.",
@@ -41886,7 +41886,7 @@
       "doc": {
         "en": "components/wheel-picker.md",
         "zh": "zh/components/wheel-picker.md",
-        "url": "https://nsh-tone.nsh.dev/components/wheel-picker/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/wheel-picker/"
       },
       "description": {
         "en": "ToneWheelPicker / ToneWheelPickerSheet — Tone UI's iOS-style scroll-snap wheel picker and its bottom sheet adapted to NSH: each column is a native `Scroll` snapping every `itemHeight` with top/bottom spacer rows and `snapToAlignment=\"start\"` around a concentric center band; rows fade and shrink by detent distance (1 / 0.58 / 0.45 opacity, 1 / 0.94 / 0.88 scale; disabled 0.45); touch settles after 120ms on the nearest enabled option; a content-view `onWheel` owner emulates Tone's discrete-notch and continuous-trackpad model (100ms settle, 4pt nudge, disabled skipped); focused columns consume ArrowUp/Down, PageUp/PageDown and Home/End; `ToneWheelPickerSheet` wraps the picker in a bottom `ToneSheet` with a draft reset on open, Cancel and Done.",
@@ -42246,7 +42246,7 @@
       "doc": {
         "en": "components/mobile-nav-stack.md",
         "zh": "zh/components/mobile-nav-stack.md",
-        "url": "https://nsh-tone.nsh.dev/components/mobile-nav-stack/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/mobile-nav-stack/"
       },
       "description": {
         "en": "ToneMobileNavStack — Tone UI's mobile navigation stack on NSH createNavStack / NavStack / NavPage + looks/mobile-nav-stack.ts mobileNavStackLook: controlled stack entries (key/title/render), native push/pop, kept-alive pages, slide transitions, elevated foreground page, back keys/browser back/system swipe-back with onPop, tone-bg surfaces, contained mode and locale-aware accessibility label.",
@@ -42392,7 +42392,7 @@
       "doc": {
         "en": "components/mobile-search-bar.md",
         "zh": "zh/components/mobile-search-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/mobile-search-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/mobile-search-bar/"
       },
       "description": {
         "en": "ToneMobileSearchBar — Tone UI's mobile search bar (bucket B: View + `nsh/base` Input + Scroll + keymap): a 40pt pill field (surface fill, accent border and 3pt focus halo on focus), 15pt search glyph, 16pt zoom-safe input under 640pt / 14pt above, 20pt circular clear button, optional Cancel button (focus/always/never), and a floating panel 10pt below with a 240pt ceiling showing discovery pills or a `role=\"listbox\"` suggestion list (44pt rows, wrapping arrow-key highlight, Enter select/submit, Escape cancel, IME composition guard), zh/en copy and light/dark tokens.",
@@ -42682,7 +42682,7 @@
       "doc": {
         "en": "components/index-bar.md",
         "zh": "zh/components/index-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/index-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/index-bar/"
       },
       "description": {
         "en": "ToneIndexBar — Tone UI's A–Z / city / contacts indexed list (bucket B: View/Text + Scroll): a fixed-height card (360pt default), grouped sections with sticky headers (`position: sticky`), 46pt default rows (label + optional tabular meta, hover fill and focus ring) or a custom `renderItem`, a 24pt floating rail on the right (flex-distributed letter keys up to 20pt tall, current key accent-solid / on-accent, 12pt/600), press/drag and arrow/Home/End (clamped) jumps to section tops, scroll-following active highlight (top + 4pt, last section at the bottom), and a 56pt floating glass indicator bubble auto-hiding after 550/320ms (polite live region, pointer-off); zh/en copy, light/dark tokens and dynamic sections.",
@@ -42864,7 +42864,7 @@
       "doc": {
         "en": "components/infinite-scroll.md",
         "zh": "zh/components/infinite-scroll.md",
-        "url": "https://nsh-tone.nsh.dev/components/infinite-scroll/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/infinite-scroll/"
       },
       "description": {
         "en": "ToneInfiniteScroll — Tone UI's end-of-feed sentinel (bucket B: List/Scroll onScroll + ToneButton + ToneSpinner): a 48pt-minimum centered status row with four states — loading (sm spinner + 13pt muted label, polite `role=\"status\"`), error (`role=\"alert\"` wrapper + secondary sm retry button with refresh glyph and error text), end (13pt muted label between two 1pt hairlines in a 260pt rail, polite status) and idle (ghost sm \"Load more\" button); automatic triggering is computed from `scrollOffset`/`viewportHeight` (wired from the surrounding `Scroll`'s `onScroll`) plus the sentinel's `onLayout` top (within the viewport bottom + threshold, default 180pt, checked on the next frame), with internal async tracking, in-flight dedup, error latching and manual retry, external `error` override, controlled `loading` and `disabled` pause; zh/en copy and light/dark tokens.",
@@ -43118,7 +43118,7 @@
       "doc": {
         "en": "components/number-keyboard.md",
         "zh": "zh/components/number-keyboard.md",
-        "url": "https://nsh-tone.nsh.dev/components/number-keyboard/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/number-keyboard/"
       },
       "description": {
         "en": "ToneNumberKeyboard — Tone UI's custom mobile numeric keypad (bucket B: View + Button grid on NSH with Overlay): a 48pt-tall key grid in default 3-column or sidebar 4-column mode (right-hand Delete + primary bevel Confirm CTA), optional title/close header, extra key (default \".\"), hide-key fallback, Fisher–Yates digit shuffling for PIN entry, 420ms/75ms long-press backspace repeat, 45% disabled state, inline or bottom-docked overlay with safe-area padding, zh/en copy and light/dark tokens.",
@@ -43408,7 +43408,7 @@
       "doc": {
         "en": "components/list-cell.md",
         "zh": "zh/components/list-cell.md",
-        "url": "https://nsh-tone.nsh.dev/components/list-cell/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/list-cell/"
       },
       "description": {
         "en": "ToneListGroup and ToneListCell — Tone UI's iOS Inset Grouped / Settings list (bucket B: View + Text with base Link): an inset `.tone-card` (or plain rail) group with 13pt muted header/footnote and hairline dividers between rows, and 40/52/64pt-density rows with optional 32×32 leading tile, 15pt/500 title + 13pt/400 muted description (truncate or wrap), 14pt tabular value, custom trailing sibling and 15pt chevron; interactive rows stretch a transparent absolute action layer (View button or safe-href Link) with hover/active fills and focus ring, destructive danger-ink, 45% disabled, RTL mirroring, zh/en-neutral tokens.",
@@ -43816,7 +43816,7 @@
       "doc": {
         "en": "components/sticky-action-bar.md",
         "zh": "zh/components/sticky-action-bar.md",
-        "url": "https://nsh-tone.nsh.dev/components/sticky-action-bar/"
+        "url": "https://yuze0101.github.io/nsh-tone/components/sticky-action-bar/"
       },
       "description": {
         "en": "ToneStickyActionBar — Tone UI's mobile bottom action bar (bucket B: View + ToneButton + Overlay): a bar-glass surface with 1pt rail top, safe padding and a 672pt-max centered row pairing 44pt-min icon buttons (17pt glyph, 13pt/500 label in secondary/accent ink, dot/count/99+ badges, 0.98 press, hover fill, 45% disabled), an optional summary block and equal-width md CTA buttons (primary/secondary/accent/destructive, loading/disabled); fixed docks through Overlay above the software keyboard, sticky/static render in flow; zh/en region label, RTL direction and badge mirroring, light/dark tokens.",

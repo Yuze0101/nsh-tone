@@ -1,9 +1,9 @@
 ---
 import IndexSection from "../../../components/IndexSection.astro";
 import { CATALOG, localize } from "../../../lib/catalog";
-import { COPY, GROUP_LABELS, componentRoute, url } from "../../../lib/site";
+import { BASE, COPY, GROUP_LABELS, componentRoute, url } from "../../../lib/site";
 
-const base = import.meta.env.BASE_URL;
+const base = BASE;
 
 const lang = "zh" as const;
 const t = COPY[lang];

@@ -10,7 +10,7 @@ import Sidebar from "./Sidebar.astro";
 import Toc from "./Toc.astro";
 import DemoPanel from "./DemoPanel.astro";
 import { localize, neighbors, type CatalogEntry, type Lang } from "../lib/catalog";
-import { COPY, GROUP_LABELS, componentRoute, url } from "../lib/site";
+import { BASE, COPY, GROUP_LABELS, componentRoute, url } from "../lib/site";
 
 export interface Props {
   entry: CatalogEntry;
@@ -24,7 +24,7 @@ if (!record) throw new Error(`no content entry for ${collection}/${entry.id}`);
 const { Content, headings } = await render(record as any);
 const loc = localize(entry, lang);
 const { prev, next } = neighbors(entry.id, lang);
-const base = import.meta.env.BASE_URL;
+const base = BASE;
 const altLang = lang === "zh" ? "en" : "zh";
 const alternate = `${base}${componentRoute(entry.id, altLang)}`;
 const href = `${base}${componentRoute(entry.id, lang)}`;

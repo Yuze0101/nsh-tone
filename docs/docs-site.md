@@ -6,7 +6,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| `docs-site/astro.config.mjs` | Astro 静态输出配置（`site: https://nsh-tone.nsh.dev`、`base` 可由 `PUBLIC_SITE_BASE` 覆盖、`trailingSlash: "never"`） |
+| `docs-site/astro.config.mjs` | Astro 静态输出配置（`site: https://yuze0101.github.io`、`base` 可由 `PUBLIC_SITE_BASE` 覆盖、`trailingSlash: "never"`） |
 | `docs-site/package.json` / `bun.lock` | 仅依赖 `astro@7.5.3`；`bun run build` → `astro build`；`bun test tests` |
 | `docs-site/src/content/api/<id>.{en,zh}.md` | 171 篇 done 条目的双语文档（frontmatter：`title` / `description` / `order` / `group`） |
 | `docs-site/src/content/pages/{guide,genui}.{en,zh}.md` | 指南与 GenUI 页；`genui.zh.md` 是 GenUI 中文正文 |
@@ -33,7 +33,7 @@ cd docs-site && bun test tests                # 11 项：内容 + 产物守卫
 
 - `scripts/build-demos.mjs` 把 `gallery/src/demos` 与 `gallery/src/assets` 复制到 `docs-site/.play-build/`（`nsh build` 要求 asset 在应用目录内），每个条目生成一个入口：`<ToneApp><View padding 16><XxxDemo/></View></ToneApp>`，并额外构建 `lib/nsh-tone.js`（`export * from "nsh-tone"`）给 Playground 的 `nsh-tone` import map 用。
 - 播放器运行时：wasm 由 vendor fork 构建时，`nsh.js` 与 `browser/` 必须用 fork 的 `vendor/nsh/crates/nsh-platform-web/web`（`NSH_DOCS_WEB_DIR` 可覆盖）；CLI 自带的 `nsh.js` 与 fork wasm 的 `text_cluster_boxes` FFI 签名不一致（缺 `wordSpacing` 参数），混用会让 RichEditor 光标测量抛 `RangeError` 并触发 wasm `RefCell already borrowed` panic。`nsh-syntaxes.bin`、`nsh-dev.wasm` 与 wasm：`NSH_DOCS_BROWSER_WASM`（默认 `~/.nsh/runtime/web/nsh-browser.wasm`）、`NSH_DOCS_PLAYGROUND_WASM`（带 TSX 编译器的 `nsh-playground.wasm`，本地未提供时 Playground 显示提示；可用 vendor fork 构建：`cd vendor/nsh && cargo build --profile web -p nsh-platform-web --no-default-features --features compiler --target wasm32-unknown-unknown --target-dir target/web-playground`，产物 `target/wasm32-unknown-unknown/web/nsh_platform_web.wasm`）。
-- 发布：`dist/` 为纯静态站点，需服务器为 `.wasm` 提供 `application/wasm`；`PUBLIC_SITE_BASE=/sub/path/` 可挂在子路径下（前端链接均为 base 相对；`llms` / `.md` 里的绝对 URL 仍以 `SITE_URL` 为准）。`dist/` 约 194 MB（含 171 个 demo 模块与 ~21 MB 的 `nsh-playground.wasm`）。
+- 发布：`dist/` 为纯静态站点，需服务器为 `.wasm` 提供 `application/wasm`；`PUBLIC_SITE_BASE=/sub/path/` 可挂在子路径下（前端链接均为 base 相对；`llms` / `.md` 里的绝对 URL 以 `SITE_URL` = `https://yuze0101.github.io/nsh-tone` 为准）。`dist/` 约 194 MB（含 171 个 demo 模块与 ~21 MB 的 `nsh-playground.wasm`）。GitHub Pages 线上地址 <https://yuze0101.github.io/nsh-tone/>：`.github/workflows/pages.yml` 在 `main` 上从 `vendor/nsh` submodule 构建 web 运行时（browser + compiler 两个 wasm）、运行 `scripts/build-demos.mjs`、以 `PUBLIC_SITE_BASE=${{ steps.pages.outputs.base_path }}` 构建并 `bun test tests`，再部署 `docs-site/dist`。
 - 字体：demo 的根 `ToneApp` 使用系统回退字体（Latin 字体子路径不在默认导入内）；需要 Tone 拉丁字体时可在条目入口 `import "nsh-tone/fonts/latin"`。
 
 ## 组件页结构

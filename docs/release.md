@@ -1,6 +1,6 @@
 # 发布（W-16）：版本策略、Git tag、crates.io 存根与 CHANGELOG
 
-NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（占位包名 `nsh-tone`，MIT）。本页说明版本规则、两种安装来源（Git tag / crates.io 存根 crate）、`scripts/release.mjs` 的用法和 0.1.2 的实测结果。相关：`docs/packaging.md`（nshm 清单与 `init`）、`CHANGELOG.md`、`docs/decisions.md` D-184。
+NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（`nsh-tone`，MIT）。本页说明版本规则、两种安装来源（Git tag / crates.io 存根 crate）、`scripts/release.mjs` 的用法和 0.1.2 的实测结果（当前版本 0.1.3）。相关：`docs/packaging.md`（nshm 清单与 `init`）、`CHANGELOG.md`、`docs/decisions.md` D-184。
 
 ## 版本策略
 
@@ -15,11 +15,11 @@ NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（占位包名 `nsh
 
 ### 1. Git tag（完整包，含 CJK 字体子路径）
 
-完整包约 62 MiB 展开 / 44.1 MiB 压缩（422 文件；其中 CJK 三套字体的 base64 模块占 ~43 MiB 压缩）。发布分支 `release/nsh-tonenote` 的根就是 nshm 本身（`packages/tone` 的 `git subtree split`），tag `v0.1.2` 打在该提交上。仓库公开后（P-001 未决，仓库名/owner 仍是占位）：
+完整包约 62 MiB 展开 / 44.1 MiB 压缩（422 文件；其中 CJK 三套字体的 base64 模块占 ~43 MiB 压缩）。发布分支 `release/nsh-tonenote` 的根就是 nshm 本身（`packages/tone` 的 `git subtree split`），最新 tag `v0.1.3` 打在该提交上（`v0.1.2` 保留指向此前提交）。仓库已公开在 `Yuze0101/nsh-tone`：
 
 ```sh
-nsh add github:<owner>/<repo>@^0.1.2      # 或 --tag v0.1.2 固定版本
-# 或仓库仍私有时的本地路径：
+nsh add github:Yuze0101/nsh-tone@^0.1.3      # 或 --tag v0.1.3 固定版本
+# 或在仓库检出内用本地路径：
 nsh add --path packages/tone
 ```
 
@@ -42,7 +42,7 @@ crates.io 对 `.crate` 有 **10 MiB 默认上传上限**（`crates.io` 源码 `s
 node scripts/release.mjs stage                 # 生成 dist/nsh-tone-crate/ 并打包校验
 cd dist/nsh-tone-crate && cargo publish        # 需要 cargo login 后的 token
 # 之后应用可直接：
-nsh add nsh-tone            # crates.io；或 nsh add nsh-tone@^0.1.2 固定次版本
+nsh add nsh-tone            # crates.io；或 nsh add nsh-tone@^0.1.3 固定次版本
 ```
 
 **取舍**：crates.io 版不含 MiSans / HarmonyOS Sans / OPPO Sans 三个 CJK 字体子路径（`nsh-tone/fonts/system` 与拉丁字体正常）；需要内置 CJK 字体的应用从 Git tag 或本地路径安装完整包。这是硬约束（crates.io 单包 10 MiB），不是遗漏；两者共用同一份源码与版本号。后续若要单独分发 CJK 字体，可拆成独立 nshm（各 ~12–18 MiB 压缩，也单列发布），尚未纳入本版本。
@@ -54,9 +54,9 @@ nsh add nsh-tone            # crates.io；或 nsh add nsh-tone@^0.1.2 固定次�
 3. 提交 `packages/tone` 的改动（`tag` 要求包目录干净）。
 4. `node scripts/release.mjs tag --dry-run` 看 split 提交与 tag 将指向何处；确认后 `node scripts/release.mjs tag`：`git subtree split --prefix=packages/tone HEAD` 得到只含包内容的提交 → 强制更新本地分支 `release/nsh-tonenote` 指向它 → 创建附注 tag `v<version>`（`git tag -a`）。**只建本地 ref，不 push**。
 5. `node scripts/release.mjs check` 通过（tag 类型是 `tag`、`v<version>:nsh.json` 与清单一致、分支与 tag 指向同一提交）。
-6. 仓库公开后：`git push origin refs/heads/release/nsh-tonenote:refs/heads/release/nsh-tonenote --tags`（或把 `release/nsh-tonenote` 作为独立发布仓的 `main` 推上去；nsh 从 GitHub 安装时读仓库根的 `nsh.json`，因此发布仓的根必须是包本身，不能是 monorepo 根）。
+6. 推送发布分支与 tag：`git push origin refs/heads/release/nsh-tonenote:refs/heads/release/nsh-tonenote --tags`。nsh 从 GitHub 安装时读仓库根（这里的 `release/nsh-tonenote` 分支）的 `nsh.json`，该分支的根就是包本身。
 7. crates.io：`node scripts/release.mjs stage && (cd dist/nsh-tone-crate && cargo publish)`。
-8. 更新文档中的安装命令（`docs/packaging.md`、`docs-site` 指南页、`skills/nsh-tone/SKILL*.md`）里的占位 owner/repo。
+8. 若仓库迁移到别的 owner / 仓库名，更新安装命令与 URL（`docs/packaging.md`、`docs-site` 指南页、`skills/nsh-tone/SKILL*.md`、`docs-site/src/lib/site.mjs`、`scripts/build-skill.mjs`）。
 
 `release/nsh-tonenote` 分支是生成物（由 `git subtree split` 得到），不要直接在其上提交；每次发版由 `tag` 重新生成。
 
@@ -83,5 +83,5 @@ nsh add nsh-tone            # crates.io；或 nsh add nsh-tone@^0.1.2 固定次�
 ## 证据
 
 - `CHANGELOG.md`、`scripts/release.mjs`、`docs/release.md`
-- 本地附注 tag `v0.1.2` 与分支 `release/nsh-tonenote`（`git tag -l` / `git show v0.1.2:nsh.json`；均未推送；`v0.1.0` 保留指向首个发布提交 d6f33fb）
+- 附注 tag `v0.1.0`、`v0.1.1`、`v0.1.2`、`v0.1.3` 与分支 `release/nsh-tonenote`（`git tag -l` / `git show v0.1.3:nsh.json`；已推送到 GitHub；`v0.1.0` 保留指向首个发布提交 d6f33fb）
 - `tests/release.test.ts`、`docs/registry/workstreams.tsv`（W-16 行）、`docs/decisions.md`（D-184）

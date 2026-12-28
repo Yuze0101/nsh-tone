@@ -249,8 +249,8 @@ version = "${manifest.version}"
 edition = "2024"
 license = "MIT"
 description = "NSH Tone: Tone UI v1.3 design system for Native Shell apps (TSX nshm)"
-homepage = "https://nsh-tone.nsh.dev"
-documentation = "https://nsh-tone.nsh.dev/guide"
+homepage = "https://yuze0101.github.io/nsh-tone"
+documentation = "https://yuze0101.github.io/nsh-tone/guide"
 keywords = ["nshm", "nsh", "ui", "design-system"]
 categories = ["gui"]
 

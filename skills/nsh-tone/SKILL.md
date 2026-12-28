@@ -123,7 +123,7 @@ node scripts/tone.mjs scaffold <kind> [--out f] # page | form | settings | dialo
 Exit codes: `0` ok; `1` usage error or audit violations (MUST by default, all
 with `--strict`).
 
-Published docs (`https://nsh-tone.nsh.dev`, each page also at `<url>.md`):
+Published docs (`https://yuze0101.github.io/nsh-tone`, each page also at `<url>.md`):
 
 | Need | URL |
 |---|---|

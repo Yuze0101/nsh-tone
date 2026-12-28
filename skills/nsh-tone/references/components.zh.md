@@ -1,6 +1,6 @@
 # 组件 API 参考（中文）
 
-> 由 `scripts/build-skill.mjs` 从 `docs/registry/components.tsv` 与 `docs-site/src/content/api/*.zh.md` 生成，共 171 个已交付条目。每页完整文档：`https://nsh-tone.nsh.dev/zh/components/<id>.md`。
+> 由 `scripts/build-skill.mjs` 从 `docs/registry/components.tsv` 与 `docs-site/src/content/api/*.zh.md` 生成，共 171 个已交付条目。每页完整文档：`https://yuze0101.github.io/nsh-tone/zh/components/<id>.md`。
 > 离线查询：`node scripts/tone.mjs api <id> --lang zh`。
 
 ## ToneNumberKeyboard — `number-keyboard` (安全数字键盘)

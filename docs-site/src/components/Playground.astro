@@ -1,7 +1,7 @@
 ---
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { COPY, url } from "../lib/site";
+import { BASE, COPY, url } from "../lib/site";
 
 export interface Props { lang: "en" | "zh" }
 const { lang } = Astro.props;
@@ -81,7 +81,7 @@ mount(App);` },
 ];
 ---
 
-<section class="pg" data-playground data-player={`${import.meta.env.BASE_URL}play/index.html?playground`} data-has-player={hasPlayground && hasPlayer ? "1" : undefined}>
+<section class="pg" data-playground data-player={`${BASE}play/index.html?playground`} data-has-player={hasPlayground && hasPlayer ? "1" : undefined}>
   <div class="pg-head">
     <h1>{t.playgroundTitle}</h1>
     <p>{t.playgroundIntro}</p>
@@ -107,7 +107,7 @@ mount(App);` },
     <section class="pg-panel">
       <h3>{t.demo} <span data-pg-live></span></h3>
       <div class="pg-stage">
-        <iframe data-pg-frame title={t.playgroundTitle} src={hasPlayground ? `${import.meta.env.BASE_URL}play/index.html?playground` : "about:blank"} allow="clipboard-write"></iframe>
+        <iframe data-pg-frame title={t.playgroundTitle} src={hasPlayground ? `${BASE}play/index.html?playground` : "about:blank"} allow="clipboard-write"></iframe>
       </div>
       <div class="pg-output" data-pg-output aria-live="polite">{t.emptyOutput}</div>
     </section>

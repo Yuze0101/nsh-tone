@@ -1,14 +1,14 @@
 ---
 import IndexSection from "../../components/IndexSection.astro";
 import { CATALOG, localize } from "../../lib/catalog";
-import { COPY, GROUP_LABELS, componentRoute, url } from "../../lib/site";
+import { BASE, COPY, GROUP_LABELS, componentRoute, url } from "../../lib/site";
 
 const lang = "en" as const;
 const t = COPY[lang];
 const groups: Array<"core" | "form" | "feedback"> = ["core", "form", "feedback"];
 const items = CATALOG.map((e) => localize(e, lang));
-const alt = `${import.meta.env.BASE_URL}zh/components`;
-const href = (id: string) => `${import.meta.env.BASE_URL}components/${id}`;
+const alt = `${BASE}zh/components`;
+const href = (id: string) => `${BASE}components/${id}`;
 ---
 
 <IndexSection title={t.components} description={t.count(CATALOG.length)} lang={lang} alternate={alt} current="components">

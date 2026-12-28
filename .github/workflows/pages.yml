@@ -1,0 +1,138 @@
+name: Docs
+
+# Builds the Astro docs site and deploys it to GitHub Pages on every push to
+# main: the web runtime is built from the pinned vendor/nsh submodule (browser
+# and compiler wasm), scripts/build-demos.mjs compiles the 171 gallery demos
+# into docs-site/public/play, then `bun run build` writes docs-site/dist.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # Use stable rustup directly: vendor/nsh/rust-toolchain.toml lists iOS and
+  # Android targets for the vendor's release builds, not needed here.
+  RUSTUP_TOOLCHAIN: stable
+  # build-demos.mjs needs the nsh build output; the runtime zstd C code is
+  # compiled for wasm32 with clang and archived by llvm-ar.
+  AR_wasm32_unknown_unknown: llvm-ar
+
+jobs:
+  build:
+    name: Build docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install clang and LLVM
+        run: |
+          (grep -rls packages.microsoft.com /etc/apt/sources.list.d || true) | xargs -r sudo rm -f
+          sudo apt-get update
+          sudo apt-get install -y clang llvm libclang-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: vendor/nsh -> target
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - uses: native-shell/setup-nsh@v1
+        id: nsh
+        with:
+          version: v0.11.0
+          components: web
+
+      - name: Build the web runtimes from vendor/nsh
+        working-directory: vendor/nsh
+        run: |
+          set -euo pipefail
+          target=target/web
+          mkdir -p ../../.web-artifacts
+          cargo build --profile web -p nsh-platform-web --no-default-features \
+            --features compiler --target wasm32-unknown-unknown --target-dir "$target"
+          cp "$target/wasm32-unknown-unknown/web/nsh_platform_web.wasm" ../../.web-artifacts/nsh-playground.wasm
+          cargo build --profile web -p nsh-platform-web --no-default-features \
+            --features browser --target wasm32-unknown-unknown --target-dir "$target"
+          cp "$target/wasm32-unknown-unknown/web/nsh_platform_web.wasm" ../../.web-artifacts/nsh-browser.wasm
+          ls -l ../../.web-artifacts
+
+      - name: Install docs-site dependencies
+        working-directory: docs-site
+        run: bun install --frozen-lockfile
+
+      - name: Locate the NSH web runtime files
+        run: |
+          set -euo pipefail
+          runtime="$(dirname "$(dirname "$(command -v nsh)")")/runtime/web"
+          for f in nsh.js nsh-syntaxes.bin nsh-dev.wasm; do
+            test -f "$runtime/$f" || { echo "missing $runtime/$f"; exit 1; }
+          done
+          echo "NSH_DOCS_RUNTIME=$runtime" >> "$GITHUB_ENV"
+
+      - name: Build demos and player
+        env:
+          NSH_DOCS_BROWSER_WASM: ${{ github.workspace }}/.web-artifacts/nsh-browser.wasm
+          NSH_DOCS_PLAYGROUND_WASM: ${{ github.workspace }}/.web-artifacts/nsh-playground.wasm
+        run: node scripts/build-demos.mjs
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build docs site
+        working-directory: docs-site
+        env:
+          PUBLIC_SITE_BASE: ${{ steps.pages.outputs.base_path }}
+        run: bun run build
+
+      - name: Test docs site
+        working-directory: docs-site
+        env:
+          PUBLIC_SITE_BASE: ${{ steps.pages.outputs.base_path }}
+        run: bun test tests
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs-site/dist
+
+  deploy:
+    name: Deploy Pages
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

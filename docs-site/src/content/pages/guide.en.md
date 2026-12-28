@@ -7,20 +7,30 @@ lang: en
 
 # Guide
 
-NSH Tone is the native rebuild of the Tone UI v1.3 design system for Native Shell (placeholder package name `nsh-tone`, MIT). It combines Tone's design tokens, reactive look objects and NSH primitives into a component library that runs on every NSH target.
+NSH Tone (`nsh-tone`, MIT) is the native rebuild of the Tone UI v1.3 design system for Native Shell (NSH). It combines Tone's design tokens, reactive look objects and NSH primitives into a component library that runs on every NSH target.
 
 ## Install
 
+Requires an NSH `>= 0.11` app. Install `nsh-tone` from the GitHub tag:
+
 ```sh
-bunx nsh-tone init my-app
+nsh add github:Yuze0101/nsh-tone@^0.1.3
 ```
 
-Or declare the theme, Tailwind extension and dependency in the app's `nsh.json` by hand:
+Then copy `packages/tone/theme/tone.theme.json` into the app as `theme.json`, set `"theme": "theme.json"` in `nsh.json`, and merge `packages/tone/theme/tailwind.json` into `"tailwind"`. In a checkout of the repository, `node scripts/tone.mjs init my-app` writes all of this for a new or existing app:
+
+```sh
+git clone https://github.com/Yuze0101/nsh-tone
+cd nsh-tone
+node scripts/tone.mjs init my-app --name "My App"
+```
+
+Example `nsh.json`:
 
 ```json
 {
-  "theme": "../packages/tone/theme/tone.theme.json",
-  "dependencies": { "nsh-tone": { "path": "../packages/tone" } }
+  "theme": "theme.json",
+  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.3" } }
 }
 ```
 

@@ -1,6 +1,6 @@
 ---
 import { CATALOG } from "../lib/catalog";
-import { COPY, componentRoute, url } from "../lib/site";
+import { BASE, COPY, componentRoute, url } from "../lib/site";
 
 export interface Props { lang: "en" | "zh" }
 const { lang } = Astro.props;
@@ -8,7 +8,7 @@ const t = COPY[lang];
 const isZh = lang === "zh";
 const comps = CATALOG.filter((e) => e.kind === "component").length;
 const patterns = CATALOG.filter((e) => e.kind === "pattern").length;
-const base = import.meta.env.BASE_URL;
+const base = BASE;
 const link = (route: string) => `${base}${route}`;
 const showcase = ["button", "card", "input", "dialog", "data-table", "bar-chart", "chat-thread", "agent-graph"].map((id) => CATALOG.find((e) => e.id === id)).filter(Boolean) as typeof CATALOG;
 ---

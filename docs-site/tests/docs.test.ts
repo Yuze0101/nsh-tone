@@ -149,13 +149,22 @@ describe("built site", () => {
     });
 
     test("static links inside component pages point at existing built files", () => {
+      const base = `/${(process.env.PUBLIC_SITE_BASE || "/").replace(/^\/+|\/+$/g, "")}`;
       const check = (html: string, label: string) => {
         const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
         for (const h of hrefs) {
           if (/^[a-z]+:/.test(h) || h.startsWith("#") || h.startsWith("mailto:")) continue;
-          const clean = h.split(/[?#]/)[0];
+          let clean = h.split(/[?#]/)[0];
           if (!clean.startsWith("/")) continue;
-          const target = join(DIST, clean.replace(/^\//, ""));
+          if (base !== "/") {
+            if (!clean.startsWith(base + "/") && clean !== base && clean !== base + "/") {
+              expect(`${label}: link outside the base ${base}: ${h}`).toBe("");
+              continue;
+            }
+            clean = clean.slice(base.length) || "/";
+          }
+          const rel = clean.replace(/^\//, "");
+          const target = join(DIST, rel);
           const ok = existsSync(target) || existsSync(join(target, "index.html"));
           expect(ok ? "" : `${label}: broken link ${h}`).toBe("");
         }

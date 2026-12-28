@@ -7,20 +7,30 @@ lang: zh
 
 # 指南
 
-NSH Tone 是 Tone UI v1.3 设计系统的 Native Shell 原生重建（占位包名 `nsh-tone`，MIT）。它把 Tone 的设计 token、响应式 look 对象与 NSH 原语组合成可跨平台使用的组件库。
+NSH Tone（`nsh-tone`，MIT）是 Tone UI v1.3 设计系统的 Native Shell（NSH）原生重建。它把 Tone 的设计 token、响应式 look 对象与 NSH 原语组合成可跨平台使用的组件库。
 
 ## 安装
 
+需要一个 NSH `>= 0.11` 的应用。从 GitHub tag 安装 `nsh-tone`：
+
 ```sh
-bunx nsh-tone init my-app
+nsh add github:Yuze0101/nsh-tone@^0.1.3
 ```
 
-或手动在应用的 `nsh.json` 中声明主题、Tailwind 扩展与依赖：
+然后把 `packages/tone/theme/tone.theme.json` 复制为应用内的 `theme.json`，在 `nsh.json` 里设置 `"theme": "theme.json"`，并把 `packages/tone/theme/tailwind.json` 合并进 `"tailwind"`。在仓库中检出后，`node scripts/tone.mjs init my-app` 会为新建或已有应用写好以上配置：
+
+```sh
+git clone https://github.com/Yuze0101/nsh-tone
+cd nsh-tone
+node scripts/tone.mjs init my-app --name "My App"
+```
+
+`nsh.json` 示例：
 
 ```json
 {
-  "theme": "../packages/tone/theme/tone.theme.json",
-  "dependencies": { "nsh-tone": { "path": "../packages/tone" } }
+  "theme": "theme.json",
+  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.3" } }
 }
 ```
 

@@ -1,9 +1,14 @@
 /** Published address, title and copy of the NSH Tone docs site. */
-export const SITE_URL = "https://nsh-tone.nsh.dev";
+export const SITE_ORIGIN = "https://yuze0101.github.io";
+/** The repository's GitHub Pages subpath (project pages). */
+export const SITE_BASE = "/nsh-tone/";
+export const SITE_URL = `${SITE_ORIGIN}${SITE_BASE.replace(/\/+$/, "")}`;
 export const SITE_TITLE = "NSH Tone";
 export const SITE_DESCRIPTION =
   "NSH Tone is the native rebuild of the Tone UI v1.3 design system for Native Shell (NSH): tokens, looks, 116 components and patterns for iOS, Android, macOS, Windows, Linux, the web, GPUI and TUI.";
-export const REPO_URL = "https://github.com/realchendahuang/tonenote";
+export const REPO_URL = "https://github.com/Yuze0101/nsh-tone";
+/** The Tone UI design system this library rebuilds. */
+export const TONE_URL = "https://github.com/realchendahuang/tonenote";
 
 export const BASE = `${(import.meta.env.BASE_URL || "/").replace(/\/+$/, "")}/`;
 
@@ -13,9 +18,9 @@ export function url(path = "") {
   return joined.length > 1 ? joined.replace(/\/+$/, "") : joined;
 }
 
-/** Every URL as an absolute address. */
+/** Every URL as an absolute address on the published site. */
 export function abs(path = "") {
-  return new URL(url(path), SITE_URL).href;
+  return `${SITE_URL}/${String(path).replace(/^\/+/, "")}`;
 }
 
 export const LANGS = ["en", "zh"];
