@@ -4,18 +4,19 @@
 
 ## 快照（更新于 2026-12-28）
 
-- **当前阶段**：P4 生态与交付 —— **进行中**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；W-13 Skill（D-183）与 W-16 发布（D-184）完成，下一步 `W-17` 多端验收；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过）
-- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 16/18（W-01..W-16 已完成；P4 余 W-17 多端验收与 P5 W-18 打磨）；P0 35/35、P1 92/92、P2 45/45、P3 12/44、P4 3/4，总完成 187/222；**剩余可做：2 个 workstream（W-17、W-18）**
-- **上一个完成**：`W-16` 发布（D-184）—— `CHANGELOG.md`（Keep a Changelog，`[0.1.0] - 2026-12-28`）、`docs/release.md`（版本策略 / Git tag / crates.io 存根 / 10 MiB 上限讨论 / 发版步骤）、`scripts/release.mjs`（`check | stage | tag`，零依赖）、`tests/release.test.ts` 7/7；本地附注 tag `v0.1.0` + 分支 `release/nsh-tonenote`（`git subtree split --prefix=packages/tone`，未推送）；crates.io 存根 crate 实测 415 文件 1.78 MiB（完整包 44.1 MiB 超 10 MiB 上限 → 存根省略 `nsh-tone/fonts/{misans,harmony,oppo}`，保留 latin/system）；随 W-16 修复 nshm 自包含缺陷（`4776828`）：`email.ts` 原越界 import `../../../../../theme/schema/palettes.ts` 改为包内生成 `src/generated/email-palettes.ts`（`scripts/build-theme.ts` 第 10 个生成文件），装成 nshm 后 `nsh check` TS2307 消失
-- **下一个**：P4 `W-17` 多端验收（Windows / Linux / iOS / Android / GPUI / TUI 的降级与巡检）→ P5 `W-18` 打磨
+- **当前阶段**：P4 生态与交付 —— **完成**（P0 地基 35/35、P1 原子 92/92、P2 数据 / AI / 复杂件 45/45、P3 12/44 已完成；W-13 Skill（D-183）、W-16 发布（D-184）、W-17 多端验收（D-185）完成；P4 4/4）；下一阶段 P5 `W-18` 打磨；沿用分支 `work/p0`；`animated-icon` 按用户决定跳过
+- **进度**：entries 166/204（116/116 component；P3 12 条已交付 pattern）；workstreams 17/18（W-01..W-17 已完成；余 P5 W-18 打磨）；P0 35/35、P1 92/92、P2 45/45、P3 12/44、P4 4/4，总完成 188/222；**剩余可做：1 个 workstream（W-18）**
+- **上一个完成**：`W-17` 多端验收（D-185）—— 玻璃表面实底优先修正（`glassSurfaceLook` floating/bar/pillActive/nested 实底纸面，`media` 仅在有背景滤镜平台磨砂、Linux/终端/GPUI 回退实底 popover；`lightbox` `darkGlass()` 实底深色 popover；`arc-slider` 拖动镜头无 backdrop 时实底 `tone-control-thumb`；`prompt-composer` 菜单边 `tone-border`）、`tests/platform-check/` 巡检夹具 4/4（headless / TUI / web / Linux GTK / GPUI 全过）、`scripts/platform-matrix.mjs`（`--only/--json/--write/--shots`）、`docs/platforms.md`（实测矩阵 + 降级规则 + 已知缺口；macOS/Windows/iOS/Catalyst/Android 本机不可运行，如实列 not run）、`docs/screenshots/platform/{linux,gpui,web}.png` + `tui-cells.json`、`tests/platform.test.ts` 5/5、12 份 zh/en API 文档与 8 组组件测试同步、CHANGELOG `[Unreleased]`
+- **下一个**：P5 `W-18` 打磨（全量截图逐项对照 Tone UI / `nsh test --trace` 性能 / a11y 实测 / 发布前 checklist）
 - **阻塞**：无（33 条 blocked 均为用户裁剪 / 推迟项：32 条 user-cut pattern / editorial-blocks + `animated-icon` user-deferred）
 - **NEEDS INPUT**：P-001 精确库名 / 包名 / 仓库名（**非阻塞**：暂以占位名 `nsh-tone`、目录 `packages/tone/`、站点 `https://nsh-tone.nsh.dev` 推进；发布相关的占位 owner/repo、`cargo publish`、推送到远端也等它）
-- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，187/222 done；33 blocked = 用户裁剪 / 推迟项）
+- **门禁**：`node scripts/progress.mjs --check --strict` → PASS（0 违规，188/222 done；33 blocked = 用户裁剪 / 推迟项）
 
 ## 已完成
 
 | 项 | 日期 | 证据 | 说明 |
 |---|---|---|---|
+| W-17 多端验收 | 2026-12-28 | `packages/tone/src/looks/{surface,lightbox,arc-slider,prompt-composer}.ts`、`tests/platform-check/`（`App.tsx`、`App.test.tsx` 4/4、`.shots/PlatformShots.test.tsx`）、`tests/platform.test.ts`（5/5）、`scripts/platform-matrix.mjs`、`docs/platforms.md`、`docs/screenshots/platform/{linux,gpui,web}.png` + `tui-cells.json`、D-185 | P4 workstream：玻璃实底优先降级修正 + 跨目标矩阵（headless/TUI/web/Linux/GPUI 4/4 通过，5 个不可运行平台列 not run）；已知缺口 gpui 宿主不报 `platform.name="gpui"`、GPUI 不画 `maskImage` |
 | W-16 发布 | 2026-12-28 | `CHANGELOG.md`、`scripts/release.mjs`、`docs/release.md`、`tests/release.test.ts`、`packages/tone/src/generated/email-palettes.ts`、`scripts/build-theme.ts`、`packages/tone/src/genui/channels/email.ts`、`docs/packaging.md`、D-184、本地 tag `v0.1.0` + 分支 `release/nsh-tonenote` | P4 workstream：SemVer 策略 + Keep a Changelog；Git tag 走完整包（`release/nsh-tonenote` 分支根即 nshm，附注 tag `v0.1.0`，未推送）；crates.io 存根 crate（10 MiB 上限 → 省略 CJK 三个字体子路径，415 文件 1.78 MiB，`cargo package` 通过）；`cargo publish` 与推送未执行（P-001 仓库未公开）；修复 `email.ts` 越界 import（装成 nshm 后 `nsh check` TS2307）；release 7/7、相关 65/65、文档站 11/11 |
 | W-13 Skill | 2026-12-28 | `skills/nsh-tone/`（`SKILL.md`、`SKILL.zh.md`、`scripts/tone.mjs`、`references/{principles,audit,components,components.zh,tokens,recipes}.md`、`data/{components,tokens}.json`）、`scripts/build-skill.mjs`、`scripts/build-theme.ts`、`theme/schema/semantic.ts`、`packages/tone/theme/token-values.json`、`tests/skill.test.ts`、`docs/skill.md`、D-183 | P4 workstream：自包含 AI skill 包（中英入口页 + 9 个生成文件）；离线 CLI 与仓库 CLI 同源规则/数据（`--list-rules` 一致；在 /tmp 审计仓库 727 文件 0 违规）；`token-values.json` 让 362 token 全部可解析；skill 7/7、theme 7/7、audit-cli 7/7 |
 | W-12 文档站 | 2026-12-28 | `docs-site/`（`astro.config.mjs`、`package.json`、`bun.lock`、`src/`、`player/`、`tests/docs.test.ts`、`.gitignore`）、`scripts/gen-docs.mjs`、`scripts/build-demos.mjs`、`tests/docs-site.test.ts`、`docs/docs-site.md`、`docs/screenshots/docs-site/*.png`（8 张）、D-182 | P4 workstream：Astro 7 静态文档站 zh/en（354 页）；171 组件页含实时 demo iframe（自有 web player，高度/t 主题同步）+ Shiki 源码；每页 `.md` 孪生与 `llms.txt` / `llms-full.txt`；Playground（`nsh-playground.wasm` 编译 TSX，`nsh-tone` import map）；tokens / guide / genui 页；bun test 11/11、node 6/6 |
@@ -202,6 +203,16 @@
 9. `W-08`（P0-9）fork 补效果初版（随组件按需）
 
 ## 本轮记录（最新在上）
+
+### 2026-12-28 — P4 `W-17` 多端验收完成（D-185）
+- 条目：`W-17` 多端验收（workstream）→ done；strict gate 187/222 → **188/222**，workstreams 17/18，P4 4/4 完成。
+- 库内修正：`looks/surface.ts` `glassSurfaceLook` 按 `glassBackdropSupported()` 与 Tone `03-surfaces-glass.css` 重写为实底优先（floating/pill/base → 实底 `popover` + `tone-border`/深色 `tone-border-strong` + 两层 `shadowPopover`；bar → `tone-bg` + `tone-rail` + `barShadow`；pillActive → `surface`/`elevated` + `shadowXs`；nested 实底；media 仅有 backdrop 平台磨砂 `#ffffffa8`/`#121214a3`，Linux/终端/GPUI 回退实底 popover）；`looks/lightbox.ts` `darkGlass()` 实底深色 popover（`#1d1d20` + `#3f3f44` + 深色 `shadowPopover`）；`looks/arc-slider.ts` 拖动镜头无 backdrop 时实底 `tone-control-thumb`（Tone `[data-tone-surface="solid"]` 规则），`dragBackdrop` 可选；`looks/prompt-composer.ts` 菜单边 `tone-border`。
+- 测试/文档：更新 8 组组件测试（`floating-bar`、`toc`、`tour`、`prompt-composer`、`index-bar`、`lightbox`、`arc-slider`、`sticky-action-bar`）与 12 份 zh/en API 文档的实底期望值/描述；新增 `tests/platform-check/`（720×520 单屏夹具 + 4 条测试 + `.shots` 截图测试）、`tests/platform.test.ts`（5 条）、`scripts/platform-matrix.mjs`、`docs/platforms.md`（矩阵表由 `--write` 生成）、`docs/screenshots/platform/`（linux/gpui/web PNG + tui-cells.json）。
+- 实测（2026-12-28，linux-x86_64，nsh 0.11.0）：`node scripts/platform-matrix.mjs` 可用目标 5/5 通过（headless 4/4 `ios/ios/phone` backdrop=true；TUI 4/4 `linux/linux/terminal` backdrop=false、图标不绘制、`[✓] Remember`、`Pro▾`、cells JSON 226297 B；web 4/4 `web/web/desktop` backdrop=true PNG 26726 B；Linux GTK 4/4 backdrop=false PNG 35879 B；GPUI 4/4 报告 `linux/linux/desktop` backdrop=false PNG 47496 B）；macos/windows/ios/catalyst/android 列 not run（缺 host/SDK 或未发布 linux-x86_64 运行时）。夹具测试在 4 个真实目标上全部 4/4。
+- 已知缺口（如实记录）：gpui 宿主 `initial_environment()` 未设 `Environment.platform`，`platform.name` 报 OS 名（Linux 上 `linux`）；Linux 上因 `os==="linux"` 仍降级，macOS/Windows 的 GPUI 宿主未验证且会误判 backdrop=true（修复属 fork，预编译 gpui 运行时未重建）；GPUI 不绘制 `maskImage`；TUI 的 `viewStyle` 边框色为 undefined；无头 Chrome `locale()` 跟随浏览器（本机 zh-CN，`tests/genui-check/Extended.test.tsx:114` 在 `--target web` 下因中文文案不匹配英文断言，属宿主语言环境差异）。
+- 验证：`node --test tests/*.test.ts` 138/139（唯一失败为 `release.test.ts` 的 tag 检查要求 `packages/tone` 干净——工作树改动待本次提交后通过）；组件 `nsh test` 688 中 687 过（1 条 arc-slider 时序抖动，单跑 5/5）；`tests/platform-check` 在 headless/tui/web/linux/gpui 4/4；look-guard 3/3；`node scripts/progress.mjs --check --strict` PASS 188/222。
+- 提交：见 git log（`fix(looks)` 玻璃实底优先、`test(platform)` 巡检夹具、`docs(platforms)` 报告、`docs(status)` 本轮记录）。
+- 未做/留给后续：macOS/Windows/iOS/Android 真机/模拟器验收（平台里程碑）；688 条既有组件测试跨目标重写与逐组件真实目标截图对照（W-18）；fork 重建 gpui host 设 `platform: Some("gpui")`。
 
 ### 2026-12-28 — P4 `W-16` 发布完成（D-184）
 - 条目：`W-16` 发布（workstream）→ done；strict gate 186/222 → **187/222**，workstreams 16/18。
