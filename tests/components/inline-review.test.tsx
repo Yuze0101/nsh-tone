@@ -335,7 +335,7 @@ test("inline review foundation: constants, copy, confidence, word diff, href and
   const sourceLabel = rec(look.sourceLabelStyle);
   expect(sourceLabel.fontSize).toBe(13);
   expect(sourceLabel.lineHeight).toBe(19.5);
-  expect(sourceLabel.color).toBe("#505056ff");
+  expect(sourceLabel.color).toBe("#4c4c52ff");
   expect(sourceLabel.numberOfLines).toBe(1);
   const linkLabel = rec(look.sourceLinkLabelStyle(false));
   expect(linkLabel.fontSize).toBe(13);
@@ -379,10 +379,10 @@ test("inline review foundation: constants, copy, confidence, word diff, href and
   const rationaleText = rec(look.rationaleTextStyle);
   expect(rationaleText.fontSize).toBe(14);
   expect(rationaleText.lineHeight).toBe(21);
-  expect(rationaleText.color).toBe("#505056ff");
+  expect(rationaleText.color).toBe("#4c4c52ff");
   expect(look.ink).toBe("#09090bff");
   expect(look.secondaryInk).toBe("#323236ff");
-  expect(look.mutedInk).toBe("#505056ff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
 });
 
 test("ToneInlineReview renders the pending diff, compact accepted strip, zh copy and equal sentence", async () => {
@@ -437,7 +437,7 @@ test("ToneInlineReview renders the pending diff, compact accepted strip, zh copy
   const sourceSpan = app.spanStyle("id:ir-main-source >> text:client-pool.ts:42")!;
   expect(sourceSpan.fontSize).toBe(13);
   expect(sourceSpan.lineHeight).toBeCloseTo(19.5, 1);
-  expect(sourceSpan.color).toBe("#505056ff");
+  expect(sourceSpan.color).toBe("#4c4c52ff");
 
   // Actions wrap below the left group: ghost Dismiss + primary Accept.
   expect(app.layout("id:ir-main-actions")).toMatchObject({ x: 33, y: 61, width: 192, height: 28 });
@@ -489,7 +489,7 @@ test("ToneInlineReview renders the pending diff, compact accepted strip, zh copy
   )!;
   expect(rationaleSpan.fontSize).toBe(14);
   expect(rationaleSpan.lineHeight).toBe(21);
-  expect(rationaleSpan.color).toBe("#505056ff");
+  expect(rationaleSpan.color).toBe("#4c4c52ff");
 
   // Compact accepted strip: 12×8 meta, 12×10 body, neutral confidence, unsafe href falls back to plain chip, JSX rationale.
   expect(app.layout("id:ir-compact")).toMatchObject({ x: 16, y: 492, width: 528, height: 125 });
@@ -515,7 +515,7 @@ test("ToneInlineReview renders the pending diff, compact accepted strip, zh copy
   const compactRationaleSpan = app.spanStyle(
     "id:ir-compact-rationale-text >> text:Caps pages to keep responses fast.",
   )!;
-  expect(compactRationaleSpan.color).toBe("#505056ff");
+  expect(compactRationaleSpan.color).toBe("#4c4c52ff");
 
   // Chinese locale: 建议修改 + warning 70% badge + 忽略 / 接受.
   expect(app.texts("id:ir-zh-status-label")).toEqual(["建议修改"]);
@@ -535,7 +535,7 @@ test("ToneInlineReview renders the pending diff, compact accepted strip, zh copy
     "id:ir-zh-rationale-text >> text:开启长连接与指数退避，可减少 92% 的瞬时连接抖动。",
   )!;
   expect(zhRationaleSpan.fontSize).toBe(14);
-  expect(zhRationaleSpan.color).toBe("#505056ff");
+  expect(zhRationaleSpan.color).toBe("#4c4c52ff");
 
   // Optional slots absent; identical texts yield a plain equal sentence.
   expect(app.shows("id:ir-unc-confidence")).toBe(false);

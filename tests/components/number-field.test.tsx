@@ -57,13 +57,13 @@ test("ToneNumberField renders label/description/error, affixes, sizes and touch 
   expect(glyph.fontSize).toBe(16);
   expect(glyph.fontWeight).toBe(500);
   expect(glyph.lineHeight).toBe(16);
-  expect(glyph.color).toBe("#505056ff");
+  expect(glyph.color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:nf-sm >> text:−").fontSize).toBe(14);
   expect(app.spanStyle("id:nf-lg >> text:+").fontSize).toBe(18);
   expect(app.spanStyle("text:$").fontSize).toBe(13);
-  expect(app.spanStyle("text:$").color).toBe("#505056ff");
-  expect(app.spanStyle("text:USD").color).toBe("#505056ff");
-  expect(app.spanStyle("text:kg").color).toBe("#505056ff");
+  expect(app.spanStyle("text:$").color).toBe("#4c4c52ff");
+  expect(app.spanStyle("text:USD").color).toBe("#4c4c52ff");
+  expect(app.spanStyle("text:kg").color).toBe("#4c4c52ff");
   expect(app.viewStyle("id:nf-disabled")!.opacity).toBe(0.5);
   expect(app.viewStyle("id:nf-readonly")!.opacity).toBe(1);
 

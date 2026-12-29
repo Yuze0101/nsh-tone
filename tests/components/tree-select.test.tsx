@@ -70,7 +70,7 @@ test("ToneTreeSelect renders triggers, chips, errors and form field state in lig
     color: "#09090bff",
   });
   const descStyle = app.spanStyle("id:ts-single >> text:Pick a component >> nth=0");
-  expect(descStyle).toMatchObject({ fontSize: 12, fontWeight: 400, color: "#505056ff" });
+  expect(descStyle).toMatchObject({ fontSize: 12, fontWeight: 400, color: "#4c4c52ff" });
   expect(descStyle.lineHeight).toBeCloseTo(19.8, 1);
   const errorAlert = app.accessibility("id:ts-error-error")!;
   expect(errorAlert.role).toBe("alert");
@@ -198,7 +198,7 @@ test("ToneTreeSelect opens the desktop popover, expands, searches and selects", 
   expect(app.spanStyle("id:ts-single-node-tokens >> text:L0 >> nth=0")).toMatchObject({
     fontSize: 12,
     fontWeight: 500,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   expect(app.layout("id:ts-single-group-core")).toMatchObject({ x: 25, width: 410 });
   const primitivesAcc = app.accessibility("id:ts-single-node-primitives")!;

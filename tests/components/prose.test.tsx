@@ -54,7 +54,7 @@ test("ToneProse maps Tone prose typography and measure onto TextView parts", asy
   expect(h5.color).toBe("#323236ff");
   const h6 = app.spanStyle("id:prose-main >> text:Level six")!;
   expect(h6.fontSize).toBe(13);
-  expect(h6.color).toBe("#505056ff");
+  expect(h6.color).toBe("#4c4c52ff");
   // Inline spans: strong semibold ink, emphasis italic, inline code mono on muted fill, link underlined accent ink, strikethrough.
   const strong = app.spanStyle("id:prose-plain >> text:bold")!;
   expect(strong.fontWeight).toBe(600);
@@ -71,7 +71,7 @@ test("ToneProse maps Tone prose typography and measure onto TextView parts", asy
   expect(link.color).toBe("#09090bff");
   const gone = app.spanStyle("id:prose-plain >> text:gone")!;
   expect(gone.lineThrough).toBe(true);
-  expect(gone.color).toBe("#505056ff");
+  expect(gone.color).toBe("#4c4c52ff");
   // Blockquote: ink-secondary text, recessed fill (container padding shifts x by 2+16=18).
   const quote = app.spanStyle("id:prose-main >> text:Read replicas drain cleanly")!;
   expect(quote.color).toBe("#323236ff");

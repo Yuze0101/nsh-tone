@@ -123,7 +123,7 @@ test("ToneKpiCard renders the card surface, typography, value formatting, delta 
   expect(labelStyle.fontSize).toBe(14);
   expect(labelStyle.fontWeight).toBe(500);
   expect(labelStyle.lineHeight).toBeCloseTo(21, 1);
-  expect(labelStyle.color).toBe("#505056ff");
+  expect(labelStyle.color).toBe("#4c4c52ff");
   const valueStyle = app.spanStyle("id:k-main-value >> text:1,482 >> nth=0")!;
   expect(valueStyle.fontSize).toBe(25);
   expect(valueStyle.fontWeight).toBe(600);
@@ -138,16 +138,16 @@ test("ToneKpiCard renders the card surface, typography, value formatting, delta 
   const comparisonStyle = app.spanStyle("id:k-main-comparison >> text:vs last 30d >> nth=0")!;
   expect(comparisonStyle.fontSize).toBe(13);
   expect(comparisonStyle.lineHeight).toBeCloseTo(19.5, 1);
-  expect(comparisonStyle.color).toBe("#505056ff");
-  expect(app.spanStyle("id:k-main-target-label >> text:1,482 / 2,000 >> nth=0")!.color).toBe("#505056ff");
+  expect(comparisonStyle.color).toBe("#4c4c52ff");
+  expect(app.spanStyle("id:k-main-target-label >> text:1,482 / 2,000 >> nth=0")!.color).toBe("#4c4c52ff");
   const pctStyle = app.spanStyle("id:k-main-target-percent-text >> text:74% >> nth=0")!;
   expect(pctStyle.fontWeight).toBe(600);
   expect(pctStyle.color).toBe("#09090bff");
-  expect(app.spanStyle("id:k-main-secondary-label >> text:Weekly growth >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:k-main-secondary-label >> text:Weekly growth >> nth=0")!.color).toBe("#4c4c52ff");
   const secValueStyle = app.spanStyle("id:k-main-secondary-value >> text:6.4% >> nth=0")!;
   expect(secValueStyle.fontWeight).toBe(500);
   expect(secValueStyle.color).toBe("#323236ff");
-  expect(app.spanStyle("id:k-main-footer-text >> text:Updated 2 min ago >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:k-main-footer-text >> text:Updated 2 min ago >> nth=0")!.color).toBe("#4c4c52ff");
   expect(app.texts("id:k-main")).toEqual([
     "Active DocsLive1,482+1.83%vs last 30d1,482 / 2,00074%Weekly growth6.4%Updated 2 min ago",
   ]);
@@ -172,11 +172,11 @@ test("ToneKpiCard renders the card surface, typography, value formatting, delta 
   expect(app.shows("id:k-destr-delta-bar")).toBe(false);
   expect(app.spanStyle("id:k-danger-delta-text >> text:−3.2% >> nth=0")!.color).toBe("#bf2328ff");
   expect(app.shows("id:k-danger-delta-glyph")).toBe(true);
-  expect(app.spanStyle("id:k-neutral-delta-text >> text:0.0% >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:k-neutral-delta-text >> text:0.0% >> nth=0")!.color).toBe("#4c4c52ff");
   expect(app.shows("id:k-neutral-delta-glyph")).toBe(false);
   expect(app.shows("id:k-neutral-delta-bar")).toBe(true);
   expect(app.layout("id:k-neutral-delta-bar")).toMatchObject({ width: 9, height: 1 });
-  expect(app.viewStyle("id:k-neutral-delta-bar")!.backgroundColor).toBe("#64646bff");
+  expect(app.viewStyle("id:k-neutral-delta-bar")!.backgroundColor).toBe("#5e5e65ff");
   expect(app.texts("id:k-neutral-delta-text")).toEqual(["0.0%"]);
 
   // Sparkline presence: 2+ values draw; a single value hides it; subtle variant uses the subtle surface.

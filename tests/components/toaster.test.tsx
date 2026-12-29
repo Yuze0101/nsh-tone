@@ -13,7 +13,7 @@ test("ToneToaster shows a kind-styled toast, runs its action and closes via the 
   expect(card.cornerRadii).toEqual([16, 16, 16, 16]);
   expect(app.spanStyle("text:Saved").color).toBe("#09090bff");
   expect(app.spanStyle("text:Saved").fontWeight).toBe(600);
-  expect(app.spanStyle("text:Theme changes applied live.").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Theme changes applied live.").color).toBe("#4c4c52ff");
   expect(app.layout("id:toaster-toast-saved-icon")!.width).toBe(18);
   expect(app.layout("id:toaster-toast-saved")!.width).toBe(340);
   expect(app.accessibility("role:status[Saved. Theme changes applied live.]")).not.toBeNull();
@@ -51,7 +51,7 @@ test("ToneToaster updates a toast in place and recolours with the scheme", async
   expect(app.shows("text:New body")).toBe(true);
   expect(app.shows("text:Saved")).toBe(false);
   expect(app.spanStyle("text:Updated title").color).toBe("#09090bff");
-  expect(app.spanStyle("text:New body").color).toBe("#505056ff");
+  expect(app.spanStyle("text:New body").color).toBe("#4c4c52ff");
 
   await app.press("id:toggle-scheme");
   await app.waitUntil(() => app.spanStyle("text:Updated title").color === "#fafafaff", { timeout: 3000 });

@@ -71,13 +71,13 @@ test("scroll-header foundation: constants, threshold, edge masks and filters, su
     borderBottomColor: "#09090b0e",
   });
   expect(scrollSurfaceStyle(true, true, false)).toEqual({
-    backgroundColor: "#ffffffff",
+    backgroundColor: "#f4f4f5ff",
     borderBottomColor: "#09090b11",
     boxShadow: toneFinishes().glass.barShadow,
   });
   expect(scrollSurfaceStyle(true, true, true)).toEqual(scrollSurfaceStyle(true, true, false));
   expect(scrollSurfaceStyle(true, false, false)).toEqual({
-    backgroundColor: "#ffffffff",
+    backgroundColor: "#f4f4f5ff",
     borderBottomColor: "#e8e8ebff",
   });
 
@@ -114,7 +114,7 @@ test("scroll-header foundation: constants, threshold, edge masks and filters, su
   expect(scrolledLook.scrolled).toBe(true);
   expect(scrolledLook.edgeVisible).toBe(true);
   expect(scrolledLook.edgeSliceCount).toBe(scrolledLook.backdropSupported ? 2 : 0);
-  expect(rec(scrolledLook.rootStyle()).backgroundColor).toBe("#ffffffff");
+  expect(rec(scrolledLook.rootStyle()).backgroundColor).toBe("#f4f4f5ff");
   expect(rec(scrolledLook.rootStyle()).borderBottomColor).toBe("#09090b11");
   expect(rec(scrolledLook.rootStyle()).boxShadow).toBe(toneFinishes().glass.barShadow);
   const edge = rec(scrolledLook.edgeStyle());
@@ -215,7 +215,7 @@ test("scroll-header interactions: scrolling crystallizes the bar, progressive fe
   await app.wait(400);
   expect(app.texts("id:sh-state1")![0]!.startsWith("y=")).toBe(true);
   const h1 = app.viewStyle("id:sh-header1")!;
-  expect(h1.backgroundColor).toBe("#ffffffff");
+  expect(h1.backgroundColor).toBe("#f4f4f5ff");
   expect(h1.borderColors).toEqual(["#000000ff", "#000000ff", "#09090b11", "#000000ff"]);
   expect(h1.boxShadow).toEqual([{ x: 0, y: 1, blur: 0, spread: 0, color: "#09090b0a", inset: false }]);
   expect(b(app.layout("id:sh-header1"))).toEqual([17, 17, 358, 48]);
@@ -229,7 +229,7 @@ test("scroll-header interactions: scrolling crystallizes the bar, progressive fe
   expect(b(app.layout("id:sh-header2-edge-slice-0"))).toEqual([17, 273, 358, 47]);
   expect(b(app.layout("id:sh-header2-edge-slice-1"))).toEqual([17, 273, 358, 47]);
   expect(app.accessibility("id:sh-header2-edge")).toBeNull();
-  expect(app.viewStyle("id:sh-header2")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:sh-header2")!.backgroundColor).toBe("#f4f4f5ff");
 
   // Non-sticky header scrolls away with the content and uses the plain border (no shadow, no blur paper).
   await app.scroll("id:sh-scroll3", 60);
@@ -238,7 +238,7 @@ test("scroll-header interactions: scrolling crystallizes the bar, progressive fe
   expect(h3Layout.y).toBeLessThan(489);
   expect(h3Layout.clipped).toBe(true);
   const h3 = app.viewStyle("id:sh-header3")!;
-  expect(h3.backgroundColor).toBe("#ffffffff");
+  expect(h3.backgroundColor).toBe("#f4f4f5ff");
   expect(h3.borderColors).toEqual(["#000000ff", "#000000ff", "#e8e8ebff", "#000000ff"]);
   expect(h3.boxShadow).toBeUndefined();
 
@@ -246,12 +246,12 @@ test("scroll-header interactions: scrolling crystallizes the bar, progressive fe
   await app.scroll("id:sh-scroll4", 60);
   await app.wait(400);
   expect(b(app.layout("id:sh-header4"))).toEqual([17, 685, 358, 48]);
-  expect(app.viewStyle("id:sh-header4")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:sh-header4")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.viewStyle("id:sh-header4")!.boxShadow).toEqual([{ x: 0, y: 1, blur: 0, spread: 0, color: "#09090b0a", inset: false }]);
   // Bordered-at-rest header also crystallizes when scrolled.
   await app.scroll("id:sh-scroll5", 120);
   await app.wait(400);
-  expect(app.viewStyle("id:sh-header5")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:sh-header5")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.viewStyle("id:sh-header5")!.borderColors).toEqual(["#000000ff", "#000000ff", "#09090b11", "#000000ff"]);
 });
 
@@ -269,7 +269,7 @@ test("scroll-header fallback and dark: no backdrop slices on Linux, dark bar pap
   expect(b(linux.layout("id:sh-header2-edge"))).toEqual([17, 273, 358, 47]);
   expect(linux.layout("id:sh-header2-edge-slice-0")).toBeNull();
   expect(linux.layout("id:sh-header2-edge-slice-1")).toBeNull();
-  expect(linux.viewStyle("id:sh-header2")!.backgroundColor).toBe("#ffffffff");
+  expect(linux.viewStyle("id:sh-header2")!.backgroundColor).toBe("#f4f4f5ff");
   expect(linux.viewStyle("id:sh-header2")!.boxShadow).toEqual([{ x: 0, y: 1, blur: 0, spread: 0, color: "#09090b0a", inset: false }]);
 
   const dark = await open("./entries/scroll-header.tsx", {

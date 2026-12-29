@@ -20,7 +20,7 @@ test("ToneTabs renders a segmented track, switches tabs and reports changes", as
   expect(overview.x).toBeLessThan(tokens.x);
   expect(app.spanStyle("text:Overview >> nth=0").color).toBe("#09090bff");
   expect(app.spanStyle("text:Overview >> nth=0").fontWeight).toBe(600);
-  expect(app.spanStyle("text:Tokens >> nth=0").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Tokens >> nth=0").color).toBe("#4c4c52ff");
   expect(app.viewStyle("id:tabs-seg-tab-overview")!.backgroundColor).toBe("#ffffffff");
 
   // Press switches tab, panel and callbacks.
@@ -33,7 +33,7 @@ test("ToneTabs renders a segmented track, switches tabs and reports changes", as
   expect(app.accessibility("role:tab[Overview]")!.selected).toBe(false);
   expect(app.spanStyle("text:Tokens >> nth=0").color).toBe("#09090bff");
   expect(app.spanStyle("text:Tokens >> nth=0").fontWeight).toBe(600);
-  expect(app.spanStyle("text:Overview >> nth=0").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Overview >> nth=0").color).toBe("#4c4c52ff");
   expect(app.viewStyle("id:tabs-seg-tab-tokens")!.backgroundColor).toBe("#ffffffff");
 
   // Disabled tab refuses presses.
@@ -82,7 +82,7 @@ test("ToneTabs recolours when the scheme toggles", async () => {
   expect(app.viewStyle("id:tabs-seg")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.viewStyle("id:tabs-seg-tab-overview")!.backgroundColor).toBe("#ffffffff");
   expect(app.spanStyle("text:Overview >> nth=0").color).toBe("#09090bff");
-  expect(app.spanStyle("text:Tokens >> nth=0").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Tokens >> nth=0").color).toBe("#4c4c52ff");
   await app.press("id:toggle-scheme");
   expect(app.viewStyle("id:tabs-seg")!.backgroundColor).toBe("#0f0f10ff");
   expect(app.viewStyle("id:tabs-seg-tab-overview")!.backgroundColor).toBe("#171719ff");

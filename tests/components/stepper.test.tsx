@@ -52,7 +52,7 @@ test("ToneStepper renders horizontal steps with status badges, labels, meta and 
   expect(pendingBadge.backgroundColor).toBe("#ffffffff");
   expect(pendingBadge.borderColors![0]).toBe("#d4d4d8ff");
   const pendingText = app.spanStyle("id:st-basic-step-deploy-badge-index >> text:3 >> nth=0")!;
-  expect(pendingText.color).toBe("#505056ff");
+  expect(pendingText.color).toBe("#4c4c52ff");
 
   // Labels and meta typography/colors.
   const activeLabel = app.spanStyle("id:st-basic-step-build-label >> text:Build >> nth=0")!;
@@ -63,7 +63,7 @@ test("ToneStepper renders horizontal steps with status badges, labels, meta and 
   expect(pendingLabel.color).toBe("#323236ff");
   const meta = app.spanStyle("id:st-basic-step-build-meta >> text:Vite 8 >> nth=0")!;
   expect(meta.fontSize).toBe(13);
-  expect(meta.color).toBe("#505056ff");
+  expect(meta.color).toBe("#4c4c52ff");
 
   // Connectors: two rails, their fills coloured primary; done fill full, active/pending hidden via scale.
   expect(app.shows("id:st-basic-connector-0")).toBe(true);
@@ -125,7 +125,7 @@ test("ToneStepper supports explicit statuses, vertical descriptions and error co
   expect(errorLabel.color).toBe("#bf2328ff");
   expect(app.texts("id:st-explicit-step-b-desc")).toContain("Fix the build");
   expect(app.spanStyle("id:st-explicit-step-b-desc >> text:Fix the build >> nth=0")!.fontSize).toBe(14);
-  expect(app.spanStyle("id:st-explicit-step-b-desc >> text:Fix the build >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:st-explicit-step-b-desc >> text:Fix the build >> nth=0")!.color).toBe("#4c4c52ff");
 
   // Done connector fill primary; error fill danger; active/pending connector fills primary (hidden scale).
   expect(app.viewStyle("id:st-explicit-connector-0-fill")!.backgroundColor).toBe("#09090bff");

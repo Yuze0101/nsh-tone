@@ -40,7 +40,7 @@ test("ToneInputGroup frame, addons, ToneInput borderless fill and typing", async
   expect(inputStyle.boxShadow).toBeUndefined();
   expect(app.spanStyle("text:https://")!.fontSize).toBe(13);
   expect(app.spanStyle("text:https://")!.fontWeight).toBe(500);
-  expect(app.spanStyle("text:https://")!.color).toBe("#505056ff");
+  expect(app.spanStyle("text:https://")!.color).toBe("#4c4c52ff");
 
   // Second group uses uncontrolled defaultValue and reader labels.
   expect(app.accessibility("id:ig-money")!.label).toBe("Price");

@@ -146,7 +146,7 @@ test("ToneModelSwitcher renders the trigger and opens the grouped searchable pan
   expect(heading.fontSize).toBe(13);
   expect(heading.fontWeight).toBe(500);
   expect(heading.lineHeight).toBeCloseTo(19.5, 1);
-  expect(heading.color).toBe("#505056ff");
+  expect(heading.color).toBe("#4c4c52ff");
 
   // Selected row: bg-selected, 10pt corners, label + badge + description + mono context + check.
   expect(app.layout("id:ms-main-option-claude-opus-5-6")).toMatchObject({
@@ -167,10 +167,10 @@ test("ToneModelSwitcher renders the trigger and opens the grouped searchable pan
   expect(description.fontSize).toBe(13);
   expect(description.fontWeight).toBe(400);
   expect(description.lineHeight).toBeCloseTo(19.5, 1);
-  expect(description.color).toBe("#505056ff");
+  expect(description.color).toBe("#4c4c52ff");
   const context = app.spanStyle("id:ms-main-option-claude-opus-5-6 >> text:200K >> nth=0")!;
   expect(context.fontSize).toBe(13);
-  expect(context.color).toBe("#505056ff");
+  expect(context.color).toBe("#4c4c52ff");
   expect(context.fontFamily).toContain("monospace");
   expect(app.shows("id:ms-main-option-claude-opus-5-6-check")).toBe(true);
   expect(app.shows("id:ms-main-option-claude-sonnet-5-6-check")).toBe(false);

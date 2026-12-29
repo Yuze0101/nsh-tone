@@ -96,7 +96,7 @@ test("glass-pill foundation: constants, badge helpers, ring shadow and look styl
   // Bar tier pill.
   const bar = glassPillLook({ tier: "bar" });
   const bRoot = rec(bar.rootStyle(false));
-  expect(bRoot.backgroundColor).toBe("#ffffffff");
+  expect(bRoot.backgroundColor).toBe("#f4f4f5ff");
   expect(bRoot.borderColor).toBe("#09090b11");
   expect(bRoot.boxShadow).toBe(toneFinishes().glass.barShadow);
   expect(bRoot.borderRadius).toBe(9999);
@@ -220,7 +220,7 @@ test("glass-pill static light: capsules, icon slot, label, badge chip, custom ba
   expect(media.borderColors).toEqual(["#e8e8ebff", "#e8e8ebff", "#e8e8ebff", "#e8e8ebff"]);
   // Bar-tier pill uses the chrome bar paper but keeps pill corners.
   const bar = app.viewStyle("id:gp-bar")!;
-  expect(bar.backgroundColor).toBe("#ffffffff");
+  expect(bar.backgroundColor).toBe("#f4f4f5ff");
   expect(bar.borderColors).toEqual(["#09090b11", "#09090b11", "#09090b11", "#09090b11"]);
   expect(bar.cornerRadii).toEqual([9999, 9999, 9999, 9999]);
   expect(bar.boxShadow).toEqual([{ x: 0, y: 1, blur: 0, spread: 0, color: "#09090b0a", inset: false }]);

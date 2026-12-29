@@ -46,7 +46,7 @@ test("ToneDescriptions renders the bordered metadata card, grid geometry, typogr
   expect(labelStyle.fontSize).toBe(13);
   expect(labelStyle.fontWeight).toBe(500);
   expect(labelStyle.lineHeight).toBeCloseTo(19.5, 1);
-  expect(labelStyle.color).toBe("#505056ff");
+  expect(labelStyle.color).toBe("#4c4c52ff");
   const valueStyle = app.spanStyle("id:de-main-item-version-value >> text:v3.4.2 >> nth=0")!;
   expect(valueStyle.fontSize).toBe(14);
   expect(valueStyle.fontWeight).toBe(500);

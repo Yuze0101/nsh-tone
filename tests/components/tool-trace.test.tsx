@@ -81,7 +81,7 @@ test("ToneToolTrace renders the trigger, summary, status glyphs, durations and d
   expect(toolSpan.fontSize).toBe(13);
   expect(toolSpan.fontWeight).toBe(500);
   expect(toolSpan.lineHeight).toBeCloseTo(19.5, 1);
-  expect(toolSpan.color).toBe("#505056ff");
+  expect(toolSpan.color).toBe("#4c4c52ff");
   expect(toolSpan.fontFamily).toContain("monospace");
   const labelSpan = app.spanStyle("id:tt-main-step-read_file-label >> text:Read handbook.md >> nth=0")!;
   expect(labelSpan.fontSize).toBe(13);
@@ -89,14 +89,14 @@ test("ToneToolTrace renders the trigger, summary, status glyphs, durations and d
   expect(labelSpan.lineHeight).toBeCloseTo(19.5, 1);
   expect(labelSpan.color).toBe("#323236ff");
   const pendingSpan = app.spanStyle("id:tt-main-step-deploy-label >> text:Deploy to staging >> nth=0")!;
-  expect(pendingSpan.color).toBe("#505056ff");
+  expect(pendingSpan.color).toBe("#4c4c52ff");
   const cancelledSpan = app.spanStyle("id:tt-main-step-webhook-label >> text:Notify webhook >> nth=0")!;
-  expect(cancelledSpan.color).toBe("#505056ff");
+  expect(cancelledSpan.color).toBe("#4c4c52ff");
   const durationSpan = app.spanStyle("id:tt-main-step-read_file-duration >> text:120ms >> nth=0")!;
   expect(durationSpan.fontSize).toBe(13);
   expect(durationSpan.fontWeight).toBe(400);
   expect(durationSpan.lineHeight).toBeCloseTo(19.5, 1);
-  expect(durationSpan.color).toBe("#505056ff");
+  expect(durationSpan.color).toBe("#4c4c52ff");
 
   // Accessibility: disclosure buttons expose expanded; plain rows are not buttons; diff renders code + Copy.
   const rootAcc = app.accessibility("id:tt-main")!;
@@ -186,7 +186,7 @@ test("ToneToolTrace expands IO panels (with 160pt scroll clamp), toggles the tra
   expect(ioLabel.fontSize).toBe(12);
   expect(ioLabel.fontWeight).toBe(500);
   expect(ioLabel.lineHeight).toBe(18);
-  expect(ioLabel.color).toBe("#505056ff");
+  expect(ioLabel.color).toBe("#4c4c52ff");
   const ioCode = app.spanStyle("id:tt-main-step-read_file-input-code >> text:{ >> nth=0")!;
   expect(ioCode.fontSize).toBe(12);
   expect(ioCode.fontWeight).toBe(400);
@@ -284,7 +284,7 @@ test("ToneToolTrace localizes zh IO labels and follows dark tokens", async () =>
   await app.press("id:tt-main-step-read_file-row");
   await app.waitFor("id:tt-main-step-read_file-io", { timeout: 2000 });
   expect(app.spanStyle("id:tt-main-step-read_file-label >> text:Read handbook.md >> nth=0")!.color).toBe("#323236ff");
-  expect(app.spanStyle("id:tt-main-step-deploy-label >> text:Deploy to staging >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:tt-main-step-deploy-label >> text:Deploy to staging >> nth=0")!.color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:tt-main-trigger-title >> text:6 steps >> nth=0")!.color).toBe("#323236ff");
 
   await app.press("id:toggle-scheme");

@@ -140,7 +140,7 @@ test("ToneNumberKeyboard renders the default inline pad, header, keys and styles
   const titleStyle = app.spanStyle("id:nk-inline-title >> text:PIN >> nth=0")!;
   expect(titleStyle.fontSize).toBe(13);
   expect(titleStyle.fontWeight).toBe(500);
-  expect(titleStyle.color).toBe("#505056ff");
+  expect(titleStyle.color).toBe("#4c4c52ff");
   expect(app.layout("id:nk-inline-close")).toMatchObject({ width: 36, height: 28 });
   expect(app.layout("id:nk-inline-header")).toMatchObject({ height: 32 });
 

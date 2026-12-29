@@ -306,7 +306,7 @@ test("context tray foundation: constants, copy, summary, budget, segments, filte
   expect(rec(look.iconWrapStyle).width).toBe(14);
   expect(rec(look.iconWrapStyle).height).toBe(14);
   expect(rec(look.iconWrapStyle).flexShrink).toBe(0);
-  expect(look.iconTint).toBe("#505056ff");
+  expect(look.iconTint).toBe("#4c4c52ff");
   const title = rec(look.titleStyle);
   expect(title.fontSize).toBe(14);
   expect(title.lineHeight).toBe(21);
@@ -403,13 +403,13 @@ test("context tray foundation: constants, copy, summary, budget, segments, filte
   expect(rec(look.itemLabelStyle(true)).textDecorationLine).toBe("line-through");
   expect(rec(look.pinWrapStyle).width).toBe(11);
   expect(rec(look.pinWrapStyle).height).toBe(11);
-  expect(look.pinTint).toBe("#505056ff");
+  expect(look.pinTint).toBe("#4c4c52ff");
   const detail = rec(look.detailStyle);
   expect(detail.fontFamily).toContain("ui-monospace");
   expect(detail.fontSize).toBe(13);
   expect(detail.lineHeight).toBe(19.5);
   expect(detail.marginTop).toBe(2);
-  expect(detail.color).toBe("#505056ff");
+  expect(detail.color).toBe("#4c4c52ff");
   expect(detail.numberOfLines).toBe(1);
   const shareTrack = rec(look.shareTrackStyle);
   expect(shareTrack.marginTop).toBe(6);
@@ -449,7 +449,7 @@ test("context tray foundation: constants, copy, summary, budget, segments, filte
   expect(remove.transitionProperty).toBe("background-color, color");
   expect(rec(look.removeButtonStyle(true)).backgroundColor).toBe("#fdf1f2ff");
   expect(String(rec(look.removeFocusVisibleStyle).boxShadow)).toContain("0 0");
-  expect(look.removeTint(false)).toBe("#64646bff");
+  expect(look.removeTint(false)).toBe("#5e5e65ff");
   expect(look.removeTint(true)).toBe("#bf2328ff");
   expect([10, undefined]).toContain(look.removeHitSlop);
   const emptyWrap = rec(look.emptyWrapStyle);
@@ -458,7 +458,7 @@ test("context tray foundation: constants, copy, summary, budget, segments, filte
   const emptyText = rec(look.emptyTextStyle);
   expect(emptyText.fontSize).toBe(13);
   expect(emptyText.lineHeight).toBe(19.5);
-  expect(emptyText.color).toBe("#505056ff");
+  expect(emptyText.color).toBe("#4c4c52ff");
   expect(emptyText.textAlign).toBe("center");
   const footer = rec(look.footerStyle);
   expect(footer.flexDirection).toBe("row");
@@ -474,8 +474,8 @@ test("context tray foundation: constants, copy, summary, budget, segments, filte
   expect(rec(look.footerSpacerStyle).flexGrow).toBe(1);
   expect(rec(look.footerSpacerStyle).minWidth).toBe(1);
   expect(look.ink).toBe("#09090bff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("context tray static: main layout, header budget, segments, filter, rows and footer", async () => {
@@ -602,7 +602,7 @@ test("context tray static: main layout, header budget, segments, filter, rows an
   expect(spa(app, "ctx-main-title")).toEqual(["#09090bff", 14, 600, 21]);
   expect(spa(app, "ctx-main-budget")).toEqual(["#8a4f00ff", 13, 600, 19.5]);
   expect(spa(app, "ctx-main-item-sys-label")).toEqual(["#09090bff", 14, 500, 21]);
-  expect(spa(app, "ctx-main-item-sys-detail")).toEqual(["#505056ff", 13, 400, 19.5]);
+  expect(spa(app, "ctx-main-item-sys-detail")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
   expect(spa(app, "ctx-main-tokens-sys")).toEqual(["#323236ff", 13, 500, 19.5]);
 });
 

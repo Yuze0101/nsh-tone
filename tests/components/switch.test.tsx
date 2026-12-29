@@ -26,7 +26,7 @@ test("ToneSwitch light render, a11y, sizes and look tokens", async () => {
   expect(app.viewStyle("id:pv-thumb-on")!.backgroundColor).toBe("#ffffffff");
   expect(app.viewStyle("id:pv-thumb-off")!.backgroundColor).toBe("#ffffffff");
   expect(app.spanStyle("text:Notifications").color).toBe("#09090bff");
-  expect(app.spanStyle("text:Email and push").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Email and push").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Locked").color).toBe("#a1a1aaff");
   // Accent tone follows the accent preset while primary stays ink.
   await app.press("id:cycle-accent");

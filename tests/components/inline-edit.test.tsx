@@ -36,8 +36,8 @@ test("ToneInlineEdit rest state, size ladder, labels and pencil cues", async () 
   expect(app.layout("id:ie-lg")!.height).toBe(33);
   expect(app.layout("id:ie-display")!.height).toBe(40);
   // Empty placeholders use ink-faint; filled text ink.
-  expect(app.spanStyle("text:Required")!.color).toBe("#64646bff");
-  expect(app.spanStyle("text:Nothing here")!.color).toBe("#64646bff");
+  expect(app.spanStyle("text:Required")!.color).toBe("#5e5e65ff");
+  expect(app.spanStyle("text:Nothing here")!.color).toBe("#5e5e65ff");
   expect(app.spanStyle("text:Small")!.color).toBe("#09090bff");
   // Disabled is dimmed and refuses presses; readOnly keeps rest state but does not edit.
   expect(Math.round((app.viewStyle("id:ie-disabled")!.opacity ?? 1) * 100)).toBe(45);

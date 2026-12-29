@@ -255,7 +255,7 @@ test("ToneSegmentedControl hover, keyboard focus ring and dark tokens", async ()
   await app.waitUntil(() => app.texts("id:keys-mirror")[0] === "Keys none > d", { timeout: 2000 });
   const focused = app.viewStyle("id:sg-keys-item-d")!;
   expect(focused.boxShadow?.length).toBe(3);
-  expect(focused.boxShadow?.[0]).toMatchObject({ spread: 2, color: "#ffffffff" });
+  expect(focused.boxShadow?.[0]).toMatchObject({ spread: 2, color: "#f4f4f5ff" });
   expect(focused.boxShadow?.[1]).toMatchObject({ spread: 4, color: "#09090bff" });
   expect(focused.boxShadow?.[2]).toMatchObject({ spread: 6, color: "#09090b2e" });
 
@@ -278,7 +278,7 @@ test("ToneSegmentedControl hover, keyboard focus ring and dark tokens", async ()
   // Back to light restores tokens live.
   await app.press("id:toggle-scheme");
   await app.wait(140);
-  expect(app.viewStyle("id:root")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:root")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.viewStyle("id:sg-default-pill")!.backgroundColor).toBe("#ffffffff");
   expect(app.viewStyle("id:sg-track")!.backgroundColor).toBe("#09090b0e");
 });

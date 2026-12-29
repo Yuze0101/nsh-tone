@@ -17,7 +17,7 @@ test("ToneCheckbox light states, labels, indicator tokens and sizes", async () =
   expect(app.accessibility("id:cb-disabled")!.disabled).toBe(true);
   expect(app.enabled("id:cb-disabled")).toBe(false);
   expect(app.spanStyle("text:Notifications").color).toBe("#09090bff");
-  expect(app.spanStyle("text:Email and push").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Email and push").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Locked").color).toBe("#a1a1aaff");
   // Indicator tokens via look previews.
   expect(app.viewStyle("id:ind-accent")!.backgroundColor).toBe("#09090bff");

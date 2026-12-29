@@ -108,9 +108,9 @@ test("ToneCalendar draws Tone frames, grid geometry, header, labels and states",
   expect(selectedText.lineHeight).toBe(18);
   expect(app.viewStyle("id:cal-basic >> label:2026-10-14")!.backgroundColor ?? null).toBeNull();
   expect(app.spanStyle("id:cal-basic >> label:2026-10-14 >> text:14").color).toBe("#09090bff");
-  expect(app.spanStyle("id:cal-basic >> label:2026-09-27 >> text:27").color).toBe("#64646bff");
+  expect(app.spanStyle("id:cal-basic >> label:2026-09-27 >> text:27").color).toBe("#5e5e65ff");
   const weekday = app.spanStyle("id:cal-basic >> label:0 >> text:Su");
-  expect(weekday.color).toBe("#505056ff");
+  expect(weekday.color).toBe("#4c4c52ff");
   expect(weekday.fontSize).toBe(12);
   expect(weekday.fontWeight).toBe(500);
 

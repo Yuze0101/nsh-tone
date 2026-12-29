@@ -84,7 +84,7 @@ test("ToneCallout renders six semantic tones on the notice paper with labels, ci
   expect(citeStyle.fontSize).toBe(13);
   expect(citeStyle.fontWeight).toBe(500);
   expect(citeStyle.lineHeight).toBeCloseTo(19.5, 1);
-  expect(citeStyle.color).toBe("#505056ff");
+  expect(citeStyle.color).toBe("#4c4c52ff");
   expect(citeStyle.italic).toBe(false);
 
   // Roles and names: destructive/danger/variant alert, static callouts omit role; labels compose.
@@ -258,7 +258,7 @@ test("ToneCallout recolours in dark and wraps with trigger, actions and citation
       "id:co-tone-neutral-body >> text:Only measurable latency belongs in an SLO and every assumption needs a benchmark. >> nth=0"
     )!.color
   ).toBe("#323236ff");
-  expect(app.spanStyle("text:— Release Runbook · v2.4")!.color).toBe("#505056ff");
+  expect(app.spanStyle("text:— Release Runbook · v2.4")!.color).toBe("#4c4c52ff");
 
   // Narrow 390pt: title wraps inside the trigger beside the trailing action and dismiss; body and cite fill 303pt.
   const narrow = await open("./entries/callout-narrow.tsx", { colorScheme: "light", width: 390, height: 900, platform: "linux" });

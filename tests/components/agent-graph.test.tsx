@@ -404,7 +404,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(rec(look.iconWrapStyle).width).toBe(14);
   expect(rec(look.iconWrapStyle).height).toBe(14);
   expect(rec(look.iconWrapStyle).flexShrink).toBe(0);
-  expect(look.iconTint).toBe("#505056ff");
+  expect(look.iconTint).toBe("#4c4c52ff");
   const title = rec(look.titleStyle);
   expect(title.fontSize).toBe(14);
   expect(title.lineHeight).toBe(21);
@@ -417,7 +417,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(count.fontSize).toBe(13);
   expect(count.lineHeight).toBe(19.5);
   expect(count.fontVariant).toEqual(["tabular-nums"]);
-  expect(count.color).toBe("#505056ff");
+  expect(count.color).toBe("#4c4c52ff");
   expect(count.backgroundColor).toBe("#09090b0b");
   expect(count.borderRadius).toBe(6);
   expect(count.paddingHorizontal).toBe(6);
@@ -459,7 +459,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(zoomFont.color).toBe("#323236ff");
   expect(rec(look.zoomFontStyle(true)).color).toBe("#09090bff");
   expect(String(rec(look.zoomFocusVisibleStyle).boxShadow)).toContain("0 0");
-  expect(look.zoomIconTint(false)).toBe("#505056ff");
+  expect(look.zoomIconTint(false)).toBe("#4c4c52ff");
   expect(look.zoomIconTint(true)).toBe("#09090bff");
   expect([10, undefined]).toContain(look.zoomHitSlop);
   const canvas = rec(look.canvasStyle);
@@ -485,7 +485,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   const edgeLabelText = rec(look.edgeLabelTextStyle);
   expect(edgeLabelText.fontFamily).toContain("ui-monospace");
   expect(edgeLabelText.fontSize).toBe(13);
-  expect(edgeLabelText.color).toBe("#505056ff");
+  expect(edgeLabelText.color).toBe("#4c4c52ff");
   const nodePos = rec(look.nodePositionStyle(294, 72));
   expect(nodePos.position).toBe("absolute");
   expect(nodePos.left).toBe(294);
@@ -541,7 +541,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(role.fontFamily).toContain("ui-monospace");
   expect(role.fontSize).toBe(13);
   expect(role.lineHeight).toBe(19.5);
-  expect(role.color).toBe("#505056ff");
+  expect(role.color).toBe("#4c4c52ff");
   expect(role.backgroundColor).toBe("#fafafaff");
   expect(role.borderRadius).toBe(6);
   expect(role.paddingHorizontal).toBe(6);
@@ -559,7 +559,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(meta.fontSize).toBe(13);
   expect(meta.lineHeight).toBe(19.5);
   expect(meta.fontVariant).toEqual(["tabular-nums"]);
-  expect(meta.color).toBe("#64646bff");
+  expect(meta.color).toBe("#5e5e65ff");
   const handle = rec(look.handleStyle);
   expect(handle.position).toBe("absolute");
   expect(handle.top).toBe(33.5);
@@ -571,8 +571,8 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(handle.backgroundColor).toBe("#ffffffff");
   expect(look.statusIconTint("done")).toBe("#323236ff");
   expect(look.statusIconTint("error")).toBe(toneColor("tone-danger"));
-  expect(look.statusIconTint("running")).toBe("#505056ff");
-  expect(look.statusIconTint("queued")).toBe("#64646bff");
+  expect(look.statusIconTint("running")).toBe("#4c4c52ff");
+  expect(look.statusIconTint("queued")).toBe("#5e5e65ff");
   const minimap = rec(look.minimapStyle);
   expect(minimap.position).toBe("absolute");
   expect(minimap.right).toBe(8);
@@ -620,7 +620,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(closeBtn.borderRadius).toBe(10);
   expect(closeBtn.backgroundColor).toBe(toneColor("transparent"));
   expect(rec(look.closeButtonStyle(true)).backgroundColor).toBe("#09090b0a");
-  expect(look.closeIconTint(false)).toBe("#505056ff");
+  expect(look.closeIconTint(false)).toBe("#4c4c52ff");
   expect(look.closeIconTint(true)).toBe("#09090bff");
   const ioRow = rec(look.inspectorIoRowStyle);
   expect(ioRow.flexDirection).toBe("row");
@@ -635,7 +635,7 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   const ioLabel = rec(look.inspectorIoLabelStyle);
   expect(ioLabel.fontSize).toBe(13);
   expect(ioLabel.fontWeight).toBe(500);
-  expect(ioLabel.color).toBe("#64646bff");
+  expect(ioLabel.color).toBe("#5e5e65ff");
   const ioScroll = rec(look.inspectorIoScrollStyle);
   expect(ioScroll.maxHeight).toBe(144);
   expect(ioScroll.borderRadius).toBe(10);
@@ -659,8 +659,8 @@ test("agent graph foundation: constants, copy, layout, edges, zoom, minimap, ins
   expect(errText.lineHeight).toBe(19.5);
   expect(errText.color).toBe("#bf2328ff");
   expect(look.ink).toBe("#09090bff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("agent graph static: toolbar, zoom group, DAG canvas, nodes, edge labels, minimap, fixed height and empty", async () => {
@@ -815,12 +815,12 @@ test("agent graph static: toolbar, zoom group, DAG canvas, nodes, edge labels, m
   expect(handleStyle.cornerRadii).toEqual([3.5, 3.5, 3.5, 3.5]);
   expect(handleStyle.borderColors).toEqual(["#d4d4d8ff", "#d4d4d8ff", "#d4d4d8ff", "#d4d4d8ff"]);
   expect(spa(app, "ag-main-title")).toEqual(["#09090bff", 14, 600, 21]);
-  expect(spa(app, "ag-main-count")).toEqual(["#505056ff", 13, 400, 19.5]);
+  expect(spa(app, "ag-main-count")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
   expect(spa(app, "ag-main-zoom-value")).toEqual(["#323236ff", 13, 500, 19.5]);
   expect(spa(app, "ag-main-node-author-name")).toEqual(["#09090bff", 14, 600, 21]);
-  expect(spa(app, "ag-main-node-author-role")).toEqual(["#505056ff", 13, 400, 19.5]);
-  expect(spa(app, "ag-main-node-author-meta")).toEqual(["#64646bff", 13, 400, 19.5]);
-  expect(spa(app, "ag-main-edge-label-e1-text")).toEqual(["#505056ff", 13, 400, 19.5]);
+  expect(spa(app, "ag-main-node-author-role")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
+  expect(spa(app, "ag-main-node-author-meta")).toEqual(["#5e5e65ff", 13, 400, 19.5]);
+  expect(spa(app, "ag-main-edge-label-e1-text")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
 
   // Fixed height + title + no minimap.
   expect(b(app.layout("id:ag-fixed"))).toEqual([16, 347, 640, 353]);

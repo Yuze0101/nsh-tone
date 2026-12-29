@@ -187,7 +187,7 @@ test("chart card foundation: constants, copy, delta tones, view logic and look",
   expect(title.color).toBe("#09090bff");
   const subtitle = look.subtitleStyle();
   expect(subtitle.fontSize).toBe(14);
-  expect(subtitle.color).toBe("#505056ff");
+  expect(subtitle.color).toBe("#4c4c52ff");
   expect(look.metricRowStyle()).toMatchObject({
     flexDirection: "row",
     flexWrap: "wrap",
@@ -263,7 +263,7 @@ test("chart card foundation: constants, copy, delta tones, view logic and look",
   expect(desc.maxWidth).toBe(384);
   expect(desc.fontSize).toBe(14);
   expect(desc.lineHeight).toBe(23);
-  expect(desc.color).toBe("#505056ff");
+  expect(desc.color).toBe("#4c4c52ff");
   expect(desc.textAlign).toBe("center");
 
   // Table styles.
@@ -313,7 +313,7 @@ test("chart card foundation: constants, copy, delta tones, view logic and look",
     borderTopColor: "#09090b0e",
     paddingTop: 12,
   });
-  expect(look.footerTextStyle()).toMatchObject({ fontSize: 13, color: "#505056ff" });
+  expect(look.footerTextStyle()).toMatchObject({ fontSize: 13, color: "#4c4c52ff" });
 
   // Chinese look: copy, no heading tracking, empty title.
   const zh = chartCardLook({ locale: () => "zh", empty: () => true });
@@ -353,7 +353,7 @@ test("ToneChartCard renders header, metric, badge, controls, footer, empty, load
   expect(titleSpan.color).toBe("#09090bff");
   const subtitleSpan = app.spanStyle("id:cc-main-subtitle >> text:Last 7 days")!;
   expect(subtitleSpan.fontSize).toBe(14);
-  expect(subtitleSpan.color).toBe("#505056ff");
+  expect(subtitleSpan.color).toBe("#4c4c52ff");
   const metricSpan = app.spanStyle("id:cc-main-metric >> text:14,820")!;
   expect(metricSpan.fontSize).toBe(25);
   expect(metricSpan.fontWeight).toBe(600);
@@ -471,7 +471,7 @@ test("ToneChartCard renders header, metric, badge, controls, footer, empty, load
   expect(emptyTitleSpan.color).toBe("#09090bff");
   const emptyDescSpan = app.spanStyle("id:cc-empty-empty-description >> text:Try another range")!;
   expect(emptyDescSpan.fontSize).toBe(14);
-  expect(emptyDescSpan.color).toBe("#505056ff");
+  expect(emptyDescSpan.color).toBe("#4c4c52ff");
   // Default empty card: localized title, no description node.
   expect(app.texts("id:cc-empty-default-empty-title")).toEqual(["No chart data"]);
   expect(app.shows("id:cc-empty-default-empty-description")).toBe(false);

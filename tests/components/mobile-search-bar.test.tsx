@@ -122,7 +122,7 @@ test("ToneMobileSearchBar renders the pill field, discovery panel and suggestion
   expect(recentHeading.fontSize).toBe(13);
   expect(recentHeading.fontWeight).toBe(500);
   expect(recentHeading.lineHeight).toBeCloseTo(19.5, 1);
-  expect(recentHeading.color).toBe("#505056ff");
+  expect(recentHeading.color).toBe("#4c4c52ff");
   expect(app.texts("id:msb-main-hot-heading")).toEqual(["Trending"]);
   expect(app.layout("id:msb-main-recent-clear")).toMatchObject({ x: 337, y: 81, width: 24, height: 24 });
   expect(app.viewStyle("id:msb-main-recent-clear")!.cornerRadii).toEqual([6, 6, 6, 6]);

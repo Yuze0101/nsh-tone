@@ -299,13 +299,13 @@ test("ToneNavigationMenu renders links, triggers, default-open zh panel, hover p
   expect(app.spanStyle("id:nm-panel-link-badge-0-0 >> text:v2 >> nth=0")).toMatchObject({
     fontSize: 12,
     fontWeight: 500,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   expect(
     app.spanStyle(
       "id:nm-panel-link-desc-0-0 >> text:Color, type and motion tokens >> nth=0"
     )
-  ).toMatchObject({ fontSize: 14, fontWeight: 400, color: "#505056ff", lineHeight: 22.75 });
+  ).toMatchObject({ fontSize: 14, fontWeight: 400, color: "#4c4c52ff", lineHeight: 22.75 });
   expect(app.layout("id:nm-panel-link-desc-0-1")).toBeNull();
   expect(app.layout("id:nm-panel-link-badge-0-1")).toBeNull();
 

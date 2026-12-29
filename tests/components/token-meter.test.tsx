@@ -278,11 +278,11 @@ test("token meter foundation: constants, copy, percent, compact counts, segments
   const countsStyle = rec(look.triggerCountsStyle);
   expect(countsStyle.fontSize).toBe(13);
   expect(countsStyle.lineHeight).toBe(19.5);
-  expect(countsStyle.color).toBe("#505056ff");
+  expect(countsStyle.color).toBe("#4c4c52ff");
   expect(countsStyle.fontVariant).toEqual(["tabular-nums"]);
   const costStyle = rec(look.triggerCostStyle);
   expect(costStyle.fontSize).toBe(13);
-  expect(costStyle.color).toBe("#64646bff");
+  expect(costStyle.color).toBe("#5e5e65ff");
   expect(costStyle.fontVariant).toEqual(["tabular-nums"]);
   expect(costStyle.borderLeftWidth).toBe(1);
   expect(costStyle.borderLeftColor).toBe("#e8e8ebff");
@@ -374,7 +374,7 @@ test("token meter foundation: constants, copy, percent, compact counts, segments
   const tLabel = rec(look.telemetryLabelStyle);
   expect(tLabel.fontSize).toBe(13);
   expect(tLabel.lineHeight).toBe(19.5);
-  expect(tLabel.color).toBe("#64646bff");
+  expect(tLabel.color).toBe("#5e5e65ff");
   expect(tLabel.textAlign).toBe("center");
   const tValue = rec(look.telemetryValueStyle);
   expect(tValue.fontSize).toBe(14);
@@ -391,8 +391,8 @@ test("token meter foundation: constants, copy, percent, compact counts, segments
   expect(look.barTrackToken).toBe(toneColor("tone-bg-muted"));
   expect(look.ink).toBe("#09090bff");
   expect(look.secondaryInk).toBe("#323236ff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("ToneTokenMeter renders triggers, opens a localized breakdown popover and exposes telemetry", async () => {
@@ -418,10 +418,10 @@ test("ToneTokenMeter renders triggers, opens a localized breakdown popover and e
   expect(pctSpan.fontWeight).toBe(600);
   expect(pctSpan.lineHeight).toBe(19.5);
   const countsSpan = app.spanStyle("id:tk-main-counts >> text:48.2k / 128k")!;
-  expect(countsSpan.color).toBe("#505056ff");
+  expect(countsSpan.color).toBe("#4c4c52ff");
   expect(countsSpan.fontSize).toBe(13);
   expect(countsSpan.lineHeight).toBe(19.5);
-  expect(app.spanStyle("id:tk-main-trigger-cost >> text:$0.140")!.color).toBe("#64646bff");
+  expect(app.spanStyle("id:tk-main-trigger-cost >> text:$0.140")!.color).toBe("#5e5e65ff");
   const mainAcc = app.accessibility("id:tk-main-trigger")!;
   expect(mainAcc.role).toBe("button");
   expect(mainAcc.label).toBe("38% 48.2k / 128k $0.140");
@@ -537,7 +537,7 @@ test("ToneTokenMeter renders triggers, opens a localized breakdown popover and e
   expect(app.texts("id:tk-main-stat-speed-label")).toEqual(["Speed"]);
   expect(app.texts("id:tk-main-stat-speed-value")).toEqual(["92 t/s"]);
   const cacheLabelSpan = app.spanStyle("id:tk-main-stat-cache-label >> text:Cache")!;
-  expect(cacheLabelSpan.color).toBe("#64646bff");
+  expect(cacheLabelSpan.color).toBe("#5e5e65ff");
   expect(cacheLabelSpan.fontSize).toBe(13);
   expect(cacheLabelSpan.lineHeight).toBe(19.5);
   const cacheValueSpan = app.spanStyle("id:tk-main-stat-cache-value >> text:78%")!;

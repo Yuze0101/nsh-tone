@@ -249,7 +249,7 @@ test("chat thread foundation: constants, copy, streaming/footer/feedback/scroll 
   const emptyText = rec(look.emptyTextStyle);
   expect(emptyText.fontSize).toBe(14);
   expect(emptyText.lineHeight).toBe(21);
-  expect(emptyText.color).toBe("#505056ff");
+  expect(emptyText.color).toBe("#4c4c52ff");
   expect(emptyText.textAlign).toBe("center");
   const systemRow = rec(look.systemRowStyle);
   expect(systemRow.flexDirection).toBe("row");
@@ -264,7 +264,7 @@ test("chat thread foundation: constants, copy, streaming/footer/feedback/scroll 
   const systemText = rec(look.systemTextStyle);
   expect(systemText.fontSize).toBe(13);
   expect(systemText.lineHeight).toBe(19.5);
-  expect(systemText.color).toBe("#505056ff");
+  expect(systemText.color).toBe("#4c4c52ff");
   const msgUser = rec(look.messageStyle("user"));
   expect(msgUser.width).toBe("100%");
   expect(msgUser.flexDirection).toBe("column");
@@ -286,7 +286,7 @@ test("chat thread foundation: constants, copy, streaming/footer/feedback/scroll 
   expect(ts.fontSize).toBe(13);
   expect(ts.lineHeight).toBe(19.5);
   expect(ts.fontVariant).toEqual(["tabular-nums"]);
-  expect(ts.color).toBe("#505056ff");
+  expect(ts.color).toBe("#4c4c52ff");
   const metaSlot = rec(look.metaSlotStyle);
   expect(metaSlot.width).toBe("100%");
   expect(metaSlot.gap).toBe(8);
@@ -398,7 +398,7 @@ test("chat thread foundation: constants, copy, streaming/footer/feedback/scroll 
   );
   expect(look.feedbackIconTint(true, "up", false)).toBe(toneColor("tone-success-ink"));
   expect(look.feedbackIconTint(true, "down", false)).toBe(toneColor("tone-danger-ink"));
-  expect(look.feedbackIconTint(false, "up", false)).toBe("#505056ff");
+  expect(look.feedbackIconTint(false, "up", false)).toBe("#4c4c52ff");
   expect(look.feedbackIconTint(false, "up", true)).toBe("#09090bff");
   expect(String(rec(look.feedbackFocusVisibleStyle).boxShadow)).toContain("0 0");
   const regen = rec(look.regenerateButtonStyle(false));
@@ -411,10 +411,10 @@ test("chat thread foundation: constants, copy, streaming/footer/feedback/scroll 
   expect(regen.backgroundColor).toBe(toneColor("transparent"));
   expect(regen.transitionProperty).toBe("background-color");
   expect(rec(look.regenerateButtonStyle(true)).backgroundColor).toBe("#09090b0a");
-  expect(rec(look.regenerateTextStyle(false)).color).toBe("#505056ff");
+  expect(rec(look.regenerateTextStyle(false)).color).toBe("#4c4c52ff");
   expect(rec(look.regenerateTextStyle(true)).color).toBe("#09090bff");
   expect(rec(look.regenerateTextStyle(false)).fontSize).toBe(13);
-  expect(look.regenerateIconTint(false)).toBe("#505056ff");
+  expect(look.regenerateIconTint(false)).toBe("#4c4c52ff");
   expect(look.regenerateIconTint(true)).toBe("#09090bff");
   expect(String(rec(look.regenerateFocusVisibleStyle).boxShadow)).toContain("0 0");
   const jumpWrap = rec(look.jumpWrapStyle);
@@ -454,7 +454,7 @@ test("chat thread foundation: constants, copy, streaming/footer/feedback/scroll 
   expect(jumpSpinner.flexShrink).toBe(0);
   expect(look.ink).toBe("#09090bff");
   expect(look.secondaryInk).toBe("#323236ff");
-  expect(look.mutedInk).toBe("#505056ff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
   expect(look.accentInk).toBe(toneColor("tone-accent-ink"));
 });
 
@@ -557,12 +557,12 @@ test("chat thread static: scrolled main thread geometry, system/user/assistant t
   expect(app.viewStyle("id:ct-main-feedback-up-m2")!.backgroundColor).toBeUndefined();
   expect(app.viewStyle("id:ct-main-regenerate-m2")!.cornerRadii).toEqual([10, 10, 10, 10]);
   expect(app.viewStyle("id:ct-main-branch-prev-m2")!.cornerRadii).toEqual([12, 12, 12, 12]);
-  expect(spa(app, "ct-main-system-text-sys")).toEqual(["#505056ff", 13, 400, 19.5]);
+  expect(spa(app, "ct-main-system-text-sys")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
   expect(spa(app, "ct-main-author-m1")).toEqual(["#323236ff", 13, 500, 19.5]);
-  expect(spa(app, "ct-main-ts-m1")).toEqual(["#505056ff", 13, 400, 19.5]);
+  expect(spa(app, "ct-main-ts-m1")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
   expect(spa(app, "ct-main-text-m1")).toEqual(["#09090bff", 15, 400, 22.5]);
   expect(spa(app, "ct-main-branch-label-m2")).toEqual(["#323236ff", 13, 500, 19.5]);
-  expect(spa(app, "ct-main-regenerate-label-m2")).toEqual(["#505056ff", 13, 400, 19.5]);
+  expect(spa(app, "ct-main-regenerate-label-m2")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
 
   // Streaming fixture: spinner + label + stop button on the last assistant turn, live region text.
   expect(app.texts("id:ct-stream-stop-label-s4")).toEqual(["Abort run"]);

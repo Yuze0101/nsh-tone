@@ -57,7 +57,7 @@ test("ToneHoverCard opens a rich profile card on hover, stays in the card and cl
   expect(name.color).toBe("#09090bff");
   const role = app.spanStyle("text:Design lead · Platform")!;
   expect(role.fontSize).toBe(12);
-  expect(role.color).toBe("#505056ff");
+  expect(role.color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Shapes the components teams build on. Ask about motion and type.")!.fontSize).toBe(13);
   expect(app.layout("id:hc-profile-body")!.height).toBeLessThanOrEqual(360);
 

@@ -94,11 +94,11 @@ test("ToneListGroup and ToneListCell render inset and plain groups, density rows
   expect(descStyle.fontSize).toBe(13);
   expect(descStyle.fontWeight).toBe(400);
   expect(descStyle.lineHeight).toBe(19.5);
-  expect(descStyle.color).toBe("#505056ff");
+  expect(descStyle.color).toBe("#4c4c52ff");
   const valueStyle = app.spanStyle("id:lc-profile-value >> text:Ada >> nth=0")!;
   expect(valueStyle.fontSize).toBe(14);
   expect(valueStyle.lineHeight).toBe(21);
-  expect(valueStyle.color).toBe("#505056ff");
+  expect(valueStyle.color).toBe("#4c4c52ff");
   const leading = app.viewStyle("id:lc-profile-leading")!;
   expect(leading.backgroundColor).toBe("#fafafaff");
   expect(leading.cornerRadii).toEqual([10, 10, 10, 10]);
@@ -106,12 +106,12 @@ test("ToneListGroup and ToneListCell render inset and plain groups, density rows
   expect(groupTitleStyle.fontSize).toBe(13);
   expect(groupTitleStyle.fontWeight).toBe(500);
   expect(groupTitleStyle.lineHeight).toBe(19.5);
-  expect(groupTitleStyle.color).toBe("#505056ff");
+  expect(groupTitleStyle.color).toBe("#4c4c52ff");
   const groupFooterStyle = app.spanStyle("id:lc-group-footer >> text:Managed by your workspace >> nth=0")!;
   expect(groupFooterStyle.fontSize).toBe(13);
   expect(groupFooterStyle.fontWeight).toBe(400);
   expect(groupFooterStyle.lineHeight).toBe(19.5);
-  expect(groupFooterStyle.color).toBe("#505056ff");
+  expect(groupFooterStyle.color).toBe("#4c4c52ff");
 
   // Action accessibility + trailing/chevron rules.
   const action = app.accessibility("id:lc-profile-action")!;

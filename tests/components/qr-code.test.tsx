@@ -475,7 +475,7 @@ test("ToneQrCode renders frames, captions, export, logos, accessibility and over
   expect(app.texts("id:qr-main-caption")[0]).toBe("Scan to open order");
   const capStyle = app.spanStyle("id:qr-main-caption >> text:Scan to open order >> nth=0")!;
   expect(capStyle.fontSize).toBe(13);
-  expect(capStyle.color).toBe("#505056ff");
+  expect(capStyle.color).toBe("#4c4c52ff");
   // JSX caption renders inside the caption slot.
   expect(app.shows("id:qr-aria-caption")).toBe(true);
   expect(app.texts("id:qr-caption-text")[0]).toBe("Custom caption");
@@ -567,7 +567,7 @@ test("ToneQrCode pins light paper by default and follows the dark scheme when in
   await app.press("id:qr-toggle-scheme");
   await app.waitUntil(() => app.viewStyle("id:qr-invert-frame")?.backgroundColor === "#ffffffff", { timeout: 1500 });
   expect(app.viewStyle("id:qr-main-frame")!.backgroundColor).toBe("#ffffffff");
-  expect(app.spanStyle("id:qr-main-caption >> text:Scan to open order >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:qr-main-caption >> text:Scan to open order >> nth=0")!.color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:qr-main-download >> text:Export SVG >> nth=0")!.color).toBe("#323236ff");
   // Export still works after scheme changes.
   await app.press("id:qr-main-download");

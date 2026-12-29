@@ -258,7 +258,7 @@ test("radial gauge foundation: clamping, thresholds, geometry, formatting, copy 
   const sublabelStyle = look.sublabelStyle();
   expect(sublabelStyle.marginTop).toBe(2);
   expect(sublabelStyle.fontWeight).toBe(400);
-  expect(sublabelStyle.color).toBe("#505056ff");
+  expect(sublabelStyle.color).toBe("#4c4c52ff");
   expect(look.trackColor()).toBe("#09090b0b");
 
   // Look: full ring without bounds — centered overlay, faint sublabel, 6pt label margin.
@@ -286,7 +286,7 @@ test("radial gauge foundation: clamping, thresholds, geometry, formatting, copy 
     justifyContent: "center",
   });
   expect(fullLook.labelStyle().marginTop).toBe(6);
-  expect(fullLook.sublabelStyle().color).toBe("#64646bff");
+  expect(fullLook.sublabelStyle().color).toBe("#5e5e65ff");
 
   // Look: semi without bounds lowers the overlay to 4pt and uses compact height.
   const noBoundsLook = radialGaugeLook({
@@ -535,7 +535,7 @@ test("drawRadialGauge paints full and semi arcs, scaling, bounds and skips zero 
     expect(calls[7][3]).toBe("round");
     expect(calls[8][1]).toBe("0");
     expect(calls[8][4]).toBe("400 12px system-ui");
-    expect(calls[8][5]).toBe("#64646bff");
+    expect(calls[8][5]).toBe("#5e5e65ff");
     expect(calls[9][1]).toBe("100");
   }
 });
@@ -569,7 +569,7 @@ test("ToneRadialGauge renders semi/full gauges, overlays, labels, bounds, aria a
   expect(app.spanStyle("id:rg-semi-label >> text:Cluster CPU")!.fontSize).toBe(13);
   expect(app.spanStyle("id:rg-semi-label >> text:Cluster CPU")!.fontWeight).toBe(500);
   expect(app.spanStyle("id:rg-semi-label >> text:Cluster CPU")!.color).toBe("#323236ff");
-  expect(app.spanStyle("id:rg-semi-sublabel >> text:target 70")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:rg-semi-sublabel >> text:target 70")!.color).toBe("#4c4c52ff");
 
   // Accessibility: progressbar with label and min/max/now value.
   const semiAcc = app.accessibility("id:rg-semi")!;

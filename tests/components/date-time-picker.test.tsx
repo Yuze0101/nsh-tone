@@ -393,7 +393,7 @@ test("ToneDateTimePicker desktop trigger, popover layout, wheels, presets, Done 
   expect(app.layout("id:dtp-main-clear")).not.toBeNull();
   // Empty placeholder is faint; no clear without a date.
   expect(app.texts("id:dtp-empty-value")).toEqual(["Select date & time"]);
-  expect(app.spanStyle("id:dtp-empty-value >> text:Select date & time")!.color).toBe("#64646bff");
+  expect(app.spanStyle("id:dtp-empty-value >> text:Select date & time")!.color).toBe("#5e5e65ff");
   expect(app.layout("id:dtp-empty-clear")).toBeNull();
   // Sizes and disabled state.
   expect(b(app.layout("id:dtp-sm-trigger"))![3]).toBe(32);
@@ -469,7 +469,7 @@ test("ToneDateTimePicker desktop trigger, popover layout, wheels, presets, Done 
   expect(app.layout("id:dtp-main-col-minute-opt-1")).toBeNull();
   // Footer readout, Now and Done.
   expect(app.texts("id:dtp-main-display")).toEqual(["14:30"]);
-  expect(app.spanStyle("id:dtp-main-display >> text:14:30")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:dtp-main-display >> text:14:30")!.color).toBe("#4c4c52ff");
   expect(app.accessibility("id:dtp-main-now")!.label).toBe("Now");
   expect(app.accessibility("id:dtp-main-done")!.label).toBe("Done");
 

@@ -26,7 +26,7 @@ test("ToneMark variants, sizes, accessibility and surface/mono tokens", async ()
 test("ToneSealDot tones, sizes, pulse, ring and status label", async () => {
   const app = await open("./entries/mark.tsx", { colorScheme: "light", width: 900, height: 500 });
   const light: Record<string, string> = {
-    neutral: "#505056ff",
+    neutral: "#4c4c52ff",
     accent: "#09090bff",
     info: "#2563a8ff",
     success: "#1a7e64ff",

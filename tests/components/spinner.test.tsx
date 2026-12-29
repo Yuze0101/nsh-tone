@@ -21,7 +21,7 @@ test("ToneSpinner renders sized rings, tones, labels and label layouts", async (
   expect(app.spanStyle("text:Small").fontSize).toBe(12);
   expect(app.spanStyle("text:Loading… >> nth=0").fontSize).toBe(13);
   expect(app.spanStyle("text:Large").fontSize).toBe(15);
-  expect(app.spanStyle("text:Loading… >> nth=0").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Loading… >> nth=0").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Loading… >> nth=0").fontWeight).toBe(500);
 
   // Label end (right) vs bottom (below).
@@ -48,13 +48,13 @@ test("ToneSpinner renders sized rings, tones, labels and label layouts", async (
   expect(app.viewStyle("id:spin-success-ring")!.borderColors).toContain("#156f57ff");
   expect(app.viewStyle("id:spin-danger-ring")!.borderColors).toContain("#bf2328ff");
   expect(app.viewStyle("id:spin-ai-ring")!.borderColors).toContain("#524ec2ff");
-  expect(app.viewStyle("id:spin-muted-ring")!.borderColors).toContain("#505056ff");
+  expect(app.viewStyle("id:spin-muted-ring")!.borderColors).toContain("#4c4c52ff");
 });
 
 test("ToneSpinner recolours rings and labels when the scheme toggles", async () => {
   const app = await open("./entries/spinner.tsx", { colorScheme: "light", width: 900, height: 600, platform: "linux" });
   expect(app.viewStyle("id:spin-labeled-ring")!.borderColors).toContain("#09090bff");
-  expect(app.spanStyle("text:Loading… >> nth=0").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Loading… >> nth=0").color).toBe("#4c4c52ff");
   await app.press("id:toggle-scheme");
   await app.waitUntil(() => app.spanStyle("text:Loading… >> nth=0").color === "#b4b4baff", { timeout: 3000 });
   expect(app.viewStyle("id:spin-labeled-ring")!.borderColors).toContain("#fafafaff");

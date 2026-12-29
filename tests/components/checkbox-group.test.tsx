@@ -65,10 +65,10 @@ test("ToneCheckboxGroup light structure, accessibility, typography and tokens", 
   const desc = app.spanStyle("text:Changes to shared docs");
   expect(desc.fontSize).toBe(14);
   expect(desc.fontWeight).toBe(400);
-  expect(desc.color).toBe("#505056ff");
+  expect(desc.color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Offline cache").fontWeight).toBe(500);
   expect(app.spanStyle("text:128 MB").fontSize).toBe(13);
-  expect(app.spanStyle("text:128 MB").color).toBe("#505056ff");
+  expect(app.spanStyle("text:128 MB").color).toBe("#4c4c52ff");
 
   // Card tiles: selected accent-border + selected fill; idle surface + border; disabled 45%.
   const sel = app.viewStyle("id:cg-c-offline")!;

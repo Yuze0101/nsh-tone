@@ -17,7 +17,7 @@ test("ToneTextarea well, counter states, sizes, error and ghost in light", async
   // Counter colours: danger at limit, warning near, muted under.
   expect(app.spanStyle("text:10 / 10").color).toBe("#bf2328ff");
   expect(app.spanStyle("text:9 / 10").color).toBe("#8a4f00ff");
-  expect(app.spanStyle("text:3 / 10").color).toBe("#505056ff");
+  expect(app.spanStyle("text:3 / 10").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:10 / 10").fontWeight).toBe(500);
   // Minimum heights sm/md/lg = 68/84/108.
   for (const [id, h] of [["ta-sm", 68], ["ta-md", 84], ["ta-lg", 108]] as const) {

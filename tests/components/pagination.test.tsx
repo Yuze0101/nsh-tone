@@ -57,7 +57,7 @@ test("TonePagination renders the Tone bar with rows, page size, ellipses and pag
   expect(first.height).toBe(32);
   expect(app.viewStyle("id:pg-main-first")!.cornerRadii).toEqual([9999, 9999, 9999, 9999]);
   expect(app.spanStyle("id:pg-main-first >> text:«")!.color).toBe("#323236ff");
-  expect(app.spanStyle("id:pg-main-ellipsis-right >> text:…")!.color).toBe("#64646bff");
+  expect(app.spanStyle("id:pg-main-ellipsis-right >> text:…")!.color).toBe("#5e5e65ff");
   const ellipsis = app.layout("id:pg-main-ellipsis-right")!;
   expect(ellipsis.width).toBe(28);
   expect(ellipsis.height).toBe(32);

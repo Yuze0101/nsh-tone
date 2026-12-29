@@ -108,7 +108,7 @@ test("ToneApprovalCard renders risk edges, headers, scope, parameters, session a
   const descSpan = app.spanStyle("id:ac-main-param-command-description >> text:Migration command >> nth=0")!;
   expect(descSpan.fontSize).toBe(13);
   expect(descSpan.fontWeight).toBe(400);
-  expect(descSpan.color).toBe("#505056ff");
+  expect(descSpan.color).toBe("#4c4c52ff");
   const valueSpan = app.spanStyle("id:ac-main-param-timeout-value >> text:30s >> nth=0")!;
   expect(valueSpan.fontSize).toBe(13);
   expect(valueSpan.fontWeight).toBe(500);

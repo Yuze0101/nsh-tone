@@ -12,7 +12,7 @@ test("ToneCard renders raised, outline, subtle and ghost surfaces with header an
   expect(app.spanStyle("text:Design tokens").color).toBe("#09090bff");
   expect(app.spanStyle("text:Design tokens").fontSize).toBe(15);
   expect(app.spanStyle("text:Design tokens").fontWeight).toBe(600);
-  expect(app.spanStyle("text:362 classified tokens").color).toBe("#505056ff");
+  expect(app.spanStyle("text:362 classified tokens").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:362 classified tokens").fontSize).toBe(13);
   expect(app.layout("id:card-raised-icon")!.width).toBe(36);
   expect(app.layout("id:card-raised-icon")!.height).toBe(36);
@@ -72,7 +72,7 @@ test("ToneCard recolours surfaces and text when the scheme toggles", async () =>
   const app = await open("./entries/card.tsx", { colorScheme: "light", width: 800, height: 800, platform: "linux" });
   expect(app.viewStyle("id:card-raised")!.backgroundColor).toBe("#ffffffff");
   expect(app.spanStyle("text:Design tokens").color).toBe("#09090bff");
-  expect(app.spanStyle("text:362 classified tokens").color).toBe("#505056ff");
+  expect(app.spanStyle("text:362 classified tokens").color).toBe("#4c4c52ff");
   await app.press("id:toggle-scheme");
   await app.waitUntil(() => app.viewStyle("id:card-raised")!.backgroundColor === "#171719ff", { timeout: 3000 });
   expect(app.spanStyle("text:Design tokens").color).toBe("#fafafaff");

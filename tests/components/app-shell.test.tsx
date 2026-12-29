@@ -171,11 +171,11 @@ test("ToneAppShell desktop: sidebar, header, main well, inspector open and close
   expect(mainText.y - main.y).toBeGreaterThanOrEqual(24);
 
   // Light tokens.
-  expect(app.viewStyle("id:as-desk")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:as-desk")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.viewStyle("id:as-desk-sidebar")!.backgroundColor).toBe("#ffffffff");
   expect(app.viewStyle("id:as-desk-sidebar")!.borderColors).toContain("#09090b11");
   expect(app.viewStyle("id:as-desk-inspector")!.backgroundColor).toBe("#ffffffff");
-  expect(app.viewStyle("id:as-desk-header")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:as-desk-header")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.spanStyle("text:Main content").color).toBe("#09090bff");
 
   // Inspector header title and close button closes (width 0).
@@ -267,7 +267,7 @@ test("ToneAppShell follows dark scheme", async () => {
   expect(app.spanStyle("text:Main content").color).toBe("#fafafaff");
   expect(app.viewStyle("id:as-desk-header")!.borderColors).toContain("#ffffff0f");
   await app.press("id:as-scheme");
-  await app.waitUntil(() => app.viewStyle("id:as-desk")!.backgroundColor === "#ffffffff", { timeout: 3000 });
+  await app.waitUntil(() => app.viewStyle("id:as-desk")!.backgroundColor === "#f4f4f5ff", { timeout: 3000 });
   expect(app.viewStyle("id:as-desk-sidebar")!.backgroundColor).toBe("#ffffffff");
   expect(app.spanStyle("text:Main content").color).toBe("#09090bff");
 });

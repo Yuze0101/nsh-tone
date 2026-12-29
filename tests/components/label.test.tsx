@@ -12,7 +12,7 @@ test("ToneLabel renders sizes, tones, states and required/optional marks", async
   expect(app.accessibility("label:Email required")).not.toBeNull();
 
   // Optional note (default and custom text) and required precedence.
-  expect(app.spanStyle("text:Optional").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Optional").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Optional").fontWeight).toBe(400);
   expect(app.accessibility("label:Website Optional")).not.toBeNull();
   expect(app.shows("text:可选")).toBe(true);
@@ -21,7 +21,7 @@ test("ToneLabel renders sizes, tones, states and required/optional marks", async
   expect(app.shows("id:label-optional-required-required")).toBe(true);
 
   // Tones and states.
-  expect(app.spanStyle("text:Hint").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Hint").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:API key").color).toBe("#bf2328ff");
   expect(app.spanStyle("text:API key").fontWeight).toBe(500);
   expect(app.spanStyle("text:Locked >> nth=0").color).toBe("#a1a1aaff");
@@ -44,7 +44,7 @@ test("ToneLabel renders sizes, tones, states and required/optional marks", async
 test("ToneLabel recolours ink, marks and optional note when the scheme toggles", async () => {
   const app = await open("./entries/label.tsx", { colorScheme: "light", width: 800, height: 700, platform: "linux" });
   expect(app.spanStyle("text:Email >> nth=0").color).toBe("#09090bff");
-  expect(app.spanStyle("text:Hint").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Hint").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:API key").color).toBe("#bf2328ff");
   expect(app.spanStyle("text:* >> nth=0").color).toBe("#ce2d32ff");
   await app.press("id:toggle-scheme");

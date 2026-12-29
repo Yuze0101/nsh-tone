@@ -90,15 +90,15 @@ test("ToneTimeline renders list semantics, connectors, tone nodes, typography an
   expect(timeStyle.fontSize).toBe(13);
   expect(timeStyle.fontWeight).toBe(400);
   expect(timeStyle.lineHeight).toBeCloseTo(19.5, 1);
-  expect(timeStyle.color).toBe("#505056ff");
+  expect(timeStyle.color).toBe("#4c4c52ff");
   const detailStyle = app.spanStyle("id:tl-main-item-sync-detail >> text:7d3c9b4 · cn-northwest-1 >> nth=0")!;
   expect(detailStyle.fontSize).toBe(14);
   expect(detailStyle.lineHeight).toBeCloseTo(22.68, 1);
-  expect(detailStyle.color).toBe("#505056ff");
+  expect(detailStyle.color).toBe("#4c4c52ff");
   const metaStyle = app.spanStyle("id:tl-main-item-sync-meta-text >> text:Deployed by release-bot >> nth=0")!;
   expect(metaStyle.fontSize).toBe(13);
   expect(metaStyle.lineHeight).toBeCloseTo(19.5, 1);
-  expect(metaStyle.color).toBe("#505056ff");
+  expect(metaStyle.color).toBe("#4c4c52ff");
   expect(app.texts("id:tl-main-item-sync")).toEqual([
     "ToneNote sync 3.4.2 livev3.4.2Today 09:147d3c9b4 · cn-northwest-1Deployed by release-bot",
   ]);
@@ -125,7 +125,7 @@ test("ToneTimeline renders list semantics, connectors, tone nodes, typography an
   expect(app.layout("id:tl-main-item-neutral-node-ring")).toMatchObject({ x: 28, y: 293, width: 8, height: 8 });
   const ring = app.viewStyle("id:tl-main-item-neutral-node-ring")!;
   expect(ring.cornerRadii).toEqual([9999, 9999, 9999, 9999]);
-  expect(ring.borderColors![0]).toBe("#505056ff");
+  expect(ring.borderColors![0]).toBe("#4c4c52ff");
   expect(app.shows("id:tl-main-item-neutral-node-ring")).toBe(true);
   expect(app.shows("id:tl-main-item-empty-node-ring")).toBe(true);
   expect(app.layout("id:tl-main-item-empty-node-ring")).toMatchObject({ x: 28, y: 552, width: 8, height: 8 });

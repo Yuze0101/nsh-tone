@@ -107,7 +107,7 @@ test("ToneInfiniteScroll renders idle, loading, end and custom labels with expec
   expect(endText.fontSize).toBe(13);
   expect(endText.fontWeight).toBe(400);
   expect(endText.lineHeight).toBeCloseTo(21.06, 1);
-  expect(endText.color).toBe("#505056ff");
+  expect(endText.color).toBe("#4c4c52ff");
   const endAcc = app.accessibility("id:is-zh-end")!;
   expect(endAcc.role).toBe("status");
   expect(endAcc.name).toBe("已经到底了");
@@ -124,7 +124,7 @@ test("ToneInfiniteScroll renders idle, loading, end and custom labels with expec
   const loadingText = app.spanStyle("id:is-custom-loading-text >> text:Fetching more… >> nth=0")!;
   expect(loadingText.fontSize).toBe(13);
   expect(loadingText.fontWeight).toBe(400);
-  expect(loadingText.color).toBe("#505056ff");
+  expect(loadingText.color).toBe("#4c4c52ff");
 });
 
 test("ToneInfiniteScroll auto-loads on proximity, latches errors, retries and reaches the end", async () => {
@@ -217,7 +217,7 @@ test("ToneInfiniteScroll auto-loads on proximity, latches errors, retries and re
   expect(app.texts("id:is-main-end-text")).toEqual(["No more items"]);
   expect(app.layout("id:is-main-end")).toMatchObject({ width: 260, height: 21 });
   expect(app.layout("id:is-main-end-text")).toMatchObject({ width: 93, height: 21 });
-  expect(app.spanStyle("id:is-main-end-text >> text:No more items >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:is-main-end-text >> text:No more items >> nth=0")!.color).toBe("#4c4c52ff");
   await app.scroll("id:is-main-scroll", 2000);
   await app.wait(250);
   expect(app.layout("id:is-main-end")!.clipped).toBe(false);

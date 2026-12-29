@@ -14,7 +14,7 @@ test("ToneToc renders desktop outline, depth indents, indicator and scrollspy ju
   expect(title.fontSize).toBe(13);
   expect(title.fontWeight).toBe(500);
   expect(title.lineHeight).toBe(18);
-  expect(title.color).toBe("#505056ff");
+  expect(title.color).toBe("#4c4c52ff");
 
   const overview = app.accessibility("id:toc-basic-item-overview")!;
   expect(overview.role).toBe("link");
@@ -63,7 +63,7 @@ test("ToneToc renders desktop outline, depth indents, indicator and scrollspy ju
   const badgeText = app.spanStyle("id:toc-basic-item-limits-badge-text >> text:v2 >> nth=0")!;
   expect(badgeText.fontSize).toBe(12);
   expect(badgeText.fontWeight).toBe(500);
-  expect(badgeText.color).toBe("#505056ff");
+  expect(badgeText.color).toBe("#4c4c52ff");
   expect(app.texts("id:toc-basic-status")).toEqual(["y 0 · active overview · none · none"]);
 
   // Hover fills the inactive row with hover paper and lifts its label to ink.
@@ -185,7 +185,7 @@ test("ToneToc mobile trigger opens the sheet with a 44pt touch list and updates 
   const triggerTitle = app.spanStyle("id:toc-mobile-trigger-title >> text:On this page >> nth=0")!;
   expect(triggerTitle.fontSize).toBe(13);
   expect(triggerTitle.fontWeight).toBe(500);
-  expect(triggerTitle.color).toBe("#505056ff");
+  expect(triggerTitle.color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:toc-mobile-trigger-separator >> text:/ >> nth=0")!.color).toBe("#d4d4d8ff");
   const triggerActive = app.spanStyle("id:toc-mobile-trigger-active >> text:Overview >> nth=0")!;
   expect(triggerActive.fontSize).toBe(13);
@@ -288,7 +288,7 @@ test("ToneToc supports Chinese desktop copy and dark tokens", async () => {
   await app.press("id:toggle-scheme");
   await app.waitUntil(() => app.viewStyle("id:toc-basic-indicator")?.backgroundColor === "#09090b0f", { timeout: 2000 });
   expect(app.spanStyle("id:toc-basic-item-overview-label >> text:Overview >> nth=0")!.color).toBe("#09090bff");
-  expect(app.spanStyle("id:toc-basic-title >> text:On this page >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:toc-basic-title >> text:On this page >> nth=0")!.color).toBe("#4c4c52ff");
   expect(app.viewStyle("id:toc-basic-item-limits-badge")!.backgroundColor).toBe("#fafafaff");
 });
 

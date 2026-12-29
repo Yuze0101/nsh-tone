@@ -381,7 +381,7 @@ test("pull-refresh static light: frame, indicator, refresh buttons, room and a11
   expect(b(app.layout("id:pr-main-indicator-label"))).toEqual([147, 262, 108, 16]);
   expect(app.texts("id:pr-main-indicator")).toEqual(["Pull to refresh"]);
   const indLabel = app.spanStyle("id:pr-main-indicator-label >> text:Pull to refresh");
-  expect(indLabel.color).toBe("#505056ff");
+  expect(indLabel.color).toBe("#4c4c52ff");
   expect(indLabel.fontSize).toBe(13);
   expect(indLabel.fontWeight).toBe(500);
   // Fallback refresh button without showRefreshButton: collapsed 1×1 corner at the frame's top start, opacity 0, exposed as a button.

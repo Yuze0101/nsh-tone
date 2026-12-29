@@ -163,7 +163,7 @@ test("glass foundation: constants, clarity optics, radii, roles, glint helpers a
   // Surface styles (pure, light).
   const barSurface = resolveGlassSurfaceStyle({ tier: "bar", media: false, dark: false, backdropSupported: true });
   expect(barSurface).toEqual({
-    backgroundColor: "#ffffffff",
+    backgroundColor: "#f4f4f5ff",
     borderColor: toneColor("tone-rail"),
     boxShadow: toneFinishes().glass.barShadow,
   });
@@ -248,7 +248,7 @@ test("glass foundation: constants, clarity optics, radii, roles, glint helpers a
   const barLook = glassLook({ tier: "bar", rounded: "none" });
   const barRoot = rec(barLook.rootStyle(false));
   expect(barRoot.borderRadius).toBeUndefined();
-  expect(barRoot.backgroundColor).toBe("#ffffffff");
+  expect(barRoot.backgroundColor).toBe("#f4f4f5ff");
   expect(barRoot.borderColor).toBe("#09090b11");
   expect(barRoot.boxShadow).toBeTruthy();
   let callable = false;
@@ -337,7 +337,7 @@ test("glass static: bar, floating, radius ladder, media clarity, host roles and 
 
   // Light tokens: bar solid paper + rail edge + hairline; floating popover paper + border + popover shadow.
   const barStyle = app.viewStyle("id:gl-bar")!;
-  expect(barStyle.backgroundColor).toBe("#ffffffff");
+  expect(barStyle.backgroundColor).toBe("#f4f4f5ff");
   expect(barStyle.borderColors).toEqual(["#09090b11", "#09090b11", "#09090b11", "#09090b11"]);
   expect(barStyle.cornerRadii).toBeUndefined();
   expect(barStyle.boxShadow).toEqual([{ x: 0, y: 1, blur: 0, spread: 0, color: "#09090b0a", inset: false }]);

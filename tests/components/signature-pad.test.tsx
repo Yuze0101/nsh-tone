@@ -486,7 +486,7 @@ test("ToneSignaturePad renders the field surface, stage, baseline, guide, footer
   expect(placeholder.x + placeholder.width / 2).toBeCloseTo(canvas.x + canvas.width / 2, 0);
   expect(placeholder.y).toBeLessThan(canvas.y + canvas.height / 2);
   expect(span(app, "id:sp-main-placeholder", "Sign here").fontSize).toBe(14);
-  expect(span(app, "id:sp-main-placeholder", "Sign here").color).toBe("#64646bff");
+  expect(span(app, "id:sp-main-placeholder", "Sign here").color).toBe("#5e5e65ff");
   expect(app.texts("id:sp-compact-placeholder")[0]).toBe("Compact sign");
   expect(app.texts("id:sp-zh-placeholder")[0]).toBe("在此手写签名");
   expect(app.texts("id:sp-nobase-placeholder")[0]).toBe("Sign on paper");
@@ -494,7 +494,7 @@ test("ToneSignaturePad renders the field surface, stage, baseline, guide, footer
   // Footer: hint before the first stroke, 12pt muted; action buttons 28pt on desktop pointer.
   expect(app.texts("id:sp-main-hint")[0]).toBe("Mouse, touch & stylus");
   expect(span(app, "id:sp-main-hint", "Mouse, touch & stylus").fontSize).toBe(12);
-  expect(span(app, "id:sp-main-hint", "Mouse, touch & stylus").color).toBe("#505056ff");
+  expect(span(app, "id:sp-main-hint", "Mouse, touch & stylus").color).toBe("#4c4c52ff");
   expect(app.layout("id:sp-main-status-icon")).toBeNull();
   expect(app.layout("id:sp-main-status-text")).toBeNull();
   const undo = app.layout("id:sp-main-undo")!;

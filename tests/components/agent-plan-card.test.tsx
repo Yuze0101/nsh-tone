@@ -200,7 +200,7 @@ test("agent plan card foundation: constants, copy, progress, labels and look sty
   expect(iconWrap.alignItems).toBe("center");
   expect(iconWrap.justifyContent).toBe("center");
   expect(iconWrap.flexShrink).toBe(0);
-  expect(look.layersIconTint).toBe("#505056ff");
+  expect(look.layersIconTint).toBe("#4c4c52ff");
   const title = rec(look.titleStyle);
   expect(title.fontSize).toBe(14);
   expect(title.lineHeight).toBe(21);
@@ -215,7 +215,7 @@ test("agent plan card foundation: constants, copy, progress, labels and look sty
   expect(count.fontFamily).toContain("ui-monospace");
   expect(count.fontSize).toBe(13);
   expect(count.lineHeight).toBe(19.5);
-  expect(count.color).toBe("#505056ff");
+  expect(count.color).toBe("#4c4c52ff");
   expect(count.fontVariant).toEqual(["tabular-nums"]);
   expect(count.flexShrink).toBe(0);
   const track = rec(look.trackStyle);
@@ -311,21 +311,21 @@ test("agent plan card foundation: constants, copy, progress, labels and look sty
   expect(stepTitlePending.transitionProperty).toBe("color");
   expect(rec(look.stepTitleStyle("in_progress")).textDecorationLine).toBe("none");
   const stepTitleDone = rec(look.stepTitleStyle("done"));
-  expect(stepTitleDone.color).toBe("#64646bff");
+  expect(stepTitleDone.color).toBe("#5e5e65ff");
   expect(stepTitleDone.textDecorationLine).toBe("line-through");
   const stepTitleSkipped = rec(look.stepTitleStyle("skipped"));
-  expect(stepTitleSkipped.color).toBe("#64646bff");
+  expect(stepTitleSkipped.color).toBe("#5e5e65ff");
   expect(stepTitleSkipped.textDecorationLine).toBe("line-through");
   const runningLabel = rec(look.runningLabelStyle);
   expect(runningLabel.fontSize).toBe(13);
   expect(runningLabel.lineHeight).toBe(19.5);
   expect(runningLabel.fontWeight).toBe(500);
-  expect(runningLabel.color).toBe("#505056ff");
+  expect(runningLabel.color).toBe("#4c4c52ff");
   const detail = rec(look.stepDetailStyle);
   expect(detail.fontSize).toBe(14);
   expect(detail.lineHeight).toBe(21);
   expect(detail.marginTop).toBe(2);
-  expect(detail.color).toBe("#505056ff");
+  expect(detail.color).toBe("#4c4c52ff");
 
   const removeIdle = rec(look.removeButtonStyle(false, false));
   expect(removeIdle.alignItems).toBe("center");
@@ -344,7 +344,7 @@ test("agent plan card foundation: constants, copy, progress, labels and look sty
   const removeFocus = rec(look.removeButtonFocusVisibleStyle);
   expect(String(removeFocus.boxShadow)).toContain("0 0");
   expect(removeFocus.opacity).toBe(1);
-  expect(look.removeIconTint(false)).toBe("#64646bff");
+  expect(look.removeIconTint(false)).toBe("#5e5e65ff");
   expect(look.removeIconTint(true)).toBe("#09090bff");
 
   const addRow = rec(look.addRowStyle);
@@ -361,8 +361,8 @@ test("agent plan card foundation: constants, copy, progress, labels and look sty
   expect(addInput.flexShrink).toBe(1);
   expect(addInput.minWidth).toBe(0);
   expect(look.ink).toBe("#09090bff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("agent plan card static: header progress, status rows, default/zh titles and empty plan", async () => {
@@ -469,14 +469,14 @@ test("agent plan card static: header progress, status rows, default/zh titles an
     lineThrough: false,
   });
   expect(sp(app, "ap-main-progress")).toEqual({
-    color: "#505056ff",
+    color: "#4c4c52ff",
     fontSize: 13,
     fontWeight: 400,
     lineHeight: 19.5,
     lineThrough: false,
   });
   expect(sp(app, "ap-main-step-1-title")).toEqual({
-    color: "#64646bff",
+    color: "#5e5e65ff",
     fontSize: 14,
     fontWeight: 500,
     lineHeight: 21,
@@ -497,21 +497,21 @@ test("agent plan card static: header progress, status rows, default/zh titles an
     lineThrough: false,
   });
   expect(sp(app, "ap-main-step-4-title")).toEqual({
-    color: "#64646bff",
+    color: "#5e5e65ff",
     fontSize: 14,
     fontWeight: 500,
     lineHeight: 21,
     lineThrough: true,
   });
   expect(sp(app, "ap-main-step-2-running")).toEqual({
-    color: "#505056ff",
+    color: "#4c4c52ff",
     fontSize: 13,
     fontWeight: 500,
     lineHeight: 19.5,
     lineThrough: false,
   });
   expect(sp(app, "ap-main-step-2-detail")).toEqual({
-    color: "#505056ff",
+    color: "#4c4c52ff",
     fontSize: 14,
     fontWeight: 400,
     lineHeight: 21,
@@ -605,7 +605,7 @@ test("agent plan card interactions: toggle callback, hover reveal, add via Enter
   await app.waitUntil(() => app.texts("id:ap-edit-log")[0] === "e1:done | e2:done", { timeout: 2000 });
   expect(app.texts("id:ap-edit-progress")).toEqual(["2 / 2"]);
   expect(sp(app, "ap-edit-step-e2-title")).toEqual({
-    color: "#64646bff",
+    color: "#5e5e65ff",
     fontSize: 14,
     fontWeight: 500,
     lineHeight: 21,

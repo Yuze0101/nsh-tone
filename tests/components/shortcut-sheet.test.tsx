@@ -236,7 +236,7 @@ test("ToneShortcutSheet renders the 448pt dialog, grouped keycap rows, filtering
   expect(app.spanStyle("id:ss-sheet-group-0-heading >> text:Navigation >> nth=0")).toMatchObject({
     fontSize: 13,
     fontWeight: 600,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   expect(app.layout("id:ss-sheet-group-0")).toMatchObject({ width: 402, height: 107 });
   const rowsStyle = app.viewStyle("id:ss-sheet-rows-0")!;
@@ -260,7 +260,7 @@ test("ToneShortcutSheet renders the 448pt dialog, grouped keycap rows, filtering
   expect(app.shows("id:ss-sheet-token-go-components-1")).toBe(false);
   expect(app.spanStyle("id:ss-sheet-then-go-components-1 >> text:then >> nth=0")).toMatchObject({
     fontSize: 13,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   // Disabled binding is hidden; extras default to General; system toggle appended last.
   expect(app.shows("id:ss-sheet-row-disabled-one")).toBe(false);
@@ -300,7 +300,7 @@ test("ToneShortcutSheet renders the 448pt dialog, grouped keycap rows, filtering
   expect(app.texts("id:ss-sheet-empty")).toEqual(["No matching shortcuts"]);
   expect(app.spanStyle("id:ss-sheet-empty >> text:No matching shortcuts >> nth=0")).toMatchObject({
     fontSize: 13,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   expect(app.layout("id:ss-sheet-empty")!.height).toBeGreaterThan(40);
   // Clear restores the groups; Escape closes through the provider state.
@@ -407,7 +407,7 @@ test("ToneShortcutSheet zh copy, custom options, isMac tokens, standalone mode a
   expect(app.texts("id:ss-sheet-tokens-go-components")).toEqual(["G后C"]);
   expect(app.spanStyle("id:ss-sheet-then-go-components-1 >> text:后 >> nth=0")).toMatchObject({
     fontSize: 13,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   expect(app.texts("id:ss-sheet-rows-4")).toEqual(["Show helpShift?"]);
   expect(app.texts("id:ss-sheet-rows-5")).toEqual(["Inline editCtrlE"]);

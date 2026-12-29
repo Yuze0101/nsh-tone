@@ -385,7 +385,7 @@ test("ToneTour renders the spotlight, glass card, dots, buttons and placement st
   expect(app.spanStyle("id:tour-main-counter >> text:1 / 4 >> nth=0")).toMatchObject({
     fontSize: 12,
     fontWeight: 500,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   expect(
     app.spanStyle("id:tour-main-title >> text:Welcome to the tour >> nth=0")

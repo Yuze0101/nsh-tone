@@ -22,7 +22,7 @@ test("ToneInput well, sizes, icons, label/description/error in light", async () 
     expect(app.layout(`id:${id}`)!.height).toBe(h);
   }
   expect(app.spanStyle("text:Display name").fontSize).toBe(13);
-  expect(app.spanStyle("text:Shown on your profile").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Shown on your profile").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Enter a valid email").color).toBe("#bf2328ff");
 });
 

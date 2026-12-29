@@ -27,7 +27,7 @@ test("ToneCodeBlock styles the surface, header, line numbers and syntax tokens",
   expect(app.texts("id:cb-main-lineno-11")[0]).toBe("12");
   const lineno = app.spanStyle("id:cb-main-line-0 >> text:1")!;
   expect(lineno.fontSize).toBe(12);
-  expect(lineno.color).toBe("#64646bff");
+  expect(lineno.color).toBe("#5e5e65ff");
   // Code line text reconstructs the source exactly.
   expect(app.texts("id:cb-main-code-0").join("")).toBe('import { useState } from "react";');
   expect(app.texts("id:cb-main-code-6").join("")).toBe('    <View className="card" onPress={() => setCount(count + 1)}>');
@@ -38,9 +38,9 @@ test("ToneCodeBlock styles the surface, header, line numbers and syntax tokens",
   expect(app.spanStyle("id:cb-colors-code-2 >> text:return")!.color).toBe("#524ec2ff");
   expect(app.spanStyle("id:cb-colors-code-2 >> text:hi")!.color).toBe("#156f57ff");
   // Punctuation muted.
-  expect(app.spanStyle("id:cb-colors-code-0 >> text:;")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:cb-colors-code-0 >> text:;")!.color).toBe("#4c4c52ff");
   // Comment token style on line 2 of the main tab.
-  expect(app.spanStyle("id:cb-main-code-2 >> text:Primary")!.color).toBe("#64646bff");
+  expect(app.spanStyle("id:cb-main-code-2 >> text:Primary")!.color).toBe("#5e5e65ff");
   // Hiasty line: accent-soft fill and accent left border on line 4.
   const highlighted = app.viewStyle("id:cb-main-line-3")!;
   expect(highlighted.backgroundColor).toBe("#f4f4f5ff");

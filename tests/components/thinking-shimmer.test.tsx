@@ -40,12 +40,12 @@ test("ToneThinkingShimmer renders the inline status label, elapsed time and inva
   expect(labelSpan.fontSize).toBe(14);
   expect(labelSpan.fontWeight).toBe(500);
   expect(labelSpan.lineHeight).toBe(21);
-  expect(labelSpan.color).toBe("#505056ff");
+  expect(labelSpan.color).toBe("#4c4c52ff");
   const elapsedSpan = app.spanStyle("id:ts-main-elapsed >> text:2.4s >> nth=0")!;
   expect(elapsedSpan.fontSize).toBe(13);
   expect(elapsedSpan.fontWeight).toBe(400);
   expect(elapsedSpan.lineHeight).toBe(19.5);
-  expect(elapsedSpan.color).toBe("#505056ff");
+  expect(elapsedSpan.color).toBe("#4c4c52ff");
 
   // Accessibility: polite status region whose name combines label and elapsed.
   const mainAcc = app.accessibility("id:ts-main")!;
@@ -115,6 +115,6 @@ test("ToneThinkingShimmer reacts to text and elapsed changes and follows dark to
   expect(app.spanStyle("id:ts-main-elapsed >> text:0.4s >> nth=0")!.color).toBe("#b4b4baff");
   await app.press("id:ts-toggle-scheme");
   await app.wait(150);
-  expect(app.spanStyle("id:ts-main-label >> text:Thinking >> nth=0")!.color).toBe("#505056ff");
-  expect(app.spanStyle("id:ts-main-elapsed >> text:0.4s >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:ts-main-label >> text:Thinking >> nth=0")!.color).toBe("#4c4c52ff");
+  expect(app.spanStyle("id:ts-main-elapsed >> text:0.4s >> nth=0")!.color).toBe("#4c4c52ff");
 });

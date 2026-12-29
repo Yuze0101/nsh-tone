@@ -247,7 +247,7 @@ test("desktop-titlebar static light: macOS, simulated dots, windows controls, no
   // Main macOS bar (900-wide shell → 898 inner at x 1): 38pt tall, glass-bar chrome.
   expect(b(app.layout("id:dt-main"))).toEqual([1, 101, 898, 38]);
   const bar = app.viewStyle("id:dt-main")!;
-  expect(bar.backgroundColor).toBe("#ffffffff");
+  expect(bar.backgroundColor).toBe("#f4f4f5ff");
   expect(bar.borderWidths).toEqual([0, 0, 1, 0]);
   expect(bar.borderColors![2]).toBe("#09090b11");
   expect(bar.boxShadow).toHaveLength(1);
@@ -264,7 +264,7 @@ test("desktop-titlebar static light: macOS, simulated dots, windows controls, no
   expect(title.fontSize).toBe(13);
   expect(title.fontWeight).toBe(600);
   const subtitle = app.spanStyle("id:dt-main-subtitle >> text:main");
-  expect(subtitle.color).toBe("#505056ff");
+  expect(subtitle.color).toBe("#4c4c52ff");
   expect(subtitle.fontSize).toBe(13);
   expect(subtitle.fontWeight).toBe(400);
   // Centre search trigger: 300 wide (max) × 26 at (402,106), stretch between clusters.
@@ -275,7 +275,7 @@ test("desktop-titlebar static light: macOS, simulated dots, windows controls, no
   expect(search.borderWidths).toEqual([1, 1, 1, 1]);
   expect(search.backgroundColor).toBe("#fafafaff");
   const searchText = app.spanStyle("id:dt-main-search >> text:Search files, components, commands...");
-  expect(searchText.color).toBe("#505056ff");
+  expect(searchText.color).toBe("#4c4c52ff");
   expect(searchText.fontSize).toBe(13);
   // Shortcut chip: plain kbd (faint 12pt, no chrome), 14×15 at (675,107).
   expect(b(app.layout("id:dt-main-search-shortcut"))).toEqual([675, 107, 14, 15]);
@@ -283,7 +283,7 @@ test("desktop-titlebar static light: macOS, simulated dots, windows controls, no
   expect(shortcutStyle.backgroundColor).toBeUndefined();
   expect(shortcutStyle.borderWidths).toBeUndefined();
   const shortcutText = app.spanStyle("id:dt-main-search-shortcut >> text:⌘K");
-  expect(shortcutText.color).toBe("#64646bff");
+  expect(shortcutText.color).toBe("#5e5e65ff");
   expect(shortcutText.fontSize).toBe(12);
   expect(shortcutText.fontWeight).toBe(500);
   // Right cluster: Share button 62×28 at 825 (898 - 12 - 62).

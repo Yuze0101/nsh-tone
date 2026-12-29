@@ -21,7 +21,7 @@ test("ToneSeparator draws horizontal hairlines in three tones, thicknesses and l
   expect(start.x + start.width).toBeLessThan(label.x);
   expect(label.x + label.width).toBeLessThan(end.x);
   expect(Math.abs(start.width - end.width)).toBeLessThanOrEqual(1);
-  expect(app.spanStyle("text:or continue with").color).toBe("#505056ff");
+  expect(app.spanStyle("text:or continue with").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:or continue with").fontSize).toBe(12);
   expect(app.spanStyle("text:or continue with").fontWeight).toBe(500);
   expect(app.viewStyle("id:sep-labeled-line-start")!.backgroundColor).toBe("#e8e8ebff");
@@ -51,7 +51,7 @@ test("ToneSeparator recolours lines and label with the scheme", async () => {
   const app = await open("./entries/separator.tsx", { colorScheme: "light", width: 800, height: 600, platform: "linux" });
   expect(app.viewStyle("id:sep-default")!.backgroundColor).toBe("#e8e8ebff");
   expect(app.viewStyle("id:sep-strong")!.backgroundColor).toBe("#d4d4d8ff");
-  expect(app.spanStyle("text:or continue with").color).toBe("#505056ff");
+  expect(app.spanStyle("text:or continue with").color).toBe("#4c4c52ff");
   await app.press("id:toggle-scheme");
   await app.waitUntil(() => app.viewStyle("id:sep-default")!.backgroundColor === "#262629ff", { timeout: 3000 });
   expect(app.viewStyle("id:sep-strong")!.backgroundColor).toBe("#3f3f44ff");

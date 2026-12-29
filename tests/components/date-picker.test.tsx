@@ -70,11 +70,11 @@ test("ToneDatePicker renders the trigger field, labels, sizes, invalid and disab
   expect(value.fontWeight).toBe(400);
   expect(app.spanStyle("id:dp-sm-value >> text:Small").fontSize).toBe(13);
   expect(app.spanStyle("id:dp-lg-value >> text:Oct 15, 2026").fontSize).toBe(15);
-  expect(app.spanStyle("id:dp-free-value >> text:Pick a day").color).toBe("#64646bff");
+  expect(app.spanStyle("id:dp-free-value >> text:Pick a day").color).toBe("#5e5e65ff");
   expect(app.spanStyle("id:dp-basic-label >> text:Due date *").color).toBe("#09090bff");
   expect(app.spanStyle("id:dp-basic-label >> text:Due date *").fontSize).toBe(13);
   expect(app.spanStyle("id:dp-basic-label >> text:Due date *").fontWeight).toBe(500);
-  expect(app.spanStyle("id:dp-basic-description >> text:Pick a due date").color).toBe("#505056ff");
+  expect(app.spanStyle("id:dp-basic-description >> text:Pick a due date").color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:dp-basic-description >> text:Pick a due date").fontSize).toBe(12);
 
   // Clear button is a 22pt circle inside the trigger's trailing padding.
@@ -149,8 +149,8 @@ test("ToneDatePicker opens the Tone calendar popup, selects months, clears and w
   expect(selectedText.fontWeight).toBe(500);
   expect(selectedText.lineHeight).toBe(18);
   expect(app.spanStyle("label:0 >> text:Su").fontSize).toBe(12);
-  expect(app.spanStyle("label:0 >> text:Su").color).toBe("#505056ff");
-  expect(app.spanStyle("label:2026-09-27 >> text:27").color).toBe("#64646bff");
+  expect(app.spanStyle("label:0 >> text:Su").color).toBe("#4c4c52ff");
+  expect(app.spanStyle("label:2026-09-27 >> text:27").color).toBe("#5e5e65ff");
   expect(app.accessibility("label:Previous month")).not.toBeNull();
   expect(app.accessibility("label:Next month")).not.toBeNull();
 
@@ -229,7 +229,7 @@ test("ToneDatePicker picks ranges with presets, previews and clears a range", as
   expect(app.spanStyle("text:This week").color).toBe("#09090bff");
   expect(app.spanStyle("text:This week").fontSize).toBe(13);
   expect(app.spanStyle("text:This week").fontWeight).toBe(500);
-  expect(app.spanStyle("text:Oct 5 – 11").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Oct 5 – 11").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Oct 5 – 11").fontSize).toBe(12);
   expect(app.spanStyle("text:Oct 5 – 11").fontWeight).toBe(400);
 
@@ -296,7 +296,7 @@ test("ToneDatePicker edits minute and second time fields and supports controlled
   expect(hourStyle.color).toBe("#09090bff");
   expect(hourStyle.fontSize).toBe(13);
   expect(hourStyle.fontWeight).toBe(500);
-  expect(app.spanStyle("text:Time").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Time").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Time").fontSize).toBe(12);
   const hourFrame = app.layout("id:dp-time-segment-hour")!;
   const labelFrame = app.layout("text:Time")!;

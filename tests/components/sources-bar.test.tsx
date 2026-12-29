@@ -171,7 +171,7 @@ test("sources bar foundation: constants, copy, title, domains and look styles", 
   expect(chip.fontFamily).toContain("ui-monospace");
   expect(chip.fontSize).toBe(13);
   expect(chip.lineHeight).toBe(19.5);
-  expect(chip.color).toBe("#505056ff");
+  expect(chip.color).toBe("#4c4c52ff");
   expect(chip.backgroundColor).toBe("#fafafaff");
   expect(chip.borderRadius).toBe(6);
   expect(chip.paddingHorizontal).toBe(6);
@@ -193,8 +193,8 @@ test("sources bar foundation: constants, copy, title, domains and look styles", 
   expect(chevronOff.transformOrigin).toBe("center center");
   expect(chevronOff.transitionProperty).toBe("transform");
   expect(rec(look.chevronStyle(true)).transform).toBe("rotate(180deg)");
-  expect(look.chevronTint).toBe("#64646bff");
-  expect(look.bookIconTint).toBe("#505056ff");
+  expect(look.chevronTint).toBe("#5e5e65ff");
+  expect(look.bookIconTint).toBe("#4c4c52ff");
   const body = rec(look.bodyStyle);
   expect(body.width).toBe("100%");
   expect(body.borderTopWidth).toBe(1);
@@ -252,24 +252,24 @@ test("sources bar foundation: constants, copy, title, domains and look styles", 
   expect(arrowOff.transform).toBe("translate(0px, 0px)");
   expect(arrowOff.transitionProperty).toBe("transform");
   expect(rec(look.arrowStyle(true)).transform).toBe("translate(2px, -2px)");
-  expect(look.arrowTint(false)).toBe("#64646bff");
+  expect(look.arrowTint(false)).toBe("#5e5e65ff");
   expect(look.arrowTint(true)).toBe("#09090bff");
   const cardDomain = rec(look.cardDomainStyle);
   expect(cardDomain.fontFamily).toContain("ui-monospace");
   expect(cardDomain.fontSize).toBe(13);
   expect(cardDomain.lineHeight).toBe(19.5);
-  expect(cardDomain.color).toBe("#64646bff");
+  expect(cardDomain.color).toBe("#5e5e65ff");
   expect(cardDomain.numberOfLines).toBe(1);
   expect(cardDomain.textOverflow).toBe("ellipsis");
   const excerpt = rec(look.cardExcerptStyle);
   expect(excerpt.fontSize).toBe(14);
   expect(excerpt.lineHeight).toBe(23);
-  expect(excerpt.color).toBe("#505056ff");
+  expect(excerpt.color).toBe("#4c4c52ff");
   expect(excerpt.numberOfLines).toBe(2);
   expect(excerpt.textOverflow).toBe("ellipsis");
   expect(look.ink).toBe("#09090bff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("sources bar static layout: header, domain chips, collapsed default, zh copy, long card and empty list", async () => {
@@ -351,9 +351,9 @@ test("sources bar static layout: header, domain chips, collapsed default, zh cop
   expect(app.viewStyle("id:sb-main-card-1")?.cornerRadii).toEqual([16, 16, 16, 16]);
   expect(sp(app, "sb-main-title")).toEqual(["#09090bff", 14, 600, 21]);
   expect(sp(app, "sb-main-card-1-title")).toEqual(["#09090bff", 14, 600, 21]);
-  expect(sp(app, "sb-main-domain-0")).toEqual(["#505056ff", 13, 400, 19.5]);
-  expect(sp(app, "sb-main-card-1-domain")).toEqual(["#64646bff", 13, 400, 19.5]);
-  expect(sp(app, "sb-main-card-1-excerpt")).toEqual(["#505056ff", 14, 400, 23]);
+  expect(sp(app, "sb-main-domain-0")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
+  expect(sp(app, "sb-main-card-1-domain")).toEqual(["#5e5e65ff", 13, 400, 19.5]);
+  expect(sp(app, "sb-main-card-1-excerpt")).toEqual(["#4c4c52ff", 14, 400, 23]);
 
   // Default collapsed fixture: header only, no body.
   expect(app.shows("id:sb-collapsed-body")).toBe(false);

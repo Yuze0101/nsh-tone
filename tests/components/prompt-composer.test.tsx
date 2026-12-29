@@ -55,7 +55,7 @@ test("TonePromptComposer renders the card, controls, mentions, attachments and c
   expect(ctxText.fontSize).toBe(13);
   expect(ctxText.fontWeight).toBe(500);
   expect(ctxText.lineHeight).toBeCloseTo(19.5, 1);
-  expect(ctxText.color).toBe("#505056ff");
+  expect(ctxText.color).toBe("#4c4c52ff");
   const mentionLabel = app.spanStyle("id:pc-main-mention-m1-label >> text:handbook.md >> nth=0")!;
   expect(mentionLabel.fontFamily).toContain("monospace");
   expect(mentionLabel.fontSize).toBe(12);
@@ -99,7 +99,7 @@ test("TonePromptComposer renders the card, controls, mentions, attachments and c
   const docSize = app.spanStyle("id:pc-cb-attachment-doc-size >> text:1.2 MB >> nth=0")!;
   expect(docSize.fontSize).toBe(13);
   expect(docSize.fontWeight).toBe(400);
-  expect(docSize.color).toBe("#505056ff");
+  expect(docSize.color).toBe("#4c4c52ff");
 
   expect(app.layout("id:pc-cb-mentions")).toMatchObject({ x: 35, y: 492, width: 490, height: 22 });
   expect(app.layout("id:pc-cb-mention-a")).toMatchObject({ x: 35, y: 492, width: 129, height: 22 });

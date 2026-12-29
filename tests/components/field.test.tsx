@@ -8,7 +8,7 @@ test("ToneField lays out label, control, description and replaces help with an a
   expect(app.spanStyle("text:Email >> nth=0").color).toBe("#09090bff");
   expect(app.spanStyle("text:Email >> nth=0").fontSize).toBe(13);
   expect(app.spanStyle("text:Email >> nth=0").fontWeight).toBe(500);
-  expect(app.spanStyle("text:Receipts and theme updates only").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Receipts and theme updates only").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Receipts and theme updates only").fontSize).toBe(12);
   const labelY = app.layout("field-basic-label")!.y;
   const inputY = app.layout("id:field-basic-input")!.y;
@@ -37,7 +37,7 @@ test("ToneField lays out label, control, description and replaces help with an a
   expect(app.shows("id:field-error-true-description")).toBe(true);
 
   // Optional note (custom text) and disabled label/star.
-  expect(app.spanStyle("text:可选").color).toBe("#505056ff");
+  expect(app.spanStyle("text:可选").color).toBe("#4c4c52ff");
   expect(app.accessibility("label:Website 可选")).not.toBeNull();
   expect(app.spanStyle("text:Locked").color).toBe("#a1a1aaff");
   expect(app.spanStyle("text:* >> nth=2").color).toBe("#a1a1aaff");
@@ -48,14 +48,14 @@ test("ToneField lays out label, control, description and replaces help with an a
 
   // Unlabeled field shows only control and help.
   expect(app.shows("id:field-unlabeled-label-row")).toBe(false);
-  expect(app.spanStyle("text:Standalone help").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Standalone help").color).toBe("#4c4c52ff");
   expect(app.shows("id:field-unlabeled-input")).toBe(true);
 });
 
 test("ToneField recolours label, help and error text with the scheme", async () => {
   const app = await open("./entries/field.tsx", { colorScheme: "light", width: 800, height: 900, platform: "linux" });
   expect(app.spanStyle("text:Email >> nth=0").color).toBe("#09090bff");
-  expect(app.spanStyle("text:Receipts and theme updates only").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Receipts and theme updates only").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Enter a valid email").color).toBe("#bf2328ff");
   expect(app.spanStyle("text:Locked").color).toBe("#a1a1aaff");
   expect(app.spanStyle("text:* >> nth=0").color).toBe("#ce2d32ff");

@@ -17,8 +17,8 @@ test("ToneMobileNavStack maps a controlled stack onto NSH NavStack/NavPage", asy
   expect(root.width).toBe(338);
   expect(root.height).toBe(358);
   expect(root.x).toBe(frame.x + 1);
-  expect(app.viewStyle("id:mnav")!.backgroundColor).toBe("#ffffffff");
-  expect(app.viewStyle("id:mnav-body-root")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:mnav")!.backgroundColor).toBe("#f4f4f5ff");
+  expect(app.viewStyle("id:mnav-body-root")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.accessibility("id:mnav")!.label).toBe("Mobile navigation stack");
   // Only the top page shows; the root page content and title label are visible.
   expect(app.shows("id:mnav-root-content")).toBe(true);
@@ -36,7 +36,7 @@ test("ToneMobileNavStack maps a controlled stack onto NSH NavStack/NavPage", asy
   expect(detail.width).toBe(338);
   expect(detail.height).toBe(358);
   const detailStyle = app.viewStyle("id:mnav-page-detail")!;
-  expect(detailStyle.backgroundColor).toBe("#ffffffff");
+  expect(detailStyle.backgroundColor).toBe("#f4f4f5ff");
   expect(detailStyle.boxShadow?.length).toBe(2);
   expect(app.accessibility("id:mnav-body-detail")!.label).toBe("Route Detail");
   // Push checkout: the detail hides, checkout is elevated.
@@ -80,7 +80,7 @@ test("ToneMobileNavStack maps a controlled stack onto NSH NavStack/NavPage", asy
   expect(app.viewStyle("id:mnav-page-detail")!.backgroundColor).toBe("#0a0a0bff");
   expect(app.viewStyle("id:mnav-body-detail")!.backgroundColor).toBe("#0a0a0bff");
   await app.press("id:mnav-toggle-scheme");
-  await app.waitUntil(() => app.viewStyle("id:mnav")?.backgroundColor === "#ffffffff", { timeout: 3000 });
+  await app.waitUntil(() => app.viewStyle("id:mnav")?.backgroundColor === "#f4f4f5ff", { timeout: 3000 });
 });
 
 test("ToneMobileNavStack handles edgeSwipeBack=false, missing onPop and contained/empty/locale variants", async () => {

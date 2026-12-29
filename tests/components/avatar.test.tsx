@@ -241,7 +241,7 @@ test("ToneAvatar presence dots, localized labels, photos and group stack", async
   expect(app.viewStyle("id:av-online-status")!.backgroundColor).toBe("#1a7e64ff");
   expect(app.viewStyle("id:av-busy-status")!.backgroundColor).toBe("#ce2d32ff");
   expect(app.viewStyle("id:av-away-status")!.backgroundColor).toBe("#b87700ff");
-  expect(app.viewStyle("id:av-offline-status")!.backgroundColor).toBe("#64646bff");
+  expect(app.viewStyle("id:av-offline-status")!.backgroundColor).toBe("#5e5e65ff");
   expect(app.viewStyle("id:av-online-status")!.boxShadow).toBeDefined();
 
   expect(app.accessibility("id:av-online")!.label).toBe("Online User, Online");

@@ -79,7 +79,7 @@ test("ToneFileDropzone light structure, queue states, hints, invalid, disabled a
   expect(nameSpan.fontWeight).toBe(500);
   expect(nameSpan.lineHeight).toBeCloseTo(21.06, 1);
   const hintSpan = app.spanStyle("text:JSON / MD / PNG / CSV · max 5 MB · up to 6 files")!;
-  expect(hintSpan.color).toBe("#505056ff");
+  expect(hintSpan.color).toBe("#4c4c52ff");
   expect(hintSpan.fontSize).toBe(13);
   expect(hintSpan.fontWeight).toBe(400);
   const alertSpan = app.spanStyle("text:Please add at least one file")!;
@@ -139,7 +139,7 @@ test("ToneFileDropzone light structure, queue states, hints, invalid, disabled a
   await app.keyboard.press("tab");
   const focus = app.viewStyle("id:fd-focus-zone")!;
   expect(focus.boxShadow?.length).toBe(3);
-  expect(focus.boxShadow?.[0]).toMatchObject({ spread: 2, color: "#ffffffff" });
+  expect(focus.boxShadow?.[0]).toMatchObject({ spread: 2, color: "#f4f4f5ff" });
   expect(focus.boxShadow?.[1]).toMatchObject({ spread: 4, color: "#09090bff" });
   expect(focus.boxShadow?.[2]).toMatchObject({ spread: 6, color: "#09090b2e" });
 });

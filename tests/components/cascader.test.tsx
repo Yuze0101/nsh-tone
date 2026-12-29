@@ -283,7 +283,7 @@ test("ToneCascader renders triggers, framing, sizes, disabled, empty and zh copy
   expect(app.spanStyle("id:cas-main >> text:Pick a destination >> nth=0")).toMatchObject({
     fontSize: 12,
     fontWeight: 400,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
 
   // Clear and chevron trailing details.

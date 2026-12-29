@@ -88,7 +88,7 @@ test("mobile-header foundation: constants, alignment, back label, side padding a
     paddingRight: 12,
     position: "sticky",
     top: 0,
-    backgroundColor: "#ffffffff",
+    backgroundColor: "#f4f4f5ff",
     borderBottomWidth: 1,
     borderBottomColor: "#09090b11",
   });
@@ -211,7 +211,7 @@ test("mobile-header static light: centred sticky header, back button, title bloc
 
   // Bar: bar paper surface with 1pt tone-rail bottom rule and the 1pt bar hairline shadow.
   const bar = app.viewStyle("id:mh-center")!;
-  expect(bar.backgroundColor).toBe("#ffffffff");
+  expect(bar.backgroundColor).toBe("#f4f4f5ff");
   expect(bar.borderWidths).toEqual([0, 0, 1, 0]);
   expect(bar.borderColors![2]).toBe("#09090b11");
   expect(bar.boxShadow).toEqual([{ x: 0, y: 1, blur: 0, spread: 0, color: "#09090b0a", inset: false }]);
@@ -224,7 +224,7 @@ test("mobile-header static light: centred sticky header, back button, title bloc
   expect(titleSpan).toMatchObject({ color: "#09090bff", fontSize: 15, fontWeight: 600, lineHeight: 20 });
   expect(Math.abs(titleSpan.letterSpacing - -0.225)).toBeLessThan(0.001);
   const subSpan = rec(app.spanStyle("id:mh-center-subtitle >> text:Global throughput >> nth=0"));
-  expect(subSpan).toMatchObject({ color: "#505056ff", fontSize: 13, fontWeight: 400, lineHeight: 18 });
+  expect(subSpan).toMatchObject({ color: "#4c4c52ff", fontSize: 13, fontWeight: 400, lineHeight: 18 });
 
   // Accessibility: bar is a header region; back and right controls are labelled buttons; the edge layer is hidden.
   const centerAcc = app.accessibility("id:mh-center")!;

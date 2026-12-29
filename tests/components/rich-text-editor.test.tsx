@@ -126,8 +126,8 @@ test("ToneRichTextEditor renders frames, labels, toolbar layout, placeholders an
   expect(app.viewStyle("id:rt-flagged-frame")!.borderColors?.[0]).toBe("#ce2d32ff");
   expect(app.viewStyle("id:rt-errflag-frame")!.borderColors?.[0]).toBe("#ce2d32ff");
   const flaggedDesc = app.spanStyle("text:Needs review")!;
-  expect(flaggedDesc.color).toBe("#505056ff");
-  expect(app.spanStyle("text:Markdown supported")!.color).toBe("#505056ff");
+  expect(flaggedDesc.color).toBe("#4c4c52ff");
+  expect(app.spanStyle("text:Markdown supported")!.color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Add a title")!.color).toBe("#bf2328ff");
 
   // Disabled frame dims; read-only frame does not.
@@ -205,7 +205,7 @@ test("ToneRichTextEditor renders frames, labels, toolbar layout, placeholders an
   expect(spanOf(app, "id:rt-basic-editor >> text:bold").fontWeight).toBe(600);
   expect(spanOf(app, "id:rt-basic-editor >> text:italic").italic).toBe(true);
   s = spanOf(app, "id:rt-basic-editor >> text:quoted");
-  expect(s.color).toBe("#505056ff");
+  expect(s.color).toBe("#4c4c52ff");
   expect(s.fontSize).toBe(14);
   expect(spanOf(app, "id:rt-basic-editor >> text:one").fontSize).toBe(14);
   expect(app.layout("text:quoted")!.x).toBe(47);
@@ -224,7 +224,7 @@ test("ToneRichTextEditor renders frames, labels, toolbar layout, placeholders an
   expect(s.fontSize).toBe(13);
   expect(s.lineHeight).toBe(20);
   expect(String(s.fontFamily)).toContain("ui-monospace");
-  expect(spanOf(app, "text:A quoted line that also takes room in the document.").color).toBe("#505056ff");
+  expect(spanOf(app, "text:A quoted line that also takes room in the document.").color).toBe("#4c4c52ff");
 
   // HTML marks: bold, italic, underline, strike, inline code and link.
   s = spanOf(app, "id:rt-html-editor >> text:Rich heading");
@@ -359,7 +359,7 @@ test("ToneRichTextEditor block toolbar toggles headings, lists, quotes and code 
 
   // Blockquote mutes the text and indents it by 14pt.
   await app.press("id:rt-basic-blockquote");
-  await app.waitUntil(() => spanOf(app, "text:Start bold and italic text.").color === "#505056ff", { timeout: 2000 });
+  await app.waitUntil(() => spanOf(app, "text:Start bold and italic text.").color === "#4c4c52ff", { timeout: 2000 });
   expect(app.accessibility("id:rt-basic-blockquote")!.pressed).toBe("true");
   expect(app.layout("text:Start bold and italic text.")!.x).toBe(47);
   await app.press("id:rt-basic-blockquote");

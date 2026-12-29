@@ -425,7 +425,7 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   expect(total.fontSize).toBe(13);
   expect(total.lineHeight).toBe(19.5);
   expect(total.fontVariant).toEqual(["tabular-nums"]);
-  expect(total.color).toBe("#64646bff");
+  expect(total.color).toBe("#5e5e65ff");
   expect(rec(look.nodesStyle).gap).toBe(2);
   expect(rec(look.nodesStyle).flexDirection).toBe("column");
   expect(rec(look.nodeWrapStyle).gap).toBe(4);
@@ -465,7 +465,7 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   expect(rec(look.toggleIconStyle(false)).transform).toBe("rotate(0deg)");
   expect(rec(look.toggleIconStyle(true)).transitionProperty).toBe("transform");
   expect(look.toggleIconTint(true)).toBe("#09090bff");
-  expect(look.toggleIconTint(false)).toBe("#505056ff");
+  expect(look.toggleIconTint(false)).toBe("#4c4c52ff");
   expect(rec(look.toggleSpacerStyle).width).toBe(20);
   expect(rec(look.toggleSpacerStyle).height).toBe(20);
   const nameButton = rec(look.nameButtonStyle);
@@ -487,7 +487,7 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   expect(role.fontFamily).toContain("ui-monospace");
   expect(role.fontSize).toBe(13);
   expect(role.lineHeight).toBe(19.5);
-  expect(role.color).toBe("#505056ff");
+  expect(role.color).toBe("#4c4c52ff");
   expect(role.backgroundColor).toBe("#fafafaff");
   expect(role.borderWidth).toBe(1);
   expect(role.borderColor).toBe("#e8e8ebff");
@@ -498,7 +498,7 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   expect(tokens.fontFamily).toContain("ui-monospace");
   expect(tokens.fontSize).toBe(13);
   expect(tokens.fontVariant).toEqual(["tabular-nums"]);
-  expect(tokens.color).toBe("#64646bff");
+  expect(tokens.color).toBe("#5e5e65ff");
   const timing = rec(look.timingButtonStyle);
   expect(timing.flexDirection).toBe("row");
   expect(timing.alignItems).toBe("center");
@@ -532,7 +532,7 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   expect(duration.fontVariant).toEqual(["tabular-nums"]);
   expect(duration.width).toBe(48);
   expect(duration.textAlign).toBe("end");
-  expect(duration.color).toBe("#505056ff");
+  expect(duration.color).toBe("#4c4c52ff");
   expect(rec(look.childrenStyle).gap).toBe(4);
   expect(rec(look.inspectorWrapStyle(0)).paddingLeft).toBe(24);
   expect(rec(look.inspectorWrapStyle(1)).paddingLeft).toBe(42);
@@ -552,7 +552,7 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   const inspTitle = rec(look.inspectorTitleStyle);
   expect(inspTitle.fontSize).toBe(13);
   expect(inspTitle.fontWeight).toBe(600);
-  expect(inspTitle.color).toBe("#505056ff");
+  expect(inspTitle.color).toBe("#4c4c52ff");
   const grid = rec(look.inspectorGridStyle);
   expect(grid.flexDirection).toBe("row");
   expect(grid.flexWrap).toBe("wrap");
@@ -566,7 +566,7 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   const label = rec(look.inspectorLabelStyle);
   expect(label.fontSize).toBe(13);
   expect(label.fontWeight).toBe(500);
-  expect(label.color).toBe("#64646bff");
+  expect(label.color).toBe("#5e5e65ff");
   const jsonBox = rec(look.jsonScrollStyle);
   expect(jsonBox.width).toBe("100%");
   expect(jsonBox.maxHeight).toBe(144);
@@ -594,8 +594,8 @@ test("agent tree foundation: constants, copy, formatting, bars, payloads and loo
   expect(errorStyle.paddingVertical).toBe(6);
   expect(look.ink).toBe("#09090bff");
   expect(look.secondaryInk).toBe("#323236ff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
   expect(look.dangerInk).toBe(toneColor("tone-danger"));
 });
 
@@ -627,7 +627,7 @@ test("ToneAgentTree renders header, nodes, timing bars, selected inspector and z
   const totalSpan = app.spanStyle("id:at-main-total >> text:Total 1.40s")!;
   expect(totalSpan.fontSize).toBe(13);
   expect(totalSpan.lineHeight).toBe(19.5);
-  expect(totalSpan.color).toBe("#64646bff");
+  expect(totalSpan.color).toBe("#5e5e65ff");
   expect(totalSpan.fontFamily).toContain("ui-monospace");
 
   // Root node row: toggle, select button, name, role chip, tokens, timing bar, duration.
@@ -654,10 +654,10 @@ test("ToneAgentTree renders header, nodes, timing bars, selected inspector and z
   expect(nameSpan.fontWeight).toBe(500);
   expect(nameSpan.lineHeight).toBe(21);
   expect(nameSpan.color).toBe("#09090bff");
-  expect(app.spanStyle("id:at-main-role-root >> text:planner")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:at-main-role-root >> text:planner")!.color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:at-main-role-root >> text:planner")!.fontSize).toBe(13);
-  expect(app.spanStyle("id:at-main-tokens-root >> text:2,450 tok")!.color).toBe("#64646bff");
-  expect(app.spanStyle("id:at-main-duration-root >> text:1.4s")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:at-main-tokens-root >> text:2,450 tok")!.color).toBe("#5e5e65ff");
+  expect(app.spanStyle("id:at-main-duration-root >> text:1.4s")!.color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:at-main-duration-root >> text:1.4s")!.fontSize).toBe(13);
 
   // Waterfall tracks and bars: root chart-1 full width, c1 fallback tone, c2 running chart-4.
@@ -717,14 +717,14 @@ test("ToneAgentTree renders header, nodes, timing bars, selected inspector and z
   const inspTitleSpan = app.spanStyle("id:at-main-inspector-title-c1 >> text:Input / Output Inspector")!;
   expect(inspTitleSpan.fontSize).toBe(13);
   expect(inspTitleSpan.fontWeight).toBe(600);
-  expect(inspTitleSpan.color).toBe("#505056ff");
+  expect(inspTitleSpan.color).toBe("#4c4c52ff");
   expect(app.layout("id:at-main-inspector-copy-c1")).toMatchObject({ x: 568, y: 174, width: 111, height: 28 });
   expect(app.texts("id:at-main-inspector-copy-c1")).toEqual(["Copy JSON"]);
   expect(app.layout("id:at-main-inspector-grid-c1")).toMatchObject({ x: 83, y: 210, width: 596, height: 98 });
   expect(app.layout("id:at-main-input-c1")).toMatchObject({ x: 83, y: 210, width: 294, height: 98 });
   expect(app.layout("id:at-main-input-label-c1")).toMatchObject({ x: 83, y: 210, width: 294, height: 20 });
   expect(app.texts("id:at-main-input-label-c1")).toEqual(["Input"]);
-  expect(app.spanStyle("id:at-main-input-label-c1 >> text:Input")!.color).toBe("#64646bff");
+  expect(app.spanStyle("id:at-main-input-label-c1 >> text:Input")!.color).toBe("#5e5e65ff");
   expect(app.spanStyle("id:at-main-input-label-c1 >> text:Input")!.fontWeight).toBe(500);
   expect(app.layout("id:at-main-input-box-c1")).toMatchObject({ x: 83, y: 234, width: 294, height: 74 });
   expect(app.layout("id:at-main-input-code-c1")).toMatchObject({ x: 83, y: 234, width: 109, height: 74 });

@@ -220,7 +220,7 @@ test("action-sheet foundation: constants, copy, motion, padding and look styles"
   const desc = rec(look.descriptionStyle);
   expect(desc.fontSize).toBe(14);
   expect(desc.lineHeight).toBeCloseTo(14 * 1.75, 3);
-  expect(desc.color).toBe("#505056ff");
+  expect(desc.color).toBe("#4c4c52ff");
   expect(rec(look.closeSlotStyle)).toEqual({ position: "absolute", end: 12, top: 12, zIndex: 20 });
 
   // Body content: 20pt start padding, end 20 with header (56 without), 16 top, bottom pad, 10 gap.
@@ -429,7 +429,7 @@ test("action-sheet contained in light: panel, scrim, handle, header, action rows
   expect(titleSpan.color).toBe("#09090bff");
   const description = b(app.layout("id:as-contained-description"));
   expect(description[1] - (title[1] + title[3])).toBe(2);
-  expect(rec(app.spanStyle("id:as-contained-description >> text:tokens-v1.json >> nth=0")).color).toBe("#505056ff");
+  expect(rec(app.spanStyle("id:as-contained-description >> text:tokens-v1.json >> nth=0")).color).toBe("#4c4c52ff");
   const close = b(app.layout("id:as-contained-close"));
   expect(close[0] + close[2]).toBe(header[0] + header[2] - 20);
   expect(close[3]).toBe(28);

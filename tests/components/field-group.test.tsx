@@ -114,7 +114,7 @@ test("ToneFieldGroup renders the ruled header, columns, JSX content and group se
   expect(legendSpan.fontWeight).toBe(600);
   expect(legendSpan.lineHeight).toBeCloseTo(24.3, 1);
   const descSpan = app.spanStyle("id:fg-billing-description >> text:Details printed on invoices")!;
-  expect(descSpan.color).toBe("#505056ff");
+  expect(descSpan.color).toBe("#4c4c52ff");
   expect(descSpan.fontSize).toBe(14);
   expect(descSpan.fontWeight).toBe(400);
   expect(descSpan.lineHeight).toBeCloseTo(22.68, 1);

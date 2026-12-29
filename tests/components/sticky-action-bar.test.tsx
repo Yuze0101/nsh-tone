@@ -75,7 +75,7 @@ test("ToneStickyActionBar renders static bar, icon actions, badges, summary and 
   expect(app.layout("id:sab-main-inner")).toMatchObject({ x: 31, y: 139, width: 610, height: 44 });
   expect(app.layout("id:sab-main-row")).toMatchObject({ x: 31, y: 139, width: 610, height: 44 });
   const rootStyle = app.viewStyle("id:sab-main")!;
-  expect(rootStyle.backgroundColor).toBe("#ffffffff");
+  expect(rootStyle.backgroundColor).toBe("#f4f4f5ff");
   expect(rootStyle.borderWidths).toEqual([1, 0, 0, 0]);
   expect(rootStyle.borderColors![0]).toBe("#09090b11");
   expect(rootStyle.cornerRadii).toBeUndefined();

@@ -99,7 +99,7 @@ test("ToneIndexBar renders the card list, sticky headers, rows, rail keys and cu
   expect(heading.fontSize).toBe(13);
   expect(heading.fontWeight).toBe(600);
   expect(heading.lineHeight).toBe(18);
-  expect(heading.color).toBe("#505056ff");
+  expect(heading.color).toBe("#4c4c52ff");
   expect(app.layout("id:index-main-item-a1")).toMatchObject({ x: 17, y: 48, width: 326, height: 46 });
   expect(app.layout("id:index-main-item-a2")).toMatchObject({ x: 17, y: 94, width: 326, height: 46 });
   const rowDivider = app.viewStyle("id:index-main-item-a2")!;
@@ -114,7 +114,7 @@ test("ToneIndexBar renders the card list, sticky headers, rows, rail keys and cu
   expect(meta.fontSize).toBe(13);
   expect(meta.fontWeight).toBe(400);
   expect(meta.lineHeight).toBeCloseTo(21.06, 1);
-  expect(meta.color).toBe("#505056ff");
+  expect(meta.color).toBe("#4c4c52ff");
   expect(app.layout("id:index-main-item-a1-label")).toMatchObject({ x: 33, y: 60, width: 77 });
   expect(app.layout("id:index-main-item-a1-meta")).toMatchObject({ x: 284, y: 60, width: 43 });
 

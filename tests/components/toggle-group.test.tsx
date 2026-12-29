@@ -24,7 +24,7 @@ test("ToneToggleGroup single, collapsible, multiple, controlled and disabled gro
   expect(app.accessibility("id:tg-align-item-center")!.label).toBe("Center");
   expect(app.viewStyle("id:tg-align-item-center")!.backgroundColor).toBe("#09090b0f");
   expect(app.spanStyle("text:Center").color).toBe("#09090bff");
-  expect(app.spanStyle("text:Left").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Left").color).toBe("#4c4c52ff");
 
   await app.press("id:tg-align-item-right");
   await app.waitUntil(() => app.accessibility("id:tg-align-item-right")?.pressed === "true", { timeout: 2000 });
@@ -32,7 +32,7 @@ test("ToneToggleGroup single, collapsible, multiple, controlled and disabled gro
   expect(app.texts("id:align-value")[0]).toBe("right");
   expect(app.texts("id:align-events")[0]).toBe("right|v:right");
   expect(app.viewStyle("id:tg-align-item-center")!.backgroundColor).toBeUndefined();
-  expect(app.spanStyle("text:Center").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Center").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:Right").color).toBe("#09090bff");
 
   // Single non-collapsible: pressing the selected toggle keeps it and emits nothing.

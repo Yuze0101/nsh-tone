@@ -340,7 +340,7 @@ test("artifact canvas foundation: constants, copy, version/effective/mode helper
   expect(subtitle.fontSize).toBe(14);
   expect(subtitle.lineHeight).toBe(21);
   expect(subtitle.marginTop).toBe(2);
-  expect(subtitle.color).toBe("#505056ff");
+  expect(subtitle.color).toBe("#4c4c52ff");
   expect(subtitle.numberOfLines).toBe(1);
   expect(subtitle.textOverflow).toBe("ellipsis");
   const toolbarRight = rec(look.toolbarRightStyle);
@@ -402,7 +402,7 @@ test("artifact canvas foundation: constants, copy, version/effective/mode helper
   const empty = rec(look.previewEmptyStyle);
   expect(empty.fontSize).toBe(14);
   expect(empty.lineHeight).toBe(21);
-  expect(empty.color).toBe("#505056ff");
+  expect(empty.color).toBe("#4c4c52ff");
   expect(empty.textAlign).toBe("center");
   expect(empty.paddingVertical).toBe(32);
   const mobileHeader = rec(look.mobileHeaderStyle);
@@ -419,7 +419,7 @@ test("artifact canvas foundation: constants, copy, version/effective/mode helper
   expect(mobileMono.fontSize).toBe(13);
   expect(mobileMono.lineHeight).toBe(19.5);
   expect(mobileMono.fontVariant).toEqual(["tabular-nums"]);
-  expect(mobileMono.color).toBe("#64646bff");
+  expect(mobileMono.color).toBe("#5e5e65ff");
   const mobilePill = rec(look.mobilePillStyle);
   expect(mobilePill.width).toBe(56);
   expect(mobilePill.height).toBe(6);
@@ -470,11 +470,11 @@ test("artifact canvas foundation: constants, copy, version/effective/mode helper
   expect(meta.fontSize).toBe(13);
   expect(meta.lineHeight).toBe(19.5);
   expect(meta.fontVariant).toEqual(["tabular-nums"]);
-  expect(meta.color).toBe("#64646bff");
+  expect(meta.color).toBe("#5e5e65ff");
   expect(meta.flexShrink).toBe(0);
   expect(look.ink).toBe("#09090bff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("artifact canvas static: main preview toolbar, fallback, streaming, zh outline, empty and controlled", async () => {
@@ -551,7 +551,7 @@ test("artifact canvas static: main preview toolbar, fallback, streaming, zh outl
   expect(previewStyle.borderColors).toEqual(["#e8e8ebff", "#e8e8ebff", "#e8e8ebff", "#e8e8ebff"]);
   expect(previewStyle.boxShadow).toBeTruthy();
   expect(spa(app, "ac-main-title")).toEqual(["#09090bff", 14, 600, 21, -0.20999999344348907]);
-  expect(spa(app, "ac-main-subtitle")).toEqual(["#505056ff", 14, 400, 21, 0]);
+  expect(spa(app, "ac-main-subtitle")).toEqual(["#4c4c52ff", 14, 400, 21, 0]);
   expect(spa(app, "ac-main-version-label")).toEqual(["#09090bff", 13, 400, undefined, 0]);
 
   // Fallback fixture (no versions): code view active, subtitle and filename fallbacks.
@@ -586,7 +586,7 @@ test("artifact canvas static: main preview toolbar, fallback, streaming, zh outl
   expect(app.shows("id:ac-streaming-close")).toBe(false);
   expect(b(app.layout("id:ac-streaming-preview-desktop"))).toEqual([33, 961, 606, 119]);
   expect(app.texts("id:ac-streaming-preview-empty")).toEqual(["No preview content available"]);
-  expect(app.spanStyle("id:ac-streaming-preview-empty >> text:No preview content available")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:ac-streaming-preview-empty >> text:No preview content available")!.color).toBe("#4c4c52ff");
   expect(app.shows("id:ac-streaming-viewport-item-mobile")).toBe(true);
   expect(app.texts("id:ac-stream-log")).toEqual(["false"]);
 
@@ -715,7 +715,7 @@ test("artifact canvas interactions: viewport, view modes, outline hover, copy/do
   expect(app.accessibility("id:ac-main-outline-o2")!.label).toBe("Header & readout L4");
   expect(spa(app, "ac-main-outline-o1-label")).toEqual(["#09090bff", 14, 600, 21, 0]);
   expect(spa(app, "ac-main-outline-o2-label")).toEqual(["#323236ff", 14, 400, 21, 0]);
-  expect(spa(app, "ac-main-outline-o1-meta")).toEqual(["#64646bff", 13, 400, 19.5, 0]);
+  expect(spa(app, "ac-main-outline-o1-meta")).toEqual(["#5e5e65ff", 13, 400, 19.5, 0]);
   expect(app.viewStyle("id:ac-main-outline-o1")!.cornerRadii).toEqual([10, 10, 10, 10]);
   await app.hover("id:ac-main-outline-o2");
   await app.waitUntil(() => app.viewStyle("id:ac-main-outline-o2")?.backgroundColor === "#09090b0a", {

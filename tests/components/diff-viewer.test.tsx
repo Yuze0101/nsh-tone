@@ -551,7 +551,7 @@ test("diff viewer foundation: constants, copy, hunk generation, word diff, foldi
   expect(toolbar.borderBottomColor).toBe("#09090b0e");
   const hunkHeader = rec(look.hunkHeaderStyle);
   expect(hunkHeader.fontSize).toBe(13);
-  expect(hunkHeader.color).toBe("#505056ff");
+  expect(hunkHeader.color).toBe("#4c4c52ff");
   expect(hunkHeader.numberOfLines).toBe(1);
   expect(rec(look.hunkActionsStyle).gap).toBe(6);
   expect(rec(look.hunkActionsStyle).flexShrink).toBe(0);
@@ -583,7 +583,7 @@ test("diff viewer foundation: constants, copy, hunk generation, word diff, foldi
   expect(gutter.width).toBe(40);
   expect(gutter.paddingRight).toBe(8);
   expect(gutter.textAlign).toBe("end");
-  expect(gutter.color).toBe("#64646bff");
+  expect(gutter.color).toBe("#5e5e65ff");
   expect(gutter.fontVariant).toEqual(["tabular-nums"]);
   expect(gutter.lineHeight).toBe(20);
   const signDel = rec(look.unifiedSignStyle("del"));
@@ -591,7 +591,7 @@ test("diff viewer foundation: constants, copy, hunk generation, word diff, foldi
   expect(signDel.fontWeight).toBe(600);
   expect(signDel.color).toBe("#bf2328ff");
   expect(rec(look.unifiedSignStyle("add")).color).toBe("#156f57ff");
-  expect(rec(look.unifiedSignStyle("context")).color).toBe("#64646bff");
+  expect(rec(look.unifiedSignStyle("context")).color).toBe("#5e5e65ff");
   expect(rec(look.splitRowStyle).flexDirection).toBe("row");
   expect(rec(look.splitHalfStyle("left", "del")).backgroundColor).toBe("#fdf1f2ff");
   expect(rec(look.splitHalfStyle("left", "del")).borderRightColor).toBe("#09090b0e");
@@ -635,9 +635,9 @@ test("diff viewer foundation: constants, copy, hunk generation, word diff, foldi
   expect(String(rec(look.expandRowFocusVisibleStyle).boxShadow)).toContain("0 0");
   const expandText = rec(look.expandTextStyle);
   expect(expandText.fontSize).toBe(13);
-  expect(expandText.color).toBe("#505056ff");
+  expect(expandText.color).toBe("#4c4c52ff");
   expect(expandText.fontVariant).toEqual(["tabular-nums"]);
-  expect(look.mutedInk).toBe("#505056ff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
 });
 
 function segMapFor(lines: ReadonlyArray<ToneDiffLine>) {
@@ -710,7 +710,7 @@ test("ToneDiffViewer renders unified diff, multi-file tabs, generated hunks, fol
   expect(app.texts("id:dv-main-h1-header")).toEqual(["@@ -12,4 +12,5 @@"]);
   const hunkHeaderSpan = app.spanStyle("id:dv-main-h1-header >> text:@@ -12,4 +12,5 @@")!;
   expect(hunkHeaderSpan.fontSize).toBe(13);
-  expect(hunkHeaderSpan.color).toBe("#505056ff");
+  expect(hunkHeaderSpan.color).toBe("#4c4c52ff");
   expect(hunkHeaderSpan.fontFamily).toContain("ui-monospace");
   expect(app.layout("id:dv-main-h1-actions")).toMatchObject({ x: 505, y: 80, width: 184, height: 28 });
   expect(app.layout("id:dv-main-h1-reject")).toMatchObject({ x: 505, y: 80, width: 89, height: 28 });
@@ -762,7 +762,7 @@ test("ToneDiffViewer renders unified diff, multi-file tabs, generated hunks, fol
   const gutterSpan = app.spanStyle("id:dv-main-h1-line-0-old >> text:12")!;
   expect(gutterSpan.fontSize).toBe(13);
   expect(gutterSpan.lineHeight).toBe(20);
-  expect(gutterSpan.color).toBe("#64646bff");
+  expect(gutterSpan.color).toBe("#5e5e65ff");
   const signSpan = app.spanStyle("id:dv-main-h1-line-1-sign >> text:-")!;
   expect(signSpan.fontWeight).toBe(600);
   expect(signSpan.color).toBe("#bf2328ff");

@@ -252,7 +252,7 @@ test("ToneDrawer follows dark scheme tokens and recolors after a live toggle", a
   await app.waitUntil(() => !app.shows("role:dialog[Share note]"), { timeout: 2000 });
 
   await app.press("id:dr-scheme");
-  await app.waitUntil(() => app.viewStyle("id:root")!.backgroundColor === "#ffffffff", { timeout: 2000 });
+  await app.waitUntil(() => app.viewStyle("id:root")!.backgroundColor === "#f4f4f5ff", { timeout: 2000 });
   await app.press("id:dr-open-share");
   await app.waitFor("role:dialog[Share note]", { timeout: 2000 });
   const lightIcon = app.viewStyle("id:dr-share-icon")!;

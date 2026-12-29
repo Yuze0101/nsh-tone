@@ -112,7 +112,7 @@ test("ToneTransfer renders the card, panes, search, counts, locale and disabled 
   expect(app.spanStyle("id:tf-main-source-count >> text:4 >> nth=0")).toMatchObject({
     fontSize: 12,
     fontWeight: 400,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   const indicator = app.layout("id:tf-main-source-toggle-indicator")!;
   expect(indicator).toMatchObject({ x: 33, y: 60, width: 16, height: 16 });
@@ -166,7 +166,7 @@ test("ToneTransfer renders the card, panes, search, counts, locale and disabled 
   expect(app.spanStyle("id:tf-main-source-item-deploy >> text:Cloudflare Pages >> nth=0")).toMatchObject({
     fontSize: 12,
     fontWeight: 400,
-    color: "#505056ff",
+    color: "#4c4c52ff",
   });
   const deployIndicator = app.viewStyle("id:tf-main-source-item-deploy-indicator")!;
   expect(deployIndicator.backgroundColor).toBe("#ffffffff");
@@ -228,7 +228,7 @@ test("ToneTransfer renders the card, panes, search, counts, locale and disabled 
   expect(app.spanStyle("id:tf-empty-source-list >> text:No items >> nth=0")).toMatchObject({
     fontSize: 13,
     fontWeight: 400,
-    color: "#64646bff",
+    color: "#5e5e65ff",
   });
 });
 

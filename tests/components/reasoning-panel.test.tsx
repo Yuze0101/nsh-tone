@@ -185,7 +185,7 @@ test("reasoning panel foundation: constants, copy, transitions, elapsed and look
   expect(thinkingLabel.fontSize).toBe(14);
   expect(thinkingLabel.fontWeight).toBe(500);
   expect(thinkingLabel.lineHeight).toBe(21);
-  expect(thinkingLabel.color).toBe("#505056ff");
+  expect(thinkingLabel.color).toBe("#4c4c52ff");
   expect(thinkingLabel.fontVariant).toEqual(["tabular-nums"]);
   expect(thinkingLabel.numberOfLines).toBe(1);
   expect(thinkingLabel.textOverflow).toBe("ellipsis");
@@ -216,20 +216,20 @@ test("reasoning panel foundation: constants, copy, transitions, elapsed and look
   expect(num.fontSize).toBe(14);
   expect(num.fontWeight).toBe(400);
   expect(num.lineHeight).toBe(23);
-  expect(num.color).toBe("#64646bff");
+  expect(num.color).toBe("#5e5e65ff");
   expect(num.marginEnd).toBe(6);
   expect(num.fontVariant).toEqual(["tabular-nums"]);
   const step = rec(look.stepTextStyle);
   expect(step.fontSize).toBe(14);
   expect(step.lineHeight).toBe(23);
-  expect(step.color).toBe("#505056ff");
+  expect(step.color).toBe("#4c4c52ff");
   const contentText = rec(look.contentTextStyle);
   expect(contentText.fontSize).toBe(14);
   expect(contentText.lineHeight).toBe(23);
-  expect(contentText.color).toBe("#505056ff");
+  expect(contentText.color).toBe("#4c4c52ff");
   expect(rec(look.contentStyle).flexDirection).toBe("column");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("ToneReasoningPanel renders the done, title, localized, content and empty variants", async () => {
@@ -288,14 +288,14 @@ test("ToneReasoningPanel renders the done, title, localized, content and empty v
   expect(stepNum.fontSize).toBe(14);
   expect(stepNum.fontWeight).toBe(400);
   expect(stepNum.lineHeight).toBe(23);
-  expect(stepNum.color).toBe("#64646bff");
+  expect(stepNum.color).toBe("#5e5e65ff");
   const stepText = app.spanStyle(
     "id:rp-done-step-0-text >> text:Load handbook-v3.md revision log",
   )!;
   expect(stepText.fontSize).toBe(14);
   expect(stepText.fontWeight).toBe(400);
   expect(stepText.lineHeight).toBe(23);
-  expect(stepText.color).toBe("#505056ff");
+  expect(stepText.color).toBe("#4c4c52ff");
   expect(app.shows("id:rp-done-content")).toBe(false);
   expect(app.shows("id:rp-done-content-text")).toBe(false);
 
@@ -313,7 +313,7 @@ test("ToneReasoningPanel renders the done, title, localized, content and empty v
   const titleContent = app.spanStyle("id:rp-title-content-text >> text:Done in 5s")!;
   expect(titleContent.fontSize).toBe(14);
   expect(titleContent.lineHeight).toBe(23);
-  expect(titleContent.color).toBe("#505056ff");
+  expect(titleContent.color).toBe("#4c4c52ff");
 
   // Chinese locale: label + steps + string content.
   expect(app.texts("id:rp-zh-label")).toEqual(["已思考 12.3 秒"]);
@@ -331,7 +331,7 @@ test("ToneReasoningPanel renders the done, title, localized, content and empty v
   )!;
   expect(zhContent.fontSize).toBe(14);
   expect(zhContent.lineHeight).toBe(23);
-  expect(zhContent.color).toBe("#505056ff");
+  expect(zhContent.color).toBe("#4c4c52ff");
 
   // JSX content slot without steps.
   expect(app.texts("id:rp-jsx-label")).toEqual(["Thought for 0.5s"]);

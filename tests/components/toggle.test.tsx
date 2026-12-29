@@ -10,7 +10,7 @@ test("ToneToggle presses, controlled/uncontrolled values, styles and sizes", asy
   expect(bold.pressed).toBe("false");
   expect(bold.label).toBe("Bold");
   expect(app.viewStyle("id:toggle-bold")!.backgroundColor).toBeUndefined();
-  expect(app.spanStyle("text:Bold").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Bold").color).toBe("#4c4c52ff");
 
   await app.press("id:toggle-bold");
   await app.waitUntil(() => app.accessibility("id:toggle-bold")?.pressed === "true", { timeout: 2000 });

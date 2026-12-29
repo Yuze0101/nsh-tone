@@ -77,13 +77,13 @@ test("TonePresetTileGroup & TonePresetTile light structure, accessibility, typog
   expect(idleLabel.fontWeight).toBe(500);
   const meta = app.spanStyle("text:soon");
   expect(meta.fontSize).toBe(13);
-  expect(meta.color).toBe("#505056ff");
+  expect(meta.color).toBe("#4c4c52ff");
 
   // Icon tone tokens (look previews): active warm spectrum, active neutral/accent ink, idle muted, hover ink.
   expect(app.viewStyle("id:pt-tint-neutral")!.backgroundColor).toBe("#09090bff");
   expect(app.viewStyle("id:pt-tint-accent")!.backgroundColor).toBe("#09090bff");
   expect(app.viewStyle("id:pt-tint-warm")!.backgroundColor).toBe("#da702cff");
-  expect(app.viewStyle("id:pt-tint-idle")!.backgroundColor).toBe("#505056ff");
+  expect(app.viewStyle("id:pt-tint-idle")!.backgroundColor).toBe("#4c4c52ff");
   expect(app.viewStyle("id:pt-tint-hover")!.backgroundColor).toBe("#09090bff");
 
   // 4 / 2 / 3 equal-column grids with 8pt gaps.

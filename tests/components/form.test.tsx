@@ -55,7 +55,7 @@ test("ToneForm, ToneFieldset and ToneFormField structure, styles, errors and dis
   expect(legend.letterSpacing).toBeCloseTo(-0.225, 2);
   expect(app.layout("id:form-profile-description")).toMatchObject({ x: 20, y: 50, width: 420, height: 21 });
   const desc = app.spanStyle("text:Manage core settings")!;
-  expect(desc.color).toBe("#505056ff");
+  expect(desc.color).toBe("#4c4c52ff");
   expect(desc.fontSize).toBe(13);
   expect(desc.fontWeight).toBe(400);
   expect(desc.lineHeight).toBeCloseTo(21.13, 1);
@@ -64,7 +64,7 @@ test("ToneForm, ToneFieldset and ToneFormField structure, styles, errors and dis
   expect(app.layout("id:field-name")).toMatchObject({ x: 20, y: 83, width: 420, height: 86 });
   expect(app.layout("id:field-name-label")).toMatchObject({ x: 20, y: 83, width: 96, height: 16 });
   expect(app.layout("id:field-name-hint")).toMatchObject({ x: 382, y: 83, width: 58, height: 18 });
-  expect(app.spanStyle("text:3+ chars")!.color).toBe("#505056ff");
+  expect(app.spanStyle("text:3+ chars")!.color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:3+ chars")!.fontSize).toBe(13);
   expect(app.layout("id:input-name")).toMatchObject({ x: 20, y: 107, width: 420, height: 36 });
   const nameInput = app.viewStyle("id:input-name")!;
@@ -121,7 +121,7 @@ test("ToneForm, ToneFieldset and ToneFormField structure, styles, errors and dis
   const cardDesc = app.layout("id:form-card-description")!;
   expect(cardDesc).toMatchObject({ x: card.x + 17, width: 386, height: 21 });
   expect(cardDesc.y).toBe(card.y + 17 + 24 + 6);
-  expect(app.spanStyle("id:form-card-description >> text:Card surface >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:form-card-description >> text:Card surface >> nth=0")!.color).toBe("#4c4c52ff");
   expect(app.layout("id:form-card-body")).toMatchObject({ x: card.x + 17, width: 386, height: 84 });
   expect(app.layout("id:form-card-body")!.y).toBe(cardDesc.y + 21 + 12);
 

@@ -7,7 +7,7 @@ test("ToneProgress renders values, max/min clamps, sizes and semantic tones", as
   expect(bar).not.toBeNull();
   expect(bar.role).toBe("progressbar");
   expect(app.texts().join("|")).toContain("68%");
-  expect(app.spanStyle("text:Import budget 导入预算").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Import budget 导入预算").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:68%").color).toBe("#09090bff");
 
   // Sizes map to bar thickness; explicit height overrides.
@@ -44,7 +44,7 @@ test("ToneProgress renders values, max/min clamps, sizes and semantic tones", as
 
 test("ToneProgress recolours labels, values and value text when the scheme toggles", async () => {
   const app = await open("./entries/progress.tsx", { colorScheme: "light", width: 800, height: 900, platform: "linux" });
-  expect(app.spanStyle("text:Import budget 导入预算").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Import budget 导入预算").color).toBe("#4c4c52ff");
   expect(app.spanStyle("text:68%").color).toBe("#09090bff");
   await app.press("id:toggle-scheme");
   await app.waitUntil(() => app.spanStyle("text:Import budget 导入预算").color === "#b4b4baff", { timeout: 3000 });

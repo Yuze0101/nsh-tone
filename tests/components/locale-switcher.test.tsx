@@ -80,7 +80,7 @@ test("ToneLocaleSwitcher renders outline, ghost, icon, glyph, segmented and inli
   expect(app.accessibility("id:ls-seg-more")!.label).toBe("More languages");
   expect(app.layout("id:ls-seg-option-en")!.height).toBe(28);
   expect(app.spanStyle("id:ls-seg-option-en-label >> text:EN >> nth=0")!.color).toBe("#09090bff");
-  expect(app.spanStyle("id:ls-seg-option-zh-label >> text:中 >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:ls-seg-option-zh-label >> text:中 >> nth=0")!.color).toBe("#4c4c52ff");
   // Three locales show full names when triggerDisplay resolves to name.
   expect(app.texts("id:ls-seg-3-option-en-label")).toEqual(["English"]);
   expect(app.texts("id:ls-seg-3-option-zh-label")).toEqual(["简体中文"]);
@@ -404,7 +404,7 @@ test("ToneLocaleSwitcher narrow mobile sheet, syncLocale opt-out and dark tokens
   // Back to light restores tokens live.
   await app.press("id:toggle-scheme");
   await app.wait(140);
-  expect(app.viewStyle("id:root")!.backgroundColor).toBe("#ffffffff");
+  expect(app.viewStyle("id:root")!.backgroundColor).toBe("#f4f4f5ff");
   expect(app.viewStyle("id:ls-outline-trigger")!.backgroundColor).toBe("#ffffffff");
   expect(app.viewStyle("id:ls-inline-option-en")!.backgroundColor).toBe("#ffffffff");
 });

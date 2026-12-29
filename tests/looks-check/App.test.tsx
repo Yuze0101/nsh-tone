@@ -70,7 +70,7 @@ test("switch, tabs and accordion interact and keep look colours", async () => {
   await app.press("id:switch");
   expect(app.viewStyle("id:switch")).not.toBeNull();
   expect(app.spanStyle("text:First").color).toBe("#09090bff");
-  expect(app.spanStyle("text:Second").color).toBe("#505056ff");
+  expect(app.spanStyle("text:Second").color).toBe("#4c4c52ff");
   await app.press("id:tab-b");
   expect(app.spanStyle("text:Second").color).toBe("#09090bff");
   await app.press("id:acc-trigger");

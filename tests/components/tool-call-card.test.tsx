@@ -348,7 +348,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   const title = rec(look.titleStyle);
   expect(title.fontSize).toBe(13);
   expect(title.lineHeight).toBe(19.5);
-  expect(title.color).toBe("#505056ff");
+  expect(title.color).toBe("#4c4c52ff");
   expect(title.numberOfLines).toBe(1);
   expect(title.textOverflow).toBe("ellipsis");
   const headerRight = rec(look.headerRightStyle);
@@ -361,7 +361,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(duration.fontSize).toBe(13);
   expect(duration.lineHeight).toBe(19.5);
   expect(duration.fontVariant).toEqual(["tabular-nums"]);
-  expect(duration.color).toBe("#505056ff");
+  expect(duration.color).toBe("#4c4c52ff");
   expect(duration.flexShrink).toBe(0);
   expect(rec(look.chevronWrapStyle).width).toBe(13);
   expect(rec(look.chevronWrapStyle).height).toBe(13);
@@ -370,14 +370,14 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(chevronOff.transformOrigin).toBe("center center");
   expect(chevronOff.transitionProperty).toBe("transform");
   expect(rec(look.chevronStyle(true)).transform).toBe("rotate(180deg)");
-  expect(look.chevronTint).toBe("#64646bff");
+  expect(look.chevronTint).toBe("#5e5e65ff");
   expect(look.statusIconTint("success")).toBe("#323236ff");
   expect(look.statusIconTint("awaiting_approval")).toBe(toneColor("tone-warning"));
   expect(look.statusIconTint("error")).toBe(toneColor("tone-danger"));
-  expect(look.statusIconTint("running")).toBe("#505056ff");
-  expect(look.statusIconTint("queued")).toBe("#64646bff");
-  expect(look.statusIconTint("cancelled")).toBe("#64646bff");
-  expect(look.kindIconTint).toBe("#505056ff");
+  expect(look.statusIconTint("running")).toBe("#4c4c52ff");
+  expect(look.statusIconTint("queued")).toBe("#5e5e65ff");
+  expect(look.statusIconTint("cancelled")).toBe("#5e5e65ff");
+  expect(look.kindIconTint).toBe("#4c4c52ff");
   expect(rec(look.bodyStyle).borderTopWidth).toBe(1);
   expect(rec(look.bodyStyle).borderTopColor).toBe("#09090b0e");
   const content = rec(look.contentStyle);
@@ -414,7 +414,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(prompt.fontFamily).toContain("ui-monospace");
   expect(prompt.fontSize).toBe(13);
   expect(prompt.lineHeight).toBe(19.5);
-  expect(prompt.color).toBe("#64646bff");
+  expect(prompt.color).toBe("#5e5e65ff");
   const command = rec(look.commandStyle);
   expect(command.fontFamily).toContain("ui-monospace");
   expect(command.fontSize).toBe(13);
@@ -448,7 +448,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(sqlLabel.fontFamily).toContain("ui-monospace");
   expect(sqlLabel.fontSize).toBe(13);
   expect(sqlLabel.fontWeight).toBe(600);
-  expect(sqlLabel.color).toBe("#64646bff");
+  expect(sqlLabel.color).toBe("#5e5e65ff");
   expect(rec(look.sqlQueryScrollStyle).maxHeight).toBe(144);
   const sqlQuery = rec(look.sqlQueryTextStyle);
   expect(sqlQuery.fontFamily).toContain("ui-monospace");
@@ -484,7 +484,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(headCell.numberOfLines).toBe(1);
   expect(rec(look.sqlCellTextStyle(false)).color).toBe("#09090bff");
   expect(rec(look.sqlCellTextStyle(false)).fontVariant).toEqual(["tabular-nums"]);
-  expect(rec(look.sqlCellTextStyle(true)).color).toBe("#64646bff");
+  expect(rec(look.sqlCellTextStyle(true)).color).toBe("#5e5e65ff");
   const sqlFooter = rec(look.sqlFooterStyle);
   expect(sqlFooter.flexDirection).toBe("row");
   expect(sqlFooter.alignItems).toBe("center");
@@ -498,7 +498,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(footerText.fontSize).toBe(13);
   expect(footerText.lineHeight).toBe(19.5);
   expect(footerText.fontVariant).toEqual(["tabular-nums"]);
-  expect(footerText.color).toBe("#64646bff");
+  expect(footerText.color).toBe("#5e5e65ff");
   const searchQueryRow = rec(look.searchQueryRowStyle);
   expect(searchQueryRow.flexDirection).toBe("row");
   expect(searchQueryRow.alignItems).toBe("center");
@@ -519,7 +519,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(hits.fontFamily).toContain("ui-monospace");
   expect(hits.fontSize).toBe(13);
   expect(hits.fontVariant).toEqual(["tabular-nums"]);
-  expect(hits.color).toBe("#64646bff");
+  expect(hits.color).toBe("#5e5e65ff");
   expect(hits.flexShrink).toBe(0);
   const searchList = rec(look.searchListStyle);
   expect(searchList.borderRadius).toBe(16);
@@ -557,15 +557,15 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(String(rec(look.searchLinkFocusVisibleStyle).boxShadow)).toContain("0 0");
   expect(rec(look.searchArrowWrapStyle).width).toBe(12);
   expect(rec(look.searchArrowWrapStyle).height).toBe(12);
-  expect(look.searchArrowTint).toBe("#64646bff");
+  expect(look.searchArrowTint).toBe("#5e5e65ff");
   const domain = rec(look.searchDomainStyle);
   expect(domain.fontFamily).toContain("ui-monospace");
   expect(domain.fontSize).toBe(13);
-  expect(domain.color).toBe("#64646bff");
+  expect(domain.color).toBe("#5e5e65ff");
   const snippet = rec(look.searchSnippetStyle);
   expect(snippet.fontSize).toBe(14);
   expect(snippet.lineHeight).toBe(23);
-  expect(snippet.color).toBe("#505056ff");
+  expect(snippet.color).toBe("#4c4c52ff");
   expect(snippet.numberOfLines).toBe(2);
   expect(rec(look.trafficLightsStyle).gap).toBe(4);
   expect(rec(look.trafficLightsStyle).flexDirection).toBe("row");
@@ -587,7 +587,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(viewport.fontFamily).toContain("ui-monospace");
   expect(viewport.fontSize).toBe(13);
   expect(viewport.fontVariant).toEqual(["tabular-nums"]);
-  expect(viewport.color).toBe("#64646bff");
+  expect(viewport.color).toBe("#5e5e65ff");
   const shotLink = rec(look.shotLinkStyle);
   expect(shotLink.alignItems).toBe("center");
   expect(shotLink.justifyContent).toBe("center");
@@ -596,12 +596,12 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(shotLink.transitionProperty).toBe("background-color");
   expect(rec(look.shotLinkHoverStyle).backgroundColor).toBe("#09090b0a");
   expect(String(rec(look.shotLinkFocusVisibleStyle).boxShadow)).toContain("0 0");
-  expect(look.shotLinkTint(false)).toBe("#505056ff");
+  expect(look.shotLinkTint(false)).toBe("#4c4c52ff");
   expect(look.shotLinkTint(true)).toBe("#09090bff");
   expect(rec(look.shotEmptyStyle).height).toBe(128);
   expect(rec(look.shotEmptyStyle).alignItems).toBe("center");
   expect(rec(look.shotEmptyStyle).justifyContent).toBe("center");
-  expect(rec(look.shotEmptyTextStyle).color).toBe("#64646bff");
+  expect(rec(look.shotEmptyTextStyle).color).toBe("#5e5e65ff");
   const image = rec(look.screenshotImageStyle);
   expect(image.width).toBe("100%");
   expect(image.height).toBe(240);
@@ -644,9 +644,9 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(ioLabel.fontSize).toBe(13);
   expect(ioLabel.lineHeight).toBe(19.5);
   expect(ioLabel.fontWeight).toBe(600);
-  expect(ioLabel.color).toBe("#505056ff");
+  expect(ioLabel.color).toBe("#4c4c52ff");
   expect(rec(look.ioLabelStyle(true)).color).toBe("#09090bff");
-  expect(look.ioChevronTint).toBe("#505056ff");
+  expect(look.ioChevronTint).toBe("#4c4c52ff");
   const ioContent = rec(look.ioContentStyle);
   expect(ioContent.flexDirection).toBe("row");
   expect(ioContent.flexWrap).toBe("wrap");
@@ -663,7 +663,7 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   const ioBlockLabel = rec(look.ioBlockLabelStyle);
   expect(ioBlockLabel.fontSize).toBe(13);
   expect(ioBlockLabel.fontWeight).toBe(500);
-  expect(ioBlockLabel.color).toBe("#64646bff");
+  expect(ioBlockLabel.color).toBe("#5e5e65ff");
   const ioScroll = rec(look.ioCodeScrollStyle);
   expect(ioScroll.maxHeight).toBe(144);
   expect(ioScroll.borderRadius).toBe(10);
@@ -676,8 +676,8 @@ test("tool call card foundation: constants, copy, helpers, JSON serialization an
   expect(ioCode.color).toBe("#323236ff");
   expect(ioCode.padding).toBe(8);
   expect(look.ink).toBe("#09090bff");
-  expect(look.mutedInk).toBe("#505056ff");
-  expect(look.faintInk).toBe("#64646bff");
+  expect(look.mutedInk).toBe("#4c4c52ff");
+  expect(look.faintInk).toBe("#5e5e65ff");
 });
 
 test("tool call card static: terminal, SQL and search layouts", async () => {
@@ -750,9 +750,9 @@ test("tool call card static: terminal, SQL and search layouts", async () => {
   expect(exitBadge.backgroundColor).toBe("#156f571f");
   expect(exitBadge.cornerRadii).toEqual([9999, 9999, 9999, 9999]);
   expect(spa(app, "tc-main-tool-name")).toEqual(["#09090bff", 14, 600, 21]);
-  expect(spa(app, "tc-main-title")).toEqual(["#505056ff", 13, 400, 19.5]);
-  expect(spa(app, "tc-main-duration")).toEqual(["#505056ff", 13, 400, 19.5]);
-  expect(spa(app, "tc-main-terminal-prompt")).toEqual(["#64646bff", 13, 400, 19.5]);
+  expect(spa(app, "tc-main-title")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
+  expect(spa(app, "tc-main-duration")).toEqual(["#4c4c52ff", 13, 400, 19.5]);
+  expect(spa(app, "tc-main-terminal-prompt")).toEqual(["#5e5e65ff", 13, 400, 19.5]);
   expect(spa(app, "tc-main-terminal-command")).toEqual(["#09090bff", 13, 400, 19.5]);
   expect(spa(app, "tc-main-log")).toEqual(["#323236ff", 13, 400, 20]);
 
@@ -806,11 +806,11 @@ test("tool call card static: terminal, SQL and search layouts", async () => {
   expect(row0Style.backgroundColor).toBeUndefined();
   expect(app.viewStyle("id:tc-sql-sql-footer")!.backgroundColor).toBe("#fafafaff");
   expect(app.viewStyle("id:tc-sql-sql-footer")!.borderColors![0]).toBe("#09090b0e");
-  expect(spa(app, "tc-sql-sql-label")).toEqual(["#64646bff", 13, 600, 19.5]);
+  expect(spa(app, "tc-sql-sql-label")).toEqual(["#5e5e65ff", 13, 600, 19.5]);
   expect(spa(app, "tc-sql-sql-query")).toEqual(["#09090bff", 13, 400, 19.5]);
   expect(spa(app, "tc-sql-sql-col-0")).toEqual(["#323236ff", 13, 600, 19.5]);
-  expect(spa(app, "tc-sql-sql-rows")).toEqual(["#64646bff", 13, 400, 19.5]);
-  expect(spa(app, "tc-sql-sql-cell-2-2")).toEqual(["#64646bff", 13, 400, 19.5]);
+  expect(spa(app, "tc-sql-sql-rows")).toEqual(["#5e5e65ff", 13, 400, 19.5]);
+  expect(spa(app, "tc-sql-sql-cell-2-2")).toEqual(["#5e5e65ff", 13, 400, 19.5]);
 
   // Search card.
   expect(b(app.layout("id:tc-search"))).toEqual([16, 566, 640, 499]);
@@ -853,9 +853,9 @@ test("tool call card static: terminal, SQL and search layouts", async () => {
   expect(searchListStyle.cornerRadii).toEqual([16, 16, 16, 16]);
   expect(searchListStyle.borderColors).toEqual(["#e8e8ebff", "#e8e8ebff", "#e8e8ebff", "#e8e8ebff"]);
   expect(app.viewStyle("id:tc-search-search-divider-1")!.borderColors![0]).toBe("#09090b0e");
-  expect(spa(app, "tc-search-search-hits")).toEqual(["#64646bff", 13, 400, 19.5]);
+  expect(spa(app, "tc-search-search-hits")).toEqual(["#5e5e65ff", 13, 400, 19.5]);
   expect(spa(app, "tc-search-search-title-0")).toEqual(["#09090bff", 14, 600, 21]);
-  expect(spa(app, "tc-search-search-snippet-0")).toEqual(["#505056ff", 14, 400, 23]);
+  expect(spa(app, "tc-search-search-snippet-0")).toEqual(["#4c4c52ff", 14, 400, 23]);
 });
 
 test("tool call card static: screenshot, generic IO, approval, error, cancelled, queued, controlled and zh", async () => {

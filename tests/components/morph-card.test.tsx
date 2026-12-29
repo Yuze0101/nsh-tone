@@ -149,13 +149,13 @@ test("ToneMorphCard renders trigger cards with light tokens, metrics, hover and 
   expect(title).toMatchObject({ color: "#09090bff", fontSize: 14, fontWeight: 600 });
   expect(title.lineHeight).toBeCloseTo(22.68, 1);
   const meta = app.spanStyle("id:mc-basic-meta >> text:12 updates")!;
-  expect(meta).toMatchObject({ color: "#505056ff", fontSize: 13, fontWeight: 400 });
+  expect(meta).toMatchObject({ color: "#4c4c52ff", fontSize: 13, fontWeight: 400 });
   expect(meta.lineHeight).toBeCloseTo(21.06, 1);
   expect(meta.fontFamily).toContain("ui-monospace");
   const summary = app.spanStyle(
     "id:mc-basic-summary >> text:Unified optical tokens and keyboard polish across every component, ready to review in one place.",
   )!;
-  expect(summary).toMatchObject({ color: "#505056ff", fontSize: 14, fontWeight: 400 });
+  expect(summary).toMatchObject({ color: "#4c4c52ff", fontSize: 14, fontWeight: 400 });
   expect(summary.lineHeight).toBeCloseTo(22.68, 1);
 
   // Accessibility: the closed trigger is a button named by title + meta + badge + summary.
@@ -225,7 +225,7 @@ test("ToneMorphCard expands into a centered dialog with shared source clone on o
   });
   expect(app.spanStyle("id:mc-basic-panel-title >> text:Release notes")!.lineHeight).toBeCloseTo(24.3, 1);
   expect(app.spanStyle("id:mc-basic-panel-meta >> text:12 updates")).toMatchObject({
-    color: "#505056ff",
+    color: "#4c4c52ff",
     fontSize: 13,
     fontWeight: 400,
   });

@@ -139,7 +139,7 @@ test("ToneHoverHighlight renders listbox, menu, horizontal and RTL lists with li
   expect(idleLabel.fontWeight).toBe(400);
   expect(idleLabel.lineHeight).toBeCloseTo(22.68, 1);
   const meta = app.spanStyle("id:hh-list-item-inbox-meta >> text:12");
-  expect(meta.color).toBe("#505056ff");
+  expect(meta.color).toBe("#4c4c52ff");
   expect(meta.fontSize).toBe(13);
   expect(meta.fontWeight).toBe(400);
   expect(meta.lineHeight).toBeCloseTo(21.06, 1);

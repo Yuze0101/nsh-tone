@@ -94,7 +94,7 @@ test("ToneColorPicker renders the field stack, sizes, labels, errors and disable
   const flagDesc = app.spanStyle("id:cp-flagged-description >> text:Flagged by server");
   expect(flagDesc.fontSize).toBe(12);
   expect(flagDesc.fontWeight).toBe(400);
-  expect(flagDesc.color).toBe("#505056ff");
+  expect(flagDesc.color).toBe("#4c4c52ff");
 
   // Error row: below the trigger, alert role, danger-ink 12pt text.
   const invalidTrigger = app.layout("id:cp-invalid-trigger")!;
@@ -193,8 +193,8 @@ test("ToneColorPicker opens the popover panel with Tone layout, tokens and prese
   const hLabel = app.spanStyle("id:cp-basic-hue-label >> text:H");
   expect(hLabel.fontSize).toBe(11);
   expect(hLabel.fontWeight).toBe(600);
-  expect(hLabel.color).toBe("#505056ff");
-  expect(app.spanStyle("id:cp-basic-alpha-label >> text:A").color).toBe("#505056ff");
+  expect(hLabel.color).toBe("#4c4c52ff");
+  expect(app.spanStyle("id:cp-basic-alpha-label >> text:A").color).toBe("#4c4c52ff");
 
   // Field wells: 26pt channel fields, 32pt color field, border-control/input.
   for (const id of ["cp-basic-hue-field", "cp-basic-alpha-field"]) {

@@ -79,7 +79,7 @@ test("ToneStatusView renders six status presets on the borderless well with illu
   expect(codeStyle.fontSize).toBe(13);
   expect(codeStyle.fontWeight).toBe(500);
   expect(codeStyle.lineHeight).toBeCloseTo(19.5, 1);
-  expect(codeStyle.color).toBe("#505056ff");
+  expect(codeStyle.color).toBe("#4c4c52ff");
   expect(codeStyle.fontFamily).toContain("monospace");
   const titleStyle = app.spanStyle("id:sv-404-title >> text:Resource not found >> nth=0")!;
   expect(titleStyle.fontSize).toBe(15);
@@ -93,7 +93,7 @@ test("ToneStatusView renders six status presets on the borderless well with illu
   expect(descStyle.fontSize).toBe(14);
   expect(descStyle.fontWeight).toBe(400);
   expect(descStyle.lineHeight).toBeCloseTo(22.68, 2);
-  expect(descStyle.color).toBe("#505056ff");
+  expect(descStyle.color).toBe("#4c4c52ff");
 });
 
 test("ToneStatusView copies the trace ID, runs actions and supports custom copy", async () => {
@@ -231,7 +231,7 @@ test("ToneStatusView recolours in dark and wraps inside a narrow 390pt column", 
   expect(
     app.spanStyle("id:sv-404-description >> text:Verify the path or return to your workspace overview. >> nth=0")!
       .color
-  ).toBe("#505056ff");
+  ).toBe("#4c4c52ff");
 
   // Narrow 390pt: 358pt well, 310pt content, description spans the content width, trace truncates to the slot.
   const narrow = await open("./entries/status-view-narrow.tsx", { colorScheme: "light", width: 390, height: 1200, platform: "linux" });

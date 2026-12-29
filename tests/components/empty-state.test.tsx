@@ -316,7 +316,7 @@ test("ToneEmptyState renders the light well, geometry, typography and illustrati
   expect(descStyle.fontSize).toBe(14);
   expect(descStyle.fontWeight).toBe(400);
   expect(descStyle.lineHeight).toBeCloseTo(22.68, 2);
-  expect(descStyle.color).toBe("#505056ff");
+  expect(descStyle.color).toBe("#4c4c52ff");
 
   // Actions row: centred wrapping row, 16pt below the description, 8pt gap, primary then secondary.
   const actions = app.layout("id:es-default-actions")!;
@@ -448,5 +448,5 @@ test("ToneEmptyState recolours in dark and redraws its canvas illustration", asy
     app.spanStyle(
       "id:es-default-description >> text:Create a document or import one to get started. >> nth=0"
     )!.color
-  ).toBe("#505056ff");
+  ).toBe("#4c4c52ff");
 });

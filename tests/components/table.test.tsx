@@ -42,7 +42,7 @@ test("ToneTable renders a semantic table card with caption, header, rows, footer
   expect(app.viewStyle("id:tbl-foot")!.backgroundColor).toBe("#fafafaff");
   expect(app.viewStyle("id:tbl-foot")!.borderWidths).toEqual([1, 0, 0, 0]);
   expect(app.spanStyle("text:Endpoint latency · 接口延迟")!.fontSize).toBe(13);
-  expect(app.spanStyle("text:Endpoint latency · 接口延迟")!.color).toBe("#505056ff");
+  expect(app.spanStyle("text:Endpoint latency · 接口延迟")!.color).toBe("#4c4c52ff");
   // Status badge renders in the cell.
   expect(app.texts("id:tbl-status-search").join("|")).toContain("200");
   expect(app.texts("id:tbl-status-embed").join("|")).toContain("429");

@@ -215,12 +215,12 @@ test("ToneAudioPlayer renders md cards, sm rows, custom slots, RTL and light tok
   expect(title.fontWeight).toBe(500);
   expect(title.lineHeight).toBeCloseTo(22.68, 1);
   const subtitle = app.spanStyle("id:ap-md-subtitle >> text:Recorded yesterday");
-  expect(subtitle.color).toBe("#505056ff");
+  expect(subtitle.color).toBe("#4c4c52ff");
   expect(subtitle.fontSize).toBe(13);
   expect(subtitle.fontWeight).toBe(400);
   expect(subtitle.lineHeight).toBeCloseTo(21.06, 1);
   const time = app.spanStyle("id:ap-md-time >> text:00:00 / 01:00");
-  expect(time.color).toBe("#505056ff");
+  expect(time.color).toBe("#4c4c52ff");
   expect(time.fontSize).toBe(13);
   const play = app.viewStyle("id:ap-md-play")!;
   expect(play.backgroundColor).toBe("#09090bff");
@@ -349,7 +349,7 @@ test("ToneAudioPlayer preview playback: keyboard, press/drag seek, hover, rate, 
 
   // Hover: unplayed bars turn faint, rate text turns ink, mute gets the hover fill.
   await app.hover("id:ap-md-track");
-  expect(app.viewStyle("id:ap-md-bar-31")!.backgroundColor).toBe("#64646bff");
+  expect(app.viewStyle("id:ap-md-bar-31")!.backgroundColor).toBe("#5e5e65ff");
   await app.hover("id:ap-md-rate");
   expect(app.viewStyle("id:ap-md-bar-31")!.backgroundColor).toBe("#d4d4d8ff");
   expect(app.spanStyle("id:ap-md-rate-label >> text:1×").color).toBe("#09090bff");

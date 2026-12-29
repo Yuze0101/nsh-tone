@@ -37,7 +37,7 @@ test("ToneSidebarNav renders expanded groups, rows, badges and travelling active
   expect(groupLabel.fontSize).toBe(13);
   expect(groupLabel.fontWeight).toBe(500);
   expect(groupLabel.lineHeight).toBe(18);
-  expect(groupLabel.color).toBe("#505056ff");
+  expect(groupLabel.color).toBe("#4c4c52ff");
   const activeLabel = app.spanStyle("id:sn-basic-item-inbox-label >> text:Inbox >> nth=0")!;
   expect(activeLabel.fontSize).toBe(14);
   expect(activeLabel.fontWeight).toBe(500);
@@ -119,7 +119,7 @@ test("ToneSidebarNav nests collapsible submenus and auto-expands the active chil
   expect(mobileLabel.lineHeight).toBe(18);
   expect(mobileLabel.color).toBe("#09090bff");
   expect(app.spanStyle("id:sn-nested-sub-website-label >> text:Website >> nth=0")!.color).toBe("#323236ff");
-  expect(app.spanStyle("id:sn-nested-sub-mobile-badge >> text:2 >> nth=0")!.color).toBe("#505056ff");
+  expect(app.spanStyle("id:sn-nested-sub-mobile-badge >> text:2 >> nth=0")!.color).toBe("#4c4c52ff");
   expect(app.spanStyle("id:sn-nested-sub-mobile-badge >> text:2 >> nth=0")!.fontSize).toBe(13);
 
   // Hover on an inactive sub row fills hover and lifts its label; active row keeps its fill.
@@ -212,7 +212,7 @@ test("ToneSidebarNav collapsed rail shows tooltips, flyout submenus and icon-onl
   const header = app.spanStyle("id:sn-collapsed-flyout-projects-header >> text:Projects >> nth=0")!;
   expect(header.fontSize).toBe(13);
   expect(header.fontWeight).toBe(600);
-  expect(header.color).toBe("#505056ff");
+  expect(header.color).toBe("#4c4c52ff");
   expect(app.shows("id:sn-collapsed-sub-website")).toBe(true);
   expect(app.shows("id:sn-collapsed-sub-mobile")).toBe(true);
   expect(app.viewStyle("id:sn-collapsed-sub-mobile")!.backgroundColor).toBeUndefined();

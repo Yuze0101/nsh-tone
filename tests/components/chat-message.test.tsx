@@ -24,7 +24,7 @@ test("ToneChatMessage renders system, user and assistant messages with Tone geom
   expect(sysSpan.fontSize).toBe(13);
   expect(sysSpan.fontWeight).toBe(400);
   expect(sysSpan.lineHeight).toBeCloseTo(19.5, 1);
-  expect(sysSpan.color).toBe("#505056ff");
+  expect(sysSpan.color).toBe("#4c4c52ff");
   expect(app.accessibility("id:cm-system")!.name).toBe("Context compacted — 12 earlier messages summarized.");
 
   // User message: end-aligned header (author + avatar), max-w-xl 22pt bubble, footer.
@@ -60,7 +60,7 @@ test("ToneChatMessage renders system, user and assistant messages with Tone geom
   expect(tsSpan.fontSize).toBe(13);
   expect(tsSpan.fontWeight).toBe(400);
   expect(tsSpan.lineHeight).toBeCloseTo(19.5, 1);
-  expect(tsSpan.color).toBe("#505056ff");
+  expect(tsSpan.color).toBe("#4c4c52ff");
 
   // User accessibility: composed name and nested buttons.
   const userAcc = app.accessibility("id:cm-user")!;
