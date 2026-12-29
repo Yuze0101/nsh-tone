@@ -108,6 +108,8 @@ export interface ToneTokenMeterProps {
   align?: ToneTokenMeterAlign;
   /** Open the details card on pointer hover (desktop) instead of press toggling. */
   openOnHover?: boolean;
+  /** Show the compact `used / max` counts in the trigger (default true). */
+  showCounts?: boolean;
   /** Called when the popover's "Manage context budget" button is pressed. */
   onOpenTray?: () => void;
   /** Copy and number locale (`zh*` → Chinese); defaults to NSH `locale()`. */
@@ -136,13 +138,21 @@ export function ToneTokenMeter(props: ToneTokenMeterProps): JSX.Element {
     resolveTokenMeterSegments(props.usedTokens, props.maxTokens, props.breakdown, resolvedLocale());
   const hasTelemetry = (): boolean => hasTokenMeterTelemetry(props);
 
-  const triggerLabel = (): string =>
-    tokenMeterTriggerAriaLabel(
+  const triggerLabel = (): string => {
+    if (props.showCounts === false) {
+      const cost =
+        props.estimatedCostUsd !== undefined
+          ? ` ${formatTokenMeterCost(props.estimatedCostUsd)}`
+          : "";
+      return `${pct()}%${cost}`;
+    }
+    return tokenMeterTriggerAriaLabel(
       props.usedTokens,
       props.maxTokens,
       pct(),
       props.estimatedCostUsd,
     );
+  };
 
   const trigger = (
     <Button
@@ -171,9 +181,11 @@ export function ToneTokenMeter(props: ToneTokenMeterProps): JSX.Element {
       <Text testID={base("pct")} style={look.triggerPctStyle}>
         {`${pct()}%`}
       </Text>
-      <Text testID={base("counts")} style={look.triggerCountsStyle}>
-        {`${formatCompactTokens(props.usedTokens)} / ${formatCompactTokens(props.maxTokens)}`}
-      </Text>
+      {props.showCounts !== false ? (
+        <Text testID={base("counts")} style={look.triggerCountsStyle}>
+          {`${formatCompactTokens(props.usedTokens)} / ${formatCompactTokens(props.maxTokens)}`}
+        </Text>
+      ) : null}
       {props.estimatedCostUsd !== undefined ? (
         <Text testID={base("trigger-cost")} style={look.triggerCostStyle}>
           {formatTokenMeterCost(props.estimatedCostUsd)}
