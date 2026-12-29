@@ -11,7 +11,7 @@ export type LucideElement =
   | { tag: "polyline" | "polygon"; points: string };
 
 export const LUCIDE_VERSION = "1.61.0";
-export const LUCIDE_ICON_NAMES = ["archive", "arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "filter", "folder", "globe", "heart", "house", "image-off", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "move-horizontal", "pause", "pencil", "pin", "plug", "plus", "refresh-cw", "save", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
+export const LUCIDE_ICON_NAMES = ["archive", "arrow-down", "arrow-down-right", "arrow-left", "arrow-right", "arrow-up-right", "bell", "bookmark", "calendar", "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-x", "clock", "code-2", "compass", "copy", "corner-down-left", "cpu", "crosshair", "database", "download", "eye", "file-diff", "file-text", "filter", "folder", "globe", "heart", "house", "image-off", "info", "layers", "link-2", "list-tree", "lock", "maximize-2", "menu", "message-square", "minimize-2", "minus", "monitor", "move-horizontal", "panel-left", "pause", "pencil", "pin", "plug", "plus", "refresh-cw", "save", "scissors", "search", "send", "settings", "shield-check", "sliders-horizontal", "smartphone", "square", "sun-moon", "terminal", "thumbs-down", "thumbs-up", "trash", "triangle-alert", "upload", "user", "wrench", "x", "zap"] as const;
 
 export const LUCIDE_ICONS = {
   "archive": [{"tag":"rect","x":2,"y":3,"width":20,"height":5,"rx":1},{"tag":"path","d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"},{"tag":"path","d":"M10 12h4"}],
@@ -61,6 +61,7 @@ export const LUCIDE_ICONS = {
   "minus": [{"tag":"path","d":"M5 12h14"}],
   "monitor": [{"tag":"rect","x":2,"y":3,"width":20,"height":14,"rx":2},{"tag":"line","x1":8,"y1":21,"x2":16,"y2":21},{"tag":"line","x1":12,"y1":17,"x2":12,"y2":21}],
   "move-horizontal": [{"tag":"path","d":"m18 8 4 4-4 4"},{"tag":"path","d":"M2 12h20"},{"tag":"path","d":"m6 8-4 4 4 4"}],
+  "panel-left": [{"tag":"rect","x":3,"y":3,"width":18,"height":18,"rx":2},{"tag":"path","d":"M9 3v18"}],
   "pause": [{"tag":"rect","x":14,"y":3,"width":5,"height":18,"rx":1},{"tag":"rect","x":5,"y":3,"width":5,"height":18,"rx":1}],
   "pencil": [{"tag":"path","d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"},{"tag":"path","d":"m15 5 4 4"}],
   "pin": [{"tag":"path","d":"M12 17v5"},{"tag":"path","d":"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"}],
