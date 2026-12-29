@@ -286,6 +286,7 @@ function ContextRingGlyph(props: { value: number; style: ViewStyle; testID?: str
 export function TonePromptComposer(props: TonePromptComposerProps) {
   let inputRef: InputRef | undefined;
   let rootRef: ViewRef | undefined;
+  const rootWidth = signal(0);
   const focused = signal(false);
   const dragOver = signal(false);
   const caretPos = signal(props.value.length);
@@ -573,7 +574,9 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
     const trig = activeTrigger();
     if (!trig) return null;
     // Floating over the composer so the completion list never stretches the
-    // input card's layout. The overlay is anchored to the composer root.
+    // input card's layout. Match the composer card's measured width: an
+    // Overlay's percentage width is relative to the root view, not the anchor.
+    const width = rootWidth() || undefined;
     return (
       <Overlay
         testID={base("menu")}
@@ -586,7 +589,7 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
           menuDismissedAt.set(trig.key);
           hoverIdx.set(null);
         }}
-        style={look.menuStyle}
+        style={{ ...look.menuStyle, ...(width ? { width } : {}) }}
       >
         {menuContent(trig)}
       </Overlay>
@@ -881,6 +884,12 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
     <View
       ref={(node: ViewRef) => {
         rootRef = node;
+        void node?.measure().then((measured) => {
+          if (measured) rootWidth.set(measured.bounds.size.width);
+        });
+      }}
+      onLayout={(e: { bounds: { size: { width: number } } }) => {
+        rootWidth.set(e.bounds.size.width);
       }}
       testID={props.testID}
       class={cls()}
