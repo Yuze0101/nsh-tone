@@ -94,6 +94,7 @@ function FolderNav() {
 | `rtl` | `Live<boolean \| undefined>` | inferred from `locale` | Forces RTL direction and horizontal key mirroring (NSH addition) |
 | `className` / `class` | `string` | — | Extra root class names |
 | `style` | `Live<ViewStyle \| undefined>` | — | Merged into the root style (NSH addition) |
+| `wrapRow` | `(item, row) => JSX.Element` | — | Optional wrapper around each row (for example a context menu trigger); returns the row unchanged by default |
 | `testID` | `string` | — | Root test ID; suffixes below |
 
 `ToneHoverHighlightItem`: `{ id: string; label: string | JSX.Element;

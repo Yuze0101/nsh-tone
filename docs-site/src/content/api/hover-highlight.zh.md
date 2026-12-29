@@ -84,6 +84,7 @@ function FolderNav() {
 | `rtl` | `Live<boolean \| undefined>` | 由 `locale` 推断 | 强制 RTL 方向与水平键位镜像（NSH 新增） |
 | `className` / `class` | `string` | — | 根附加类名 |
 | `style` | `Live<ViewStyle \| undefined>` | — | 合并到根样式（NSH 新增） |
+| `wrapRow` | `(item, row) => JSX.Element` | — | 每行可选包裹（如右键菜单 trigger）；默认原样返回行 |
 | `testID` | `string` | — | 根 testID；后缀见下 |
 
 `ToneHoverHighlightItem`：`{ id: string; label: string | JSX.Element;

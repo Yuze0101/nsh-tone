@@ -89,6 +89,8 @@ export interface ToneHoverHighlightProps {
   class?: string;
   /** Extra style merged after the look's. */
   style?: Live<ViewStyle | undefined>;
+  /** Optional wrapper around each row (for example a context menu trigger). */
+  wrapRow?: (item: ToneHoverHighlightItem, row: JSX.Element) => JSX.Element;
   /** Root test ID; rows `${testID}-item-${id}`, labels `-label`, metas `-meta`, icons `-icon`, highlight `-highlight`. */
   testID?: string;
 }
@@ -192,7 +194,7 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
 
   const renderItem = (item: () => ToneHoverHighlightItem, index: () => number): JSX.Element => {
     const id = () => item().id;
-    return (
+    const row = (
       <View
         testID={base(`item-${id()}`)}
         ref={(node: unknown) => {
@@ -275,6 +277,7 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
           : null}
       </View>
     );
+    return props.wrapRow ? props.wrapRow(item(), row) : row;
   };
 
   return (
