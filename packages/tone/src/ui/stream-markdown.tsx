@@ -156,6 +156,8 @@ export interface ToneStreamMarkdownProps {
   testID?: string;
   /** Root style merged last. */
   style?: ViewStyle;
+  /** Render prose in the secondary ink tone (default `false`). */
+  muted?: boolean;
   /** Texts can be selected and copied (default `true`). */
   selectable?: boolean;
   /** What a link press does: `"report"` (default) or `"open"`. */
@@ -171,6 +173,7 @@ export function ToneStreamMarkdown(props: ToneStreamMarkdownProps): JSX.Element 
     size: () => props.size,
     density: () => props.density,
     locale: () => props.locale ?? nshLocale() ?? "en",
+    muted: () => props.muted,
     style: () => props.style as Record<string, unknown> | undefined,
   };
   const look = streamMarkdownLook(lookOptions);
@@ -226,7 +229,7 @@ export function ToneStreamMarkdown(props: ToneStreamMarkdownProps): JSX.Element 
       }
     }
     return (
-      <Text style={{ fontSize: look.bodySize(), color: toneColor("tone-ink") }}>
+      <Text style={{ fontSize: look.bodySize(), color: toneColor(props.muted ? "tone-ink-secondary" : "tone-ink") }}>
         {node.text ?? ""}
       </Text>
     );

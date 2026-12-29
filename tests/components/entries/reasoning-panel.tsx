@@ -3,6 +3,7 @@ import { Window } from "nsh/desktop";
 import {
   ToneButton,
   ToneReasoningPanel,
+  ToneStreamMarkdown,
   type ToneReasoningPanelStatus,
 } from "nsh-tone";
 
@@ -140,6 +141,26 @@ function Fixture() {
               Custom note
             </Text>
           </View>
+        }
+      />
+      <ToneReasoningPanel
+        testID="rp-plain"
+        variant="plain"
+        status="done"
+        durationSec={2.4}
+        defaultOpen
+        locale="en"
+        title="Thought"
+        content={
+          <ToneStreamMarkdown
+            testID="rp-plain-markdown"
+            locale="en"
+            mode="static"
+            size="sm"
+            muted
+            controls={false}
+            content="Inline reasoning note with **secondary** ink."
+          />
         }
       />
       <ToneReasoningPanel

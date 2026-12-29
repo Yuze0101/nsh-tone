@@ -33,6 +33,7 @@ import {
   resolveReasoningPanelOpen,
   resolveReasoningPanelStatus,
   resolveReasoningPanelTitle,
+  resolveReasoningPanelVariant,
 } from "nsh-tone";
 
 const rec = (v: unknown): Record<string, any> => v as Record<string, any>;
@@ -462,4 +463,36 @@ test("ToneReasoningPanel resolves dark-theme tokens", async () => {
   expect(panelStyle.borderColors![0]).toBe("#ffffff0f");
   const railStyle = app.viewStyle("id:rp-done-rail")!;
   expect(railStyle.borderColors![3]).toBe("#262629ff");
+});
+
+test("ToneReasoningPanel plain variant drops the card frame and uses secondary text", async () => {
+  expect(resolveReasoningPanelVariant("plain")).toBe("plain");
+  expect(resolveReasoningPanelVariant("card")).toBe("card");
+  expect(resolveReasoningPanelVariant(undefined)).toBe("card");
+  expect(resolveReasoningPanelVariant("bogus")).toBe("card");
+  const plainLook = reasoningPanelLook({ variant: () => "plain" });
+  expect(rec(plainLook.rootStyle).borderWidth).toBeUndefined();
+  expect(rec(plainLook.rootStyle).borderRadius).toBeUndefined();
+  expect(rec(plainLook.rootStyle).backgroundColor).toBe("transparent");
+  expect(rec(plainLook.panelStyle).borderTopWidth).toBeUndefined();
+  expect(rec(plainLook.bodyStyle).paddingHorizontal).toBeUndefined();
+  expect(rec(plainLook.railStyle).borderStartWidth).toBeUndefined();
+  expect(rec(plainLook.railStyle).paddingStart).toBeUndefined();
+  expect(rec(plainLook.headerStyle).paddingHorizontal).toBe(0);
+  expect(rec(plainLook.headerStyle).paddingVertical).toBe(6);
+
+  const app = await open("./entries/reasoning-panel.tsx", { colorScheme: "light", width: 560, height: 1800, platform: "linux" });
+  await app.waitFor("id:rp-plain-header", { timeout: 3000 });
+  await app.wait(200);
+  const root = app.viewStyle("id:rp-plain")!;
+  expect(root.borderWidths ?? [0, 0, 0, 0]).toEqual([0, 0, 0, 0]);
+  expect(root.cornerRadii ?? [0, 0, 0, 0]).toEqual([0, 0, 0, 0]);
+  expect(root.backgroundColor ?? "#00000000").toBe("#00000000");
+  const panel = app.viewStyle("id:rp-plain-panel")!;
+  expect(panel.borderWidths ?? [0, 0, 0, 0]).toEqual([0, 0, 0, 0]);
+  const rail = app.viewStyle("id:rp-plain-rail")!;
+  expect(rail.borderWidths ?? [0, 0, 0, 0]).toEqual([0, 0, 0, 0]);
+  expect(app.texts("id:rp-plain-label")).toEqual(["Thought"]);
+  expect(app.spanStyle("id:rp-plain-markdown >> text:Inline reasoning note with ")?.color).toBe("#323236ff");
+  expect(app.spanStyle("id:rp-plain-markdown >> text:secondary")?.color).toBe("#323236ff");
 });

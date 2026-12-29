@@ -1,20 +1,24 @@
 /**
- * Reasoning panel look: Tone UI's collapsible AI reasoning card on NSH Views,
- * `nsh/base` Button/Collapsible, ToneSpinner and ToneIcon.
+ * Reasoning panel look: Tone UI's collapsible AI reasoning disclosure on NSH
+ * Views, `nsh/base` Button/Collapsible, ToneSpinner and ToneIcon.
  *
- * Root: full-width column card (22pt radius, 1pt `tone-border` edge,
- * `tone-bg-surface` fill). Header: full-width row button
+ * `variant: "card"` (default) renders a full-width card (22pt radius, 1pt
+ * `tone-border` edge, `tone-bg-surface` fill). `variant: "plain"` drops the
+ * card frame, surface fill, top divider and inner rail so the reasoning reads
+ * inline with the surrounding thread.
+ *
+ * Header: full-width row button
  * (space-between, gap 12, 14/10pt padding, transparent fill, focus ring, 44pt
  * touch min-height) with a 14pt muted spinner while thinking or a 14pt muted
  * check when done, a single-line truncated 14pt/500 tabular label (muted and
  * pulsing while thinking, secondary when done) and a 14pt faint chevron
  * rotating 180° while open.
  *
- * Revealed body: 1pt `tone-border-subtle` top edge, 360pt max-height vertical
- * scroll, 16/12pt padding; inner 2pt `tone-border` start rule with 14pt start
- * padding and 8pt gaps. Steps are a 6pt-gap list of rows (`01.` tabular faint
- * index, 14pt muted relaxed-leading text); optional content uses the same 14pt
- * muted relaxed-leading text.
+ * Revealed body: 360pt max-height vertical scroll, 16/12pt padding; the card
+ * variant adds a 1pt `tone-border-subtle` top edge and an inner 2pt
+ * `tone-border` start rule with 14pt start padding and 8pt gaps. Steps are a
+ * 6pt-gap list of rows (`01.` tabular faint index, 14pt muted relaxed-leading
+ * text); optional content uses the same 14pt muted relaxed-leading text.
  */
 import type { TextStyle, ViewStyle } from "nsh";
 import { focusRing, read, toneColor, transitionStyle, useLookAxis, type Live } from "./common";
@@ -43,10 +47,20 @@ export interface ToneReasoningPanelCopy {
   doneSuffix: string;
 }
 
+/** Surface treatment of the reasoning panel. */
+export type ToneReasoningPanelVariant = "card" | "plain";
+
 /** Reactively-read options for `reasoningPanelLook`. */
 export interface ReasoningPanelLookOptions {
-  /** Extra root style merged over the card column. */
+  /** `"card"` (default) for the framed card, `"plain"` for a borderless inline disclosure. */
+  variant?: Live<ToneReasoningPanelVariant | undefined>;
+  /** Extra root style merged over the column. */
   style?: Live<ViewStyle | undefined>;
+}
+
+/** Normalizes the variant (unknown values fall back to `"card"`). */
+export function resolveReasoningPanelVariant(variant?: string | null): ToneReasoningPanelVariant {
+  return variant === "plain" ? "plain" : "card";
 }
 
 export const REASONING_PANEL_MAX_HEIGHT = 360;
@@ -58,6 +72,8 @@ export const REASONING_PANEL_TICK_MS = 100;
 export const REASONING_PANEL_MIN_ELAPSED = 0.1;
 export const REASONING_PANEL_HEADER_PAD_X = 14;
 export const REASONING_PANEL_HEADER_PAD_Y = 10;
+export const REASONING_PANEL_PLAIN_HEADER_PAD_X = 0;
+export const REASONING_PANEL_PLAIN_HEADER_PAD_Y = 6;
 export const REASONING_PANEL_HEADER_GAP = 12;
 export const REASONING_PANEL_HEADER_ICON_GAP = 8;
 export const REASONING_PANEL_BODY_PAD_X = 16;
@@ -206,6 +222,7 @@ export function reasoningStepNumber(index: number): string {
 export function reasoningPanelLook(options: ReasoningPanelLookOptions = {}) {
   const axis = useLookAxis();
   const m = axis.metrics;
+  const plain = () => resolveReasoningPanelVariant(read(options.variant)) === "plain";
   const extra = () => read(options.style) ?? {};
   const micro = TONE_DURATIONS.micro ?? 110;
   const caption = () => m().text.caption ?? 14;
@@ -214,8 +231,17 @@ export function reasoningPanelLook(options: ReasoningPanelLookOptions = {}) {
   const relaxedLine = () => Math.round(caption() * REASONING_PANEL_RELAXED_LEADING);
 
   return {
-    /** Root card column (22pt radius, 1pt border, surface fill) + merged style. */
+    /** Root column: card frame by default, transparent inline column when plain. */
     get rootStyle(): ViewStyle {
+      if (plain()) {
+        return {
+          width: "100%",
+          flexDirection: "column",
+          minWidth: 0,
+          backgroundColor: "transparent",
+          ...extra(),
+        };
+      }
       return {
         width: "100%",
         flexDirection: "column",
@@ -227,7 +253,7 @@ export function reasoningPanelLook(options: ReasoningPanelLookOptions = {}) {
         ...extra(),
       };
     },
-    /** Header row button: space-between, 12pt gap, 14/10pt padding, 44pt touch height. */
+    /** Header row button: space-between, 12pt gap, 14/10pt (12/6pt plain) padding, 44pt touch height. */
     get headerStyle(): ViewStyle {
       return {
         width: "100%",
@@ -235,8 +261,8 @@ export function reasoningPanelLook(options: ReasoningPanelLookOptions = {}) {
         alignItems: "center",
         justifyContent: "space-between",
         gap: REASONING_PANEL_HEADER_GAP,
-        paddingHorizontal: REASONING_PANEL_HEADER_PAD_X,
-        paddingVertical: REASONING_PANEL_HEADER_PAD_Y,
+        paddingHorizontal: plain() ? REASONING_PANEL_PLAIN_HEADER_PAD_X : REASONING_PANEL_HEADER_PAD_X,
+        paddingVertical: plain() ? REASONING_PANEL_PLAIN_HEADER_PAD_Y : REASONING_PANEL_HEADER_PAD_Y,
         backgroundColor: "transparent",
         ...(axis.pointer ? {} : { minHeight: REASONING_PANEL_TOUCH_TARGET }),
         ...transitionStyle(axis, "background-color", { durationMs: micro }),
@@ -291,13 +317,15 @@ export function reasoningPanelLook(options: ReasoningPanelLookOptions = {}) {
         ...transitionStyle(axis, "transform", { durationMs: micro }),
       };
     },
-    /** Revealed panel wrapper: 1pt subtle top edge. */
+    /** Revealed panel wrapper: card adds a 1pt subtle top edge. */
     get panelStyle(): ViewStyle {
-      return {
-        minWidth: 0,
-        borderTopWidth: 1,
-        borderTopColor: toneColor("tone-border-subtle"),
-      };
+      return plain()
+        ? { minWidth: 0 }
+        : {
+            minWidth: 0,
+            borderTopWidth: 1,
+            borderTopColor: toneColor("tone-border-subtle"),
+          };
     },
     /** Vertical scroll region capped at 360pt. */
     get scrollStyle(): ViewStyle {
@@ -306,24 +334,32 @@ export function reasoningPanelLook(options: ReasoningPanelLookOptions = {}) {
         maxHeight: REASONING_PANEL_MAX_HEIGHT,
       };
     },
-    /** Body padding: 16pt inline, 12pt block. */
+    /** Body padding: 16/12pt in the card, flush inline when plain. */
     get bodyStyle(): ViewStyle {
-      return {
-        minWidth: 0,
-        paddingHorizontal: REASONING_PANEL_BODY_PAD_X,
-        paddingVertical: REASONING_PANEL_BODY_PAD_Y,
-      };
+      return plain()
+        ? { minWidth: 0 }
+        : {
+            minWidth: 0,
+            paddingHorizontal: REASONING_PANEL_BODY_PAD_X,
+            paddingVertical: REASONING_PANEL_BODY_PAD_Y,
+          };
     },
-    /** Inner rail: 2pt start rule, 14pt start indent, 8pt gaps. */
+    /** Inner rail: 2pt start rule and 14pt indent in the card; flush column when plain. */
     get railStyle(): ViewStyle {
-      return {
-        flexDirection: "column",
-        gap: REASONING_PANEL_RAIL_GAP,
-        borderStartWidth: REASONING_PANEL_RAIL_RULE,
-        borderStartColor: toneColor("tone-border"),
-        paddingStart: REASONING_PANEL_RAIL_INDENT,
-        minWidth: 0,
-      };
+      return plain()
+        ? {
+            flexDirection: "column",
+            gap: REASONING_PANEL_RAIL_GAP,
+            minWidth: 0,
+          }
+        : {
+            flexDirection: "column",
+            gap: REASONING_PANEL_RAIL_GAP,
+            borderStartWidth: REASONING_PANEL_RAIL_RULE,
+            borderStartColor: toneColor("tone-border"),
+            paddingStart: REASONING_PANEL_RAIL_INDENT,
+            minWidth: 0,
+          };
     },
     /** Ordered steps column: 6pt gaps. */
     get stepsStyle(): ViewStyle {
