@@ -6,10 +6,10 @@ export const TONE_THEME_PRESETS = {
       "id": "neutral",
       "labelZh": "纯白",
       "labelEn": "Pure",
-      "swatchLight": "#ffffff",
+      "swatchLight": "#f4f4f5",
       "swatchDark": "#0a0a0b",
       "light": {
-        "bg": "#ffffff",
+        "bg": "#f4f4f5",
         "stage": "#f4f4f5",
         "subtle": "#fafafa",
         "surface": "#ffffff",
@@ -22,8 +22,8 @@ export const TONE_THEME_PRESETS = {
         "borderHover": "#717176",
         "ink": "#09090b",
         "inkSecondary": "#323236",
-        "inkMuted": "#505056",
-        "inkFaint": "#64646b",
+        "inkMuted": "#4c4c52",
+        "inkFaint": "#5e5e65",
         "primary": "#09090b",
         "primaryHover": "#27272a",
         "onPrimary": "#ffffff"

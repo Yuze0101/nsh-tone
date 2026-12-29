@@ -164,7 +164,7 @@ test("principles, tokens, api and recipes answer content queries", () => {
   assert.ok(bg.tokens.length > 10);
   const base = bg.tokens.find((t: { name: string }) => t.name === "tone-bg");
   assert.equal(base.cssVar, "--tone-bg");
-  assert.equal(base.light, "#ffffff");
+  assert.equal(base.light, "#f4f4f5");
   assert.equal(base.dark, "#0a0a0b");
   const glob = JSON.parse(run(["tokens", "--slice", "tone-bg-*", "--json"]).stdout);
   assert.ok(glob.tokens.length > 5);

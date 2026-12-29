@@ -2,7 +2,7 @@ import { expect, open, test } from "nsh/test";
 
 test("generated theme resolves built-in, raw and scale tokens", async () => {
   const app = await open("./App.tsx", { colorScheme: "light", width: 800, height: 900 });
-  expect(app.texts("id:token-bg")[0]).toBe("#ffffffff");
+  expect(app.texts("id:token-bg")[0]).toBe("#f4f4f5ff");
   expect(app.texts("id:token-radius")[0]).toBe("10");
   expect(app.texts("id:token-control-h")[0]).toBe("36");
   expect(app.texts("id:token-radius-md")[0]).toBe("10");
