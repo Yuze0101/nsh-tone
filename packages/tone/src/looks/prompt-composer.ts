@@ -88,7 +88,6 @@ export function promptComposerLook(options: PromptComposerLookOptions = {}) {
         borderWidth: 1,
         borderColor: toneColor("tone-border"),
         overflow: "hidden",
-        width: "100%",
         boxShadow: toneFinishes().elevation.shadowPopover,
       };
     },
