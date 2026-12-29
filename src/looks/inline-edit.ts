@@ -194,7 +194,7 @@ export function inlineEditLook(options: InlineEditLookOptions = {}) {
         fontWeight: dim.fontWeight,
         letterSpacing: dim.letterSpacing,
         color: toneColor(filled ? "tone-ink" : "tone-ink-faint"),
-        ...(multiline() ? { width: "100%" } : { flexShrink: 1 }),
+        ...(multiline() ? { width: "100%" } : { flexShrink: 1, numberOfLines: 1 }),
         minWidth: 0,
       };
     },
