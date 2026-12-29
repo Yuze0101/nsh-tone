@@ -145,6 +145,8 @@ export interface ToneChatThreadProps {
   onFeedback?: (messageId: string, value: ToneChatFeedback) => void;
   /** Called with the message id when an assistant turn's Regenerate button is pressed. */
   onRegenerate?: (messageId: string) => void;
+  /** Called with the vertical scroll offset whenever the thread scrolls. */
+  onScroll?: (offsetY: number) => void;
   /** Copy locale (`zh*` → Chinese); defaults to NSH `locale()`. */
   locale?: string;
   /** Density tier: `compact` tight chat spacing, `default` Tone thread, `spacious` airy (defaults to the scope density axis). */
@@ -227,6 +229,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     const nextOffset = e.offset.y;
     const nextContent = e.contentSize.height;
     const nextViewport = e.size.height;
+    props.onScroll?.(nextOffset);
     if (nextContent !== contentHeight()) contentHeight.set(nextContent);
     if (nextViewport !== viewportHeight()) viewportHeight.set(nextViewport);
     const distance = chatThreadDistance(nextContent, nextOffset, nextViewport);
