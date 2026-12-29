@@ -36,7 +36,9 @@ optional icon + label); the other is optional meta:
   `min-width: 0; flex-shrink: 1` wrapper.
 - **Meta**: strings render as 13pt (`sm`), line-height 21.06, one line
   truncated, `tone-text-muted`, non-shrinking, `zIndex: 1`. JSX meta renders
-  as-is inside a non-shrinking wrapper.
+  as-is inside a non-shrinking wrapper. A function `(state) => meta` re-renders
+  with the live row state (`active` / `hovered` / `highlighted`); returning
+  `null` renders no meta slot.
 
 **Shared highlight**: absolutely fills the item (inset 0), sits at `zIndex: 0`
 behind content, with 10pt continuous corners, `pointerEvents: none`, and a
@@ -95,7 +97,8 @@ function FolderNav() {
 | `testID` | `string` | — | Root test ID; suffixes below |
 
 `ToneHoverHighlightItem`: `{ id: string; label: string | JSX.Element;
-meta?: string | JSX.Element; icon?: ToneIconName | JSX.Element }`.
+meta?: string | JSX.Element | ((state: ToneHoverHighlightItemState) => string | JSX.Element | null);
+icon?: ToneIconName | JSX.Element }`.
 
 `orientation`, `rtl`, `locale`, `activeId` and `style` accept plain values or
 reactive getters (`Live<T>`). `items`, `role`, `onSelect` and the name props

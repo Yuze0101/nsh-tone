@@ -200,6 +200,25 @@ test("ToneHoverHighlight renders listbox, menu, horizontal and RTL lists with li
   expect(app.accessibility("id:hh-rtl-item-one")).toMatchObject({ role: "button", current: "true" });
 });
 
+test("ToneHoverHighlight renders function meta from the live row state", async () => {
+  const app = await open("./entries/hover-highlight.tsx", {
+    colorScheme: "light",
+    width: 1000,
+    height: 900,
+    platform: "linux",
+  });
+  await app.waitFor("text:HoverHighlight fixtures", { timeout: 3000 });
+  expect(app.texts("id:hh-list-item-trash-meta")).toEqual(["0"]);
+  await app.hover("id:hh-list-item-trash");
+  await app.waitUntil(() => app.texts("id:hh-list-item-trash-meta")[0] === "hovered", {
+    timeout: 2000,
+  });
+  await app.hover("id:hh-list-item-inbox");
+  await app.waitUntil(() => app.texts("id:hh-list-item-trash-meta")[0] === "0", {
+    timeout: 2000,
+  });
+});
+
 test("ToneHoverHighlight moves the highlight on hover, leave and select, and exposes JSX labels/metas", async () => {
   const app = await open("./entries/hover-highlight.tsx", {
     colorScheme: "light",

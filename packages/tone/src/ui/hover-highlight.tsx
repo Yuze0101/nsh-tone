@@ -30,6 +30,7 @@ import {
   resolveHoverHighlightOrientation,
   resolveHoverHighlightRole,
   resolveHoverHighlightTargetId,
+  type HoverHighlightItemState,
   type Live,
   type ToneHoverHighlightOrientation,
   type ToneHoverHighlightRole,
@@ -40,6 +41,11 @@ export type {
   ToneHoverHighlightOrientation,
   ToneHoverHighlightRole,
 };
+export type ToneHoverHighlightItemState = HoverHighlightItemState;
+export type ToneHoverHighlightMeta =
+  | string
+  | JSX.Element
+  | ((state: ToneHoverHighlightItemState) => string | JSX.Element | null);
 
 /** A bundled Lucide icon name or custom JSX glyph. */
 export type ToneHoverHighlightIcon = ToneIconName | JSX.Element;
@@ -49,8 +55,8 @@ export interface ToneHoverHighlightItem {
   id: string;
   /** Row label: a string (styled, truncated) or custom JSX. */
   label: string | JSX.Element;
-  /** Optional secondary metadata shown at the row end. */
-  meta?: string | JSX.Element;
+  /** Optional secondary metadata shown at the row end, or a function of the row state. */
+  meta?: ToneHoverHighlightMeta;
   /** Optional leading icon (bundled name rendered at 16pt or custom JSX). */
   icon?: ToneHoverHighlightIcon;
 }
@@ -219,17 +225,22 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
             </View>
           )}
         </View>
-        {item().meta !== undefined ? (
-          typeof item().meta === "string" ? (
-            <Text testID={base(`item-${id()}-meta`)} style={look.metaStyle}>
-              {item().meta}
-            </Text>
-          ) : (
-            <View testID={base(`item-${id()}-meta`)} style={look.metaWrapStyle}>
-              {item().meta}
-            </View>
-          )
-        ) : null}
+        {item().meta !== undefined
+          ? (() => {
+              const raw = item().meta;
+              const meta = typeof raw === "function" ? raw(itemState(id())) : raw;
+              if (meta === null || meta === undefined) return null;
+              return typeof meta === "string" ? (
+                <Text testID={base(`item-${id()}-meta`)} style={look.metaStyle}>
+                  {meta}
+                </Text>
+              ) : (
+                <View testID={base(`item-${id()}-meta`)} style={look.metaWrapStyle}>
+                  {meta}
+                </View>
+              );
+            })()
+          : null}
       </View>
     );
   };

@@ -30,6 +30,8 @@ flex-start`、垂直居中、间距 2pt。`direction` 由 RTL 决定。根自身
   `min-width: 0; flex-shrink: 1` 包装原样渲染。
 - **meta**：字符串渲染为 13pt（`sm`）、行高 21.06、单行截断、
   `tone-text-muted`、不收缩、`zIndex: 1`；JSX meta 放入不收缩包装原样渲染。
+  传函数 `(state) => meta` 时按行状态（`active` / `hovered` / `highlighted`）
+  每次变化重新渲染，返回 `null` 时该行不渲染 meta 槽。
 
 **共享高亮**：绝对定位铺满条目（inset 0）、`zIndex: 0`（在内容之下）、
 10pt 连续圆角、`pointerEvents: none`、微过渡底色。当前高亮目标 =
@@ -85,7 +87,8 @@ function FolderNav() {
 | `testID` | `string` | — | 根 testID；后缀见下 |
 
 `ToneHoverHighlightItem`：`{ id: string; label: string | JSX.Element;
-meta?: string | JSX.Element; icon?: ToneIconName | JSX.Element }`。
+meta?: string | JSX.Element | ((state: ToneHoverHighlightItemState) => string | JSX.Element | null);
+icon?: ToneIconName | JSX.Element }`。
 
 `orientation`、`rtl`、`locale`、`activeId`、`style` 接受值或响应式 getter
 （`Live<T>`）。`items`、`role`、`onSelect` 与名称 props 为静态值。

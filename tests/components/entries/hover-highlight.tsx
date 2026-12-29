@@ -1,6 +1,6 @@
 import { colorScheme, mount, setColorScheme, signal, Text, token, View } from "nsh";
 import { Window } from "nsh/desktop";
-import { ToneHoverHighlight } from "nsh-tone";
+import { ToneHoverHighlight, type ToneHoverHighlightItemState } from "nsh-tone";
 
 function append(current: string, next: string) {
   return current === "none" ? next : `${current}|${next}`;
@@ -16,7 +16,7 @@ function HoverHighlightFixture() {
     { id: "drafts", label: "Drafts", meta: "2", icon: "file-text" as const },
     { id: "starred", label: "Starred", icon: "heart" as const },
     { id: "archive", label: "Archive", meta: "99+", icon: "folder" as const },
-    { id: "trash", label: "Trash", meta: "0", icon: "trash" as const },
+    { id: "trash", label: "Trash", meta: (state: ToneHoverHighlightItemState) => (state.hovered ? "hovered" : "0"), icon: "trash" as const },
   ];
 
   const menuItems = [
