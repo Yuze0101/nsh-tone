@@ -32,9 +32,9 @@ import {
   type TextViewTaskPressEvent,
 } from "nsh/base";
 import type { JSX, ViewStyle } from "nsh";
-import { proseLook, type ToneProseSize } from "../looks";
+import { proseLook, type ToneProseDensity, type ToneProseSize } from "../looks";
 
-export type { ToneProseSize };
+export type { ToneProseDensity, ToneProseSize };
 export type { TextViewDocument };
 
 export interface ToneProseProps {
@@ -48,6 +48,8 @@ export interface ToneProseProps {
   size?: ToneProseSize;
   /** Limit the reading measure (default `true`): 65ch for Latin, 40ic (≈40em) for zh. */
   measure?: boolean;
+  /** Density tier: `compact` tight rhythm, `default` Tone prose, `spacious` airy reading (defaults to the scope density axis). */
+  density?: ToneProseDensity;
   /** Document language tag (Tone's `:lang(zh)`): `zh*` switches CJK leading, tracking, measure and heading tracking. */
   lang?: string;
   /** Alias used for language detection when `lang` is omitted. */
@@ -121,6 +123,7 @@ export function ToneProse(props: ToneProseProps) {
   const look = proseLook({
     size: () => props.size,
     measure: () => props.measure,
+    density: () => props.density,
     zh: () => isZh(props.lang, props.locale),
     style: () => props.style as Record<string, unknown> | undefined,
   });

@@ -39,7 +39,6 @@ import {
 } from "nsh/base";
 import { toneColor } from "../looks";
 import {
-  STREAM_MARKDOWN_BLOCK_MARGIN,
   STREAM_MARKDOWN_CITATION_NODE,
   buildStreamCitationMap,
   resolveStreamMarkdownCaret,
@@ -58,6 +57,7 @@ import {
   type ToneStreamCaret,
   type ToneStreamCitation,
   type ToneStreamMarkdownCopy,
+  type ToneStreamMarkdownDensity,
   type ToneStreamMarkdownMode,
   type ToneStreamMarkdownSize,
 } from "../looks/stream-markdown";
@@ -68,6 +68,7 @@ export type {
   ToneStreamCaret,
   ToneStreamCitation,
   ToneStreamMarkdownCopy,
+  ToneStreamMarkdownDensity,
   ToneStreamMarkdownMode,
   ToneStreamMarkdownSize,
 };
@@ -139,6 +140,8 @@ export interface ToneStreamMarkdownProps {
   lineNumbers?: boolean;
   /** Typography scale: `"sm"` (14pt, default) for chat/side panels, `"base"` (15pt). */
   size?: ToneStreamMarkdownSize;
+  /** Density tier: `"compact"` tight chat replies, `"default"` Tone prose, `"spacious"` reading (defaults to the scope density axis). */
+  density?: ToneStreamMarkdownDensity;
   /** Inline citation sources; `[n]` / `[^n]` markers become tappable chips. */
   citations?: ReadonlyArray<ToneStreamCitation>;
   /** Called when a citation chip is pressed. */
@@ -166,6 +169,7 @@ export interface ToneStreamMarkdownProps {
 export function ToneStreamMarkdown(props: ToneStreamMarkdownProps): JSX.Element {
   const lookOptions: StreamMarkdownLookOptions = {
     size: () => props.size,
+    density: () => props.density,
     locale: () => props.locale ?? nshLocale() ?? "en",
     style: () => props.style as Record<string, unknown> | undefined,
   };
@@ -197,7 +201,7 @@ export function ToneStreamMarkdown(props: ToneStreamMarkdownProps): JSX.Element 
       defaultWrap={block.wrap === true}
       maxHeight={codeMaxHeight()}
       locale={look.locale()}
-      style={{ marginTop: STREAM_MARKDOWN_BLOCK_MARGIN, marginBottom: STREAM_MARKDOWN_BLOCK_MARGIN }}
+      style={{ marginTop: look.blockMargin(), marginBottom: look.blockMargin() }}
     />
   );
 

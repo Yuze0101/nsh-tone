@@ -18,11 +18,14 @@
  */
 import type { MarkdownExtension, TextViewClasses, TextViewStyles } from "nsh/base";
 import { read, toneColor, transitionStyle, useLookAxis, type Live } from "./common";
-import { proseLook } from "./prose";
+import { PROSE_CH_EM, proseDensityPreset, proseLook } from "./prose";
 import { isChineseLocale } from "./mobile-search-bar";
 
 /** Typography scale: `sm` for chat & side panels (14pt, default), `base` for longform (15pt). */
 export type ToneStreamMarkdownSize = "sm" | "base";
+
+/** Density tier: `compact` tight (Codex-style chat), `default` Tone prose, `spacious` reading. */
+export type ToneStreamMarkdownDensity = "compact" | "default" | "spacious";
 
 /** Rendering mode: `streaming` repairs incomplete trailing Markdown, `static` parses as-is. */
 export type ToneStreamMarkdownMode = "streaming" | "static";
@@ -53,12 +56,15 @@ export interface ToneStreamMarkdownCopy {
 /** Reactively-read options for `streamMarkdownLook`. */
 export interface StreamMarkdownLookOptions {
   size?: Live<ToneStreamMarkdownSize | undefined>;
+  /** Density tier; defaults to the scope density axis (`compact`/`default`/`spacious`). */
+  density?: Live<ToneStreamMarkdownDensity | undefined>;
   locale?: Live<string | undefined>;
   zh?: Live<boolean | undefined>;
   style?: Live<Record<string, unknown> | undefined>;
 }
 
 export const STREAM_MARKDOWN_DEFAULT_SIZE: ToneStreamMarkdownSize = "sm";
+export const STREAM_MARKDOWN_DEFAULT_DENSITY: ToneStreamMarkdownDensity = "default";
 export const STREAM_MARKDOWN_DEFAULT_MODE: ToneStreamMarkdownMode = "streaming";
 export const STREAM_MARKDOWN_DEFAULT_CODE_MAX_HEIGHT = 360;
 export const STREAM_MARKDOWN_DEFAULT_TABLE_MAX_HEIGHT = 280;
@@ -98,6 +104,11 @@ export function resolveStreamMarkdownCopy(locale?: string | null): ToneStreamMar
 /** Normalizes the typography scale (default `sm`). */
 export function resolveStreamMarkdownSize(size?: string | null): ToneStreamMarkdownSize {
   return size === "base" ? "base" : "sm";
+}
+
+/** Normalizes the density tier (default `default`; legacy `comfortable` maps to `default`). */
+export function resolveStreamMarkdownDensity(density?: string | null): ToneStreamMarkdownDensity {
+  return density === "compact" || density === "spacious" ? density : "default";
 }
 
 /** Normalizes the rendering mode (default `streaming`). */
@@ -190,11 +201,15 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
   const locale = (): string => String(read(options.locale, "en") ?? "en");
   const zh = (): boolean => read(options.zh) ?? isChineseLocale(locale());
   const size = (): ToneStreamMarkdownSize => resolveStreamMarkdownSize(read(options.size));
+  const density = (): ToneStreamMarkdownDensity =>
+    resolveStreamMarkdownDensity(read(options.density) ?? axis.metrics().density);
+  const spacing = () => proseDensityPreset(density());
   const copy = (): ToneStreamMarkdownCopy => resolveStreamMarkdownCopy(locale());
   const prose = proseLook({
     size: () => (size() === "sm" ? "sm" : "base"),
     measure: () => false,
     zh: () => zh(),
+    density: () => density(),
   });
 
   const bodySize = (): number => (size() === "sm" ? m().text.caption ?? 14 : m().text.base ?? 15);
@@ -212,13 +227,18 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
     bodySize,
 
     get rootStyle(): Record<string, unknown> {
-      const base: Record<string, unknown> = {
+      const body = bodySize();
+      const d = spacing();
+      const maxWidth = zh()
+        ? Math.round(body * d.measureZhEm * 100) / 100
+        : Math.round(body * d.measureCh * PROSE_CH_EM * 100) / 100;
+      return {
         width: "100%",
+        maxWidth,
         minWidth: 0,
         flexShrink: 1,
         ...(read(options.style) ?? {}),
       };
-      return base;
     },
 
     get classes(): TextViewClasses {
@@ -227,6 +247,7 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
 
     get styles(): TextViewStyles {
       const p = prose.styles;
+      const d = spacing();
       const inlineCode = Math.round(bodySize() * STREAM_MARKDOWN_INLINE_CODE_SCALE * 100) / 100;
       const accent = toneColor("tone-accent-ink");
       const linkTransition = transitionStyle(axis, "color, text-decoration-color", { durationMs: 110 });
@@ -243,11 +264,11 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           ...linkTransition,
         },
         blockquote: {
-          marginTop: STREAM_MARKDOWN_BLOCK_MARGIN,
-          marginBottom: STREAM_MARKDOWN_BLOCK_MARGIN,
+          marginTop: d.streamBlockMargin,
+          marginBottom: d.streamBlockMargin,
           paddingTop: 0,
           paddingBottom: 0,
-          paddingLeft: STREAM_MARKDOWN_BLOCKQUOTE_PAD,
+          paddingLeft: d.streamBlockquotePad,
           paddingRight: 0,
           borderLeftWidth: STREAM_MARKDOWN_BLOCKQUOTE_RULE,
           borderLeftColor: toneColor("tone-border-strong"),
@@ -259,8 +280,8 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           color: toneColor("tone-ink-secondary"),
         },
         rule: {
-          marginTop: STREAM_MARKDOWN_RULE_MARGIN,
-          marginBottom: STREAM_MARKDOWN_RULE_MARGIN,
+          marginTop: d.streamRuleMargin,
+          marginBottom: d.streamRuleMargin,
           borderTopWidth: 1,
           borderTopColor: toneColor("tone-border"),
         },
@@ -279,33 +300,33 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
         },
         codeBlock: {
           ...(p.codeBlock ?? {}),
-          marginTop: STREAM_MARKDOWN_BLOCK_MARGIN,
-          marginBottom: STREAM_MARKDOWN_BLOCK_MARGIN,
+          marginTop: d.streamBlockMargin,
+          marginBottom: d.streamBlockMargin,
           borderRadius: radii().xl,
           borderWidth: 1,
           borderColor: toneColor("tone-border"),
           backgroundColor: toneColor("tone-bg-subtle"),
         },
         codeBlockHeader: {
-          height: 36,
+          height: d.streamCodeBlockHeader,
           borderBottomWidth: 1,
           borderBottomColor: toneColor("tone-border-subtle"),
-          paddingHorizontal: STREAM_MARKDOWN_BLOCKQUOTE_PAD,
+          paddingHorizontal: d.streamBlockquotePad,
           color: toneColor("tone-ink-muted"),
         },
         codeBlockCode: {
           ...(p.codeBlockCode ?? {}),
           fontSize: sm(),
-          lineHeight: Math.round(sm() * 165) / 100,
+          lineHeight: Math.round(sm() * (density() === "compact" ? 145 : density() === "spacious" ? 180 : 165)) / 100,
           color: toneColor("tone-ink"),
-          paddingHorizontal: STREAM_MARKDOWN_BLOCKQUOTE_PAD,
-          paddingVertical: STREAM_MARKDOWN_BLOCKQUOTE_PAD,
+          paddingHorizontal: d.streamCodeBlockPad,
+          paddingVertical: d.streamCodeBlockPad,
           backgroundColor: toneColor("tone-bg-surface"),
           borderRadius: 0,
         },
         table: {
-          marginTop: STREAM_MARKDOWN_BLOCK_MARGIN,
-          marginBottom: STREAM_MARKDOWN_BLOCK_MARGIN,
+          marginTop: d.streamBlockMargin,
+          marginBottom: d.streamBlockMargin,
           fontSize: m().text.caption ?? 14,
           lineHeight: Math.round((m().text.caption ?? 14) * 165) / 100,
           fontVariant: ["tabular-nums"],
@@ -321,8 +342,8 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           backgroundColor: toneColor("tone-bg-subtle"),
         },
         tableCell: {
-          paddingHorizontal: STREAM_MARKDOWN_TABLE_CELL_PAD_X,
-          paddingVertical: STREAM_MARKDOWN_TABLE_CELL_PAD_Y,
+          paddingHorizontal: d.streamTablePadX,
+          paddingVertical: d.streamTablePadY,
           textAlign: "start",
           borderBottomWidth: 1,
           borderBottomColor: toneColor("tone-border-subtle"),
@@ -342,6 +363,11 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           borderBottomColor: toneColor("tone-border"),
         },
       };
+    },
+
+    /** Outer vertical margin for code blocks (density-aware). */
+    blockMargin(): number {
+      return spacing().streamBlockMargin;
     },
 
     /** Inline citation chip: 20pt bordered subtle badge, middle-aligned in the text line. */

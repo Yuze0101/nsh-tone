@@ -47,6 +47,7 @@ import {
   showChatMessageFooter,
   toggleChatFeedback,
   type ToneChatFeedback,
+  type ToneChatThreadDensity,
   type ToneChatThreadMessage,
   type ToneMessageBranch,
 } from "../looks";
@@ -59,6 +60,7 @@ import { ToneSpinner } from "./spinner";
 export {
   CHAT_THREAD_ACTION_BUTTON,
   CHAT_THREAD_ACTION_GLYPH,
+  CHAT_THREAD_DENSITY,
   CHAT_THREAD_ACTION_RADIUS,
   CHAT_THREAD_BRANCH_BUTTON,
   CHAT_THREAD_BRANCH_DISABLED_OPACITY,
@@ -100,6 +102,7 @@ export {
   CHAT_THREAD_USER_MAX_WIDTH,
   CHAT_THREAD_USER_PAD_X,
   CHAT_THREAD_USER_PAD_Y,
+  chatThreadDensityMetrics,
   chatThreadDistance,
   chatThreadLook,
   formatChatBranchLabel,
@@ -107,14 +110,17 @@ export {
   isChatThreadPinned,
   resolveChatMessageFeedback,
   resolveChatThreadCopy,
+  resolveChatThreadDensity,
   resolveChatThreadStopLabel,
   shouldChatThreadUnpin,
   showChatMessageFooter,
   toggleChatFeedback,
 } from "../looks";
 export type {
+  ChatThreadDensityMetrics,
   ChatThreadLookOptions,
   ToneChatFeedback,
+  ToneChatThreadDensity,
   ToneChatThreadStatus,
   ToneChatRole,
   ToneChatThreadCopy,
@@ -141,6 +147,8 @@ export interface ToneChatThreadProps {
   onRegenerate?: (messageId: string) => void;
   /** Copy locale (`zh*` → Chinese); defaults to NSH `locale()`. */
   locale?: string;
+  /** Density tier: `compact` tight chat spacing, `default` Tone thread, `spacious` airy (defaults to the scope density axis). */
+  density?: ToneChatThreadDensity;
   /** Extra classes for the panel. */
   className?: string;
   /** Extra classes for the panel (alias of `className`). */
@@ -180,7 +188,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
   const hoveredFeedback = signal<string | null>(null);
   const hoveredRegenerate = signal<string | null>(null);
 
-  const look = chatThreadLook({ style: () => props.style });
+  const look = chatThreadLook({ style: () => props.style, density: () => props.density });
   const base = (suffix: string) => (props.testID ? `${props.testID}-${suffix}` : undefined);
   const resolvedLocale = (): string => String(props.locale ?? nshLocale() ?? "en");
   const copy = () => resolveChatThreadCopy(resolvedLocale());
