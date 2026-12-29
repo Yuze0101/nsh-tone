@@ -20,7 +20,9 @@
  */
 import {
   cleanup,
+  computed,
   effect,
+  linkedSignal,
   locale as nshLocale,
   reduceMotion,
   Scroll,
@@ -111,10 +113,18 @@ export function ToneReasoningPanel(props: ToneReasoningPanelProps) {
   const internalOpen = signal<boolean>(
     resolveReasoningPanelInitialOpen(props.defaultOpen, resolveReasoningPanelStatus(props.status)),
   );
-  const elapsed = signal<number>(resolveReasoningPanelDuration(props.durationSec));
+  const status = (): ToneReasoningPanelStatus => resolveReasoningPanelStatus(props.status);
+  const clockKey = computed(() => {
+    const next = status();
+    return next + "|" + resolveReasoningPanelDuration(props.durationSec);
+  });
+  const elapsed = linkedSignal<number>(() => {
+    const key = clockKey();
+    const raw = key.slice(key.indexOf("|") + 1);
+    return Number(raw);
+  });
   const look = reasoningPanelLook({ style: () => props.style });
   const base = (suffix: string) => (props.testID ? `${props.testID}-${suffix}` : undefined);
-  const status = (): ToneReasoningPanelStatus => resolveReasoningPanelStatus(props.status);
   const isThinking = (): boolean => status() === "thinking";
   const isOpen = (): boolean => resolveReasoningPanelOpen(props.open, internalOpen());
   const resolvedLocale = (): string => String(props.locale ?? nshLocale() ?? "en");
@@ -143,7 +153,10 @@ export function ToneReasoningPanel(props: ToneReasoningPanelProps) {
     }
     if (props.open !== undefined) return;
     if (action === "open") {
-      internalOpen.set(true);
+      closeTimer = setTimeout(() => {
+        closeTimer = undefined;
+        internalOpen.set(true);
+      }, 0);
     } else if (action === "close") {
       closeTimer = setTimeout(() => {
         closeTimer = undefined;
@@ -152,7 +165,7 @@ export function ToneReasoningPanel(props: ToneReasoningPanelProps) {
     }
   });
 
-  // Elapsed clock: resets to `durationSec` on status/duration change and ticks while thinking.
+  // Elapsed clock: ticks while thinking; `elapsed` itself resets via clockKey.
   effect(() => {
     const next = status();
     const duration = resolveReasoningPanelDuration(props.durationSec);
@@ -160,7 +173,6 @@ export function ToneReasoningPanel(props: ToneReasoningPanelProps) {
       clearInterval(elapsedTimer);
       elapsedTimer = undefined;
     }
-    elapsed.set(duration);
     if (next === "thinking") {
       const start = reasoningStartMs(Date.now(), duration);
       elapsedTimer = setInterval(() => {

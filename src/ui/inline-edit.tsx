@@ -165,11 +165,6 @@ export function ToneInlineEdit(props: ToneInlineEditProps) {
   });
 
   effect(() => {
-    const next = committed();
-    if (!editing() && draft() !== next) draft.set(next);
-  });
-
-  effect(() => {
     if (!editing()) return;
     if (focusTimer !== undefined) clearTimeout(focusTimer);
     focusTimer = setTimeout(() => {
