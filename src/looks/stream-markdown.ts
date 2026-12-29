@@ -60,6 +60,8 @@ export interface StreamMarkdownLookOptions {
   density?: Live<ToneStreamMarkdownDensity | undefined>;
   locale?: Live<string | undefined>;
   zh?: Live<boolean | undefined>;
+  /** Force body text to a secondary tone (e.g. reasoning traces). */
+  muted?: Live<boolean | undefined>;
   style?: Live<Record<string, unknown> | undefined>;
 }
 
@@ -257,6 +259,20 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
       return {
         ...p,
         // Root text style comes from prose (body size / leading / zh tracking).
+        ...(read(options.muted)
+          ? ({
+              root: { ...(p.root as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              strong: { ...(p.strong as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              heading: { ...(p.heading as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              heading1: { ...(p.heading1 as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              heading2: { ...(p.heading2 as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              heading3: { ...(p.heading3 as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              heading4: { ...(p.heading4 as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              heading5: { ...(p.heading5 as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              heading6: { ...(p.heading6 as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+              blockquote: { ...(p.blockquote as Record<string, unknown>), color: toneColor("tone-ink-secondary") },
+            } as TextViewStyles)
+          : {}),
         link: {
           color: accent,
           fontWeight: medium(),
@@ -294,7 +310,7 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           letterSpacing: 0,
           fontFeatureSettings: '"zero" 1, "ss03" 1',
           backgroundColor: toneColor("tone-bg-muted"),
-          color: toneColor("tone-ink"),
+          color: read(options.muted) ? toneColor("tone-ink-secondary") : toneColor("tone-ink"),
           borderWidth: 0,
           borderRadius: radii().sm,
           paddingHorizontal: STREAM_MARKDOWN_INLINE_CODE_PAD_X,
@@ -308,6 +324,7 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           borderWidth: 1,
           borderColor: toneColor("tone-border"),
           backgroundColor: toneColor("tone-bg-subtle"),
+          ...(read(options.muted) ? { color: toneColor("tone-ink-secondary") } : {}),
         },
         codeBlockHeader: {
           height: d.streamCodeBlockHeader,
@@ -320,7 +337,7 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           ...(p.codeBlockCode ?? {}),
           fontSize: sm(),
           lineHeight: Math.round(sm() * (density() === "compact" ? 145 : density() === "spacious" ? 180 : 165)) / 100,
-          color: toneColor("tone-ink"),
+          color: read(options.muted) ? toneColor("tone-ink-secondary") : toneColor("tone-ink"),
           paddingHorizontal: d.streamCodeBlockPad,
           paddingVertical: d.streamCodeBlockPad,
           backgroundColor: toneColor("tone-bg-surface"),
@@ -352,7 +369,7 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           borderRightWidth: 0,
           fontSize: m().text.caption ?? 14,
           lineHeight: Math.round((m().text.caption ?? 14) * 165) / 100,
-          color: toneColor("tone-ink"),
+          color: read(options.muted) ? toneColor("tone-ink-secondary") : toneColor("tone-ink"),
         },
         tableHeaderCell: {
           fontSize: sm(),

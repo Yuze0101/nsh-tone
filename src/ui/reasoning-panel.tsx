@@ -48,7 +48,9 @@ import {
   resolveReasoningPanelOpen,
   resolveReasoningPanelStatus,
   resolveReasoningPanelTitle,
+  resolveReasoningPanelVariant,
   type ToneReasoningPanelStatus,
+  type ToneReasoningPanelVariant,
 } from "../looks";
 import { ToneIcon } from "../icons";
 import { ToneSpinner } from "./spinner";
@@ -67,6 +69,7 @@ export {
   resolveReasoningPanelOpen,
   resolveReasoningPanelStatus,
   resolveReasoningPanelTitle,
+  resolveReasoningPanelVariant,
   reasoningElapsedAt,
   reasoningStepNumber,
 } from "../looks";
@@ -74,6 +77,7 @@ export type {
   ToneReasoningPanelAutoTransition,
   ToneReasoningPanelCopy,
   ToneReasoningPanelStatus,
+  ToneReasoningPanelVariant,
 } from "../looks";
 
 export interface ToneReasoningPanelProps {
@@ -95,6 +99,8 @@ export interface ToneReasoningPanelProps {
   onOpenChange?: (open: boolean) => void;
   /** Copy locale (`zh*` → Chinese); defaults to NSH `locale()`. */
   locale?: string;
+  /** Surface treatment: `"card"` (default framed card) or `"plain"` (borderless inline disclosure). */
+  variant?: ToneReasoningPanelVariant;
   /** Extra root classes. */
   className?: string;
   /** Extra root classes (alias of `className`). */
@@ -123,7 +129,10 @@ export function ToneReasoningPanel(props: ToneReasoningPanelProps) {
     const raw = key.slice(key.indexOf("|") + 1);
     return Number(raw);
   });
-  const look = reasoningPanelLook({ style: () => props.style });
+  const look = reasoningPanelLook({
+    variant: () => props.variant,
+    style: () => props.style,
+  });
   const base = (suffix: string) => (props.testID ? `${props.testID}-${suffix}` : undefined);
   const isThinking = (): boolean => status() === "thinking";
   const isOpen = (): boolean => resolveReasoningPanelOpen(props.open, internalOpen());
