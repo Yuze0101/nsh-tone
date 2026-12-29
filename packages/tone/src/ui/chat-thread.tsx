@@ -141,6 +141,8 @@ export interface ToneChatThreadProps {
   stickThreshold?: number;
   /** Custom empty-state content (default "Start a new conversation" / "开始一段新对话"). */
   emptyState?: JSX.Element;
+  /** Optional content rendered at the top of the scroll column before the messages (e.g. a "Show earlier" control). */
+  leading?: JSX.Element;
   /** Called with the message id and the next feedback value when a thumb toggles. */
   onFeedback?: (messageId: string, value: ToneChatFeedback) => void;
   /** Called with the message id when an assistant turn's Regenerate button is pressed. */
@@ -165,6 +167,8 @@ export interface ToneChatThreadProps {
   scrollStyle?: ViewStyle;
   /** Extra style merged over the content column (e.g. `{ paddingTop: 96 }`). */
   contentStyle?: ViewStyle;
+  /** Identifier that resets scroll pinning and message feedback when it changes (e.g. the active thread id). */
+  resetKey?: string | number;
 }
 
 const EMPTY_FEEDBACK: Record<string, ToneChatFeedback> = {};
@@ -179,6 +183,8 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
   let lastOffset = 0;
   let programmatic = false;
   let programmaticTimer: ReturnType<typeof setTimeout> | undefined;
+  let resetKey = props.resetKey;
+  let pendingReset = false;
   const threshold = Number.isFinite(props.stickThreshold)
     ? Number(props.stickThreshold)
     : 64;
@@ -186,7 +192,12 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
   const pinned = signal(true);
   const contentHeight = signal(0);
   const viewportHeight = signal(0);
-  const internalFeedback = signal<Record<string, ToneChatFeedback>>(EMPTY_FEEDBACK);
+  const feedbackState = signal<{
+    key: string | number | undefined;
+    value: Record<string, ToneChatFeedback>;
+  }>({ key: props.resetKey, value: EMPTY_FEEDBACK });
+  const internalFeedback = (): Record<string, ToneChatFeedback> =>
+    feedbackState().key === props.resetKey ? feedbackState().value : EMPTY_FEEDBACK;
   const hoveredStop = signal(false);
   const hoveredBranch = signal<string | null>(null);
   const hoveredFeedback = signal<string | null>(null);
@@ -253,17 +264,27 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
   };
 
   // Keep pinned threads at the bottom when content grows or messages change.
+  // Switching resetKey (another thread) re-pins and jumps to the new bottom.
   effect(() => {
+    const key = props.resetKey;
+    if (key !== resetKey) {
+      resetKey = key;
+      pendingReset = true;
+      clearProgrammatic();
+      lastOffset = -1;
+    }
+    // Read the count so changes in message count re-run even at equal height.
     const count = props.messages.length;
     const threadStreaming = Boolean(props.streaming);
     const h = contentHeight();
     const v = viewportHeight();
-    const isPinned = pinned();
-    if (!isPinned || h <= 0 || count < 0 || threadStreaming === undefined) return;
+    const isPinned = pendingReset || pinned();
+    if (!isPinned || h <= 0 || v <= 0 || count < 0 || threadStreaming === undefined) return;
     const target = Math.max(0, h - v);
     if (target === lastOffset) return;
     const ref = scrollRef;
     if (ref) {
+      pendingReset = false;
       lastOffset = target;
       ref.scrollTo({ y: target, animated: false });
     }
@@ -273,7 +294,10 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     const current = resolveChatMessageFeedback(msg, internalFeedback());
     const next = toggleChatFeedback(current, target);
     if (msg.feedback === undefined) {
-      internalFeedback.set({ ...internalFeedback(), [msg.id]: next });
+      feedbackState.set({
+        key: props.resetKey,
+        value: { ...internalFeedback(), [msg.id]: next },
+      });
     }
     msg.onFeedback?.(next);
     props.onFeedback?.(msg.id, next);
@@ -359,98 +383,181 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     );
   };
 
-  const renderMessage = (msg: ToneChatThreadMessage, idx: number): JSX.Element => {
-    if (msg.role === "system") {
+  const renderMessage = (msg: () => ToneChatThreadMessage, idx: () => number): JSX.Element => {
+    const role = msg().role;
+    if (role === "system") {
       return (
-        <View testID={base(`system-row-${msg.id}`)} style={look.systemRowStyle}>
-          <View testID={base(`system-${msg.id}`)} style={look.systemBubbleStyle}>
-            {typeof msg.content === "string" ? (
-              <Text testID={base(`system-text-${msg.id}`)} style={look.systemTextStyle}>
-                {msg.content}
+        <View testID={base(`system-row-${msg().id}`)} style={look.systemRowStyle}>
+          <View testID={base(`system-${msg().id}`)} style={look.systemBubbleStyle}>
+            {typeof msg().content === "string" ? (
+              <Text testID={base(`system-text-${msg().id}`)} style={look.systemTextStyle}>
+                {msg().content}
               </Text>
             ) : (
-              msg.content
+              msg().content
             )}
           </View>
         </View>
       );
     }
-    const isUser = msg.role === "user";
-    const isLast = idx === props.messages.length - 1;
-    const msgStreaming = isChatMessageStreaming(msg, Boolean(props.streaming), isLast);
-    const fb = resolveChatMessageFeedback(msg, internalFeedback());
-    const canRegenerate = Boolean(msg.onRegenerate || props.onRegenerate);
-    const canFeedback = Boolean(msg.onFeedback || props.onFeedback);
-    const showFooter = showChatMessageFooter(msg, msgStreaming, canFeedback, canRegenerate);
-    const upKey = `${msg.id}:up`;
-    const downKey = `${msg.id}:down`;
-    const regenHovered = hoveredRegenerate() === msg.id;
-    const stopHovered = hoveredStop();
-    const stopText = stopLabel();
+    const isUser = () => msg().role === "user";
+    const msgStreaming = () =>
+      isChatMessageStreaming(msg(), Boolean(props.streaming), idx() === props.messages.length - 1);
+    const fb = () => resolveChatMessageFeedback(msg(), internalFeedback());
+    const canRegenerate = () => Boolean(msg().onRegenerate || props.onRegenerate);
+    const canFeedback = () => Boolean(msg().onFeedback || props.onFeedback);
+    const showFooter = () =>
+      showChatMessageFooter(msg(), msgStreaming(), canFeedback(), canRegenerate());
+    const upKey = () => `${msg().id}:up`;
+    const downKey = () => `${msg().id}:down`;
+    const regenHovered = () => hoveredRegenerate() === msg().id;
+    const stopHovered = () => hoveredStop();
+    const stopText = () => stopLabel();
+
+    const renderBranch = (): JSX.Element => {
+      const branch = () => msg().branch as ToneMessageBranch;
+      const prevDisabled = () => branch().current <= 1;
+      const nextDisabled = () => branch().current >= branch().total;
+      const prevKey = () => `${msg().id}:prev`;
+      const nextKey = () => `${msg().id}:next`;
+      return (
+        <View
+          testID={base(`branch-${msg().id}`)}
+          role="group"
+          accessibilityLabel={copy().branchGroupAria}
+          style={look.branchGroupStyle}
+        >
+          <Button
+            testID={base(`branch-prev-${msg().id}`)}
+            accessibilityLabel={copy().previousBranch}
+            disabled={prevDisabled()}
+            style={look.branchButtonStyle(prevDisabled())}
+            hoverStyle={look.branchButtonHoverStyle}
+            focusVisibleStyle={look.branchButtonFocusVisibleStyle}
+            onMouseEnter={() => hoveredBranch.set(prevKey())}
+            onMouseLeave={() => {
+              if (hoveredBranch() === prevKey()) hoveredBranch.set(null);
+            }}
+            onPress={() => {
+              const b = msg().branch;
+              if (!b || b.current <= 1) return;
+              b.onPrev?.();
+              b.onChange?.(b.current - 1);
+            }}
+          >
+            <ToneIcon
+              name="chevron-left"
+              size={12}
+              strokeWidth={TONE_ICON_STROKE}
+              absoluteStrokeWidth
+              tint={look.branchGlyphTint(hoveredBranch() === prevKey())}
+            />
+          </Button>
+          <Text testID={base(`branch-label-${msg().id}`)} style={look.branchLabelStyle}>
+            {formatChatBranchLabel(branch().current, branch().total)}
+          </Text>
+          <Button
+            testID={base(`branch-next-${msg().id}`)}
+            accessibilityLabel={copy().nextBranch}
+            disabled={nextDisabled()}
+            style={look.branchButtonStyle(nextDisabled())}
+            hoverStyle={look.branchButtonHoverStyle}
+            focusVisibleStyle={look.branchButtonFocusVisibleStyle}
+            onMouseEnter={() => hoveredBranch.set(nextKey())}
+            onMouseLeave={() => {
+              if (hoveredBranch() === nextKey()) hoveredBranch.set(null);
+            }}
+            onPress={() => {
+              const b = msg().branch;
+              if (!b || b.current >= b.total) return;
+              b.onNext?.();
+              b.onChange?.(b.current + 1);
+            }}
+          >
+            <ToneIcon
+              name="chevron-right"
+              size={12}
+              strokeWidth={TONE_ICON_STROKE}
+              absoluteStrokeWidth
+              tint={look.branchGlyphTint(hoveredBranch() === nextKey())}
+            />
+          </Button>
+        </View>
+      );
+    };
 
     return (
-      <View testID={base(`msg-${msg.id}`)} style={look.messageStyle(msg.role)}>
-        {msg.author || msg.timestamp ? (
-          <View testID={base(`header-${msg.id}`)} style={look.headerStyle}>
-            {msg.author ? (
-              <Text testID={base(`author-${msg.id}`)} style={look.authorStyle}>
-                {msg.author}
+      <View testID={base(`msg-${msg().id}`)} style={look.messageStyle(msg().role)}>
+        {msg().author || msg().timestamp ? (
+          <View testID={base(`header-${msg().id}`)} style={look.headerStyle}>
+            {msg().author ? (
+              <Text testID={base(`author-${msg().id}`)} style={look.authorStyle}>
+                {msg().author}
               </Text>
             ) : null}
-            {msg.timestamp ? (
-              <Text testID={base(`ts-${msg.id}`)} style={look.timestampStyle}>
-                {msg.timestamp}
+            {msg().timestamp ? (
+              <Text testID={base(`ts-${msg().id}`)} style={look.timestampStyle}>
+                {msg().timestamp}
               </Text>
             ) : null}
           </View>
         ) : null}
 
-        {msg.meta && !isUser ? (
-          <View testID={base(`meta-${msg.id}`)} style={look.metaSlotStyle}>
-            {msg.meta}
+        {msg().meta && !isUser() ? (
+          <View testID={base(`meta-${msg().id}`)} style={look.metaSlotStyle}>
+            {msg().meta}
           </View>
         ) : null}
 
-        <View testID={base(`bubble-${msg.id}`)} style={look.bubbleStyle(isUser ? "user" : "assistant")}>
-          {renderContent(msg)}
+        <View
+          testID={base(`bubble-${msg().id}`)}
+          style={look.bubbleStyle(isUser() ? "user" : "assistant")}
+        >
+          {typeof msg().content === "string" ? (
+            <Text testID={base(`text-${msg().id}`)} style={look.messageTextStyle}>
+              {msg().content}
+            </Text>
+          ) : (
+            msg().content
+          )}
 
-          {msg.status === "aborted" && !msgStreaming ? (
-            <View testID={base(`aborted-${msg.id}`)} style={look.abortedWrapStyle}>
-              <ToneBadge testID={base(`aborted-badge-${msg.id}`)} tone="neutral" label={copy().stopped} />
+          {msg().status === "aborted" && !msgStreaming() ? (
+            <View testID={base(`aborted-${msg().id}`)} style={look.abortedWrapStyle}>
+              <ToneBadge testID={base(`aborted-badge-${msg().id}`)} tone="neutral" label={copy().stopped} />
             </View>
           ) : null}
 
-          {(msg.status === "error" || msg.error) && !msgStreaming ? (
-            <View testID={base(`error-${msg.id}`)} style={look.errorWrapStyle}>
+          {(msg().status === "error" || msg().error) && !msgStreaming() ? (
+            <View testID={base(`error-${msg().id}`)} style={look.errorWrapStyle}>
               <ToneAlert
-                testID={base(`error-alert-${msg.id}`)}
+                testID={base(`error-alert-${msg().id}`)}
                 tone="destructive"
                 locale={resolvedLocale()}
               >
-                {msg.error ?? copy().generationFailed}
+                {msg().error ?? copy().generationFailed}
               </ToneAlert>
             </View>
           ) : null}
 
-          {msgStreaming ? (
-            <View testID={base(`streaming-${msg.id}`)} style={look.streamingWrapStyle}>
-              <View testID={base(`streaming-inner-${msg.id}`)} style={look.streamingInnerStyle}>
+          {msgStreaming() ? (
+            <View testID={base(`streaming-${msg().id}`)} style={look.streamingWrapStyle}>
+              <View testID={base(`streaming-inner-${msg().id}`)} style={look.streamingInnerStyle}>
                 <View
-                  testID={base(`streaming-spinner-${msg.id}`)}
+                  testID={base(`streaming-spinner-${msg().id}`)}
                   accessibilityElementsHidden
                   importantForAccessibility="no-hide-descendants"
                   style={look.spinnerWrapStyle}
                 >
                   <ToneSpinner size={12} tone="accent" />
                 </View>
-                <Text testID={base(`generating-${msg.id}`)} style={look.generatingLabelStyle}>
+                <Text testID={base(`generating-${msg().id}`)} style={look.generatingLabelStyle}>
                   {copy().generating}
                 </Text>
               </View>
               {props.onStop ? (
                 <Button
-                  testID={base(`stop-${msg.id}`)}
-                  accessibilityLabel={stopText}
+                  testID={base(`stop-${msg().id}`)}
+                  accessibilityLabel={stopText()}
                   style={look.stopButtonStyle}
                   hoverStyle={look.stopButtonHoverStyle}
                   focusVisibleStyle={look.stopButtonFocusVisibleStyle}
@@ -459,13 +566,13 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
                   onPress={() => props.onStop?.()}
                 >
                   <View
-                    testID={base(`stop-block-${msg.id}`)}
+                    testID={base(`stop-block-${msg().id}`)}
                     accessibilityElementsHidden
                     importantForAccessibility="no-hide-descendants"
-                    style={look.stopBlockStyle(stopHovered)}
+                    style={look.stopBlockStyle(stopHovered())}
                   />
-                  <Text testID={base(`stop-label-${msg.id}`)} style={look.stopTextStyle(stopHovered)}>
-                    {stopText}
+                  <Text testID={base(`stop-label-${msg().id}`)} style={look.stopTextStyle(stopHovered())}>
+                    {stopText()}
                   </Text>
                 </Button>
               ) : null}
@@ -473,16 +580,16 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
           ) : null}
         </View>
 
-        {showFooter ? (
-          <View testID={base(`footer-${msg.id}`)} style={look.footerStyle}>
-            {msg.branch && msg.branch.total > 1 ? renderBranch(msg, msg.branch) : null}
+        {showFooter() ? (
+          <View testID={base(`footer-${msg().id}`)} style={look.footerStyle}>
+            {msg().branch && msg().branch!.total > 1 ? renderBranch() : null}
 
-            {!isUser && !msgStreaming ? (
+            {!isUser() && !msgStreaming() ? (
               <>
-                {msg.copyText ? (
+                {msg().copyText ? (
                   <ToneCopyButton
-                    testID={base(`copy-${msg.id}`)}
-                    text={msg.copyText}
+                    testID={base(`copy-${msg().id}`)}
+                    text={msg().copyText as string}
                     label={copy().copy}
                     copiedLabel={copy().copied}
                     variant="ghost"
@@ -491,60 +598,61 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
                 ) : null}
 
                 <Button
-                  testID={base(`feedback-up-${msg.id}`)}
+                  testID={base(`feedback-up-${msg().id}`)}
                   accessibilityLabel={copy().helpful}
-                  accessibilityState={{ pressed: fb === "up" }}
-                  style={look.feedbackButtonStyle(fb === "up", "up", hoveredFeedback() === upKey)}
+                  accessibilityState={{ pressed: fb() === "up" }}
+                  style={look.feedbackButtonStyle(fb() === "up", "up", hoveredFeedback() === upKey())}
                   focusVisibleStyle={look.feedbackFocusVisibleStyle}
-                  onMouseEnter={() => hoveredFeedback.set(upKey)}
+                  onMouseEnter={() => hoveredFeedback.set(upKey())}
                   onMouseLeave={() => {
-                    if (hoveredFeedback() === upKey) hoveredFeedback.set(null);
+                    if (hoveredFeedback() === upKey()) hoveredFeedback.set(null);
                   }}
-                  onPress={() => handleFeedbackToggle(msg, "up")}
+                  onPress={() => handleFeedbackToggle(msg(), "up")}
                 >
                   <ToneIcon
                     name="thumbs-up"
                     size={13}
                     strokeWidth={TONE_ICON_STROKE}
                     absoluteStrokeWidth
-                    tint={look.feedbackIconTint(fb === "up", "up", hoveredFeedback() === upKey)}
+                    tint={look.feedbackIconTint(fb() === "up", "up", hoveredFeedback() === upKey())}
                   />
                 </Button>
 
                 <Button
-                  testID={base(`feedback-down-${msg.id}`)}
+                  testID={base(`feedback-down-${msg().id}`)}
                   accessibilityLabel={copy().notHelpful}
-                  accessibilityState={{ pressed: fb === "down" }}
-                  style={look.feedbackButtonStyle(fb === "down", "down", hoveredFeedback() === downKey)}
+                  accessibilityState={{ pressed: fb() === "down" }}
+                  style={look.feedbackButtonStyle(fb() === "down", "down", hoveredFeedback() === downKey())}
                   focusVisibleStyle={look.feedbackFocusVisibleStyle}
-                  onMouseEnter={() => hoveredFeedback.set(downKey)}
+                  onMouseEnter={() => hoveredFeedback.set(downKey())}
                   onMouseLeave={() => {
-                    if (hoveredFeedback() === downKey) hoveredFeedback.set(null);
+                    if (hoveredFeedback() === downKey()) hoveredFeedback.set(null);
                   }}
-                  onPress={() => handleFeedbackToggle(msg, "down")}
+                  onPress={() => handleFeedbackToggle(msg(), "down")}
                 >
                   <ToneIcon
                     name="thumbs-down"
                     size={13}
                     strokeWidth={TONE_ICON_STROKE}
                     absoluteStrokeWidth
-                    tint={look.feedbackIconTint(fb === "down", "down", hoveredFeedback() === downKey)}
+                    tint={look.feedbackIconTint(fb() === "down", "down", hoveredFeedback() === downKey())}
                   />
                 </Button>
 
-                {canRegenerate ? (
+                {canRegenerate() ? (
                   <Button
-                    testID={base(`regenerate-${msg.id}`)}
+                    testID={base(`regenerate-${msg().id}`)}
                     accessibilityLabel={copy().regenerate}
-                    style={look.regenerateButtonStyle(regenHovered)}
+                    style={look.regenerateButtonStyle(regenHovered())}
                     focusVisibleStyle={look.regenerateFocusVisibleStyle}
-                    onMouseEnter={() => hoveredRegenerate.set(msg.id)}
+                    onMouseEnter={() => hoveredRegenerate.set(msg().id)}
                     onMouseLeave={() => {
-                      if (hoveredRegenerate() === msg.id) hoveredRegenerate.set(null);
+                      if (hoveredRegenerate() === msg().id) hoveredRegenerate.set(null);
                     }}
                     onPress={() => {
-                      msg.onRegenerate?.();
-                      props.onRegenerate?.(msg.id);
+                      const m = msg();
+                      m.onRegenerate?.();
+                      props.onRegenerate?.(m.id);
                     }}
                   >
                     <ToneIcon
@@ -552,15 +660,15 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
                       size={12}
                       strokeWidth={TONE_ICON_STROKE}
                       absoluteStrokeWidth
-                      tint={look.regenerateIconTint(regenHovered)}
+                      tint={look.regenerateIconTint(regenHovered())}
                     />
-                    <Text testID={base(`regenerate-label-${msg.id}`)} style={look.regenerateTextStyle(regenHovered)}>
+                    <Text testID={base(`regenerate-label-${msg().id}`)} style={look.regenerateTextStyle(regenHovered())}>
                       {copy().regenerate}
                     </Text>
                   </Button>
                 ) : null}
 
-                {msg.actions}
+                {msg().actions}
               </>
             ) : null}
           </View>
@@ -602,6 +710,11 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
             if (h !== contentHeight()) contentHeight.set(h);
           }}
         >
+          {props.leading ? (
+            <View testID={base("leading")} style={{ width: "100%", alignItems: "center" }}>
+              {props.leading}
+            </View>
+          ) : null}
           {props.messages.length === 0 ? (
             (props.emptyState ?? (
               <View testID={base("empty")} style={look.emptyWrapStyle}>
@@ -611,7 +724,9 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
               </View>
             ))
           ) : (
-            props.messages.map((msg, idx) => renderMessage(msg, idx))
+            <Each of={props.messages} key={(msg) => msg.id}>
+              {(msg, idx) => renderMessage(msg, idx)}
+            </Each>
           )}
         </View>
       </Scroll>
