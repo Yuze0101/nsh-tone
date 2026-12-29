@@ -190,7 +190,21 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     ? Number(props.stickThreshold)
     : 64;
 
-  const pinned = signal(true);
+  // Pinned state is stored with the thread it belongs to, so a new resetKey
+  // starts pinned (at its latest message) even before any layout callback.
+  const pinnedState = signal<{ key: string | number | undefined; value: boolean }>({
+    key: props.resetKey,
+    value: true,
+  });
+  const isPinned = (): boolean => {
+    const state = pinnedState();
+    return state.key === props.resetKey ? state.value : true;
+  };
+  const setPinned = (value: boolean): void => {
+    const state = pinnedState();
+    if (state.key === props.resetKey && state.value === value) return;
+    pinnedState.set({ key: props.resetKey, value });
+  };
   const contentHeight = signal(0);
   const viewportHeight = signal(0);
   const feedbackState = signal<{
@@ -229,7 +243,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     clearProgrammatic();
     lastOffset = -1;
     pendingReset = true;
-    if (!pinned()) pinned.set(true);
+    if (!isPinned()) setPinned(true);
   };
 
   const scrollToBottom = (smooth: boolean) => {
@@ -249,7 +263,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     }
     ref.scrollTo({ y: target, animated });
     lastOffset = target;
-    if (!pinned()) pinned.set(true);
+    if (!isPinned()) setPinned(true);
   };
 
   const handleScroll = (e: ScrollEvent) => {
@@ -265,16 +279,16 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     if (programmatic) {
       if (distance <= threshold) {
         clearProgrammatic();
-        if (!pinned()) pinned.set(true);
+        if (!isPinned()) setPinned(true);
       }
       return;
     }
     if (nextOffset < prevOffset - 2 && distance > 4) {
-      if (pinned()) pinned.set(false);
+      if (isPinned()) setPinned(false);
       return;
     }
     const nextPinned = isChatThreadPinned(distance, threshold);
-    if (pinned() !== nextPinned) pinned.set(nextPinned);
+    if (isPinned() !== nextPinned) setPinned(nextPinned);
   };
 
   // Keep pinned threads at the bottom when content grows or messages change.
@@ -292,8 +306,8 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     const threadStreaming = Boolean(props.streaming);
     const h = contentHeight();
     const v = viewportHeight();
-    const isPinned = pendingReset || pinned();
-    if (!isPinned || h <= 0 || v <= 0 || count < 0 || threadStreaming === undefined) return;
+    const stick = pendingReset || isPinned();
+    if (!stick || h <= 0 || v <= 0 || count < 0 || threadStreaming === undefined) return;
     const target = Math.max(0, h - v);
     if (target === lastOffset) return;
     const ref = scrollRef;
@@ -786,7 +800,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
         </View>
       </Scroll>
 
-      <If when={!pinned()}>
+      <If when={!isPinned()}>
         {() => (
           <View testID={base("jump")} style={look.jumpWrapStyle}>
             <View testID={base("jump-pill")} style={look.jumpPillStyle}>
