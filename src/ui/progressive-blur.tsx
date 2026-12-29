@@ -6,9 +6,10 @@
  * Vertical edges render Tone's 4-slice stepped haze (blur 0.5 / 1.5 / 4+135%
  * / 8+150% with directional linear-gradient masks), each slice a real
  * absolute `View` with `backdropFilter` + `maskImage`; on platforms without
- * backdrops (Linux, terminals, GPUI) the band becomes a `tone-bg` wash
- * gradient (82% → 42% → transparent) in the same direction. Horizontal edges
- * render one band (width = `height`) with a 78% `tone-bg` tint gradient and
+ * backdrops (Linux, terminals, GPUI) the band becomes a surface wash
+ * gradient (82% → 42% → transparent, `tone-bg` by default or the `color`
+ * prop) in the same direction. Horizontal edges render one band (width =
+ * `height`) with a 78% surface tint gradient and
  * an opaque-to-transparent mask, plus a 4pt (`subtle`) or 8pt (`regular` /
  * `strong`) backdrop blur on backdrop platforms. `intensity="subtle"` dims
  * the band to 0.72 opacity. The layer is absolute, pointer-transparent,
@@ -71,6 +72,8 @@ export interface ToneProgressiveBlurProps {
   intensity?: ToneProgressiveBlurIntensity;
   /** Band thickness: points (default 56) or a percentage string (`"12%"`), applied as height (vertical) or width (horizontal). */
   height?: number | string;
+  /** Surface color behind the band for the fallback wash / horizontal tint; defaults to `tone-bg`. */
+  color?: string;
   /** Extra classes appended after the look's. */
   class?: string;
   /** Extra classes (alias of `class`). */
@@ -91,6 +94,7 @@ export function ToneProgressiveBlur(props: ToneProgressiveBlurProps): JSX.Elemen
     edge: () => props.edge,
     intensity: () => props.intensity,
     height: () => props.height,
+    color: () => props.color,
     style: () => props.style,
   });
   const showSlices = (): boolean => look.sliceCount > 0;

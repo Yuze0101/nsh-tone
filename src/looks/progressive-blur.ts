@@ -37,6 +37,8 @@ export interface ProgressiveBlurLookOptions {
   edge?: Live<ToneProgressiveBlurEdge | undefined>;
   intensity?: Live<ToneProgressiveBlurIntensity | undefined>;
   height?: Live<number | string | undefined>;
+  /** Custom solid color behind the band (fallback wash / horizontal tint); defaults to `tone-bg`. */
+  color?: Live<string | undefined>;
   style?: Live<ViewStyle | undefined>;
 }
 
@@ -165,6 +167,10 @@ export function progressiveBlurLook(options: ProgressiveBlurLookOptions = {}) {
   const edge = (): ToneProgressiveBlurEdge => resolveProgressiveBlurEdge(read(options.edge));
   const intensity = (): ToneProgressiveBlurIntensity => resolveProgressiveBlurIntensity(read(options.intensity));
   const height = (): DimensionValue => resolveProgressiveBlurHeight(read(options.height));
+  const rawColor = (): string | undefined => {
+    const value = read(options.color);
+    return value ? value : undefined;
+  };
   const extra = () => read(options.style) ?? {};
   const supported = () => glassBackdropSupported();
 
@@ -177,6 +183,10 @@ export function progressiveBlurLook(options: ProgressiveBlurLookOptions = {}) {
     },
     get height(): DimensionValue {
       return height();
+    },
+    /** Resolved surface color behind the band; falls back to `tone-bg`. */
+    get color(): string {
+      return rawColor() ?? toneColor("tone-bg");
     },
     get vertical(): boolean {
       return isVerticalProgressiveBlurEdge(edge());
@@ -203,7 +213,7 @@ export function progressiveBlurLook(options: ProgressiveBlurLookOptions = {}) {
       const h = height();
       const op = progressiveBlurOpacity(intensity());
       if (isVerticalProgressiveBlurEdge(e)) {
-        const fallback = supported() ? {} : { backgroundImage: progressiveBlurFallbackWash(e) };
+        const fallback = supported() ? {} : { backgroundImage: progressiveBlurFallbackWash(e, rawColor()) };
         return {
           position: "absolute",
           left: 0,
@@ -229,7 +239,7 @@ export function progressiveBlurLook(options: ProgressiveBlurLookOptions = {}) {
         opacity: op,
         pointerEvents: "none",
         userSelect: "none",
-        backgroundImage: progressiveBlurHorizontalTint(e),
+        backgroundImage: progressiveBlurHorizontalTint(e, rawColor()),
         maskImage: progressiveBlurHorizontalMask(e),
         ...(supported() ? { backdropFilter: toneBackdropFilter(PROGRESSIVE_BLUR_HORIZONTAL_BLUR[intensity()], 100) } : {}),
         ...extra(),
