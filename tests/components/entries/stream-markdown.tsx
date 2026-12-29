@@ -118,6 +118,14 @@ function StreamMarkdownFixture() {
       </View>
 
       <View style={{ flexDirection: "row", gap: 12 }}>
+        <View style={{ width: 460 }}>
+          <ToneStreamMarkdown testID="sm-compact" density="compact" size="base" mode="static">
+            {STATIC_MD}
+          </ToneStreamMarkdown>
+        </View>
+      </View>
+
+      <View style={{ flexDirection: "row", gap: 12 }}>
         <View style={{ width: 460, gap: 8 }}>
           <Text testID="sm-cite-log" style={{ fontSize: 12, color: muted() }}>
             {citeLog().join(" | ")}

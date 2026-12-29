@@ -13,6 +13,7 @@ import {
   STREAM_MARKDOWN_CITATION_PAD_X,
   STREAM_MARKDOWN_CITATION_PATTERN,
   STREAM_MARKDOWN_DEFAULT_CODE_MAX_HEIGHT,
+  STREAM_MARKDOWN_DEFAULT_DENSITY,
   STREAM_MARKDOWN_DEFAULT_MODE,
   STREAM_MARKDOWN_DEFAULT_SIZE,
   STREAM_MARKDOWN_DEFAULT_TABLE_MAX_HEIGHT,
@@ -25,6 +26,7 @@ import {
   resolveStreamMarkdownCodeMaxHeight,
   resolveStreamMarkdownContent,
   resolveStreamMarkdownControls,
+  resolveStreamMarkdownDensity,
   resolveStreamMarkdownCopy,
   resolveStreamMarkdownMode,
   resolveStreamMarkdownSize,
@@ -60,6 +62,7 @@ const CITE_B: ToneStreamCitation = {
 test("stream markdown foundation: constants, copy, resolution helpers, citations and look styles", () => {
   // Constants.
   expect(STREAM_MARKDOWN_DEFAULT_SIZE).toBe("sm");
+  expect(STREAM_MARKDOWN_DEFAULT_DENSITY).toBe("default");
   expect(STREAM_MARKDOWN_DEFAULT_MODE).toBe("streaming");
   expect(STREAM_MARKDOWN_DEFAULT_CODE_MAX_HEIGHT).toBe(360);
   expect(STREAM_MARKDOWN_DEFAULT_TABLE_MAX_HEIGHT).toBe(280);
@@ -93,6 +96,11 @@ test("stream markdown foundation: constants, copy, resolution helpers, citations
   expect(resolveStreamMarkdownSize()).toBe("sm");
   expect(resolveStreamMarkdownSize("base")).toBe("base");
   expect(resolveStreamMarkdownSize("lg")).toBe("sm");
+  expect(resolveStreamMarkdownDensity()).toBe("default");
+  expect(resolveStreamMarkdownDensity("compact")).toBe("compact");
+  expect(resolveStreamMarkdownDensity("spacious")).toBe("spacious");
+  expect(resolveStreamMarkdownDensity("comfortable")).toBe("default");
+  expect(resolveStreamMarkdownDensity("other")).toBe("default");
   expect(resolveStreamMarkdownMode()).toBe("streaming");
   expect(resolveStreamMarkdownMode("static")).toBe("static");
   expect(resolveStreamMarkdownMode("other")).toBe("streaming");
@@ -213,6 +221,38 @@ test("stream markdown foundation: constants, copy, resolution helpers, citations
   const baseCode = baseLook.styles.code as Record<string, unknown>;
   expect(baseCode.fontSize).toBeCloseTo(12.9, 2);
 
+  // Density tiers: compact tightens leading, rhythm, heading scale and reading measure.
+  const compactLook = streamMarkdownLook({
+    size: () => "base",
+    density: () => "compact",
+    locale: () => "en",
+  });
+  const compact = rec(compactLook.styles);
+  expect(compactLook.rootStyle.maxWidth).toBeCloseTo(594, 1);
+  expect(compact.root!.fontSize).toBe(15);
+  expect(compact.root!.lineHeight).toBeCloseTo(21.3, 2);
+  expect(compact.heading3!.fontSize).toBe(15);
+  expect(compact.paragraph!.marginBottom).toBe(6);
+  expect(compact.blockquote!.marginTop).toBe(6);
+  expect(compact.blockquote!.paddingLeft).toBe(10);
+  expect(compact.rule!.marginTop).toBe(8);
+  expect(compact.tableCell!.paddingHorizontal).toBe(8);
+  expect(compact.tableCell!.paddingVertical).toBe(4);
+  expect(compact.codeBlockCode!.lineHeight).toBeCloseTo(18.85, 1);
+  expect(compactLook.blockMargin()).toBe(6);
+
+  const spaciousLook = streamMarkdownLook({ density: () => "spacious", locale: () => "en" });
+  const spacious = rec(spaciousLook.styles);
+  expect(spaciousLook.rootStyle.maxWidth).toBeCloseTo(677.6, 1);
+  expect(spacious.root!.lineHeight).toBeCloseTo(26.6, 2);
+  expect(spacious.paragraph!.marginBottom).toBe(15);
+  expect(spacious.blockquote!.marginTop).toBe(15);
+  expect(spacious.blockquote!.paddingLeft).toBe(18);
+  expect(spacious.tableCell!.paddingHorizontal).toBe(15);
+  expect(spacious.tableCell!.paddingVertical).toBe(10);
+  expect(spacious.codeBlockCode!.lineHeight).toBeCloseTo(23.4, 1);
+  expect(spaciousLook.blockMargin()).toBe(15);
+
   const zhLook = streamMarkdownLook({ locale: () => "zh" });
   expect(zhLook.zh()).toBe(true);
   expect(zhLook.copy()).toEqual({ codeCopyLabel: "复制代码", citationSource: "来源" });
@@ -252,7 +292,7 @@ test("ToneStreamMarkdown renders prose, code blocks, tables, citations and strea
   const app = await open("./entries/stream-markdown.tsx", {
     colorScheme: "light",
     width: 1100,
-    height: 1900,
+    height: 2600,
     platform: "linux",
   });
   await app.waitFor("id:sm-main", { timeout: 10000 });
@@ -263,6 +303,12 @@ test("ToneStreamMarkdown renders prose, code blocks, tables, citations and strea
   expect(app.layout("id:sm-base")!.width).toBe(460);
   expect(app.layout("id:sm-main")!.height).toBeGreaterThan(600);
   expect(app.layout("id:sm-main")!.height).toBeLessThan(800);
+
+  // Compact density renders tighter leading and rhythm at the same 15pt base.
+  expect(app.layout("id:sm-compact")!.width).toBe(460);
+  const compactPara = app.spanStyle("id:sm-compact >> text:Sync verified")!;
+  expect(compactPara.fontSize).toBe(15);
+  expect(compactPara.lineHeight).toBeCloseTo(21.3, 1);
 
   // Typography: h3 17/600, strong 600, emphasis italic, link 500 underlined, inline code 12.04, body 14/24.5.
   const heading = app.spanStyle("id:sm-main >> text:Sync summary")!;
@@ -397,7 +443,7 @@ test("ToneStreamMarkdown dark scheme tokens", async () => {
   const app = await open("./entries/stream-markdown.tsx", {
     colorScheme: "dark",
     width: 1100,
-    height: 1900,
+    height: 2600,
     platform: "linux",
   });
   await app.waitFor("id:sm-main", { timeout: 10000 });

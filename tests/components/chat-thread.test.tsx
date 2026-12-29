@@ -238,6 +238,19 @@ test("chat thread foundation: constants, copy, streaming/footer/feedback/scroll 
   const content = rec(look.contentStyle);
   expect(content.width).toBe("100%");
   expect(content.maxWidth).toBe(740);
+  // Density tiers: compact tightens content/msg spacing, default preserves constants.
+  const compactLook = chatThreadLook({ density: () => "compact" });
+  const compactContent = rec(compactLook.contentStyle);
+  expect(compactContent.gap).toBe(12);
+  expect(compactContent.paddingHorizontal).toBe(14);
+  expect(compactContent.paddingVertical).toBe(10);
+  expect(rec(compactLook.messageStyle("user")).gap).toBe(4);
+  expect(rec(compactLook.bubbleStyle("user")).paddingVertical).toBe(8);
+  expect(rec(compactLook.footerStyle).gap).toBe(4);
+  expect(rec(compactLook.emptyWrapStyle).paddingVertical).toBe(24);
+  const spaciousLook = chatThreadLook({ density: () => "spacious" });
+  expect(rec(spaciousLook.contentStyle).gap).toBe(24);
+  expect(rec(spaciousLook.messageStyle("assistant")).gap).toBe(8);
   expect(content.alignSelf).toBe("center");
   expect(content.flexDirection).toBe("column");
   expect(content.gap).toBe(20);

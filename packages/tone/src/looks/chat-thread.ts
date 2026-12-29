@@ -29,6 +29,7 @@ import {
   type Live,
 } from "./common";
 import { TONE_DURATIONS } from "../motion";
+import type { ToneDensity } from "../theme";
 import { isChineseLocale } from "./mobile-search-bar";
 import { glassSurfaceLook } from "./surface";
 
@@ -80,8 +81,100 @@ export interface ToneChatThreadCopy {
   assistantGenerating: string;
 }
 
+/** Density tier for thread rhythm: `compact` tight chat, `default` Tone thread, `spacious` airy. */
+export type ToneChatThreadDensity = ToneDensity;
+
+export interface ChatThreadDensityMetrics {
+  contentGap: number;
+  padX: number;
+  padY: number;
+  emptyPadY: number;
+  msgGap: number;
+  metaGap: number;
+  metaPadX: number;
+  systemPadX: number;
+  systemPadY: number;
+  noticeMarginTop: number;
+  streamingMarginTop: number;
+  footerMarginTop: number;
+  footerGap: number;
+  metaSlotGap: number;
+  userPadX: number;
+  userPadY: number;
+}
+
+/** Spacing presets per density tier (default matches the Tone constants). */
+export const CHAT_THREAD_DENSITY: Record<ToneDensity, ChatThreadDensityMetrics> = {
+  compact: {
+    contentGap: 12,
+    padX: 14,
+    padY: 10,
+    emptyPadY: 24,
+    msgGap: 4,
+    metaGap: 6,
+    metaPadX: 2,
+    systemPadX: 10,
+    systemPadY: 3,
+    noticeMarginTop: 6,
+    streamingMarginTop: 4,
+    footerMarginTop: 1,
+    footerGap: 4,
+    metaSlotGap: 4,
+    userPadX: 14,
+    userPadY: 8,
+  },
+  default: {
+    contentGap: 20,
+    padX: 16,
+    padY: 16,
+    emptyPadY: 48,
+    msgGap: 6,
+    metaGap: 8,
+    metaPadX: 4,
+    systemPadX: 12,
+    systemPadY: 4,
+    noticeMarginTop: 8,
+    streamingMarginTop: 8,
+    footerMarginTop: 2,
+    footerGap: 6,
+    metaSlotGap: 8,
+    userPadX: 16,
+    userPadY: 10,
+  },
+  spacious: {
+    contentGap: 24,
+    padX: 20,
+    padY: 20,
+    emptyPadY: 56,
+    msgGap: 8,
+    metaGap: 10,
+    metaPadX: 6,
+    systemPadX: 14,
+    systemPadY: 5,
+    noticeMarginTop: 10,
+    streamingMarginTop: 10,
+    footerMarginTop: 4,
+    footerGap: 8,
+    metaSlotGap: 10,
+    userPadX: 18,
+    userPadY: 12,
+  },
+};
+
+/** Normalizes the density tier (unknown values fall back to `default`). */
+export function resolveChatThreadDensity(density?: string | null): ToneDensity {
+  return density === "compact" || density === "spacious" ? density : "default";
+}
+
+/** Resolves the thread spacing preset for a density tier. */
+export function chatThreadDensityMetrics(density?: string | null): ChatThreadDensityMetrics {
+  return CHAT_THREAD_DENSITY[resolveChatThreadDensity(density)];
+}
+
 export interface ChatThreadLookOptions {
   style?: Live<ViewStyle | undefined>;
+  /** Density tier; defaults to the scope density axis. */
+  density?: Live<ToneChatThreadDensity | undefined>;
 }
 
 /** Centred content column cap (`max-w-[740px]`). */
@@ -290,6 +383,8 @@ export function formatChatBranchLabel(current: number, total: number): string {
 export function chatThreadLook(options: ChatThreadLookOptions = {}) {
   const axis = useLookAxis();
   const m = axis.metrics;
+  const density = (): ToneDensity => resolveChatThreadDensity(read(options.density) ?? m().density);
+  const d = () => chatThreadDensityMetrics(density());
   const extra = () => read(options.style) ?? {};
   const micro = TONE_DURATIONS.micro ?? 110;
   const sm = () => m().text.sm ?? 13;
@@ -335,14 +430,14 @@ export function chatThreadLook(options: ChatThreadLookOptions = {}) {
         maxWidth: CHAT_THREAD_MAX_WIDTH,
         alignSelf: "center",
         flexDirection: "column",
-        gap: CHAT_THREAD_CONTENT_GAP,
-        paddingHorizontal: CHAT_THREAD_PAD_X,
-        paddingVertical: CHAT_THREAD_PAD_Y,
+        gap: d().contentGap,
+        paddingHorizontal: d().padX,
+        paddingVertical: d().padY,
         minWidth: 0,
       };
     },
     get emptyWrapStyle(): ViewStyle {
-      return { paddingVertical: CHAT_THREAD_EMPTY_PAD_Y, alignItems: "center" };
+      return { paddingVertical: d().emptyPadY, alignItems: "center" };
     },
     get emptyTextStyle(): TextStyle {
       return {
@@ -361,8 +456,8 @@ export function chatThreadLook(options: ChatThreadLookOptions = {}) {
         borderWidth: 1,
         borderColor: toneColor("tone-border-subtle"),
         backgroundColor: toneColor("tone-bg-subtle"),
-        paddingHorizontal: CHAT_THREAD_SYSTEM_PAD_X,
-        paddingVertical: CHAT_THREAD_SYSTEM_PAD_Y,
+        paddingHorizontal: d().systemPadX,
+        paddingVertical: d().systemPadY,
       };
     },
     get systemTextStyle(): TextStyle {
@@ -376,7 +471,7 @@ export function chatThreadLook(options: ChatThreadLookOptions = {}) {
       return {
         width: "100%",
         flexDirection: "column",
-        gap: CHAT_THREAD_MSG_GAP,
+        gap: d().msgGap,
         alignItems: role === "user" ? "flex-end" : "flex-start",
         minWidth: 0,
       };
@@ -385,8 +480,8 @@ export function chatThreadLook(options: ChatThreadLookOptions = {}) {
       return {
         flexDirection: "row",
         alignItems: "center",
-        gap: CHAT_THREAD_META_GAP,
-        paddingHorizontal: CHAT_THREAD_META_PAD_X,
+        gap: d().metaGap,
+        paddingHorizontal: d().metaPadX,
       };
     },
     get authorStyle(): TextStyle {
@@ -406,7 +501,7 @@ export function chatThreadLook(options: ChatThreadLookOptions = {}) {
       };
     },
     get metaSlotStyle(): ViewStyle {
-      return { width: "100%", gap: 8 };
+      return { width: "100%", gap: d().metaSlotGap };
     },
     /** Base message text: 15pt ink on 1.5 leading. */
     get messageTextStyle(): TextStyle {
@@ -422,21 +517,21 @@ export function chatThreadLook(options: ChatThreadLookOptions = {}) {
           maxWidth: CHAT_THREAD_USER_MAX_WIDTH,
           borderRadius: radii().xl,
           backgroundColor: toneColor("tone-bg-subtle"),
-          paddingHorizontal: CHAT_THREAD_USER_PAD_X,
-          paddingVertical: CHAT_THREAD_USER_PAD_Y,
+          paddingHorizontal: d().userPadX,
+          paddingVertical: d().userPadY,
         };
       }
       return { width: "100%" };
     },
     get abortedWrapStyle(): ViewStyle {
-      return { marginTop: CHAT_THREAD_NOTICE_MARGIN_TOP, alignItems: "flex-start" };
+      return { marginTop: d().noticeMarginTop, alignItems: "flex-start" };
     },
     get errorWrapStyle(): ViewStyle {
-      return { marginTop: CHAT_THREAD_NOTICE_MARGIN_TOP };
+      return { marginTop: d().noticeMarginTop };
     },
     get streamingWrapStyle(): ViewStyle {
       return {
-        marginTop: CHAT_THREAD_STREAMING_MARGIN_TOP,
+        marginTop: d().streamingMarginTop,
         flexDirection: "row",
         flexWrap: "wrap",
         alignItems: "center",
@@ -505,11 +600,11 @@ export function chatThreadLook(options: ChatThreadLookOptions = {}) {
     },
     get footerStyle(): ViewStyle {
       return {
-        marginTop: CHAT_THREAD_FOOTER_MARGIN_TOP,
+        marginTop: d().footerMarginTop,
         flexDirection: "row",
         flexWrap: "wrap",
         alignItems: "center",
-        gap: CHAT_THREAD_FOOTER_GAP,
+        gap: d().footerGap,
       };
     },
     get branchGroupStyle(): ViewStyle {
