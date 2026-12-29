@@ -186,12 +186,11 @@ test("stream markdown foundation: constants, copy, resolution helpers, citations
   expect(sm.link!.textDecorationLine).toBe("underline");
   expect(sm.link!.textUnderlineOffset).toBe(3);
   expect(sm.code!.fontSize).toBeCloseTo(12.04, 2);
-  expect(sm.code!.borderWidth).toBe(1);
-  expect(sm.code!.borderColor).toBe("#e8e8ebff");
-  expect(sm.code!.backgroundColor).toBe("#fafafaff");
+  expect(sm.code!.borderWidth).toBe(0);
+  expect(sm.code!.backgroundColor).toBe("#09090b0b");
   expect(sm.code!.borderRadius).toBe(6);
-  expect(sm.code!.paddingHorizontal).toBe(6);
-  expect(sm.code!.paddingVertical).toBe(2);
+  expect(sm.code!.paddingHorizontal).toBe(5);
+  expect(sm.code!.paddingVertical).toBe(1);
   expect(sm.blockquote!.marginTop).toBe(12);
   expect(sm.blockquote!.marginBottom).toBe(12);
   expect(sm.blockquote!.paddingLeft).toBe(14);
