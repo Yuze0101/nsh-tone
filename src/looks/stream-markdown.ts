@@ -9,7 +9,7 @@
  * exposes one style slot per part, so this look reuses `proseLook` for the
  * heading/paragraph/list rhythm of `.tone-prose` and overrides the parts Tone
  * customizes in `ToneStreamMarkdown`: accent-ink medium underlined links,
- * bordered subtle inline code at 0.86em, surface `tone-border` tables with a
+ * borderless muted-fill inline code at 0.86em, surface `tone-border` tables with a
  * subtle header row (13pt semibold secondary headers, 14pt cells, 12×8
  * padding), a 2pt `tone-border-strong` blockquote rule with 14pt start
  * padding, and 16pt vertical rule margins. Citation markers (`[1]` / `[^1]`)
@@ -88,6 +88,9 @@ export const STREAM_MARKDOWN_TABLE_CELL_PAD_Y = 8;
 export const STREAM_MARKDOWN_CITATION_HEIGHT = 20;
 export const STREAM_MARKDOWN_CITATION_PAD_X = 6;
 export const STREAM_MARKDOWN_CITATION_BORDER = 1;
+/** Inline code: compact, borderless muted fill (Codex-style reading). */
+export const STREAM_MARKDOWN_INLINE_CODE_PAD_X = 5;
+export const STREAM_MARKDOWN_INLINE_CODE_PAD_Y = 1;
 /** Caret geometry relative to the body size: 0.5em wide × 1.05em tall. */
 export const STREAM_MARKDOWN_CARET_WIDTH = 0.5;
 export const STREAM_MARKDOWN_CARET_HEIGHT = 1.05;
@@ -290,13 +293,12 @@ export function streamMarkdownLook(options: StreamMarkdownLookOptions = {}) {
           fontSize: inlineCode,
           letterSpacing: 0,
           fontFeatureSettings: '"zero" 1, "ss03" 1',
-          backgroundColor: toneColor("tone-bg-subtle"),
+          backgroundColor: toneColor("tone-bg-muted"),
           color: toneColor("tone-ink"),
-          borderWidth: 1,
-          borderColor: toneColor("tone-border"),
+          borderWidth: 0,
           borderRadius: radii().sm,
-          paddingHorizontal: STREAM_MARKDOWN_CITATION_PAD_X,
-          paddingVertical: 2,
+          paddingHorizontal: STREAM_MARKDOWN_INLINE_CODE_PAD_X,
+          paddingVertical: STREAM_MARKDOWN_INLINE_CODE_PAD_Y,
         },
         codeBlock: {
           ...(p.codeBlock ?? {}),
