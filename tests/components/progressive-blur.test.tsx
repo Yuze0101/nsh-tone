@@ -109,6 +109,21 @@ test("progressive-blur foundation: constants, normalization, masks, filters, was
   expect(progressiveBlurFallbackWash("top")).toBe(
     `linear-gradient(to bottom, ${toneAlpha(bg, 0.82)} 0%, ${toneAlpha(bg, 0.42)} 52%, ${toneAlpha(bg, 0)} 100%)`,
   );
+  // Custom surface color overrides the tone-bg base for the wash and tint.
+  expect(progressiveBlurHorizontalTint("left", "#123456")).toBe(
+    `linear-gradient(to right, ${toneAlpha("#123456", 0.78)} 0%, transparent 100%)`,
+  );
+  expect(progressiveBlurFallbackWash("top", "#123456")).toBe(
+    `linear-gradient(to bottom, ${toneAlpha("#123456", 0.82)} 0%, ${toneAlpha("#123456", 0.42)} 52%, ${toneAlpha("#123456", 0)} 100%)`,
+  );
+  const custom = progressiveBlurLook({ edge: "top", color: "#123456" });
+  expect(custom.color).toBe("#123456");
+  expect(progressiveBlurLook().color).toBe(bg);
+  if (!custom.backdropSupported) {
+    expect(rec(custom.rootStyle()).backgroundImage).toBe(progressiveBlurFallbackWash("top", "#123456"));
+  }
+  const customLeft = progressiveBlurLook({ edge: "left", color: "#123456" });
+  expect(rec(customLeft.rootStyle()).backgroundImage).toBe(progressiveBlurHorizontalTint("left", "#123456"));
   // Look (backdrop-capable platform): vertical 4-slice mode, horizontal band mode.
   const top = progressiveBlurLook();
   expect(top.edge).toBe("top");
