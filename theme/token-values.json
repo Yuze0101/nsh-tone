@@ -111,7 +111,7 @@
       "source": "elevation finishes"
     },
     "tone-bg": {
-      "light": "#ffffff",
+      "light": "#f4f4f5",
       "dark": "#0a0a0b",
       "family": "color",
       "source": "theme color"
@@ -321,7 +321,7 @@
       "source": "theme value"
     },
     "tone-canvas-base": {
-      "light": "#ffffff",
+      "light": "#f4f4f5",
       "dark": "#0a0a0b",
       "family": "color",
       "source": "theme color"
@@ -1191,13 +1191,13 @@
       "source": "theme color"
     },
     "tone-ink-faint": {
-      "light": "#64646b",
+      "light": "#5e5e65",
       "dark": "#94949b",
       "family": "color",
       "source": "theme color"
     },
     "tone-ink-muted": {
-      "light": "#505056",
+      "light": "#4c4c52",
       "dark": "#b4b4ba",
       "family": "color",
       "source": "theme color"
