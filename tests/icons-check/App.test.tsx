@@ -26,7 +26,7 @@ test("icons render at 12/14/16/20/24 and token sizes, across the Lucide subset",
     "named-eye","named-zap","named-shield","named-plus","named-arrow-right","named-layers",
   ];
   for (const id of named) expect(app.layout(`id:${id}`)).not.toBeNull();
-  expect(app.texts("id:counts")[0]).toBe("73/24/triangle-alert");
+  expect(app.texts("id:counts")[0]).toBe("74/24/triangle-alert");
   expect(app.texts("id:svg")[0]).toContain("data:image/svg+xml");
 });
 
