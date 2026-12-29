@@ -215,6 +215,8 @@ test("ToneHoverHighlight moves the highlight on hover, leave and select, and exp
     timeout: 2000,
   });
   expect(app.layout("id:hh-list-highlight")).toMatchObject({ x: 20, y: 97, width: 240, height: 35 });
+  // The current selection keeps its selected fill while the hover highlight moves.
+  expect(app.viewStyle("id:hh-list-item-inbox")!.backgroundColor).toBe("#09090b0f");
   expect(app.spanStyle("id:hh-list-item-sent-label >> text:Sent")).toMatchObject({
     color: "#09090bff",
     fontWeight: 400,

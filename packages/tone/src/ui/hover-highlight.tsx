@@ -126,7 +126,11 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
   const isActive = (id: string) => activeId() === id;
   const isHovered = (id: string) => hoveredId() === id;
   const isHighlighted = (id: string) => highlightId() === id;
-  const itemState = (id: string) => ({ active: isActive(id), hovered: isHovered(id) });
+  const itemState = (id: string) => ({
+    active: isActive(id),
+    hovered: isHovered(id),
+    highlighted: isHighlighted(id),
+  });
 
   const itemRefs = new Map<string, ViewRef>();
   const focusItem = (id: string) => {
