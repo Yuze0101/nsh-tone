@@ -163,6 +163,8 @@ export interface ToneChatThreadProps {
   style?: ViewStyle;
   /** Extra style merged over the scroll area. */
   scrollStyle?: ViewStyle;
+  /** Extra style merged over the content column (e.g. `{ paddingTop: 96 }`). */
+  contentStyle?: ViewStyle;
 }
 
 const EMPTY_FEEDBACK: Record<string, ToneChatFeedback> = {};
@@ -594,7 +596,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
       >
         <View
           testID={base("content")}
-          style={look.contentStyle}
+          style={{ ...look.contentStyle, ...(props.contentStyle ?? {}) }}
           onLayout={(e) => {
             const h = e.bounds.size.height;
             if (h !== contentHeight()) contentHeight.set(h);
