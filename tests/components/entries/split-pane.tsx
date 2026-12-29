@@ -29,6 +29,7 @@ function SplitPaneFixture() {
   const controlledRatio = signal(0.5);
   const controlledCollapsed = signal<"first" | "second" | "third" | null>(null);
   const controlledThird = signal(0.3);
+  const bareCollapsed = signal<"first" | "second" | "third" | null>(null);
 
   return (
     <View
@@ -175,6 +176,45 @@ function SplitPaneFixture() {
         >
           <Text style={{ fontSize: 12, color: ink() }}>Third 0.20</Text>
         </View>
+      </View>
+
+      {/* Optional visibility API: no arrows, no restore pill, no handle; divider still drags. */}
+      <View style={{ width: 640, height: 140 }}>
+        <ToneSplitPane
+          testID="sp-bare"
+          locale={locale()}
+          defaultRatio={0.42}
+          collapsible="second"
+          collapsed={bareCollapsed()}
+          showCollapseButtons={false}
+          showRestore={false}
+          showHandle={false}
+          onCollapsedChange={(c) => bareCollapsed.set(c)}
+          first={<PaneBody testID="sp-bare-first-text" label="Bare first" />}
+          second={<PaneBody testID="sp-bare-second-text" label="Bare second" bg={subtle()} />}
+        />
+      </View>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <View
+          testID="sp-bare-btn-collapse"
+          role="button"
+          onPress={() => bareCollapsed.update((c) => (c === "second" ? null : "second"))}
+          style={{ paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, backgroundColor: subtle() }}
+        >
+          <Text style={{ fontSize: 12, color: ink() }}>Toggle bare</Text>
+        </View>
+      </View>
+
+      {/* Hover-reveal handle: no handle until its divider is hovered. */}
+      <View style={{ width: 640, height: 140 }}>
+        <ToneSplitPane
+          testID="sp-hover"
+          locale={locale()}
+          defaultRatio={0.42}
+          showHandleOnHover
+          first={<PaneBody testID="sp-hover-first-text" label="Hover first" />}
+          second={<PaneBody testID="sp-hover-second-text" label="Hover second" bg={subtle()} />}
+        />
       </View>
     </View>
   );

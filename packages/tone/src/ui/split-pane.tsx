@@ -109,6 +109,14 @@ export interface ToneSplitPaneProps {
   secondLabel?: string;
   /** Label shown on the floating restore pill when the third pane is collapsed. */
   thirdLabel?: string;
+  /** Show the 20×20 collapse buttons on the dividers when `collapsible` is set (default `true`). */
+  showCollapseButtons?: boolean;
+  /** Show the floating restore pill while a pane is collapsed (default `true`). */
+  showRestore?: boolean;
+  /** Show the divider grip handle pills (default `true`); the dividers stay draggable without them. */
+  showHandle?: boolean;
+  /** Show each divider's grip handle only while its divider is hovered, focused or dragged (default `false`). */
+  showHandleOnHover?: boolean;
   /** Copy locale (`zh*` → Chinese, otherwise English); falls back to NSH `locale()`. */
   locale?: Live<string | undefined>;
   class?: string;
@@ -138,6 +146,9 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
   const uncontrolledCollapsed = signal<ToneSplitPaneCollapsed>(null);
   const containerWidth = signal(0);
   const containerHeight = signal(0);
+  const hoveredDivider = signal<"primary" | "secondary" | null>(null);
+  const focusedDivider = signal<"primary" | "secondary" | null>(null);
+  const draggingDivider = signal<"primary" | "secondary" | null>(null);
 
   const rawRatio = (): number => (props.ratio !== undefined ? props.ratio : uncontrolledRatio());
   const rawThirdRatio = (): number =>
@@ -201,6 +212,7 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
       onMoveShouldSetPanResponder: () => true,
       onPanResponderGrant: () => {
         dragOrigin = { which, start: which === "primary" ? ratio() : thirdRatio() };
+        draggingDivider.set(which);
       },
       onPanResponderMove: (_e, g) => {
         const origin = dragOrigin;
@@ -213,9 +225,11 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
       },
       onPanResponderRelease: () => {
         dragOrigin = null;
+        draggingDivider.set(null);
       },
       onPanResponderTerminate: () => {
         dragOrigin = null;
+        draggingDivider.set(null);
       },
       onPanResponderTerminationRequest: () => false,
     }).panHandlers;
@@ -253,13 +267,19 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
       collapsed: collapsed(),
     });
 
+  const handleShown = (which: "primary" | "secondary"): boolean =>
+    props.showHandle !== false &&
+    (!props.showHandleOnHover ||
+      hoveredDivider() === which ||
+      focusedDivider() === which ||
+      draggingDivider() === which);
+
   const renderHandle = (which: "primary" | "secondary"): JSX.Element => (
     <View
       testID={base(which === "primary" ? "divider-handle" : "divider-handle-secondary")}
       accessible={false}
       focusable={false}
       style={look.handleStyle}
-      hoverStyle={look.handleHoverStyle}
     >
       <View style={look.gripBarStyle} accessible={false} focusable={false} />
       <View style={look.gripBarStyle} accessible={false} focusable={false} />
@@ -268,10 +288,15 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
 
   const renderDivider = (which: "primary" | "secondary"): JSX.Element => {
     const isPrimary = which === "primary";
-    const showFirst = isPrimary && canCollapseSplitPaneFirst(props.collapsible);
-    const showTrailing = isPrimary
-      ? !hasThird() && canCollapseSplitPaneTrailing(props.collapsible, false)
-      : canCollapseSplitPaneTrailing(props.collapsible, hasThird(), "third");
+    const showFirst =
+      props.showCollapseButtons !== false &&
+      isPrimary &&
+      canCollapseSplitPaneFirst(props.collapsible);
+    const showTrailing =
+      props.showCollapseButtons !== false &&
+      (isPrimary
+        ? !hasThird() && canCollapseSplitPaneTrailing(props.collapsible, false)
+        : canCollapseSplitPaneTrailing(props.collapsible, hasThird(), "third"));
     const trailingTarget: ToneSplitPaneCollapsed = hasThird() ? "third" : "second";
     const valueNow = (): number => Math.round((isPrimary ? ratio() : thirdRatio()) * 100);
     return (
@@ -283,9 +308,16 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
         accessibilityValue={{ min: 0, max: 100, now: valueNow(), text: `${valueNow()}%` }}
         onPress={(e: PressEvent) => handleDividerPress(which, e)}
         onKeyDown={(e: KeyEvent) => handleDividerKeyDown(which, e)}
+        onMouseEnter={() => hoveredDivider.set(which)}
+        onMouseLeave={() => {
+          if (hoveredDivider() === which) hoveredDivider.set(null);
+        }}
+        onFocusIn={() => focusedDivider.set(which)}
+        onFocusOut={() => {
+          if (focusedDivider() === which) focusedDivider.set(null);
+        }}
         hitSlop={look.dividerHitSlop}
         style={look.dividerStyle}
-        hoverStyle={look.dividerHoverStyle}
         focusVisibleStyle={look.dividerFocusVisibleStyle}
         {...(isPrimary ? primaryPan : secondaryPan)}
         panActivation={
@@ -294,7 +326,7 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
             : { activeOffsetY: 1 }
         }
       >
-        {renderHandle(which)}
+        <If when={handleShown(which)}>{() => renderHandle(which)}</If>
         <If when={showFirst || showTrailing}>
           {() => (
             <View
@@ -423,7 +455,7 @@ export function ToneSplitPane(props: ToneSplitPaneProps) {
         )}
       </If>
 
-      <If when={collapsed() !== null}>
+      <If when={collapsed() !== null && props.showRestore !== false}>
         {() => (
           <View
             testID={base("restore-anchor")}

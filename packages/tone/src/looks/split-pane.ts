@@ -347,6 +347,7 @@ export function splitPaneLook(options: SplitPaneLookOptions = {}) {
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: toneColor("tone-border"),
+        cursor: horiz ? "col-resize" : "row-resize",
         ...(horiz
           ? { width: SPLIT_PANE_DIVIDER_WIDTH, alignSelf: "stretch" }
           : { height: SPLIT_PANE_DIVIDER_WIDTH, alignSelf: "stretch" }),
@@ -426,6 +427,7 @@ export function splitPaneLook(options: SplitPaneLookOptions = {}) {
         backgroundColor: toneColor("tone-bg-surface"),
         boxShadow: toneFinishes().elevation.shadowXs,
         zIndex: 20,
+        cursor: "pointer",
         ...transitionStyle(axis, "border-color, background-color"),
       } as ViewStyle;
     },
@@ -479,6 +481,7 @@ export function splitPaneLook(options: SplitPaneLookOptions = {}) {
       return {
         minHeight: SPLIT_PANE_RESTORE_HEIGHT,
         height: SPLIT_PANE_RESTORE_HEIGHT,
+        cursor: "pointer",
         flexDirection: "row",
         alignItems: "center",
         gap: 6,

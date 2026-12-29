@@ -164,7 +164,7 @@ test("split pane foundation: constants, clamping, labels, widths, keyboard steps
     borderRadius: 22,
   });
   expect(look.paneStyle("42%", 150)).toMatchObject({ width: "42%", minWidth: 150, flexShrink: 0, overflow: "hidden" });
-  expect(look.dividerStyle).toMatchObject({ width: 1, alignSelf: "stretch", backgroundColor: "#e8e8ebff" });
+  expect(look.dividerStyle).toMatchObject({ width: 1, alignSelf: "stretch", backgroundColor: "#e8e8ebff", cursor: "col-resize" });
   expect(look.dividerHitSlop).toEqual({ left: 5.5, right: 5.5 });
   expect(look.handleStyle).toMatchObject({
     width: 14,
@@ -194,7 +194,7 @@ test("split pane foundation: constants, clamping, labels, widths, keyboard steps
   const vl = splitPaneLook({ direction: "vertical" });
   expect(vl.rootStyle).toMatchObject({ flexDirection: "column" });
   expect(vl.paneStyle("40%", 150)).toMatchObject({ height: "40%", minHeight: 150 });
-  expect(vl.dividerStyle).toMatchObject({ height: 1, alignSelf: "stretch" });
+  expect(vl.dividerStyle).toMatchObject({ height: 1, alignSelf: "stretch", cursor: "row-resize" });
   expect(vl.handleStyle).toMatchObject({ width: 28, height: 14 });
   expect(vl.gripBarStyle).toMatchObject({ width: 6, height: 1.5 });
 });
@@ -351,6 +351,42 @@ test("ToneSplitPane divider drag, double press reset and keyboard stepping updat
   expect(r3).toBeGreaterThanOrEqual(0.2);
   expect(r3).toBeLessThan(0.26);
   expect(app.accessibility("id:sp-three-divider-secondary")!.value).toBe(`${Math.round(r3 * 100)}%`);
+});
+
+test("ToneSplitPane optional visibility props hide arrows/restore/handle and reveal the handle on hover", async () => {
+  const app = await boot();
+
+  // Bare split: collapse arrows and handle hidden; divider still drags.
+  expect(app.layout("id:sp-bare-collapse-trailing")).toBeNull();
+  expect(app.layout("id:sp-bare-divider-handle")).toBeNull();
+  const bare = app.layout("id:sp-bare")!;
+  const innerW = bare.width - 2;
+  await app.drag("id:sp-bare-divider", { x: 60 });
+  await app.wait(80);
+  const bareFirst = app.layout("id:sp-bare-first")!;
+  expect(Math.abs(bareFirst.width / innerW - 0.42)).toBeGreaterThan(0.03);
+
+  // External collapse hides the second pane and renders no restore pill.
+  await app.press("id:sp-bare-btn-collapse");
+  await app.waitUntil(() => app.layout("id:sp-bare-second") === null, { timeout: 2000 });
+  expect(app.layout("id:sp-bare-restore")).toBeNull();
+  expect(app.layout("id:sp-bare-restore-anchor")).toBeNull();
+  await app.press("id:sp-bare-btn-collapse");
+  await app.waitUntil(() => app.layout("id:sp-bare-second") !== null, { timeout: 2000 });
+  expect(app.layout("id:sp-bare-restore")).toBeNull();
+
+  // Hover-reveal: handle absent until its divider is hovered, then 14x28, hidden again after leaving.
+  expect(app.layout("id:sp-hover-divider-handle")).toBeNull();
+  const dividerBg = app.viewStyle("id:sp-hover-divider")!.backgroundColor;
+  await app.hover("id:sp-hover-divider");
+  await app.waitFor("id:sp-hover-divider-handle", { timeout: 2000 });
+  expect(app.layout("id:sp-hover-divider-handle")!.width).toBe(14);
+  expect(app.layout("id:sp-hover-divider-handle")!.height).toBe(28);
+  // No hover recolor: divider fill and handle border keep their idle color.
+  expect(app.viewStyle("id:sp-hover-divider")!.backgroundColor).toBe(dividerBg);
+  expect(app.viewStyle("id:sp-hover-divider-handle")!.borderColors?.[0]).toBe(dividerBg);
+  await app.hover("id:sp-root");
+  await app.waitUntil(() => app.layout("id:sp-hover-divider-handle") === null, { timeout: 2000 });
 });
 
 test("ToneSplitPane collapses and restores panes, handles vertical/narrow stacking and controlled props", async () => {

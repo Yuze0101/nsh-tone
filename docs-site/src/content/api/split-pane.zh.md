@@ -15,8 +15,8 @@ group: core
 |---|---|
 | 根外框（`testID`） | `View`（`flexDirection: row` 横排 / `column` 竖排，`overflow: hidden`、`radii.xl` 22pt 连续圆角、1pt `tone-border`、`tone-bg-surface` 填充、`position: relative`、`zIndex` 层级内部分隔线 10 / 折叠按钮 20 / 恢复胶囊 30；额外 `style` 最后合并）。`onLayout` 记录容器宽 / 高；当 `direction === "horizontal"` 且宽 < `stackBelow`（默认 600）时，实际方向变为垂直 |
 | 栏（`-first`、`-second`、`-third`） | `View` 按百分比分配（横向 `width: N%`、纵向 `height: N%`），`flexShrink: 0`、`overflow: hidden`，每栏最小尺寸来自 `minFirstPx` / `minSecondPx` / `minThirdPx`（150 / 150 / 160pt），`minWidth` / `minHeight: 0`；额外 `firstStyle` / `secondStyle` / `thirdStyle` 合并 |
-| 分隔线（`-divider`、`-divider-secondary`） | `View` 宽 1pt（横向）或高 1pt（纵向），`tone-border` 填充，`alignSelf: stretch`、`flexShrink: 0`、`zIndex: 10`、`position: relative`、`overflow: visible`，可聚焦 `role="adjustable"`，`accessibilityLabel`（`Resize split pane` / `调整分栏宽度`），`accessibilityValue { min: 0, max: 100, now, text: "N%" }`（主分隔线 = 第一栏比例，次分隔线 = 第三栏比例），`focusVisibleStyle` 聚焦环，hover 变 `tone-border-hover`；`hitSlop` 两侧各 5.5pt 把 1pt 细线扩大到 12pt 命中区（`SPLIT_PANE_DIVIDER_HIT`）。`onPress` 双击（`clickCount >= 2`）把比例复位为 `defaultRatio ?? (hasThird ? 0.24 : 0.42)` / `defaultThirdRatio`（0.26）并清除 `collapsed`；`PanResponder` 处理拖拽（`panActivation` 沿轴 activeOffset 1pt） |
-| 握把（`-divider-handle`、`-divider-handle-secondary`） | 覆盖在分隔线中央的纸面胶囊：横向 14×28pt（纵向 28×14pt），`radii.pill`（9999），1pt `tone-border`，`tone-bg-surface` 填充，`shadowXs`，hover `tone-border-hover`，过渡 border-color / background-color；两条相距 2pt 的 1.5×6pt（横向）/ 6×1.5pt（纵向）握纹（`borderRadius: 999`），颜色 `tone-ink-muted`；`accessible={false}` |
+| 分隔线（`-divider`、`-divider-secondary`） | `View` 宽 1pt（横向）或高 1pt（纵向），`tone-border` 填充，`alignSelf: stretch`、`flexShrink: 0`、`zIndex: 10`、`position: relative`、`overflow: visible`，可聚焦 `role="adjustable"`，`accessibilityLabel`（`Resize split pane` / `调整分栏宽度`），`accessibilityValue { min: 0, max: 100, now, text: "N%" }`（主分隔线 = 第一栏比例，次分隔线 = 第三栏比例），`focusVisibleStyle` 聚焦环，`cursor` 对齐 NSH resize（横向 `col-resize`、纵向 `row-resize`），hover 不变色；`hitSlop` 两侧各 5.5pt 把 1pt 细线扩大到 12pt 命中区（`SPLIT_PANE_DIVIDER_HIT`）。`onPress` 双击（`clickCount >= 2`）把比例复位为 `defaultRatio ?? (hasThird ? 0.24 : 0.42)` / `defaultThirdRatio`（0.26）并清除 `collapsed`；`PanResponder` 处理拖拽（`panActivation` 沿轴 activeOffset 1pt） |
+| 握把（`-divider-handle`、`-divider-handle-secondary`） | 覆盖在分隔线中央的纸面胶囊：横向 14×28pt（纵向 28×14pt），`radii.pill`（9999），1pt `tone-border`，`tone-bg-surface` 填充，`shadowXs`，hover 不变色；两条相距 2pt 的 1.5×6pt（横向）/ 6×1.5pt（纵向）握纹（`borderRadius: 999`），颜色 `tone-ink-muted`；`accessible={false}` |
 | 折叠按钮（`-collapse-first`、`-collapse-trailing`） | 当 `collapsible` 允许时：主分隔线上一个 `pointerEvents: "box-none"` 的列，锚定 `top: 8` / `left: 50%`（marginLeft −10，`zIndex: 20`），内含 20×20pt 纸面按钮（`radii.sm`、1pt `tone-border`、`surface` 填充、`shadowXs`、hover `hover` 填充 + `tone-border-hover`、`role="button"`），按钮内是 5×5pt 旋转方形描边箭头（1.25pt，`muted`）而非图标。`-collapse-first` 位于主分隔线上，切换 `"first"`（`accessibilityLabel` `Collapse first pane` / `Restore first pane` / `折叠左侧面板` / `展开左侧面板`）；`-collapse-trailing` 两栏时位于主分隔线、三栏时位于次分隔线，切换 `"second"` 或 `"third"`（文案 `Collapse trailing pane` / `Restore trailing pane`） |
 | 恢复胶囊（`-restore-anchor`、`-restore`、`-restore-label`） | 当 `collapsed !== null` 时：浮动纸面胶囊（高 28pt、左右内边距 12pt、间距 6pt、`radii.pill`、1pt `tone-border`、`surface` 填充、hover `hover` 填充、`shadowSm`），锚定在外框对应角落（横向）或上 / 下边（纵向）内 12pt（`zIndex: 30`，锚点 `pointerEvents: "box-none"`），`role="button"`；文案 = `firstLabel` / `secondLabel` / `thirdLabel` 覆盖或本地化的 `Show left pane` / `Show right pane` / `Show inspector`（中文 `展开左侧栏` / `展开右侧栏`）；按压把 `collapsed` 恢复为 `null` |
 
@@ -27,7 +27,7 @@ group: core
 - **拖拽**：`PanResponder` grant 时记录起始比例；move 计算 `起始比例 + 位移 / 容器尺寸`（横向取 `dx`，纵向取 `dy`），经由同一 `setRatio` / `setThirdRatio` 提交（受控 `ratio` / `onRatioChange`，或内部 signal）。release / terminate 清除拖拽原点。无拖拽的点击仍走 `onPress`。
 - **键盘**：聚焦分隔线通过 `splitPaneStepForKey` 处理方向键（横向：ArrowLeft −0.02 / ArrowRight +0.02；纵向：ArrowUp / ArrowDown）与 `Home` / `End`（0.1 / 最大值）；次分隔线聚焦时由 `splitPaneThirdStepForKey` 步进第三栏比例；其余按键忽略。
 - **折叠**：`canCollapseSplitPaneFirst(collapsible)` 对 `true` / `"first"` / `"both"` 为真；`canCollapseSplitPaneTrailing(collapsible, hasThird, which)` 对 `"both"` 恒真，对 `"second"` 在折叠尾栏时（两栏为第二栏、三栏为第三栏）为真，对 `true` 仅在次（第三栏）分隔线上为真。折叠的栏不渲染，同时移除本应紧邻它的分隔线（两栏折叠 `"second"` 时移除该栏与主分隔线；折叠 `"first"` 时移除主分隔线）；恢复胶囊浮在外框角落。
-- **受控 / 非受控**：`ratio` / `thirdRatio` / `collapsed` 定义时为受控，否则用由 `default*` 初始化的内部 signal；`onRatioChange` / `onThirdRatioChange` / `onCollapsedChange` 在每次变化时触发。`storageKey` 为 Tone API 对齐而接受，但不持久化（NSH 无 `localStorage`）。
+- **受控 / 非受控**：`ratio` / `thirdRatio` / `collapsed` 定义时为受控，否则用由 `default*` 初始化的内部 signal；`onRatioChange` / `onThirdRatioChange` / `onCollapsedChange` 在每次变化时触发。`storageKey` 为 Tone API 对齐而接受，但不持久化（NSH 无 `localStorage`）。`collapsed` 可受控用于外部开合：`showCollapseButtons={false}` 隐藏折叠箭头，`showRestore={false}` 隐藏恢复胶囊，`showHandle={false}` 隐藏握把（分隔线仍可拖拽），`showHandleOnHover` 让握把只在分隔线悬停 / 聚焦 / 拖拽时出现；默认值均保持原有行为。
 - **竖排堆叠**：横向分栏容器宽小于 `stackBelow` 时改为竖排（`resolveSplitPaneDirection(direction, containerWidth, stackBelow)`）。
 - **文案**：`resolveSplitPaneLabels(locale?)` 给出分隔线 / 折叠 / 恢复文案（en："Resize split pane"、"Collapse first pane" / "Restore first pane"、"Collapse trailing pane" / "Restore trailing pane"、"Show left pane" / "Show right pane" / "Show inspector"；zh：`调整分栏宽度`、`折叠左侧面板` / `展开左侧面板`、`折叠右侧面板` / `展开右侧面板`、`展开左侧栏` / `展开右侧栏`）。
 
@@ -56,6 +56,10 @@ group: core
 | `collapsed` | `"first" \| "second" \| "third" \| null` | 受控折叠栏 |
 | `onCollapsedChange` | `(collapsed: ToneSplitPaneCollapsed) => void` | 折叠 / 恢复时触发 |
 | `firstLabel` / `secondLabel` / `thirdLabel` | `string` | 恢复胶囊文案 |
+| `showCollapseButtons` | `boolean = true` | 是否在分隔线上渲染折叠箭头按钮（仍需 `collapsible` 允许） |
+| `showRestore` | `boolean = true` | 栏折叠时是否渲染浮动恢复胶囊 |
+| `showHandle` | `boolean = true` | 是否渲染分隔线握把；关闭后分隔线仍可拖拽 / 键盘调整 |
+| `showHandleOnHover` | `boolean = false` | 仅当分隔线被悬停、聚焦或拖拽时显示握把 |
 | `locale` | `Live<string \| undefined>` | 文案语言（`zh*` 中文）；缺省回退 NSH `locale()` |
 | `class` / `className` | `string` | 根节点额外类名 |
 | `style` | `Live<ViewStyle \| undefined>` | 合并到根外框的额外样式 |
