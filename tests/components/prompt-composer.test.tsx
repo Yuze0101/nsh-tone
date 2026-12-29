@@ -63,6 +63,15 @@ test("TonePromptComposer renders the card, controls, mentions, attachments and c
   expect(mentionLabel.lineHeight).toBe(16);
   expect(mentionLabel.color).toBe("#323236ff");
 
+  // Footer accessory slot renders between the model picker and the context badge.
+  expect(app.shows("id:pc-extra-accessory")).toBe(true);
+  expect(app.texts("id:pc-extra-accessory")).toEqual(["Effort"]);
+  const extraFooter = app.layout("id:pc-extra-footer")!;
+  const extraAccessory = app.layout("id:pc-extra-accessory")!;
+  expect(extraAccessory.x).toBeGreaterThan(app.layout("id:pc-extra-model-trigger")!.x);
+  expect(extraAccessory.x).toBeLessThan(app.layout("id:pc-extra-context")!.x);
+  expect(extraAccessory.y).toBeGreaterThanOrEqual(extraFooter.y);
+
   // Streaming card without mentions/attachments: 114 high; Send enabled (non-empty value).
   expect(app.layout("id:pc-stream")).toMatchObject({ x: 20, y: 296, width: 520, height: 114 });
   expect(app.layout("id:pc-stream-send")).toMatchObject({ x: 497, y: 367, width: 28, height: 28 });

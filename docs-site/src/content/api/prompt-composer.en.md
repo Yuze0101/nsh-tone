@@ -66,7 +66,8 @@ optional model picker (only when `models`, `model` and `onModelChange` are all
 given; ToneButton ghost sm trigger + `chevron-down`, upward `ToneDropdownMenu`
 radio menu with `role="menuitemradio"` rows, group label rows, `checked` /
 `disabled` and a `badge ?? provider` short badge, always showing the active
-label), an optional context-percent badge (`contextPercent` clamped 0–100;
+label), an optional `footerAccessory` slot rendered right after the model
+picker in the same left cluster, an optional context-percent badge (`contextPercent` clamped 0–100;
 `role="progressbar"` with `accessibilityValue { min: 0, max: 100, now, text }`;
 16pt Canvas ring with a `tone-bg-muted` track and an arc from −π/2 in
 `tone-accent`, turning `tone-warning` above 80%; 13pt/500 tabular muted text);
@@ -149,6 +150,7 @@ export interface ToneModelParams { temperature?: number; reasoning?: boolean }
 | `onSelectMention` | `(mention: ToneMentionChip) => void` | — | Selection callback; no text is inserted when given |
 | `models` / `model` / `onModelChange` | `ReadonlyArray<ToneModelOption>` / `string` / `(m: string) => void` | — | Model picker shown when all three are given |
 | `modelParams` / `onModelParamsChange` | `ToneModelParams` / `(next: ToneModelParams) => void` | — | Accepted for parity; temperature/reasoning tuning lives in the standalone `ToneModelSwitcher` |
+| `footerAccessory` | `JSX.Element \| JSX.Element[] \| string` | — | Extra footer control(s) placed after the attach/model controls, before the context badge |
 | `contextPercent` | `number` | — | Context usage percent (clamped 0–100) |
 | `stickyKeyboard` | `boolean` | — | Accepted for parity (NSH keeps focused inputs above the keyboard) |
 | `locale` | `string` | NSH `locale()` | `zh*` prefix → Chinese copy |

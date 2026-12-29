@@ -54,7 +54,8 @@ skill→`cpu`、plugin→`plug`、command→`terminal`）、等宽 13pt/500 标�
 `accept` 解析过滤扩展名））、可选模型选择器（仅当 `models`、`model` 与
 `onModelChange` 同时提供；ToneButton ghost sm 触发按钮 + `chevron-down`，
 上行 `ToneDropdownMenu` 单选菜单：`role="menuitemradio"`、组标签行、`checked`/
-`disabled` 与 `badge ?? provider` 短标签，始终显示当前选中项）、可选上下文
+`disabled` 与 `badge ?? provider` 短标签，始终显示当前选中项）、可选
+`footerAccessory` 插槽（渲染在模型选择器之后、同一左侧控件组中）、可选上下文
 百分比徽章（`contextPercent` 限制 0–100；`role="progressbar"`，带
 `accessibilityValue { min: 0, max: 100, now, text }`；16pt Canvas 环轨道
 `tone-bg-muted`、弧线从 −π/2 起按百分比绘制，`tone-accent`，>80% 转
@@ -135,6 +136,7 @@ export interface ToneModelParams { temperature?: number; reasoning?: boolean }
 | `onSelectMention` | `(mention: ToneMentionChip) => void` | — | 选中引用回调；提供时不插入文本 |
 | `models` / `model` / `onModelChange` | `ReadonlyArray<ToneModelOption>` / `string` / `(m: string) => void` | — | 同时提供时显示模型选择菜单 |
 | `modelParams` / `onModelParamsChange` | `ToneModelParams` / `(next: ToneModelParams) => void` | — | 接收保留；温度/深度思考调节由独立 `ToneModelSwitcher` 提供 |
+| `footerAccessory` | `JSX.Element \| JSX.Element[] \| string` | — | 页脚扩展控件，渲染在附件/模型控件之后、上下文徽章之前 |
 | `contextPercent` | `number` | — | 上下文占用百分比（0–100 截断） |
 | `stickyKeyboard` | `boolean` | — | 接受保留（NSH 自动保持聚焦输入在软键盘上方） |
 | `locale` | `string` | NSH `locale()` | `zh*` 前缀 → 中文文案 |

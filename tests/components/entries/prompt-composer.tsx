@@ -171,6 +171,28 @@ function PromptComposerFixture() {
           locale="zh"
         />
       </View>
+
+      <View style={{ width: 520 }}>
+        <TonePromptComposer
+          testID="pc-extra"
+          value=""
+          onChange={() => {}}
+          onSubmit={() => {}}
+          models={models}
+          model={model()}
+          onModelChange={(m) => {
+            model.set(m);
+            action.set(`model:${m}`);
+          }}
+          footerAccessory={
+            <View testID="pc-extra-accessory" style={{ width: 64, height: 28, justifyContent: "center" }}>
+              <Text>Effort</Text>
+            </View>
+          }
+          contextPercent={10}
+          locale="en"
+        />
+      </View>
     </View>
   );
 }

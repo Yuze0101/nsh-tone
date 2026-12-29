@@ -133,6 +133,9 @@ export interface TonePromptComposerProps {
   contextPercent?: number;
   /** Full context meter rendered in the footer instead of the compact percent badge. */
   contextMeter?: Omit<ToneTokenMeterProps, "testID" | "align" | "style" | "openOnHover">;
+  /** Extra control(s) rendered in the footer's left cluster after the attach and
+   * model controls and before the context badge. */
+  footerAccessory?: JSX.Element | JSX.Element[] | string;
   /** Accepted for parity; NSH keeps focused inputs above the software keyboard natively. */
   stickyKeyboard?: boolean;
   /** Copy locale (`zh*` → Chinese); defaults to NSH `locale()`. */
@@ -879,6 +882,7 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
         <View style={look.footerLeftStyle}>
           {attachControl()}
           {modelControl()}
+          {props.footerAccessory ?? null}
           {contextView()}
         </View>
         {sendControl()}
