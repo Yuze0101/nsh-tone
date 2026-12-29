@@ -80,7 +80,7 @@ export function promptComposerLook(options: PromptComposerLookOptions = {}) {
         }),
       });
     },
-    /** Completion menu: floating glass panel in flow above the input. */
+    /** Completion menu: floating glass panel overlaid above the composer. */
     get menuStyle(): ViewStyle {
       return {
         ...menuSurface(),
@@ -88,8 +88,8 @@ export function promptComposerLook(options: PromptComposerLookOptions = {}) {
         borderWidth: 1,
         borderColor: toneColor("tone-border"),
         overflow: "hidden",
-        marginBottom: 8,
         width: "100%",
+        boxShadow: toneFinishes().elevation.shadowPopover,
       };
     },
     get menuScrollStyle(): ViewStyle {

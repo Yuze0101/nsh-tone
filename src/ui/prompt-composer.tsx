@@ -3,9 +3,10 @@
  * `nsh/base` Input (multiline) / Button, ToneBadge, ToneButton and
  * ToneDropdownMenu.
  *
- * Renders the prompt card with focus/drag edges, an in-flow slash/mention
+ * Renders the prompt card with focus/drag edges, an overlaid slash/mention
  * completion listbox above the input (triggered by `/` or `@` at the caret,
- * filtered live), attachment chips (image preview, file/audio tile, name,
+ * filtered live, without resizing the card), attachment chips (image preview,
+ * file/audio tile, name,
  * size, remove) and mention chips (neutral mono badges with kind icon and
  * remove), a borderless auto-growing multiline Input (16pt under 640pt, base
  * above; 44–200pt) with `submitBehavior="submit"` (Enter sends, Shift+Enter
@@ -14,7 +15,8 @@
  * send/stop button.
  *
  * NSH deviations are documented in `docs-site/src/content/api/prompt-composer.*.md`:
- * the completion menu renders in flow inside the card (no bottom-full overlay),
+ * the completion menu floats above the card in a root `Overlay` anchored to the
+ * composer (so opening it never grows the card),
  * arrow-key/active-descendant navigation is unavailable while NSH Input owns
  * the keys (options are focusable buttons; Enter commits the active option),
  * Escape is reported through `onKeyPress` and blurs the input, and model
@@ -23,6 +25,7 @@
 import {
   Canvas,
   Image,
+  Overlay,
   Picker,
   Path2D,
   Scroll,
@@ -32,6 +35,7 @@ import {
   locale as nshLocale,
   type ImageAsset,
   type InputRef,
+  type ViewRef,
   type JSX,
   type ViewStyle,
 } from "nsh";
@@ -111,6 +115,9 @@ export interface TonePromptComposerProps {
   onAddAttachment?: () => void;
   /** Files from the picker, paste or drag-and-drop. Enables the attach button and drop target. */
   onFilesAdded?: (files: File[]) => void;
+  /** `file:` URLs of local files copied in a file manager or dropped from the OS.
+   * When omitted, `onFilesAdded` receives synthesized placeholder `File`s for these paths. */
+  onFileUrisAdded?: (uris: string[]) => void;
   /** Accepted extensions/MIME types for the file picker (e.g. `"image/*,.pdf"`). */
   accept?: string;
   onRemoveAttachment?: (id: string) => void;
@@ -278,6 +285,7 @@ function ContextRingGlyph(props: { value: number; style: ViewStyle; testID?: str
 
 export function TonePromptComposer(props: TonePromptComposerProps) {
   let inputRef: InputRef | undefined;
+  let rootRef: ViewRef | undefined;
   const focused = signal(false);
   const dragOver = signal(false);
   const caretPos = signal(props.value.length);
@@ -446,10 +454,28 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
     if (streaming() && props.onStop) props.onStop();
   };
 
-  const handlePaste = (e: { files?: ReadonlyArray<File> }) => {
-    if (!props.onFilesAdded) return;
-    const files = e?.files;
-    if (files && files.length > 0) emitFiles(files);
+  const emitUris = (uris: ReadonlyArray<string> | null | undefined) => {
+    if (!uris || uris.length === 0) return;
+    if (props.onFileUrisAdded) {
+      props.onFileUrisAdded([...uris]);
+      return;
+    }
+    // Fallback for callers that handle only File objects: surface the path
+    // as the name so the app can resolve the local file itself.
+    const files = uris.map((uri, index) => {
+      const name = uri.startsWith("file://") ? decodeURIComponent(uri.split("/").pop() ?? uri) : uri;
+      return new File([], name, { type: "application/octet-stream", lastModified: index });
+    });
+    emitFiles(files);
+  };
+
+  const handlePaste = (e: {
+    files?: ReadonlyArray<File>;
+    uris?: ReadonlyArray<string>;
+  }) => {
+    if (!props.onFilesAdded && !props.onFileUrisAdded) return;
+    emitFiles(e?.files);
+    emitUris(e?.uris);
   };
 
   const handleFileDrop = (e: {
@@ -457,12 +483,13 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
     uris?: ReadonlyArray<string>;
   }) => {
     dragOver.set(false);
-    if (!props.onFilesAdded) return;
+    if (!props.onFilesAdded && !props.onFileUrisAdded) return;
     const files: File[] = [];
     for (const f of e?.files ?? []) {
       if (f.file) files.push(f.file);
     }
     emitFiles(files);
+    emitUris(e?.uris);
   };
 
   const inputHeight = () => {
@@ -545,6 +572,28 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
   const menuView = () => {
     const trig = activeTrigger();
     if (!trig) return null;
+    // Floating over the composer so the completion list never stretches the
+    // input card's layout. The overlay is anchored to the composer root.
+    return (
+      <Overlay
+        testID={base("menu")}
+        anchor={rootRef}
+        placement="top"
+        align="start"
+        offset={8}
+        margin={8}
+        onPressOutside={() => {
+          menuDismissedAt.set(trig.key);
+          hoverIdx.set(null);
+        }}
+        style={look.menuStyle}
+      >
+        {menuContent(trig)}
+      </Overlay>
+    );
+  };
+
+  const menuContent = (trig: ActiveTrigger) => {
     const heading =
       trig.kind === "slash"
         ? isZh()
@@ -563,10 +612,8 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
           : "Mention suggestions";
     return (
       <View
-        testID={base("menu")}
         role="listbox"
         accessibilityLabel={listboxLabel}
-        style={look.menuStyle}
       >
         <Scroll scrollbar={false} style={look.menuScrollStyle}>
           <View style={look.menuInnerStyle}>
@@ -832,6 +879,9 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
 
   return (
     <View
+      ref={(node: ViewRef) => {
+        rootRef = node;
+      }}
       testID={props.testID}
       class={cls()}
       style={look.rootStyle}
