@@ -219,6 +219,25 @@ test("ToneHoverHighlight renders function meta from the live row state", async (
   });
 });
 
+test("hovering another row does not re-evaluate a row's meta function", async () => {
+  const app = await open("./entries/hover-highlight.tsx", {
+    colorScheme: "light",
+    width: 1000,
+    height: 900,
+    platform: "linux",
+  });
+  await app.waitFor("text:HoverHighlight fixtures", { timeout: 3000 });
+  expect(app.texts("id:hh-isolated-item-first-meta")).toEqual(["calls:1"]);
+  await app.hover("id:hh-isolated-item-second");
+  await app.wait(80);
+  expect(app.texts("id:hh-isolated-item-first-meta")).toEqual(["calls:1"]);
+  // Hovering its own row updates just that row's meta.
+  await app.hover("id:hh-isolated-item-first");
+  await app.waitUntil(() => app.texts("id:hh-isolated-item-first-meta")[0] === "calls:2", {
+    timeout: 2000,
+  });
+});
+
 test("ToneHoverHighlight moves the highlight on hover, leave and select, and exposes JSX labels/metas", async () => {
   const app = await open("./entries/hover-highlight.tsx", {
     colorScheme: "light",

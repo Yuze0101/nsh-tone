@@ -19,6 +19,7 @@ import {
   View,
   type JSX,
   type KeyEvent,
+  type Signal,
   type ViewRef,
   type ViewStyle,
 } from "nsh";
@@ -128,6 +129,24 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
   });
 
   const hoveredId = signal<string | null>(null);
+  // Per-row hovered flags: moving the pointer between rows flips only those two
+  // rows, so other rows' meta slots (e.g. a running spinner) stay untouched.
+  const hoveredFlags = new Map<string, Signal<boolean>>();
+  const hoveredFlag = (id: string): Signal<boolean> => {
+    let flag = hoveredFlags.get(id);
+    if (!flag) {
+      flag = signal(false);
+      hoveredFlags.set(id, flag);
+    }
+    return flag;
+  };
+  const setHovered = (next: string | null): void => {
+    const previous = hoveredId();
+    if (previous === next) return;
+    if (previous !== null) hoveredFlag(previous).set(false);
+    if (next !== null) hoveredFlag(next).set(true);
+    hoveredId.set(next);
+  };
   const highlightId = () => resolveHoverHighlightTargetId(hoveredId(), activeId());
   const isActive = (id: string) => activeId() === id;
   const isHovered = (id: string) => hoveredId() === id;
@@ -136,6 +155,19 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
     active: isActive(id),
     hovered: isHovered(id),
     highlighted: isHighlighted(id),
+  });
+  /** State handed to a function meta: each field is a getter, and hovered uses
+   * the row-local flag so an unrelated row's meta is not invalidated. */
+  const metaState = (id: string): ToneHoverHighlightItemState => ({
+    get active() {
+      return isActive(id);
+    },
+    get hovered() {
+      return hoveredFlag(id)();
+    },
+    get highlighted() {
+      return isHighlighted(id);
+    },
   });
 
   const itemRefs = new Map<string, ViewRef>();
@@ -179,10 +211,10 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
         }
         hitSlop={look.itemHitSlop}
         onPress={() => props.onSelect?.(id())}
-        onMouseEnter={() => hoveredId.set(id())}
-        onFocus={() => hoveredId.set(id())}
+        onMouseEnter={() => setHovered(id())}
+        onFocus={() => setHovered(id())}
         onBlur={() => {
-          if (hoveredId() === id()) hoveredId.set(null);
+          if (hoveredId() === id()) setHovered(null);
         }}
         onKeyDown={(e: KeyEvent) => handleKeyDown(e, item(), index())}
         style={look.itemStyle(itemState(id()))}
@@ -228,7 +260,7 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
         {item().meta !== undefined
           ? (() => {
               const raw = item().meta;
-              const meta = typeof raw === "function" ? raw(itemState(id())) : raw;
+              const meta = typeof raw === "function" ? raw(metaState(id())) : raw;
               if (meta === null || meta === undefined) return null;
               return typeof meta === "string" ? (
                 <Text testID={base(`item-${id()}-meta`)} style={look.metaStyle}>
@@ -252,7 +284,7 @@ export function ToneHoverHighlight(props: ToneHoverHighlightProps) {
       accessibilityLabel={resolvedLabel()}
       class={[props.className, props.class].filter(Boolean).join(" ") || undefined}
       style={look.rootStyle}
-      onMouseLeave={() => hoveredId.set(null)}
+      onMouseLeave={() => setHovered(null)}
     >
       <Each of={items()} key={(item) => item.id}>
         {(item, index) => renderItem(item, index)}

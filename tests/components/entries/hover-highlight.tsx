@@ -6,6 +6,8 @@ function append(current: string, next: string) {
   return current === "none" ? next : `${current}|${next}`;
 }
 
+let isolatedMetaCalls = 0;
+
 function HoverHighlightFixture() {
   const active = signal("inbox");
   const log = signal("none");
@@ -36,6 +38,19 @@ function HoverHighlightFixture() {
     { id: "one", label: "One" },
     { id: "two", label: "Two" },
     { id: "three", label: "Three" },
+  ];
+
+  const isolatedItems = [
+    {
+      id: "first",
+      label: "First isolated",
+      meta: (state: ToneHoverHighlightItemState) => {
+        void state.hovered;
+        isolatedMetaCalls += 1;
+        return "calls:" + isolatedMetaCalls;
+      },
+    },
+    { id: "second", label: "Second isolated" },
   ];
 
   return (
@@ -106,6 +121,13 @@ function HoverHighlightFixture() {
             ariaLabel="Empty list"
             items={[]}
             onSelect={(id) => log.set(append(log(), `empty:${id}`))}
+          />
+          <ToneHoverHighlight
+            testID="hh-isolated"
+            role="listbox"
+            ariaLabel="Isolated rows"
+            items={isolatedItems}
+            onSelect={() => {}}
           />
         </View>
       </View>
