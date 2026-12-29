@@ -50,7 +50,7 @@ import { ToneIcon, type ToneIconName } from "../icons";
 import { ToneBadge } from "./badge";
 import { ToneButton } from "./button";
 import { ToneDropdownMenu, type ToneMenuItem } from "./dropdown-menu";
-import { ToneTooltip } from "./tooltip";
+import { ToneTokenMeter, type ToneTokenMeterProps } from "./token-meter";
 
 export type { ToneAttachmentKind, ToneMentionKind, ToneModelOption, ToneModelParams };
 
@@ -131,8 +131,8 @@ export interface TonePromptComposerProps {
   onModelParamsChange?: (next: ToneModelParams) => void;
   /** Context window usage percentage (0–100); clamped and hidden when omitted. */
   contextPercent?: number;
-  /** Rich content shown when the context badge is hovered or focused. */
-  contextDetails?: JSX.Element;
+  /** Full context meter rendered in the footer instead of the compact percent badge. */
+  contextMeter?: Omit<ToneTokenMeterProps, "testID" | "align" | "style" | "openOnHover">;
   /** Accepted for parity; NSH keeps focused inputs above the software keyboard natively. */
   stickyKeyboard?: boolean;
   /** Copy locale (`zh*` → Chinese); defaults to NSH `locale()`. */
@@ -758,10 +758,20 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
   };
 
   const contextView = () => {
+    if (props.contextMeter) {
+      return (
+        <ToneTokenMeter
+          {...props.contextMeter}
+          testID={base("context")}
+          align="end"
+          openOnHover
+        />
+      );
+    }
     const pct = clampedCtx();
     if (pct === null) return null;
     const label = isZh() ? `上下文 ${pct}%` : `Context ${pct}%`;
-    const badge = (
+    return (
       <View
         testID={base("context")}
         role="progressbar"
@@ -774,19 +784,6 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
           {`${pct}%`}
         </Text>
       </View>
-    );
-    if (!props.contextDetails) return badge;
-    return (
-      <ToneTooltip
-        testID={base("context-tip")}
-        rich
-        placement="top"
-        align="end"
-        delay={150}
-        content={props.contextDetails}
-      >
-        {badge}
-      </ToneTooltip>
     );
   };
 

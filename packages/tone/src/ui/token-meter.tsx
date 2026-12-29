@@ -35,6 +35,7 @@ import {
   type ToneTokenMeterAlign,
 } from "../looks";
 import { ToneButton } from "./button";
+import { ToneHoverCard } from "./hover-card";
 import { TonePopover } from "./popover";
 import { ToneProgressRing } from "./progress-ring";
 
@@ -105,6 +106,8 @@ export interface ToneTokenMeterProps {
   model?: string;
   /** Popover alignment along its side (default `"end"`). */
   align?: ToneTokenMeterAlign;
+  /** Open the details card on pointer hover (desktop) instead of press toggling. */
+  openOnHover?: boolean;
   /** Called when the popover's "Manage context budget" button is pressed. */
   onOpenTray?: () => void;
   /** Copy and number locale (`zh*` → Chinese); defaults to NSH `locale()`. */
@@ -179,16 +182,8 @@ export function ToneTokenMeter(props: ToneTokenMeterProps): JSX.Element {
     </Button>
   );
 
-  return (
-    <TonePopover
-      testID={base("popover")}
-      trigger={trigger}
-      placement="bottom"
-      align={props.align ?? "end"}
-      width={TOKEN_METER_POPOVER_WIDTH}
-      style={() => look.popoverStyle}
-    >
-      <View testID={base("body")} style={look.bodyStyle}>
+  const details = () => (
+    <View testID={base("body")} style={look.bodyStyle}>
         <View testID={base("header")} style={look.headerStyle}>
           <Text testID={base("title")} style={look.titleStyle}>
             {copy().title}
@@ -282,7 +277,36 @@ export function ToneTokenMeter(props: ToneTokenMeterProps): JSX.Element {
             />
           </View>
         ) : null}
-      </View>
+    </View>
+  );
+
+  if (props.openOnHover) {
+    return (
+      <ToneHoverCard
+        testID={base("hover-card")}
+        trigger={trigger}
+        placement="bottom"
+        align={props.align ?? "end"}
+        width={TOKEN_METER_POPOVER_WIDTH}
+        offset={6}
+        scrollable={false}
+        style={() => look.popoverStyle}
+      >
+        {details()}
+      </ToneHoverCard>
+    );
+  }
+
+  return (
+    <TonePopover
+      testID={base("popover")}
+      trigger={trigger}
+      placement="bottom"
+      align={props.align ?? "end"}
+      width={TOKEN_METER_POPOVER_WIDTH}
+      style={() => look.popoverStyle}
+    >
+      {details()}
     </TonePopover>
   );
 }
