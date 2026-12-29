@@ -4,10 +4,11 @@
  *
  * Root: inline row (gap 6, centered, shrinking label): a 14pt/500 muted
  * single-line truncated label and an optional 13pt muted tabular elapsed
- * `N.Ns` duration that does not shrink. The sweep animation comes from
- * Tailwind `animate-pulse` on the root (dropped under reduced motion) since
- * NSH does not animate gradient background positions; the static typography
- * and colors match Tone's muted ink stops and follow theme tokens.
+ * `N.Ns` duration that does not shrink. `ToneThinkingShimmer` runs a 1.8s
+ * muted → ink → muted sweep over the label's per-character colors (dropped
+ * under reduced motion) since NSH does not animate gradient background
+ * positions; the static typography and colors match Tone's muted ink stops
+ * and follow theme tokens.
  */
 import type { TextStyle, ViewStyle } from "nsh";
 import { read, toneColor, useLookAxis, type Live } from "./common";
