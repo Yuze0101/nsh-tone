@@ -47,6 +47,8 @@ group: core
 - **Scroll math** (`chatThreadDistance`, `isChatThreadPinned`, `shouldChatThreadUnpin`): `distance = max(0, contentHeight − offsetY − viewportHeight)` (non-finite inputs count as 0); the thread is pinned while `distance <= stickThreshold` (non-finite threshold falls back to 64); an upward move (`nextOffset < prevOffset − 2`) with more than 4pt left unpins immediately.
 - **Stick-to-bottom**: while pinned, content growth (new messages, appended turns, streaming text) and message-list changes scroll the `Scroll` to `max(0, contentHeight − viewportHeight)`. Scrolling upward (via any scroll gesture) unpins and shows the glass Jump pill; appending content while unpinned leaves the viewport where it is and keeps the pill. Pressing the pill animates back to the bottom (NSH `Scroll` animation unless reduced motion), pins immediately and hides the pill; intermediate scroll events during the programmatic animation do not re-unpin. Reaching within the threshold again (e.g. scrolling down manually) re-pins and hides the pill.
 - **Empty state**: `emptyState` replaces the default text; `messages.length === 0` renders no message articles.
+- **Leading slot**: `leading` renders at the top of the scroll column before the messages (e.g. a "Show earlier" control); its wrapper carries the `-leading` testID suffix.
+- **Thread switching**: changing `resetKey` drops scroll momentum, re-pins the thread and jumps to the new bottom, and resets the internal feedback map; rows are keyed by message `id`, so unchanged messages keep their views while the list updates.
 - **Deviations**: message enter/exit motion, layout animation and the pill transition are instant (no `AnimatePresence`/Framer Motion); the `.tone-shimmer-text` gradient "Generating…" label is a static `tone-accent-ink` label; wheel and touch gestures are inferred from scroll offsets (`onScroll` distance/offset) instead of React `onWheel`/`onTouchStart`/`onTouchMove`; programmatic scrolling uses NSH `Scroll` `scrollTo` animation (no `performance.now()` guard window); content/viewport sizes come from `onScroll` metrics and `onLayout` instead of `ResizeObserver`; the stop glyph is an 8pt filled rounded View instead of the Lucide `square`; the `sr-only` polite live region is an absolute 1×1pt opacity-0 View; the scroll area has no `role="log"` (NSH `AccessibilityRole` has no log role); `ToneGlass` is approximated with `glassSurfaceLook("pill")`; haptics and sounds are no-ops; `className` / `class` / `scrollClassName` / `scrollStyle` / `testID` / `style` are NSH additions; `data-tone-chat-thread` and arbitrary HTML attributes do not apply.
 
 ## Accessibility
@@ -68,6 +70,7 @@ group: core
 | `stopLabel` | `string` | Custom stop label (default "Stop generating" / "停止生成") |
 | `stickThreshold` | `number = 64` | Distance from the bottom within which the view stays pinned (non-finite → 64) |
 | `emptyState` | `JSX.Element` | Custom empty-state content |
+| `leading` | `JSX.Element` | Optional content rendered at the top of the scroll column before the messages |
 | `onFeedback` | `(messageId: string, value: ToneChatFeedback) => void` | Fired on every thumb toggle with `"up"`, `"down"` or `null` |
 | `onRegenerate` | `(messageId: string) => void` | Fired when an assistant turn's Regenerate is pressed |
 | `locale` | `string` | Copy locale (`zh*` → Chinese); default NSH `locale()` |
@@ -76,12 +79,14 @@ group: core
 | `testID` | `string` | Root test ID; slot suffixes listed below |
 | `style` | `ViewStyle` | Extra root style merged last (e.g. `{ height: 340 }`) |
 | `scrollStyle` | `ViewStyle` | Extra style merged over the scroll area |
+| `contentStyle` | `ViewStyle` | Extra style merged over the content column (e.g. `{ paddingTop: 96 }`) |
+| `resetKey` | `string \| number` | Identifier that resets scroll pinning and message feedback when it changes (e.g. the active thread id) |
 
 `ToneChatThreadMessage`: `{ id, role: "user" | "assistant" | "system", author?, timestamp?, content: JSX.Element | string, copyText?, streaming?, status?: "normal" | "error" | "aborted", error?, branch?: ToneMessageBranch, feedback?: "up" | "down" | null, onFeedback?, onRegenerate?, actions?: JSX.Element, meta?: JSX.Element }`. `ToneMessageBranch`: `{ current, total, onPrev?, onNext?, onChange? }`.
 
 ### testID suffixes
 
-- Root panel: the bare `testID`; live region `-live` and `-live-text`; scroll `-scroll`; content column `-content`; empty state `-empty` and `-empty-text`.
+- Root panel: the bare `testID`; live region `-live` and `-live-text`; scroll `-scroll`; content column `-content`; leading slot `-leading`; empty state `-empty` and `-empty-text`.
 - System message: `-system-row-${id}`, `-system-${id}`, `-system-text-${id}` (string content).
 - Message: `-msg-${id}`, `-header-${id}`, `-author-${id}`, `-ts-${id}`, `-meta-${id}` (assistant meta), `-bubble-${id}`, `-text-${id}` (string content), `-aborted-${id}` / `-aborted-badge-${id}`, `-error-${id}` / `-error-alert-${id}`.
 - Streaming: `-streaming-${id}`, `-streaming-inner-${id}`, `-streaming-spinner-${id}`, `-generating-${id}`, and (with `onStop`) `-stop-${id}`, `-stop-block-${id}`, `-stop-label-${id}`.

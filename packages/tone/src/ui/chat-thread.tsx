@@ -184,6 +184,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
   let programmatic = false;
   let programmaticTimer: ReturnType<typeof setTimeout> | undefined;
   let resetKey = props.resetKey;
+  let layoutKey = props.resetKey;
   let pendingReset = false;
   const threshold = Number.isFinite(props.stickThreshold)
     ? Number(props.stickThreshold)
@@ -217,6 +218,19 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
     }
   };
   cleanup(clearProgrammatic);
+
+  // Switching resetKey (another thread) drops scroll momentum and re-pins so
+  // the new thread opens at its latest message even if the previous one was
+  // scrolled up. Runs from layout (an event handler), not a tracked effect.
+  const resetLayoutForThread = () => {
+    const key = props.resetKey;
+    if (key === layoutKey) return;
+    layoutKey = key;
+    clearProgrammatic();
+    lastOffset = -1;
+    pendingReset = true;
+    if (!pinned()) pinned.set(true);
+  };
 
   const scrollToBottom = (smooth: boolean) => {
     const ref = scrollRef;
@@ -389,13 +403,16 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
       return (
         <View testID={base(`system-row-${msg().id}`)} style={look.systemRowStyle}>
           <View testID={base(`system-${msg().id}`)} style={look.systemBubbleStyle}>
-            {typeof msg().content === "string" ? (
-              <Text testID={base(`system-text-${msg().id}`)} style={look.systemTextStyle}>
-                {msg().content}
-              </Text>
-            ) : (
-              msg().content
-            )}
+            <If when={typeof msg().content === "string"}>
+              {() => (
+                <Text testID={base(`system-text-${msg().id}`)} style={look.systemTextStyle}>
+                  {msg().content}
+                </Text>
+              )}
+            </If>
+            <If when={typeof msg().content !== "string"}>
+              {() => <>{msg().content}</>}
+            </If>
           </View>
         </View>
       );
@@ -488,114 +505,139 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
 
     return (
       <View testID={base(`msg-${msg().id}`)} style={look.messageStyle(msg().role)}>
-        {msg().author || msg().timestamp ? (
-          <View testID={base(`header-${msg().id}`)} style={look.headerStyle}>
-            {msg().author ? (
-              <Text testID={base(`author-${msg().id}`)} style={look.authorStyle}>
-                {msg().author}
-              </Text>
-            ) : null}
-            {msg().timestamp ? (
-              <Text testID={base(`ts-${msg().id}`)} style={look.timestampStyle}>
-                {msg().timestamp}
-              </Text>
-            ) : null}
-          </View>
-        ) : null}
+        <If when={Boolean(msg().author || msg().timestamp)}>
+          {() => (
+            <View testID={base(`header-${msg().id}`)} style={look.headerStyle}>
+              <If when={Boolean(msg().author)}>
+                {() => (
+                  <Text testID={base(`author-${msg().id}`)} style={look.authorStyle}>
+                    {msg().author}
+                  </Text>
+                )}
+              </If>
+              <If when={Boolean(msg().timestamp)}>
+                {() => (
+                  <Text testID={base(`ts-${msg().id}`)} style={look.timestampStyle}>
+                    {msg().timestamp}
+                  </Text>
+                )}
+              </If>
+            </View>
+          )}
+        </If>
 
-        {msg().meta && !isUser() ? (
-          <View testID={base(`meta-${msg().id}`)} style={look.metaSlotStyle}>
-            {msg().meta}
-          </View>
-        ) : null}
+        <If when={Boolean(msg().meta) && !isUser()}>
+          {() => (
+            <View testID={base(`meta-${msg().id}`)} style={look.metaSlotStyle}>
+              {msg().meta}
+            </View>
+          )}
+        </If>
 
         <View
           testID={base(`bubble-${msg().id}`)}
           style={look.bubbleStyle(isUser() ? "user" : "assistant")}
         >
-          {typeof msg().content === "string" ? (
-            <Text testID={base(`text-${msg().id}`)} style={look.messageTextStyle}>
-              {msg().content}
-            </Text>
-          ) : (
-            msg().content
-          )}
+          <If when={typeof msg().content === "string"}>
+            {() => (
+              <Text testID={base(`text-${msg().id}`)} style={look.messageTextStyle}>
+                {msg().content}
+              </Text>
+            )}
+          </If>
+          <If when={typeof msg().content !== "string"}>
+            {() => <>{msg().content}</>}
+          </If>
 
-          {msg().status === "aborted" && !msgStreaming() ? (
-            <View testID={base(`aborted-${msg().id}`)} style={look.abortedWrapStyle}>
-              <ToneBadge testID={base(`aborted-badge-${msg().id}`)} tone="neutral" label={copy().stopped} />
-            </View>
-          ) : null}
-
-          {(msg().status === "error" || msg().error) && !msgStreaming() ? (
-            <View testID={base(`error-${msg().id}`)} style={look.errorWrapStyle}>
-              <ToneAlert
-                testID={base(`error-alert-${msg().id}`)}
-                tone="destructive"
-                locale={resolvedLocale()}
-              >
-                {msg().error ?? copy().generationFailed}
-              </ToneAlert>
-            </View>
-          ) : null}
-
-          {msgStreaming() ? (
-            <View testID={base(`streaming-${msg().id}`)} style={look.streamingWrapStyle}>
-              <View testID={base(`streaming-inner-${msg().id}`)} style={look.streamingInnerStyle}>
-                <View
-                  testID={base(`streaming-spinner-${msg().id}`)}
-                  accessibilityElementsHidden
-                  importantForAccessibility="no-hide-descendants"
-                  style={look.spinnerWrapStyle}
-                >
-                  <ToneSpinner size={12} tone="accent" />
-                </View>
-                <Text testID={base(`generating-${msg().id}`)} style={look.generatingLabelStyle}>
-                  {copy().generating}
-                </Text>
+          <If when={msg().status === "aborted" && !msgStreaming()}>
+            {() => (
+              <View testID={base(`aborted-${msg().id}`)} style={look.abortedWrapStyle}>
+                <ToneBadge testID={base(`aborted-badge-${msg().id}`)} tone="neutral" label={copy().stopped} />
               </View>
-              {props.onStop ? (
-                <Button
-                  testID={base(`stop-${msg().id}`)}
-                  accessibilityLabel={stopText()}
-                  style={look.stopButtonStyle}
-                  hoverStyle={look.stopButtonHoverStyle}
-                  focusVisibleStyle={look.stopButtonFocusVisibleStyle}
-                  onMouseEnter={() => hoveredStop.set(true)}
-                  onMouseLeave={() => hoveredStop.set(false)}
-                  onPress={() => props.onStop?.()}
+            )}
+          </If>
+
+          <If when={Boolean(msg().status === "error" || msg().error) && !msgStreaming()}>
+            {() => (
+              <View testID={base(`error-${msg().id}`)} style={look.errorWrapStyle}>
+                <ToneAlert
+                  testID={base(`error-alert-${msg().id}`)}
+                  tone="destructive"
+                  locale={resolvedLocale()}
                 >
+                  {msg().error ?? copy().generationFailed}
+                </ToneAlert>
+              </View>
+            )}
+          </If>
+
+          <If when={msgStreaming()}>
+            {() => (
+              <View testID={base(`streaming-${msg().id}`)} style={look.streamingWrapStyle}>
+                <View testID={base(`streaming-inner-${msg().id}`)} style={look.streamingInnerStyle}>
                   <View
-                    testID={base(`stop-block-${msg().id}`)}
+                    testID={base(`streaming-spinner-${msg().id}`)}
                     accessibilityElementsHidden
                     importantForAccessibility="no-hide-descendants"
-                    style={look.stopBlockStyle(stopHovered())}
-                  />
-                  <Text testID={base(`stop-label-${msg().id}`)} style={look.stopTextStyle(stopHovered())}>
-                    {stopText()}
+                    style={look.spinnerWrapStyle}
+                  >
+                    <ToneSpinner size={12} tone="accent" />
+                  </View>
+                  <Text testID={base(`generating-${msg().id}`)} style={look.generatingLabelStyle}>
+                    {copy().generating}
                   </Text>
-                </Button>
-              ) : null}
-            </View>
-          ) : null}
+                </View>
+                <If when={Boolean(props.onStop)}>
+                  {() => (
+                    <Button
+                      testID={base(`stop-${msg().id}`)}
+                      accessibilityLabel={stopText()}
+                      style={look.stopButtonStyle}
+                      hoverStyle={look.stopButtonHoverStyle}
+                      focusVisibleStyle={look.stopButtonFocusVisibleStyle}
+                      onMouseEnter={() => hoveredStop.set(true)}
+                      onMouseLeave={() => hoveredStop.set(false)}
+                      onPress={() => props.onStop?.()}
+                    >
+                      <View
+                        testID={base(`stop-block-${msg().id}`)}
+                        accessibilityElementsHidden
+                        importantForAccessibility="no-hide-descendants"
+                        style={look.stopBlockStyle(stopHovered())}
+                      />
+                      <Text testID={base(`stop-label-${msg().id}`)} style={look.stopTextStyle(stopHovered())}>
+                        {stopText()}
+                      </Text>
+                    </Button>
+                  )}
+                </If>
+              </View>
+            )}
+          </If>
         </View>
 
-        {showFooter() ? (
-          <View testID={base(`footer-${msg().id}`)} style={look.footerStyle}>
-            {msg().branch && msg().branch!.total > 1 ? renderBranch() : null}
+        <If when={showFooter()}>
+          {() => (
+            <View testID={base(`footer-${msg().id}`)} style={look.footerStyle}>
+              <If when={Boolean(msg().branch && msg().branch!.total > 1)}>
+                {() => renderBranch()}
+              </If>
 
-            {!isUser() && !msgStreaming() ? (
-              <>
-                {msg().copyText ? (
-                  <ToneCopyButton
-                    testID={base(`copy-${msg().id}`)}
-                    text={msg().copyText as string}
-                    label={copy().copy}
-                    copiedLabel={copy().copied}
-                    variant="ghost"
-                    size="sm"
-                  />
-                ) : null}
+              <If when={!isUser() && !msgStreaming()}>
+                {() => (
+                  <>
+                    <If when={Boolean(msg().copyText)}>
+                      {() => (
+                        <ToneCopyButton
+                          testID={base(`copy-${msg().id}`)}
+                          text={msg().copyText as string}
+                          label={copy().copy}
+                          copiedLabel={copy().copied}
+                          variant="ghost"
+                          size="sm"
+                        />
+                      )}
+                    </If>
 
                 <Button
                   testID={base(`feedback-up-${msg().id}`)}
@@ -639,40 +681,44 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
                   />
                 </Button>
 
-                {canRegenerate() ? (
-                  <Button
-                    testID={base(`regenerate-${msg().id}`)}
-                    accessibilityLabel={copy().regenerate}
-                    style={look.regenerateButtonStyle(regenHovered())}
-                    focusVisibleStyle={look.regenerateFocusVisibleStyle}
-                    onMouseEnter={() => hoveredRegenerate.set(msg().id)}
-                    onMouseLeave={() => {
-                      if (hoveredRegenerate() === msg().id) hoveredRegenerate.set(null);
-                    }}
-                    onPress={() => {
-                      const m = msg();
-                      m.onRegenerate?.();
-                      props.onRegenerate?.(m.id);
-                    }}
-                  >
-                    <ToneIcon
-                      name="refresh-cw"
-                      size={12}
-                      strokeWidth={TONE_ICON_STROKE}
-                      absoluteStrokeWidth
-                      tint={look.regenerateIconTint(regenHovered())}
-                    />
-                    <Text testID={base(`regenerate-label-${msg().id}`)} style={look.regenerateTextStyle(regenHovered())}>
-                      {copy().regenerate}
-                    </Text>
-                  </Button>
-                ) : null}
+                    <If when={canRegenerate()}>
+                      {() => (
+                        <Button
+                          testID={base(`regenerate-${msg().id}`)}
+                          accessibilityLabel={copy().regenerate}
+                          style={look.regenerateButtonStyle(regenHovered())}
+                          focusVisibleStyle={look.regenerateFocusVisibleStyle}
+                          onMouseEnter={() => hoveredRegenerate.set(msg().id)}
+                          onMouseLeave={() => {
+                            if (hoveredRegenerate() === msg().id) hoveredRegenerate.set(null);
+                          }}
+                          onPress={() => {
+                            const m = msg();
+                            m.onRegenerate?.();
+                            props.onRegenerate?.(m.id);
+                          }}
+                        >
+                          <ToneIcon
+                            name="refresh-cw"
+                            size={12}
+                            strokeWidth={TONE_ICON_STROKE}
+                            absoluteStrokeWidth
+                            tint={look.regenerateIconTint(regenHovered())}
+                          />
+                          <Text testID={base(`regenerate-label-${msg().id}`)} style={look.regenerateTextStyle(regenHovered())}>
+                            {copy().regenerate}
+                          </Text>
+                        </Button>
+                      )}
+                    </If>
 
-                {msg().actions}
-              </>
-            ) : null}
-          </View>
-        ) : null}
+                    {msg().actions}
+                  </>
+                )}
+              </If>
+            </View>
+          )}
+        </If>
       </View>
     );
   };
@@ -698,6 +744,7 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
         }}
         onScroll={handleScroll}
         onLayout={(e) => {
+          resetLayoutForThread();
           const h = e.bounds.size.height;
           if (h !== viewportHeight()) viewportHeight.set(h);
         }}
@@ -706,65 +753,77 @@ export function ToneChatThread(props: ToneChatThreadProps): JSX.Element {
           testID={base("content")}
           style={{ ...look.contentStyle, ...(props.contentStyle ?? {}) }}
           onLayout={(e) => {
+            resetLayoutForThread();
             const h = e.bounds.size.height;
             if (h !== contentHeight()) contentHeight.set(h);
           }}
         >
-          {props.leading ? (
-            <View testID={base("leading")} style={{ width: "100%", alignItems: "center" }}>
-              {props.leading}
-            </View>
-          ) : null}
-          {props.messages.length === 0 ? (
-            (props.emptyState ?? (
-              <View testID={base("empty")} style={look.emptyWrapStyle}>
-                <Text testID={base("empty-text")} style={look.emptyTextStyle}>
-                  {copy().startConversation}
-                </Text>
+          <If when={Boolean(props.leading)}>
+            {() => (
+              <View testID={base("leading")} style={{ width: "100%", alignItems: "center" }}>
+                {props.leading}
               </View>
-            ))
-          ) : (
-            <Each of={props.messages} key={(msg) => msg.id}>
-              {(msg, idx) => renderMessage(msg, idx)}
-            </Each>
-          )}
+            )}
+          </If>
+          <If when={props.messages.length === 0}>
+            {() =>
+              props.emptyState ?? (
+                <View testID={base("empty")} style={look.emptyWrapStyle}>
+                  <Text testID={base("empty-text")} style={look.emptyTextStyle}>
+                    {copy().startConversation}
+                  </Text>
+                </View>
+              )
+            }
+          </If>
+          <If when={props.messages.length > 0}>
+            {() => (
+              <Each of={props.messages} key={(msg) => msg.id}>
+                {(msg, idx) => renderMessage(msg, idx)}
+              </Each>
+            )}
+          </If>
         </View>
       </Scroll>
 
-      {!pinned() ? (
-        <View testID={base("jump")} style={look.jumpWrapStyle}>
-          <View testID={base("jump-pill")} style={look.jumpPillStyle}>
-            <Button
-              testID={base("jump-button")}
-              accessibilityLabel={copy().jumpToLatest}
-              style={look.jumpButtonStyle}
-              focusVisibleStyle={look.jumpFocusVisibleStyle}
-              onPress={() => scrollToBottom(true)}
-            >
-              {props.streaming ? (
-                <View
-                  testID={base("jump-spinner")}
-                  accessibilityElementsHidden
-                  importantForAccessibility="no-hide-descendants"
-                  style={look.jumpSpinnerWrapStyle}
-                >
-                  <ToneSpinner size={12} tone="accent" />
-                </View>
-              ) : null}
-              <Text testID={base("jump-label")} style={look.jumpLabelStyle}>
-                {copy().jumpToLatest}
-              </Text>
-              <ToneIcon
-                name="arrow-down"
-                size={13}
-                strokeWidth={TONE_ICON_STROKE}
-                absoluteStrokeWidth
-                tint={look.ink}
-              />
-            </Button>
+      <If when={!pinned()}>
+        {() => (
+          <View testID={base("jump")} style={look.jumpWrapStyle}>
+            <View testID={base("jump-pill")} style={look.jumpPillStyle}>
+              <Button
+                testID={base("jump-button")}
+                accessibilityLabel={copy().jumpToLatest}
+                style={look.jumpButtonStyle}
+                focusVisibleStyle={look.jumpFocusVisibleStyle}
+                onPress={() => scrollToBottom(true)}
+              >
+                <If when={Boolean(props.streaming)}>
+                  {() => (
+                    <View
+                      testID={base("jump-spinner")}
+                      accessibilityElementsHidden
+                      importantForAccessibility="no-hide-descendants"
+                      style={look.jumpSpinnerWrapStyle}
+                    >
+                      <ToneSpinner size={12} tone="accent" />
+                    </View>
+                  )}
+                </If>
+                <Text testID={base("jump-label")} style={look.jumpLabelStyle}>
+                  {copy().jumpToLatest}
+                </Text>
+                <ToneIcon
+                  name="arrow-down"
+                  size={13}
+                  strokeWidth={TONE_ICON_STROKE}
+                  absoluteStrokeWidth
+                  tint={look.ink}
+                />
+              </Button>
+            </View>
           </View>
-        </View>
-      ) : null}
+        )}
+      </If>
     </View>
   );
 }

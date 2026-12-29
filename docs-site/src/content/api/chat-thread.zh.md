@@ -47,6 +47,8 @@ group: core
 - **滚动数学**（`chatThreadDistance`、`isChatThreadPinned`、`shouldChatThreadUnpin`）：`distance = max(0, contentHeight − offsetY − viewportHeight)`（非有限输入按 0）；`distance <= stickThreshold` 时保持贴底（阈值非有限回退 64）；向上移动（`nextOffset < prevOffset − 2`）且剩余超过 4pt 时立即取消贴底。
 - **智能贴底**：贴底状态下内容增长（新消息、追加回合、流式文本）与消息列表变化都会把 `Scroll` 滚动到 `max(0, contentHeight − viewportHeight)`。向上滚动（任意滚动手势）取消贴底并显示玻璃跳转胶囊；取消贴底时追加内容不会移动视口，胶囊保留。按下胶囊动画滚动到底部（非减少动效时使用 NSH `Scroll` 动画），立即重新贴底并隐藏胶囊；程序化动画期间的中间滚动事件不会再次取消贴底。手动滚回阈值内会重新贴底并隐藏胶囊。
 - **空状态**：`emptyState` 替换默认文本；`messages.length === 0` 时不渲染消息文章。
+- **顶部插槽**：`leading` 渲染在滚动列顶部、消息之前（例如「显示更早消息」按钮）；其包装节点带 `-leading` testID 后缀。
+- **切换会话**：`resetKey` 变化时丢弃滚动惯性、重新贴底并滚到新底部，同时清空内部反馈映射；消息行按 `id` 作为 key 复用，未变化的消息在列表更新时保留原有视图。
 - **偏差**：消息进出场、布局动画与胶囊过渡为即时（无 `AnimatePresence`/Framer Motion）；`.tone-shimmer-text` 渐变「Generating…」标签改为静态 `tone-accent-ink` 标签；滚轮与触摸手势由滚动偏移推断（`onScroll` 距离/偏移）而非 React `onWheel`/`onTouchStart`/`onTouchMove`；程序化滚动使用 NSH `Scroll` 的 `scrollTo` 动画（无 `performance.now()` 保护窗口）；内容/视口尺寸来自 `onScroll` 指标与 `onLayout` 而非 `ResizeObserver`；停止符号为 8pt 填充圆角 View 而非 Lucide `square`；`sr-only` 礼貌实时区域为绝对定位 1×1pt 透明度 0 的 View；滚动区没有 `role="log"`（NSH `AccessibilityRole` 无 log 角色）；`ToneGlass` 以 `glassSurfaceLook("pill")` 近似；触觉与音效为空操作；`className` / `class` / `scrollClassName` / `scrollStyle` / `testID` / `style` 为 NSH 新增；不适用 `data-tone-chat-thread` 与任意 HTML 属性。
 
 ## 无障碍
@@ -68,6 +70,7 @@ group: core
 | `stopLabel` | `string` | 自定义停止标签（默认「Stop generating」/「停止生成」） |
 | `stickThreshold` | `number = 64` | 保持贴底的底部距离阈值（非有限 → 64） |
 | `emptyState` | `JSX.Element` | 自定义空状态内容 |
+| `leading` | `JSX.Element` | 可选的滚动列顶部内容，渲染在消息之前 |
 | `onFeedback` | `(messageId: string, value: ToneChatFeedback) => void` | 每次点赞/点踩切换时以 `"up"`、`"down"` 或 `null` 调用 |
 | `onRegenerate` | `(messageId: string) => void` | 按下助手回合「重新生成」时调用 |
 | `locale` | `string` | 文案 locale（`zh*` → 中文）；默认 NSH `locale()` |
@@ -76,12 +79,14 @@ group: core
 | `testID` | `string` | 根节点 testID；槽位后缀见下表 |
 | `style` | `ViewStyle` | 根节点附加样式，最后合并（如 `{ height: 340 }`） |
 | `scrollStyle` | `ViewStyle` | 滚动区附加样式合并 |
+| `contentStyle` | `ViewStyle` | 内容列附加样式合并（如 `{ paddingTop: 96 }`） |
+| `resetKey` | `string \| number` | 变化时重置滚动贴底与消息反馈的标识（例如当前会话 id） |
 
 `ToneChatThreadMessage`：`{ id, role: "user" | "assistant" | "system", author?, timestamp?, content: JSX.Element | string, copyText?, streaming?, status?: "normal" | "error" | "aborted", error?, branch?: ToneMessageBranch, feedback?: "up" | "down" | null, onFeedback?, onRegenerate?, actions?: JSX.Element, meta?: JSX.Element }`。`ToneMessageBranch`：`{ current, total, onPrev?, onNext?, onChange? }`。
 
 ### testID 后缀
 
-- 根面板：裸 `testID`；实时区域 `-live`、`-live-text`；滚动区 `-scroll`；内容列 `-content`；空状态 `-empty`、`-empty-text`。
+- 根面板：裸 `testID`；实时区域 `-live`、`-live-text`；滚动区 `-scroll`；内容列 `-content`；顶部插槽 `-leading`；空状态 `-empty`、`-empty-text`。
 - 系统消息：`-system-row-${id}`、`-system-${id}`、`-system-text-${id}`（字符串内容）。
 - 消息：`-msg-${id}`、`-header-${id}`、`-author-${id}`、`-ts-${id}`、`-meta-${id}`（助手 meta）、`-bubble-${id}`、`-text-${id}`（字符串内容）、`-aborted-${id}` / `-aborted-badge-${id}`、`-error-${id}` / `-error-alert-${id}`。
 - 流式：`-streaming-${id}`、`-streaming-inner-${id}`、`-streaming-spinner-${id}`、`-generating-${id}`，以及（有 `onStop` 时）`-stop-${id}`、`-stop-block-${id}`、`-stop-label-${id}`。
