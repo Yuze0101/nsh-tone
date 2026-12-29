@@ -37,6 +37,7 @@ export type ToneHoverHighlightRole = "listbox" | "menu" | "group";
 export interface HoverHighlightItemState {
   active?: boolean;
   hovered?: boolean;
+  highlighted?: boolean;
 }
 
 export interface HoverHighlightLookOptions {
@@ -146,8 +147,11 @@ export function hoverHighlightLook(options: HoverHighlightLookOptions = {}) {
         ...(read(options.style) ?? {}),
       } as ViewStyle;
     },
-    /** Row: relative, space-between, 10/6pt padding, 10pt continuous corners, pointer cursor. */
-    itemStyle(_state: HoverHighlightItemState = {}): ViewStyle {
+    /** Row: relative, space-between, 10/6pt padding, 10pt continuous corners, pointer cursor.
+     * The active row keeps a persistent selected fill while the moving highlight
+     * sits on another hovered/focused row (when highlighted itself, the shared
+     * highlight paints the selected fill instead so the tint is not doubled). */
+    itemStyle(state: HoverHighlightItemState = {}): ViewStyle {
       const metrics = m();
       return {
         position: "relative",
@@ -161,6 +165,9 @@ export function hoverHighlightLook(options: HoverHighlightLookOptions = {}) {
         borderRadius: metrics.radii.md,
         borderCurve: "continuous",
         cursor: "pointer",
+        ...(state.active && !state.highlighted
+          ? { backgroundColor: toneColor("tone-bg-selected") }
+          : {}),
         ...transitionStyle(axis, "color, background-color, opacity", {
           durationMs: TONE_DURATIONS.micro ?? 110,
           easing: "out",
