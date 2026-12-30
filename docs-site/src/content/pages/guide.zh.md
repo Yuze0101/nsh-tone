@@ -14,8 +14,8 @@ NSH Tone（`nsh-tone`，MIT）是 Tone UI v1.3 设计系统的 Native Shell（NS
 需要一个 NSH `>= 0.11` 的应用。可从 crates.io（存根 crate，不含 CJK 三个字体子路径）或 GitHub tag（完整包）安装 `nsh-tone`：
 
 ```sh
-nsh add nsh-tone@^0.1.3          # crates.io（无内置 CJK 字体）
-nsh add github:Yuze0101/nsh-tone@^0.1.3   # GitHub tag：完整包
+nsh add nsh-tone@^0.1.4          # crates.io（无内置 CJK 字体）
+nsh add github:Yuze0101/nsh-tone@^0.1.4   # GitHub tag：完整包
 ```
 
 然后把 `packages/tone/theme/tone.theme.json` 复制为应用内的 `theme.json`，在 `nsh.json` 里设置 `"theme": "theme.json"`，并把 `packages/tone/theme/tailwind.json` 合并进 `"tailwind"`。在仓库中检出后，`node scripts/tone.mjs init my-app` 会为新建或已有应用写好以上配置：
@@ -31,7 +31,7 @@ node scripts/tone.mjs init my-app --name "My App"
 ```json
 {
   "theme": "theme.json",
-  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.3" } }
+  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.4" } }
 }
 ```
 

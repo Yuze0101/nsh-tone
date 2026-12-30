@@ -3,7 +3,7 @@
   "packages": [
     {
       "name": "nsh-tone",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "path": "../../packages/tone",
       "exports": {
         "nsh-tone": "src/index.tsx",

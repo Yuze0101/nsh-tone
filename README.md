@@ -59,8 +59,8 @@ mount(App);
 Requires an NSH `>= 0.11` app. Install `nsh-tone` from crates.io (the carrier crate omits the three CJK font subpaths) or from the GitHub tag (full package):
 
 ```sh
-nsh add nsh-tone@^0.1.3          # crates.io (Latin fonts, all components/GenUI; no bundled CJK fonts)
-nsh add github:Yuze0101/nsh-tone@^0.1.3   # GitHub tag: full package including CJK font subpaths
+nsh add nsh-tone@^0.1.4          # crates.io (Latin fonts, all components/GenUI; no bundled CJK fonts)
+nsh add github:Yuze0101/nsh-tone@^0.1.4   # GitHub tag: full package including CJK font subpaths
 ```
 
 (Inside a checkout, use the local path: `nsh add --path packages/tone`.)
@@ -70,7 +70,7 @@ Then point the app's `nsh.json` at the Tone theme: copy `packages/tone/theme/ton
 ```json
 {
   "theme": "theme.json",
-  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.3" } }
+  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.4" } }
 }
 ```
 
@@ -141,8 +141,8 @@ The 11 design principles, component API, tokens and recipes can also be queried 
 ## Status and known limitations
 
 - Progress: P0–P2 and P4 are complete (188/222; the 33 blocked rows are user-cut / deferred items); only P5 `W-18` polish remains (per-component screenshot comparison, performance traces, accessibility measurements) and is not being worked on yet.
-- Published tags: `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.1.3` (the root of the `release/nsh-tonenote` branch is the nshm itself); `v0.1.3` is the latest, with the liquid pill capsule, solid-first glass surfaces, the multi-platform acceptance fixes and the synced contrast-report metadata.
-- The crates.io carrier crate is **published** as [`nsh-tone` 0.1.3](https://crates.io/crates/nsh-tone/0.1.3) (`nsh add nsh-tone@^0.1.3`, or `nsh add nsh-tone`); because of crates.io's 10 MiB `.crate` limit it omits the three CJK font subpaths (`nsh-tone/fonts/{misans,harmony,oppo}`), so install the full package from the GitHub tag or a local path when you need bundled CJK fonts.
+- Published tags: `v0.1.0`, `v0.1.1`, `v0.1.2`, `v0.1.3`, `v0.1.4` (the root of the `release/nsh-tonenote` branch is the nshm itself); `v0.1.4` is the latest, with selectable code blocks, read-only diffs, composer keyboard navigation and the recent thread/theme polish.
+- The crates.io carrier crate is **published** as [`nsh-tone` 0.1.3](https://crates.io/crates/nsh-tone/0.1.3) (`nsh add nsh-tone@^0.1.4`, or `nsh add nsh-tone`); because of crates.io's 10 MiB `.crate` limit it omits the three CJK font subpaths (`nsh-tone/fonts/{misans,harmony,oppo}`), so install the full package from the GitHub tag or a local path when you need bundled CJK fonts.
 - Platform acceptance locally covers headless / web / Linux GTK / GPUI / TUI; macOS / Windows / iOS / Catalyst / Android need their own hosts or SDKs and were not run here (see [docs/platforms.md](docs/platforms.md)).
 - The exact library / package name was previously a placeholder (P-001); this repository publishes as `nsh-tone`, and a later rename will update the manifest, exports and docs together.
 

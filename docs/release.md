@@ -1,6 +1,6 @@
 # 发布（W-16）：版本策略、Git tag、crates.io 存根与 CHANGELOG
 
-NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（`nsh-tone`，MIT）。本页说明版本规则、两种安装来源（Git tag / crates.io 存根 crate）、`scripts/release.mjs` 的用法和 0.1.2 的实测结果（当前版本 0.1.3）。相关：`docs/packaging.md`（nshm 清单与 `init`）、`CHANGELOG.md`、`docs/decisions.md` D-184。
+NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（`nsh-tone`，MIT）。本页说明版本规则、两种安装来源（Git tag / crates.io 存根 crate）、`scripts/release.mjs` 的用法和 0.1.2 的实测结果（当前版本 0.1.4）。相关：`docs/packaging.md`（nshm 清单与 `init`）、`CHANGELOG.md`、`docs/decisions.md` D-184。
 
 ## 版本策略
 
@@ -15,10 +15,10 @@ NSH Tone 的发布物是 `packages/tone/` 这个单 TSX nshm（`nsh-tone`，MIT�
 
 ### 1. Git tag（完整包，含 CJK 字体子路径）
 
-完整包约 62 MiB 展开 / 44.1 MiB 压缩（422 文件；其中 CJK 三套字体的 base64 模块占 ~43 MiB 压缩）。发布分支 `release/nsh-tonenote` 的根就是 nshm 本身（`packages/tone` 的 `git subtree split`），最新 tag `v0.1.3` 打在该提交上（`v0.1.2` 保留指向此前提交）。仓库已公开在 `Yuze0101/nsh-tone`：
+完整包约 62 MiB 展开 / 44.1 MiB 压缩（422 文件；其中 CJK 三套字体的 base64 模块占 ~43 MiB 压缩）。发布分支 `release/nsh-tonenote` 的根就是 nshm 本身（`packages/tone` 的 `git subtree split`），最新 tag `v0.1.4` 打在该提交上（`v0.1.2` 保留指向此前提交）。仓库已公开在 `Yuze0101/nsh-tone`：
 
 ```sh
-nsh add github:Yuze0101/nsh-tone@^0.1.3      # 或 --tag v0.1.3 固定版本
+nsh add github:Yuze0101/nsh-tone@^0.1.4      # 或 --tag v0.1.4 固定版本
 # 或在仓库检出内用本地路径：
 nsh add --path packages/tone
 ```
@@ -44,7 +44,7 @@ crates.io 对 `.crate` 有 **10 MiB 默认上传上限**（`crates.io` 源码 `s
 node scripts/release.mjs stage                 # 生成 dist/nsh-tone-crate/ 并打包校验
 cd dist/nsh-tone-crate && cargo publish        # 需要 cargo login 后的 token（CARGO_REGISTRY_TOKEN）
 # 之后应用可直接：
-nsh add nsh-tone@^0.1.3     # crates.io（不内置 CJK 字体子路径）
+nsh add nsh-tone@^0.1.4     # crates.io（不内置 CJK 字体子路径）
 ```
 
 **取舍**：crates.io 版不含 MiSans / HarmonyOS Sans / OPPO Sans 三个 CJK 字体子路径（`nsh-tone/fonts/system` 与拉丁字体正常）；需要内置 CJK 字体的应用从 Git tag 或本地路径安装完整包。这是硬约束（crates.io 单包 10 MiB），不是遗漏；两者共用同一份源码与版本号。后续若要单独分发 CJK 字体，可拆成独立 nshm（各 ~12–18 MiB 压缩，也单列发布），尚未纳入本版本。
@@ -85,6 +85,6 @@ nsh add nsh-tone@^0.1.3     # crates.io（不内置 CJK 字体子路径）
 ## 证据
 
 - `CHANGELOG.md`、`scripts/release.mjs`、`docs/release.md`
-- 附注 tag `v0.1.0`、`v0.1.1`、`v0.1.2`、`v0.1.3` 与分支 `release/nsh-tonenote`（`git tag -l` / `git show v0.1.3:nsh.json`；已推送到 GitHub；`v0.1.0` 保留指向首个发布提交 d6f33fb）
+- 附注 tag `v0.1.0`、`v0.1.1`、`v0.1.2`、`v0.1.3`、`v0.1.4` 与分支 `release/nsh-tonenote`（`git tag -l` / `git show v0.1.3:nsh.json`；已推送到 GitHub；`v0.1.0` 保留指向首个发布提交 d6f33fb）
 - `tests/release.test.ts`、`docs/registry/workstreams.tsv`（W-16 行）、`docs/decisions.md`（D-184、D-187）
 - `.github/workflows/release.yml`、GitHub Actions run 52313630181（Release workflow：`published: v0.1.3 -> https://crates.io/crates/nsh-tone/0.1.3`）、crates.io `nsh-tone` `0.1.3`（`.crate` sha256 `426c8ddf…`，1,868,894 B）

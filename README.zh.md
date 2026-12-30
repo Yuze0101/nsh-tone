@@ -59,8 +59,8 @@ mount(App);
 需要一个 NSH `>= 0.11` 的应用。可从 crates.io（存根 crate，不含 CJK 三个字体子路径）或 GitHub tag（完整包）安装 `nsh-tone`：
 
 ```sh
-nsh add nsh-tone@^0.1.3          # crates.io（拉丁字体、全部组件 / GenUI；无内置 CJK 字体）
-nsh add github:Yuze0101/nsh-tone@^0.1.3   # GitHub tag：含 CJK 字体子路径的完整包
+nsh add nsh-tone@^0.1.4          # crates.io（拉丁字体、全部组件 / GenUI；无内置 CJK 字体）
+nsh add github:Yuze0101/nsh-tone@^0.1.4   # GitHub tag：含 CJK 字体子路径的完整包
 ```
 
 （或在仓库内用本地路径：`nsh add --path packages/tone`。）
@@ -70,7 +70,7 @@ nsh add github:Yuze0101/nsh-tone@^0.1.3   # GitHub tag：含 CJK 字体子路径
 ```json
 {
   "theme": "theme.json",
-  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.3" } }
+  "dependencies": { "nsh-tone": { "github": "Yuze0101/nsh-tone", "version": "^0.1.4" } }
 }
 ```
 
@@ -141,8 +141,8 @@ cd docs-site && bun install && bun run build && bun test tests
 ## 状态与已知限制
 
 - 进度：P0–P2 与 P4 全部完成（188/222；33 条 blocked 均为用户裁剪 / 推迟项）；仅余 P5 `W-18` 打磨（逐组件截图对照、性能 trace、a11y 实测），当前未打磨。
-- 当前已发布 tag：`v0.1.0`、`v0.1.1`、`v0.1.2`、`v0.1.3`（`release/nsh-tonenote` 分支的根即 nshm 本身）；`v0.1.3` 为最新版本，包含液态胶囊、实底优先玻璃表面、多端验收修正与同步后的对比度报告元数据。
-- crates.io 存根 crate 已发布为 [`nsh-tone` 0.1.3](https://crates.io/crates/nsh-tone/0.1.3)（`nsh add nsh-tone@^0.1.3` 或 `nsh add nsh-tone`）；受 crates.io 单个 `.crate` 10 MiB 上限限制，它省略 CJK 三个字体子路径（`nsh-tone/fonts/{misans,harmony,oppo}`），需要内置 CJK 字体时请从 GitHub tag 或本地路径安装完整包。
+- 当前已发布 tag：`v0.1.0`、`v0.1.1`、`v0.1.2`、`v0.1.3`、`v0.1.4`（`release/nsh-tonenote` 分支的根即 nshm 本身）；`v0.1.4` 为最新版本，包含可选择代码块、只读 diff、输入框键盘导航与近期线程/主题打磨。
+- crates.io 存根 crate 已发布为 [`nsh-tone` 0.1.3](https://crates.io/crates/nsh-tone/0.1.3)（`nsh add nsh-tone@^0.1.4` 或 `nsh add nsh-tone`）；受 crates.io 单个 `.crate` 10 MiB 上限限制，它省略 CJK 三个字体子路径（`nsh-tone/fonts/{misans,harmony,oppo}`），需要内置 CJK 字体时请从 GitHub tag 或本地路径安装完整包。
 - 平台验收在本机覆盖 headless / web / Linux GTK / GPUI / TUI；macOS / Windows / iOS / Catalyst / Android 需要各自的宿主或 SDK，未在本机实测（见 [docs/platforms.md](docs/platforms.md)）。
 - 精确库名 / 包名此前为占位（P-001）；本仓库以 `nsh-tone` 发布，若后续改名将同步清单、导出与文档。
 

@@ -11,6 +11,18 @@ helper keep their own `1.0.0` / `0.1.0` tool versions.
 
 - P5 `W-18` polish is in progress; no user-facing changes yet.
 
+## [0.1.4] - 2026-12-30
+
+### Added
+
+- **Selectable code blocks and read-only diffs**: `ToneCodeBlock` renders its code body as a selectable view by default (`selectable={false}` opts out) using `tone-selection-bg` for selection highlights; `ToneDiffViewer` gains `readOnly` to hide accept / reject / undo decision controls.
+- **Composer keyboard navigation and slots**: `TonePromptComposer` supports ArrowUp / ArrowDown selection in slash and mention menus (wrapping, held-key repeat, Enter commits), hover details on the context badge, a `footerAccessory` slot, and overlay width matching the composer card.
+- **Thread and control polish**: `ToneChatThread` adds density tiers, per-character thinking shimmer, scroll-offset and content-style overrides, and quieter streaming updates; `ToneTreeView` adds `focusOnPress`; `ToneSplitPane` adds visibility controls and a hover grip; `ToneProgressiveBlur` accepts a custom surface color; `ToneTokenMeter` can hide trigger counts.
+
+### Fixed
+
+- **Theme and interaction details**: layered neutral light canvas, hover-highlight live row metadata and active selection retention, single-line inline edits, borderless muted inline code, and prompt-composer menu placement/width fixes.
+
 ## [0.1.3] - 2026-12-28
 
 ### Changed
