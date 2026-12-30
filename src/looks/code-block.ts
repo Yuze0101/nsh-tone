@@ -239,28 +239,31 @@ export function codeBlockLook(options: CodeBlockLookOptions = {}) {
         fontSize: m.text.sm,
         lineHeight: 22,
         color: toneColor("tone-ink"),
+        selectionColor: toneColor("tone-selection-bg"),
         ...(wrapped
           ? { flexGrow: 1, flexShrink: 1, minWidth: 0 }
           : { flexShrink: 0, numberOfLines: 1 }),
       };
     },
     tokenStyle(kind: ToneCodeTokenKind): TextStyle {
-      if (kind === "plain") return { color: toneColor("tone-ink") };
-      if (kind === "keyword" || kind === "meta") return { color: toneColor("tone-ai-ink") };
-      if (kind === "string" || kind === "add") return { color: toneColor("tone-success-ink") };
-      if (kind === "comment") return { color: toneColor("tone-ink-faint"), fontStyle: "italic" };
-      if (kind === "number" || kind === "constant") return { color: toneColor("tone-warning-ink") };
+      const selection = toneColor("tone-selection-bg");
+      const withSelection = (style: TextStyle): TextStyle => ({ ...style, selectionColor: selection });
+      if (kind === "plain") return withSelection({ color: toneColor("tone-ink") });
+      if (kind === "keyword" || kind === "meta") return withSelection({ color: toneColor("tone-ai-ink") });
+      if (kind === "string" || kind === "add") return withSelection({ color: toneColor("tone-success-ink") });
+      if (kind === "comment") return withSelection({ color: toneColor("tone-ink-faint"), fontStyle: "italic" });
+      if (kind === "number" || kind === "constant") return withSelection({ color: toneColor("tone-warning-ink") });
       if (kind === "function" || kind === "type" || kind === "tag" || kind === "property") {
-        return { color: toneColor("tone-info-ink") };
+        return withSelection({ color: toneColor("tone-info-ink") });
       }
       if (kind === "attribute" || kind === "parameter" || kind === "remove") {
-        return { color: toneColor("tone-danger-ink") };
+        return withSelection({ color: toneColor("tone-danger-ink") });
       }
       if (kind === "punctuation" || kind === "operator") {
-        return { color: toneColor("tone-ink-muted") };
+        return withSelection({ color: toneColor("tone-ink-muted") });
       }
-      if (kind === "link") return { color: toneColor("tone-accent-ink") };
-      return {};
+      if (kind === "link") return withSelection({ color: toneColor("tone-accent-ink") });
+      return withSelection({});
     },
     get scrimStyle(): ViewStyle {
       const edge = toneColor("tone-bg-subtle");

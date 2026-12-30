@@ -68,6 +68,8 @@ export interface ToneCodeBlockProps {
   /** Enable syntax highlighting (default `true`). */
   highlight?: boolean;
   locale?: string;
+  /** Texts in the code body can be selected and copied (default `true`). */
+  selectable?: boolean;
   /** Extra classes on the root surface. */
   class?: string;
   /** Tone-compatible alias for `class`. */
@@ -241,7 +243,13 @@ export function ToneCodeBlock(props: ToneCodeBlockProps) {
     const wrap = wrapped();
     const inner = (
       <Scroll testID={id("scroll")} horizontal style={look.codeScrollStyle(wrap)}>
-        <View style={look.codeWrapStyle(wrap)}>{lineViews}</View>
+        <View
+          testID={id("code-region")}
+          selectable={props.selectable !== false}
+          style={look.codeWrapStyle(wrap)}
+        >
+          {lineViews}
+        </View>
       </Scroll>
     );
     return (

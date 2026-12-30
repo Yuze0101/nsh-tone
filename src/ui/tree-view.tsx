@@ -58,6 +58,8 @@ export interface ToneTreeViewProps {
   defaultExpanded?: ReadonlyArray<string>;
   /** Expanded ids changed by a press, Enter/Space or Right/Left. */
   onExpandedChange?: (ids: string[]) => void;
+  /** Focus the row on pointer presses (default `true`); set `false` for a tree inside a Scroll when desktop focus would reset its scroll offset. */
+  focusOnPress?: boolean;
   /** Render multi-select checkboxes with bottom-up leaf-truth state and parent/child cascade. */
   checkable?: boolean;
   /** Controlled checked ids (branch ids are reconciled from enabled leaves). */
@@ -201,12 +203,12 @@ export function ToneTreeView(props: ToneTreeViewProps) {
     setTimeout(() => refs.get(nodeId)?.focus(), 0);
   };
 
-  const setExpandedFor = (nodeId: string, open: boolean) => {
+  const setExpandedFor = (nodeId: string, open: boolean, keepFocus = true) => {
     const current = expandedList();
     const next = open ? Array.from(new Set([...current, nodeId])) : current.filter((item) => item !== nodeId);
     if (props.expandedIds === undefined) internalExpanded.set(next);
     props.onExpandedChange?.(next);
-    restoreFocus(nodeId);
+    if (keepFocus) restoreFocus(nodeId);
   };
 
   const toggleCheckNode = (node: ToneTreeNode) => {
@@ -243,12 +245,12 @@ export function ToneTreeView(props: ToneTreeViewProps) {
     if (props.checkable) restoreFocus(node.id);
   };
 
-  const activate = (node: ToneTreeNode, isBranch: boolean, isOpen: boolean) => {
+  const activate = (node: ToneTreeNode, isBranch: boolean, isOpen: boolean, keepFocus: boolean) => {
     if (node.disabled) return;
     focusNode(node.id);
-    if (isBranch) setExpandedFor(node.id, !isOpen);
+    if (isBranch) setExpandedFor(node.id, !isOpen, keepFocus);
     props.onSelect?.(node.id);
-    restoreFocus(node.id);
+    if (keepFocus) restoreFocus(node.id);
   };
 
   const onRowPress = (node: ToneTreeNode, isBranch: boolean, isOpen: boolean) => {
@@ -258,7 +260,7 @@ export function ToneTreeView(props: ToneTreeViewProps) {
       toggleCheckNode(node);
       return;
     }
-    activate(node, isBranch, isOpen);
+    activate(node, isBranch, isOpen, key !== "" || props.focusOnPress !== false);
   };
 
   const onRowKeyDown = (e: KeyEvent, node: ToneTreeNode, parentId: string | null) => {

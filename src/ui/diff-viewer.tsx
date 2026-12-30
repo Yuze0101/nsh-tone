@@ -147,6 +147,8 @@ export interface ToneDiffViewerProps {
   onViewModeChange?: (mode: ToneDiffViewMode) => void;
   /** Called whenever a hunk decision changes (accept, reject, undo, or Accept all). */
   onDecision?: (hunkId: string, decision: ToneDiffDecision) => void;
+  /** Hide all accept / reject / undo decision controls for read-only diff review (default `false`). */
+  readOnly?: boolean;
   /** Optional raw before/after text to auto-generate diff hunks via `createToneDiffHunks`. */
   oldCode?: string;
   newCode?: string;
@@ -423,7 +425,7 @@ export function ToneDiffViewer(props: ToneDiffViewerProps) {
             {hunk.header}
           </Text>
           <View testID={base(`${hunk.id}-actions`)} style={look.hunkActionsStyle}>
-            {decision === "pending" ? (
+            {props.readOnly ? null : decision === "pending" ? (
               <>
                 <ToneButton
                   testID={base(`${hunk.id}-reject`)}
@@ -556,7 +558,7 @@ export function ToneDiffViewer(props: ToneDiffViewerProps) {
               { value: "split", label: copy().modeSplit },
             ]}
           />
-          {pendingCount() > 0 ? (
+          {!props.readOnly && pendingCount() > 0 ? (
             <ToneButton
               testID={base("accept-all")}
               variant="primary"
