@@ -60,6 +60,9 @@ palette with a zero-dependency lightweight tokenizer
   space to keep line height. Tokens nest `<Text>` spans with incremental
   styles and concatenate back to the exact source line (the tokenizer
   verifies reconstruction per line with a whole-line plain fallback).
+  The code body is an NSH `selectable` view by default (`selectable={false}`
+  turns it off): drag to select text and `Ctrl/Cmd+C` or the native context
+  menu copies it, with `tone-selection-bg` as the selection highlight.
 - **Line numbers and diff gutter**: `showLineNumbers` defaults to true;
   `startingLineNumber` defaults to 1. Line-number Text (testID
   `${testID}-lineno-${i}`) is mono 12pt, line-height 22, right-aligned,

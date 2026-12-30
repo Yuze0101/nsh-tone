@@ -171,6 +171,13 @@ function Fixture() {
         hunks={[{ ...MAIN_HUNK, id: "r1", decision: "rejected" }]}
         locale="en"
       />
+      <ToneDiffViewer
+        testID="dv-readonly"
+        filename="src/config/readonly.ts"
+        hunks={[MAIN_HUNK]}
+        locale="en"
+        readOnly
+      />
     </View>
   );
 }

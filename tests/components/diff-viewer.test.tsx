@@ -647,6 +647,7 @@ function segMapFor(lines: ReadonlyArray<ToneDiffLine>) {
 test("ToneDiffViewer renders unified diff, multi-file tabs, generated hunks, folding, zh copy and rejected state", async () => {
   const app = await open("./entries/diff-viewer.tsx", { colorScheme: "light", width: 720, height: 2600, platform: "linux" });
   await app.waitFor("id:dv-main-header", { timeout: 3000 });
+  await app.waitFor("id:dv-readonly-header", { timeout: 3000 });
   await app.wait(200);
 
   // Main single-file card: paper, header, stats, mode control and Accept all.
@@ -1137,4 +1138,16 @@ test("ToneDiffViewer resolves dark-theme tokens", async () => {
   expect(rejBadge.backgroundColor).toBe("#ff95921f");
   expect(rejBadge.borderColors).toEqual(["#e5484d57", "#e5484d57", "#e5484d57", "#e5484d57"]);
   expect(app.viewStyle("id:dv-rej-r1-scroll")!.opacity).toBeCloseTo(0.52, 2);
+});
+
+test("ToneDiffViewer readOnly hides accept, reject and decision controls", async () => {
+  const app = await open("./entries/diff-viewer.tsx", { colorScheme: "light", width: 720, height: 3200, platform: "linux" });
+  await app.waitFor("id:dv-readonly-header", { timeout: 3000 });
+  expect(app.texts("id:dv-readonly-filename")).toEqual(["src/config/readonly.ts"]);
+  expect(app.shows("id:dv-readonly-accept-all")).toBe(false);
+  expect(app.shows("id:dv-readonly-h1-accept")).toBe(false);
+  expect(app.shows("id:dv-readonly-h1-reject")).toBe(false);
+  expect(app.shows("id:dv-readonly-h1-decision-group")).toBe(false);
+  expect(app.shows("id:dv-readonly-h1-line-0-content")).toBe(true);
+  expect(app.texts("id:dv-main-accept-all")).toEqual(["Accept all"]);
 });

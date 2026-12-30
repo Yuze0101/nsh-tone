@@ -17,20 +17,25 @@
  * NSH deviations are documented in `docs-site/src/content/api/prompt-composer.*.md`:
  * the completion menu floats above the card in a root `Overlay` anchored to the
  * composer (so opening it never grows the card),
- * arrow-key/active-descendant navigation is unavailable while NSH Input owns
- * the keys (options are focusable buttons; Enter commits the active option),
- * Escape is reported through `onKeyPress` and blurs the input, and model
+ * while the completion menu is open it captures ArrowUp/ArrowDown from the
+ * input to move the active option (wrapping at both ends, with mouse hover and
+ * Enter committing the same option); Escape is reported through `onKeyPress`
+ * and blurs the input, and model
  * parameter tuning awaits the standalone ToneModelSwitcher atom.
  */
 import {
   Canvas,
+  cleanup,
+  effect,
   Image,
+  keymap,
   Overlay,
   Picker,
   Path2D,
   Scroll,
   signal,
   Text,
+  untracked,
   View,
   locale as nshLocale,
   type ImageAsset,
@@ -367,6 +372,13 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
     return Math.min(Math.max(0, idx), trig.items.length - 1);
   };
 
+  const moveSelection = (delta: number) => {
+    const trig = activeTrigger();
+    if (!trig || trig.items.length === 0) return;
+    const count = trig.items.length;
+    hoverIdx.set((activeIdx() + delta + count) % count);
+  };
+
   const commitSelection = (index: number) => {
     const trig = activeTrigger();
     if (!trig) return;
@@ -450,10 +462,43 @@ export function TonePromptComposer(props: TonePromptComposerProps) {
     const trig = activeTrigger();
     if (trig) {
       menuDismissedAt.set(trig.key);
+      hoverIdx.set(null);
       return;
     }
     if (streaming() && props.onStop) props.onStop();
   };
+
+  let menuKeyUnbinds: Array<() => void> = [];
+  const unbindMenuKeys = () => {
+    for (const unbind of menuKeyUnbinds) unbind();
+    menuKeyUnbinds = [];
+  };
+  effect(() => {
+    const trig = focused() ? activeTrigger() : null;
+    const open = !!trig && trig.items.length > 0;
+    untracked(() => {
+      unbindMenuKeys();
+      if (!open) return;
+      const opts = { when: "always" as const, forFocus: true, repeat: true };
+      menuKeyUnbinds = [
+        keymap.bind(
+          "down",
+          () => {
+            if (activeTrigger()) moveSelection(1);
+          },
+          opts,
+        ),
+        keymap.bind(
+          "up",
+          () => {
+            if (activeTrigger()) moveSelection(-1);
+          },
+          opts,
+        ),
+      ];
+    });
+  });
+  cleanup(() => unbindMenuKeys());
 
   const emitUris = (uris: ReadonlyArray<string> | null | undefined) => {
     if (!uris || uris.length === 0) return;

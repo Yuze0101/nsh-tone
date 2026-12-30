@@ -194,3 +194,17 @@ test("ToneCodeBlock collapses long snippets behind a scrim and expand bar", asyn
   expect(app.texts("id:cb-zh-copy").join("")).toContain("复制");
   expect(app.texts().join("|")).toContain("展开全部 20 行");
 });
+
+
+test("ToneCodeBlock code text is selectable and copies the selected text", async () => {
+  const app = await boot();
+  await app.wait(200);
+  expect(app.shows("id:cb-plain-code-region")).toBe(true);
+  await app.drag("id:cb-plain-code-0", { x: 40, y: 0 });
+  await app.wait(150);
+  await app.keyboard.press("mod+c");
+  await app.wait(150);
+  const copied = app.clipboard() ?? "";
+  expect(copied.length).toBeGreaterThan(0);
+  expect("plain notes".includes(copied)).toBe(true);
+});
